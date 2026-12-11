@@ -1,0 +1,285 @@
+{
+ "_rule": "TabArena-v0.1 (OpenML suite 'tabarena-v0.1', 51 tasks); eligible = regression or binary, n<=50000, d<=200 (35); sorted by task_id; numpy default_rng(2026).permutation; holdout = first 10 in that order not used in J1.5/J2.6 (J3.2 needs data unseen in development, D-011); dev = next 20 in order.",
+ "_frozen": "2026-12-11, before any J2.1/J3.2 run",
+ "eligible": [
+  "airfoil_self_noise",
+  "Amazon_employee_access",
+  "Another-Dataset-on-used-Fiat-500",
+  "bank-marketing",
+  "Bank_Customer_Churn",
+  "blood-transfusion-service-center",
+  "churn",
+  "coil2000_insurance_policies",
+  "concrete_compressive_strength",
+  "credit-g",
+  "credit_card_clients_default",
+  "diabetes",
+  "E-CommereShippingData",
+  "Fitness_Club",
+  "Food_Delivery_Time",
+  "hazelnut-spread-contaminant-detection",
+  "healthcare_insurance_expenses",
+  "heloc",
+  "houses",
+  "HR_Analytics_Job_Change_of_Data_Scientists",
+  "in_vehicle_coupon_recommendation",
+  "Is-this-a-good-customer",
+  "Marketing_Campaign",
+  "miami_housing",
+  "NATICUSdroid",
+  "online_shoppers_intention",
+  "physiochemical_protein",
+  "polish_companies_bankruptcy",
+  "qsar-biodeg",
+  "QSAR_fish_toxicity",
+  "seismic-bumps",
+  "superconductivity",
+  "taiwanese_bankruptcy_prediction",
+  "wine_quality",
+  "jm1"
+ ],
+ "dev": [
+  {
+   "name": "blood-transfusion-service-center",
+   "openml_task_id": 363621,
+   "openml_data_id": 46913,
+   "task": "binary",
+   "n": 748,
+   "d": 4
+  },
+  {
+   "name": "wine_quality",
+   "openml_task_id": 363708,
+   "openml_data_id": 46964,
+   "task": "regression",
+   "n": 6497,
+   "d": 12
+  },
+  {
+   "name": "churn",
+   "openml_task_id": 363623,
+   "openml_data_id": 46915,
+   "task": "binary",
+   "n": 5000,
+   "d": 19
+  },
+  {
+   "name": "diabetes",
+   "openml_task_id": 363629,
+   "openml_data_id": 46921,
+   "task": "binary",
+   "n": 768,
+   "d": 8
+  },
+  {
+   "name": "taiwanese_bankruptcy_prediction",
+   "openml_task_id": 363706,
+   "openml_data_id": 46962,
+   "task": "binary",
+   "n": 6819,
+   "d": 94
+  },
+  {
+   "name": "healthcare_insurance_expenses",
+   "openml_task_id": 363675,
+   "openml_data_id": 46931,
+   "task": "regression",
+   "n": 1338,
+   "d": 6
+  },
+  {
+   "name": "jm1",
+   "openml_task_id": 363712,
+   "openml_data_id": 46979,
+   "task": "binary",
+   "n": 10885,
+   "d": 21
+  },
+  {
+   "name": "Amazon_employee_access",
+   "openml_task_id": 363613,
+   "openml_data_id": 46905,
+   "task": "binary",
+   "n": 32769,
+   "d": 9
+  },
+  {
+   "name": "airfoil_self_noise",
+   "openml_task_id": 363612,
+   "openml_data_id": 46904,
+   "task": "regression",
+   "n": 1503,
+   "d": 5
+  },
+  {
+   "name": "Is-this-a-good-customer",
+   "openml_task_id": 363682,
+   "openml_data_id": 46938,
+   "task": "binary",
+   "n": 1723,
+   "d": 13
+  },
+  {
+   "name": "houses",
+   "openml_task_id": 363678,
+   "openml_data_id": 46934,
+   "task": "regression",
+   "n": 20640,
+   "d": 8
+  },
+  {
+   "name": "heloc",
+   "openml_task_id": 363676,
+   "openml_data_id": 46932,
+   "task": "binary",
+   "n": 10459,
+   "d": 23
+  },
+  {
+   "name": "Fitness_Club",
+   "openml_task_id": 363671,
+   "openml_data_id": 46927,
+   "task": "binary",
+   "n": 1500,
+   "d": 6
+  },
+  {
+   "name": "Another-Dataset-on-used-Fiat-500",
+   "openml_task_id": 363615,
+   "openml_data_id": 46907,
+   "task": "regression",
+   "n": 1538,
+   "d": 7
+  },
+  {
+   "name": "hazelnut-spread-contaminant-detection",
+   "openml_task_id": 363674,
+   "openml_data_id": 46930,
+   "task": "binary",
+   "n": 2400,
+   "d": 30
+  },
+  {
+   "name": "Food_Delivery_Time",
+   "openml_task_id": 363672,
+   "openml_data_id": 46928,
+   "task": "regression",
+   "n": 45451,
+   "d": 9
+  },
+  {
+   "name": "miami_housing",
+   "openml_task_id": 363686,
+   "openml_data_id": 46942,
+   "task": "regression",
+   "n": 13776,
+   "d": 15
+  },
+  {
+   "name": "seismic-bumps",
+   "openml_task_id": 363700,
+   "openml_data_id": 46956,
+   "task": "binary",
+   "n": 2584,
+   "d": 15
+  },
+  {
+   "name": "QSAR_fish_toxicity",
+   "openml_task_id": 363698,
+   "openml_data_id": 46954,
+   "task": "regression",
+   "n": 907,
+   "d": 6
+  },
+  {
+   "name": "qsar-biodeg",
+   "openml_task_id": 363696,
+   "openml_data_id": 46952,
+   "task": "binary",
+   "n": 1054,
+   "d": 41
+  }
+ ],
+ "holdout": [
+  {
+   "name": "Marketing_Campaign",
+   "openml_task_id": 363684,
+   "openml_data_id": 46940,
+   "task": "binary",
+   "n": 2240,
+   "d": 25
+  },
+  {
+   "name": "credit-g",
+   "openml_task_id": 363626,
+   "openml_data_id": 46918,
+   "task": "binary",
+   "n": 1000,
+   "d": 20
+  },
+  {
+   "name": "polish_companies_bankruptcy",
+   "openml_task_id": 363694,
+   "openml_data_id": 46950,
+   "task": "binary",
+   "n": 5910,
+   "d": 64
+  },
+  {
+   "name": "bank-marketing",
+   "openml_task_id": 363618,
+   "openml_data_id": 46910,
+   "task": "binary",
+   "n": 45211,
+   "d": 13
+  },
+  {
+   "name": "NATICUSdroid",
+   "openml_task_id": 363689,
+   "openml_data_id": 46969,
+   "task": "binary",
+   "n": 7491,
+   "d": 86
+  },
+  {
+   "name": "online_shoppers_intention",
+   "openml_task_id": 363691,
+   "openml_data_id": 46947,
+   "task": "binary",
+   "n": 12330,
+   "d": 17
+  },
+  {
+   "name": "in_vehicle_coupon_recommendation",
+   "openml_task_id": 363681,
+   "openml_data_id": 46937,
+   "task": "binary",
+   "n": 12684,
+   "d": 24
+  },
+  {
+   "name": "E-CommereShippingData",
+   "openml_task_id": 363632,
+   "openml_data_id": 46924,
+   "task": "binary",
+   "n": 10999,
+   "d": 10
+  },
+  {
+   "name": "HR_Analytics_Job_Change_of_Data_Scientists",
+   "openml_task_id": 363679,
+   "openml_data_id": 46935,
+   "task": "binary",
+   "n": 19158,
+   "d": 12
+  },
+  {
+   "name": "credit_card_clients_default",
+   "openml_task_id": 363627,
+   "openml_data_id": 46919,
+   "task": "binary",
+   "n": 30000,
+   "d": 23
+  }
+ ]
+}

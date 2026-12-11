@@ -74,3 +74,11 @@ marked "agent (plan rule)"; anything that changes research direction needs the o
   log-loss default); the Newton-target alternative was tried on a synthetic smoke only (made larger M, no gain)
   and is kept as an option, not used.
 - H18 rule: SUPPORT iff EGC log-loss not significantly worse than memory-only (bootstrap CI over splits) on 6/6.
+
+## D-011 — TabArena lists frozen (bench/frozen_lists.json) before J2.1 (2026-12-11, agent)
+- Rule of plan §20.2 applied literally (regression or binary, n <= 50 000, d <= 200, random with seed 2026 from
+  TabArena-v0.1 → 35 eligible). One addition, from J3.2's own definition ("bộ dữ liệu chưa từng dùng khi phát
+  triển"): the 10 holdout sets are the first 10 of the seeded order that were NOT used in J1.5/J2.6; dev = the next
+  20. Result: holdout is all binary classification (by chance), dev = 12 binary + 8 regression.
+- Preprocessing for TabArena sets: nominal features → ordinal codes (sorted levels, NaN for missing) so d stays
+  <= 200; same matrix for every method.
