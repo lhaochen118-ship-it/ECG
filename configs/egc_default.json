@@ -20,7 +20,7 @@
   "type": "kernel_ridge_rbf",
   "gamma": "1/median sq. distance (500-pt subsample of S)",
   "lambda": "closed-form LOO over (1e-3, 1e-2, 1e-1, 1, 10)",
-  "novelty_gate": true,
+  "novelty_gate": false,
   "familiarity_threshold": "5% quantile of in-context kernel density"
  },
  "memory_full_plan": [
@@ -33,5 +33,15 @@
  "m_quantile": 0.995,
  "n_top_pair_features": 6,
  "refit": "replay G on S∪V, re-condition memory (not certified)",
- "_source": "docs/plan/EXECUTION_PLAN.yaml defaults_egc (I6: change only from J1.4, J1.6, J2.2 and log it in state/DECISIONS.md)"
+ "_source": "docs/plan/EXECUTION_PLAN.yaml defaults_egc (I6: change only from J1.4, J1.6, J2.2 and log it in state/DECISIONS.md)",
+ "_changes": [
+  {
+   "id": "D-004",
+   "field": "memory.novelty_gate",
+   "from": true,
+   "to": false,
+   "by": "J1.4 (NOT_SUPPORTED: extrapolation RMSE +2.1%/+2.9% with the gate, success needed -10%)",
+   "see": "state/DECISIONS.md"
+  }
+ ]
 }

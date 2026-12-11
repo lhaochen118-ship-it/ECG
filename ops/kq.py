@@ -301,6 +301,8 @@ def sync(accs, st, force=False):
 def pick(accs, st, job):
     kind = kind_of(job)
     for a in accs:                            # file order = fill-first order (T7); backup accounts are last
+        if job.get("acc") and a["alias"] != job["acc"]:
+            continue                          # pinned (per-account probes, QR-A01)
         s = st.acc(a["alias"])
         if s["cool_until"] > time.time():
             continue
@@ -478,6 +480,8 @@ def merge_ready(plan, st):
     for j in plan:
         by_job.setdefault(j["cfg"]["job"], []).append(j)
     for jid, shards in by_job.items():
+        if any(s.get("nomerge") for s in shards):
+            continue
         if all(st.job(s["id"])["status"] == "DONE" for s in shards):
             sf = os.path.join(ROOT, "results", jid, "status.json")
             if not os.path.exists(sf):

@@ -3,7 +3,8 @@
 6 OpenML sets frozen in bench/datasets_manifest.json (ids + md5 + sha256 pinned before running, plan §20.2);
 5 random 80/20 splits; default configuration, no tuning. Methods (all see the same split, paired):
   EGC        default EGC (cert on S/V, then refit on the whole train set = default predictor)
-  Memory     memory-only, same kernel memory fitted on the whole train set (same gamma rule, same novelty gate)
+  Memory     memory-only, same kernel memory fitted on the whole train set (same gamma rule, same novelty-gate
+             default as EGC: configs/egc_default.json)
   HGB        HistGradientBoostingRegressor defaults
   ECL-v1     ECL v1 additive families, refit
   Ridge      StandardScaler + median impute + Ridge(alpha=1.0) (defaults)
@@ -14,7 +15,7 @@ import numpy as np
 
 from bench.datasets import J15, load
 from bench.stats import boot_ci
-from experiments.jobs.common import defaults_hash, ecl_v1, fit_egc, hgb, memory_baseline, rmse
+from experiments.jobs.common import defaults, defaults_hash, ecl_v1, fit_egc, hgb, memory_baseline, rmse
 
 SPLITS = 5
 TEST_FRAC = 0.2
@@ -56,7 +57,7 @@ def run(u):
     m.refit(Xtr, ytr)
     res["EGC"] = (m.predict(Xte, refit=True), time.time() - t0, len(m.steps_))
     t0 = time.time()
-    mem = memory_baseline(Xtr, ytr, seed)
+    mem = memory_baseline(Xtr, ytr, seed, familiarity=defaults()["memory"]["novelty_gate"])
     res["Memory"] = (mem(Xte), time.time() - t0, None)
     t0 = time.time()
     h = hgb(Xtr, ytr, seed)

@@ -75,5 +75,53 @@ def syn_ts(n, snr, rng, N=100, n_test=10_000):
     return dict(X=X, y=X @ w + sigma * rng.normal(size=n), Xt=Xt, ft=Xt @ w, w=w, sigma=sigma)
 
 
+
+# ---------------------------------------------------------------- J3.1: adversarial SYN-NULL variants
+# (new functions only; the generators above are frozen because other jobs depend on them bitwise)
+
+def syn_null_heavy(n, rng, d=15, df=2.0):
+    """SYN-NULL with heavy-tailed residuals: y ~ Student-t(df) independent of X ~ U[0,1]^d (df=2: infinite variance)."""
+    return rng.random((n, d)), rng.standard_t(df, size=n)
+
+
+def syn_null_dup(n, rng, d=15):
+    """SYN-NULL with exact duplicate rows: ceil(n/2) i.i.d. null rows, each appearing twice, shuffled.
+    EGC's random S/V split then puts ~48% of twin pairs on both sides of the split (S-V row leakage).
+    The population of this generator is plain SYN-NULL (fresh unique rows)."""
+    m = (n + 1) // 2
+    X0, y0 = rng.random((m, d)), rng.normal(size=m)
+    idx = rng.permutation(np.repeat(np.arange(m), 2))[:n]
+    return X0[idx], y0[idx]
+
+
+def syn_null_grouped(n, rng, d=15, group_size=20, jitter=0.05, icc=0.5):
+    """Grouped (non-i.i.d.) null: rows come in groups of `group_size` that share a location c_g ~ U[0,1]^d
+    (rows = c_g + N(0, jitter^2)) and a random effect b_g ~ N(0, icc); y = b_g + N(0, 1 - icc), so Var(y) = 1.
+    Marginally y is independent of X (H0 true in the population of fresh groups), but within a sample the
+    group effect is predictable from X, and a random S/V split puts members of one group on both sides."""
+    G = -(-n // group_size)
+    C = rng.random((G, d))
+    b = np.sqrt(icc) * rng.normal(size=G)
+    g = rng.permutation(np.repeat(np.arange(G), group_size)[:n])
+    X = C[g] + jitter * rng.normal(size=(n, d))
+    y = b[g] + np.sqrt(1 - icc) * rng.normal(size=n)
+    return X, y
+
+
+# ---------------------------------------------------------------- J3.6: SYN-TS in the Go-CLS convention
+
+def syn_ts_gocls(n, snr, rng, N=100, n_test=10_000):
+    """Linear teacher-student in the convention of Sun et al. (2023): x ~ N(0, I/N), teacher entries of unit
+    variance (here normalised exactly: |w|^2 = N), so the signal variance Var(w.x) = |w|^2/N = 1 and
+    SNR = Var(w.x) / sigma^2 = 1 / sigma^2 is the per-sample SNR of the paper.
+    (syn_ts above normalises |w|^2 = 1, which makes the per-sample SNR snr/N.)"""
+    w = rng.normal(size=N)
+    w *= np.sqrt(N) / np.linalg.norm(w)    # |w|^2 = N  ->  Var(w.x) = 1
+    sigma = np.sqrt(1.0 / snr)
+    X = rng.normal(size=(n, N)) / np.sqrt(N)
+    Xt = rng.normal(size=(n_test, N)) / np.sqrt(N)
+    return dict(X=X, y=X @ w + sigma * rng.normal(size=n), Xt=Xt, ft=Xt @ w, w=w, sigma=sigma)
+
+
 def rmse(p, f):
     return float(np.sqrt(np.mean((np.asarray(p) - np.asarray(f)) ** 2)))

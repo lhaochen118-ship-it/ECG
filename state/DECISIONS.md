@@ -1,0 +1,42 @@
+# DECISIONS (ECG / EGC v2.0)
+
+Format: knowledge/templates/decision_log.md. Newest last. Agent decisions inside the pre-registered plan are
+marked "agent (plan rule)"; anything that changes research direction needs the owner.
+
+## D-001 — Wave-1 jobs J1.1–J1.4, J1.6 run on the Claude container, not Kaggle (2026-12-11, agent)
+- Evidence: measured with the optimized code — J1.1 3 s, J1.2 (600 fits) 305 s, J1.3 23 s, J1.4 50 s, J1.6 ~60 s
+  on 4 vCPU. A Kaggle session needs minutes of queue + boot (QR-A01: CPU queues on RTX-entered accounts can stall).
+- Rule touched: quy_tac_toi_uu T9 / quy_tac_van_hanh §5 ("> 10 min not local"): every job here is < 10 min and
+  writes per-unit rows (resumable), so the container-restart risk (QL-B13) is bounded.
+- Everything heavier (J1.5 onward, all GPU) goes to Kaggle via ops/kq.py.
+
+## D-002 — J1.5 dataset versions = OpenML-CTR23 (study 353) (2026-12-11, agent)
+- concrete 44959, airfoil 44957, energy_efficiency 44960 (target heating_load; OpenML ignore-attribute
+  cooling_load dropped: second target = leakage), abalone 44956, wine-quality -> white_wine 44971 (CTR23 has no
+  combined set), california_housing 44977 subsampled to 5000 rows with seed 2026.
+- ids, ARFF md5 and processed sha256 frozen in bench/datasets_manifest.json BEFORE any J1.5 run (plan §20.2).
+
+## D-003 — Speculative execution (launch timing only) (2026-12-11, agent)
+- A job whose gate is still unknown may start in an idle slot if marked `spec` in ops/plan.json. Its rows are
+  accepted only if the gate later PASSes and the rows' defaults_hash/code_sha equal the accepted ones
+  (results/<job>/status.json provenance); otherwise they are discarded and the job reruns. No result is read
+  before its gate is decided. Rationale: T10 (do not wait for the whole wave), boot latency dominates.
+
+## D-004 — Default memory.novelty_gate: true -> false (2026-12-11, agent (plan rule I6, J1.4))
+- J1.4 (5 seeds, n=2000, SYN-MIX/SYN-SHIFT): familiarity=True changed extrapolation RMSE by +2.1 % (shift 0.25)
+  and +2.9 % (shift 0.5), in-support -0.7 %. Pre-registered success: extrapolation -10 % or better. -> NOT_SUPPORTED.
+- Plan: "J1.4 không chặn; quyết định mặc định familiarity" -> default novelty_gate=false
+  (configs/egc_default.json, defaults hash f3ea541fbf42). Logged per invariant I6.
+- Consequences: J1.5 and every later job use the new default; J1.2 (validity) is re-run under the new default as a
+  confirmation (results/confirm/J1.2_D004) — validity does not depend on the gate, the re-run checks the code path.
+
+## D-005 — Default beta stays 0.5 (2026-12-11, agent (plan rule, J1.6))
+- J1.6: beta=0.5 better in support (0.611 vs 0.618) but worse out of support (0.773/1.035 vs 0.742/1.009) than
+  beta=0 -> MIXED. Pre-registered failure ("beta=0 wins both") not met -> keep beta=0.5. Recorded as mixed evidence
+  for H07. J1.6 ran with novelty_gate=true (old default; OFAT around the defaults of that time).
+
+## D-006 — G1b FAIL -> Go-CLS framing dropped from the scientific claims; J3.6 cancelled (2026-12-11, plan rule)
+- J1.3: mean certified steps sigma 0.5/1/4 = 14.4 / 17.6 / 0.0 (not monotone); EGC <= EGC-path at sigma=4 holds.
+- Pre-registered G1b consequence (plan §1387, §1404): keep EGC as a technical method, drop the Go-CLS claim,
+  cancel J3.6. J1.7, J2.3, J2.7 still run (triggered by J1.3 regardless). Reported as run (negative result kept).
+- Owner informed; reversing this needs a new pre-registered job, not a re-analysis.

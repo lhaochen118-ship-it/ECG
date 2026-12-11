@@ -1,0 +1,83 @@
+[
+ {
+  "id": "J0.GPU-s0of1",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J0.GPU",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0
+  },
+  "gates": [],
+  "spec": false,
+  "prio": 0,
+  "est_h": 0.001,
+  "acc": "e01"
+ },
+ {
+  "id": "J0.CPU-e02",
+  "kind": "cpu",
+  "cfg": {
+   "job": "J0.CPU",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0
+  },
+  "gates": [],
+  "spec": false,
+  "prio": 0,
+  "est_h": 0.001,
+  "acc": "e02"
+ },
+ {
+  "id": "J0.CPU-e03",
+  "kind": "cpu",
+  "cfg": {
+   "job": "J0.CPU",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0
+  },
+  "gates": [],
+  "spec": false,
+  "prio": 0,
+  "est_h": 0.001,
+  "acc": "e03"
+ },
+ {
+  "id": "J1.5-s0of2",
+  "kind": "cpu",
+  "cfg": {
+   "job": "J1.5",
+   "shard": 0,
+   "n_shards": 2,
+   "budget_h": 11.0
+  },
+  "gates": [
+   {
+    "job": "J1.2"
+   }
+  ],
+  "spec": false,
+  "prio": 1,
+  "est_h": 0.078
+ },
+ {
+  "id": "J1.5-s1of2",
+  "kind": "cpu",
+  "cfg": {
+   "job": "J1.5",
+   "shard": 1,
+   "n_shards": 2,
+   "budget_h": 11.0
+  },
+  "gates": [
+   {
+    "job": "J1.2"
+   }
+  ],
+  "spec": false,
+  "prio": 1,
+  "est_h": 0.078
+ }
+]
