@@ -35,8 +35,8 @@
     "J3.5-s0of1": 1
    },
    "foreign": {
-    "cpu": 0,
-    "gpu": 0
+    "cpu": 4,
+    "gpu": 1
    }
   }
  },
@@ -272,9 +272,12 @@
     {
      "alias": "e02",
      "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J2.0cpu-s1of3/a02",
+     "finished_at": 1797008080.8547285,
+     "kaggle_state": "COMPLETE",
      "n": 2,
      "pushed_at": 1797007804.4925992,
      "queue_s": 41,
+     "run_s": 235,
      "shape": "cpu"
     }
    ],
@@ -288,7 +291,7 @@
    "shape": "cpu",
    "slug": "ecg-j2-0cpu-s1of3",
    "started_at": 1797007845.9744196,
-   "status": "RUNNING"
+   "status": "DONE"
   },
   "J2.0cpu-s2of3": {
    "alias": "e02",
@@ -527,7 +530,7 @@
    "status": "RUNNING"
   }
  },
- "last_sync": 0,
+ "last_sync": 1797008040.7219403,
  "ledger": [
   {
    "alias": "e01",
@@ -678,6 +681,16 @@
    "run_s": 1441,
    "shape": "cpu",
    "t": 1797007691.6445293
+  },
+  {
+   "alias": "e02",
+   "job": "J2.0cpu-s1of3",
+   "kaggle": "COMPLETE",
+   "queue_s": 41,
+   "result": "DONE",
+   "run_s": 235,
+   "shape": "cpu",
+   "t": 1797008080.8547285
   }
  ]
 }

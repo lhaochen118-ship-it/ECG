@@ -65,6 +65,28 @@
   "target": "Class",
   "task": "binary"
  },
+ "brazilian_houses": {
+  "arff_md5": "4035c290a9c383fbc7aa3dde90b11e40",
+  "d": 49,
+  "dropped": [
+   "fire_insurance",
+   "property_tax",
+   "rent_amount"
+  ],
+  "licence": "CC 0: Public Domain",
+  "n": 10000,
+  "n_full": 10692,
+  "nan_features": 0,
+  "npz_sha256": "9f95543d53b2c6fe4919286965054dfc5c9faa2d0ce5740843e04c4fd93be117",
+  "openml_id": 44990,
+  "openml_name": "brazilian_houses",
+  "openml_version": 16,
+  "subsample": {
+   "rows": 10000,
+   "seed": 2026
+  },
+  "target": "total"
+ },
  "california_housing": {
   "arff_md5": "56bc58068c029c331ac77c474307be5e",
   "d": 8,
@@ -97,6 +119,24 @@
   "openml_version": 7,
   "subsample": null,
   "target": "strength"
+ },
+ "cps88wages": {
+  "arff_md5": "0aaf01140d0bd8624e0d186639ee9125",
+  "d": 12,
+  "dropped": [],
+  "licence": "Public",
+  "n": 10000,
+  "n_full": 28155,
+  "nan_features": 0,
+  "npz_sha256": "2410cf8f2bd927027d89448a8e77c39109881a9b17c7460cb9460610a430d806",
+  "openml_id": 44984,
+  "openml_name": "cps88wages",
+  "openml_version": 2,
+  "subsample": {
+   "rows": 10000,
+   "seed": 2026
+  },
+  "target": "wage"
  },
  "diabetes": {
   "arff_md5": "3cbaa3e54586aa88cf6aacb4033e4470",
@@ -132,6 +172,44 @@
   "openml_version": 9,
   "subsample": null,
   "target": "heating_load"
+ },
+ "health_insurance": {
+  "arff_md5": "6c3993159d394af13ed909285a3927fa",
+  "d": 25,
+  "dropped": [
+   "wght"
+  ],
+  "licence": "GPL (>= 2)",
+  "n": 10000,
+  "n_full": 22272,
+  "nan_features": 0,
+  "npz_sha256": "c1c75d4e10f80ac7df90e1bf9056b5b8c292f1b43400c9e96f75fc9547ebb286",
+  "openml_id": 44993,
+  "openml_name": "health_insurance",
+  "openml_version": 3,
+  "subsample": {
+   "rows": 10000,
+   "seed": 2026
+  },
+  "target": "whrswk"
+ },
+ "kings_county": {
+  "arff_md5": "3cb78791be3a56d76c7860e2812d3185",
+  "d": 132,
+  "dropped": [],
+  "licence": "CC 0: Public Domain",
+  "n": 10000,
+  "n_full": 21613,
+  "nan_features": 0,
+  "npz_sha256": "00337b9f44b5e3dfb4c4fd9ef543cb2e5d678645cd1a8cf2f92d6d979afff669",
+  "openml_id": 44989,
+  "openml_name": "kings_county",
+  "openml_version": 2,
+  "subsample": {
+   "rows": 10000,
+   "seed": 2026
+  },
+  "target": "price"
  },
  "qsar_biodeg": {
   "arff_md5": "a2c189cd65511103fa540d7186155c24",

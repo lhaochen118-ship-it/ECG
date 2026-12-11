@@ -12,7 +12,7 @@
 | G1c | J1.5 | FAIL (chỉ vế HGB) | không tệ hơn memory 6/6 (H04 giữ); ≤1.1×HGB chỉ 3/6 → theo fail_action vẫn chạy J2.0… (D-009) |
 | — | J2.6 | SUPPORT (H18) | phân loại: không tệ hơn memory 6/6; tốt hơn rõ ở banknote, spambase (D-010) |
 | — | J2.7 | FAIL | precision thành phần < 0.7 (luật chặt) |
-| — | J2.3 | FAIL | gain lớn nhất ở n=1000 (giữa) nhưng luật đầy đủ không đạt — xem results/J2.3 |
+| — | J2.3 | FAIL | SYN-MIX: gain cực đại ở n=1000 ✓; SYN-ADD: gain tăng đến n=5000 (không cực đại giữa) ✗; EGC dốc hơn memory ở cả hai ✓ |
 | G1d | J2.0 | GPU đang chờ (e03) | CPU n≤3000: cost 8.3–8.5× (≤10 ✓); california sai số tuyệt đối 1.3 (tương đối 6e-6) > 1e-4 tuyệt đối → vấn đề đơn vị ngưỡng, chờ chủ dự án |
 | G2 / G3 | J2.1 / J3.2 | giao thức khoá (D-011, D-012) | chạy trên RTX e03 sau J2.2; J3.2 song song (spec) |
 
