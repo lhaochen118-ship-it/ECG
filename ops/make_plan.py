@@ -47,6 +47,9 @@ def plan_now():
           shards("J2.0", gates=["J1.5"], spec=True, prio=1, n_shards=3, workers=1, pip=["tabicl==2.2.1"],
                  job_cfg=dict(memories=["tabicl-v2"], device="cpu", max_train=3000))]
     # CPU jobs that do not wait for G1c/G2 (cheap; reduce criteria of J2.7 / J3.1 are settled before reading, STATE.md)
+    p += [dict(j, id=j["id"].replace("J2.0", "J2.0gpu")) for j in                       # G1d on RTX (e03 has it)
+          shards("J2.0", kind="gpu", gates=["J1.5"], prio=0, n_shards=1, workers=1, acc="e03",
+                 datasets=["@ASSETS"], pip=["tabicl==2.2.1"], job_cfg=dict(device="cuda"))]
     p += shards("J2.2", gates=["J1.5"], spec=True, prio=2, n_shards=2)
     p += shards("J2.3", gates=["J1.5"], spec=True, prio=3)
     p += shards("J2.7", gates=["J1.2"], prio=3)

@@ -206,16 +206,25 @@ if __GPU__:                                   # GPU guard first: a GPU kernel wi
 src = "/kaggle/working/src"
 os.makedirs(src, exist_ok=True)
 tarfile.open(fileobj=io.BytesIO(base64.b64decode(BUNDLE)), mode="r:gz").extractall(src)
-for d in __ASSET_DIRS__:                      # offline assets dataset (wheels, weights, data) if attached
-    if os.path.isdir(d):
+import glob as _g
+for d in __ASSET_DIRS__ + sorted({os.path.dirname(p) for p in _g.glob("/kaggle/input/**/tabicl-*.whl", recursive=True)}):
+    if os.path.isdir(d):                      # offline assets dataset (wheels, weights); mount path varies
         os.environ.setdefault("ECG_ASSETS", d)
+print("ECG_ASSETS", os.environ.get("ECG_ASSETS"), flush=True)
 wh = os.path.join(os.environ.get("ECG_ASSETS", "/nonexistent"), "wheels")
+if not os.path.isdir(wh):
+    wh = os.environ.get("ECG_ASSETS", "/nonexistent")   # flat layout: wheels at the dataset root
 PIPS = __PIPS__
 if PIPS:
     cmd = [sys.executable, "-m", "pip", "install", "-q"]
     cmd += (["--no-index", "--find-links", wh] if os.path.isdir(wh) else []) + PIPS
     r = subprocess.run(cmd, capture_output=True, text=True)
     print("pip rc", r.returncode, r.stderr[-2000:], flush=True)
+    if r.returncode != 0 and os.path.isdir(wh):   # offline fallback: install every shipped wheel, no resolver
+        whls = sorted(_g.glob(os.path.join(wh, "*.whl")))
+        r = subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--no-index", "--no-deps"] + whls,
+                           capture_output=True, text=True)
+        print("pip no-deps rc", r.returncode, r.stderr[-2000:], flush=True)
 cfg = __CFG__
 cfg["out"] = "/kaggle/working/out"
 prev = os.path.join(src, "prev_rows.jsonl")
@@ -230,6 +239,19 @@ sys.exit(rc)
 '''
 
 
+def resolve_datasets(job):
+    """Plan uses the placeholder "@ASSETS" (repo is public); the real ref lives in WORK/assets_ref.txt."""
+    out = []
+    for d in job.get("datasets", []):
+        if d == "@ASSETS":
+            f = os.path.join(WORK, "assets_ref.txt")
+            if not os.path.exists(f):
+                raise RuntimeError("@ASSETS used but WORK/assets_ref.txt is missing")
+            d = open(f).read().strip()
+        out.append(d)
+    return out
+
+
 def build(job, owner, shape, attempt_dir, prev_rows=None):
     os.makedirs(attempt_dir, exist_ok=True)
     gpu = shape == "rtx"
@@ -237,14 +259,14 @@ def build(job, owner, shape, attempt_dir, prev_rows=None):
     extra = [("prev_rows.jsonl", prev_rows)] if prev_rows and os.path.exists(prev_rows) else []
     src = BOOT.replace("__JID__", job["id"]).replace("__GPU__", repr(gpu)).replace("__CFG__", repr(cfg)) \
         .replace("__PIPS__", repr(job.get("pip", []))) \
-        .replace("__ASSET_DIRS__", repr([f"/kaggle/input/{d.split('/')[-1]}" for d in job.get("datasets", [])]))
+        .replace("__ASSET_DIRS__", repr([f"/kaggle/input/{d.split('/')[-1]}" for d in resolve_datasets(job)]))
     src = "BUNDLE = " + repr(code_bundle(extra, job_data(job))) + "\n" + src
     assert len(src.encode()) < SCRIPT_LIMIT, f"kernel script {len(src.encode())} B >= {SCRIPT_LIMIT} (QL-A33)"
     with open(os.path.join(attempt_dir, "script.py"), "w") as fh:
         fh.write(src)
     meta = {"id": f"{owner}/{slug(job['id'])}", "title": slug(job["id"]), "code_file": "script.py",
             "language": "python", "kernel_type": "script", "is_private": True, "enable_gpu": gpu,
-            "enable_tpu": False, "enable_internet": not gpu, "dataset_sources": job.get("datasets", []),
+            "enable_tpu": False, "enable_internet": not gpu, "dataset_sources": resolve_datasets(job),
             "kernel_sources": [], "model_sources": [],
             "competition_sources": ["generalist-gaming-agent"] if gpu else []}
     if gpu:

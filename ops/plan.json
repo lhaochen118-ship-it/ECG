@@ -205,6 +205,35 @@
   ]
  },
  {
+  "id": "J2.0gpu-s0of1",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J2.0",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0,
+   "job_cfg": {
+    "device": "cuda"
+   },
+   "workers": 1
+  },
+  "gates": [
+   {
+    "job": "J1.5"
+   }
+  ],
+  "spec": false,
+  "prio": 0,
+  "est_h": 0.167,
+  "acc": "e03",
+  "datasets": [
+   "@ASSETS"
+  ],
+  "pip": [
+   "tabicl==2.2.1"
+  ]
+ },
+ {
   "id": "J2.2-s0of2",
   "kind": "cpu",
   "cfg": {

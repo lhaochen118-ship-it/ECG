@@ -25,8 +25,9 @@ TABICL_CKPT = "tabicl-regressor-v2-20260212.ckpt"
 
 def _weights(name):
     for root in (os.environ.get("ECG_ASSETS"), os.path.join(os.path.dirname(os.path.dirname(__file__)), "assets")):
-        if root and os.path.exists(os.path.join(root, "weights", name)):
-            return os.path.join(root, "weights", name)
+        for cand in ((os.path.join(root, "weights", name), os.path.join(root, name)) if root else ()):
+            if os.path.exists(cand):            # <root>/weights/<f> or flat dataset layout <root>/<f>
+                return cand
     return None
 
 
