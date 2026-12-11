@@ -1,13 +1,13 @@
 {
  "acc": {
   "e01": {
-   "cool_until": 0,
+   "cool_until": 1797006346.9936438,
    "cpu_bad": false,
    "fails": {
     "J0.GPU-s0of1": 1
    },
    "foreign": {
-    "cpu": 3,
+    "cpu": 2,
     "gpu": 1
    }
   },
@@ -200,9 +200,146 @@
    "slug": "ecg-j1-5-s1of2",
    "started_at": 1797005335.7911258,
    "status": "DONE"
+  },
+  "J2.0cpu-s0of3": {
+   "alias": "e01",
+   "attempts": [
+    {
+     "alias": "e01",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J2.0cpu-s0of3/a01",
+     "n": 1,
+     "pushed_at": 1797006043.2933753,
+     "shape": "cpu"
+    }
+   ],
+   "code_sha": "29727cfa8d-dirty",
+   "kind": "cpu",
+   "owner": "e01",
+   "pushed_at": 1797006043.2889473,
+   "shape": "cpu",
+   "slug": "ecg-j2-0cpu-s0of3",
+   "status": "PUSHED"
+  },
+  "J2.0cpu-s1of3": {
+   "attempts": [],
+   "status": "TODO"
+  },
+  "J2.0cpu-s2of3": {
+   "alias": "e02",
+   "attempts": [
+    {
+     "alias": "e02",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J2.0cpu-s2of3/a01",
+     "n": 1,
+     "pushed_at": 1797006051.2884831,
+     "shape": "cpu"
+    }
+   ],
+   "code_sha": "29727cfa8d-dirty",
+   "kind": "cpu",
+   "owner": "e02",
+   "pushed_at": 1797006051.282363,
+   "shape": "cpu",
+   "slug": "ecg-j2-0cpu-s2of3",
+   "status": "PUSHED"
+  },
+  "J2.3-s0of1": {
+   "alias": "e02",
+   "attempts": [
+    {
+     "alias": "e02",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J2.3-s0of1/a01",
+     "n": 1,
+     "pushed_at": 1797006055.3982513,
+     "shape": "cpu"
+    }
+   ],
+   "code_sha": "29727cfa8d-dirty",
+   "kind": "cpu",
+   "owner": "e02",
+   "pushed_at": 1797006055.3941004,
+   "shape": "cpu",
+   "slug": "ecg-j2-3-s0of1",
+   "status": "PUSHED"
+  },
+  "J2.7-s0of1": {
+   "alias": "e02",
+   "attempts": [
+    {
+     "alias": "e02",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J2.7-s0of1/a01",
+     "n": 1,
+     "pushed_at": 1797006059.814652,
+     "shape": "cpu"
+    }
+   ],
+   "code_sha": "29727cfa8d-dirty",
+   "kind": "cpu",
+   "owner": "e02",
+   "pushed_at": 1797006059.8089108,
+   "shape": "cpu",
+   "slug": "ecg-j2-7-s0of1",
+   "status": "PUSHED"
+  },
+  "J3.1-s0of2": {
+   "alias": "e02",
+   "attempts": [
+    {
+     "alias": "e02",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J3.1-s0of2/a01",
+     "n": 1,
+     "pushed_at": 1797006063.9308786,
+     "shape": "cpu"
+    }
+   ],
+   "code_sha": "29727cfa8d-dirty",
+   "kind": "cpu",
+   "owner": "e02",
+   "pushed_at": 1797006063.9264574,
+   "shape": "cpu",
+   "slug": "ecg-j3-1-s0of2",
+   "status": "PUSHED"
+  },
+  "J3.1-s1of2": {
+   "alias": "e02",
+   "attempts": [
+    {
+     "alias": "e02",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J3.1-s1of2/a01",
+     "n": 1,
+     "pushed_at": 1797006067.9182084,
+     "shape": "cpu"
+    }
+   ],
+   "code_sha": "29727cfa8d-dirty",
+   "kind": "cpu",
+   "owner": "e02",
+   "pushed_at": 1797006067.9142048,
+   "shape": "cpu",
+   "slug": "ecg-j3-1-s1of2",
+   "status": "PUSHED"
+  },
+  "J3.5-s0of1": {
+   "alias": "e03",
+   "attempts": [
+    {
+     "alias": "e03",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J3.5-s0of1/a01",
+     "n": 1,
+     "pushed_at": 1797006071.878219,
+     "shape": "cpu"
+    }
+   ],
+   "code_sha": "29727cfa8d-dirty",
+   "kind": "cpu",
+   "owner": "e03",
+   "pushed_at": 1797006071.8746173,
+   "shape": "cpu",
+   "slug": "ecg-j3-5-s0of1",
+   "status": "PUSHED"
   }
  },
- "last_sync": 1797005608.6225734,
+ "last_sync": 0,
  "ledger": [
   {
    "alias": "e01",

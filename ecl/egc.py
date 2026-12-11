@@ -78,8 +78,10 @@ class EGC(ECL):
 
     def __init__(self, alpha=0.05, gamma=0.0, mode="baseline", schedule="evidence", rho=3.0,
                  val_frac=0.4, n_folds=3, max_steps=32, families=None, n_top_pair_features=6,
-                 h_quantile=0.995, m_quantile=0.995, beta=0.5, familiarity=True, random_state=0):
+                 h_quantile=0.995, m_quantile=0.995, beta=0.5, familiarity=True, random_state=0,
+                 naive_oof=False):
         self.beta = beta
+        self.naive_oof = naive_oof  # J2.2 ablation: proposals scored in-sample (memory sees the point it predicts)
         self.familiarity = familiarity  # novelty-gated memory retrieval
         super().__init__(task="regression", alpha=alpha, gamma=gamma, protocol="path",
                          val_frac=val_frac, n_folds=n_folds, max_steps=max_steps, mode=mode,
@@ -199,6 +201,8 @@ class EGC(ECL):
         self.loss_ = HuberLoss.from_targets(yS)
         self.f0_ = self.loss_.init_score(yS)
         self._folds = list(KFold(self.n_folds, shuffle=True, random_state=self.random_state).split(XS))
+        if self.naive_oof:
+            self._folds = [(np.arange(len(yS)), np.arange(len(yS)))]
         self.memory_ = KernelMemory(XS, yS, seed=self.random_state, familiarity=self.familiarity)
         self._WSS = self.memory_.weights(XS)
         self._WVS = self.memory_.weights(XV)

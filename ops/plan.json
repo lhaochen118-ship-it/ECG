@@ -203,6 +203,42 @@
   ]
  },
  {
+  "id": "J2.2-s0of2",
+  "kind": "cpu",
+  "cfg": {
+   "job": "J2.2",
+   "shard": 0,
+   "n_shards": 2,
+   "budget_h": 11.0
+  },
+  "gates": [
+   {
+    "job": "J1.5"
+   }
+  ],
+  "spec": true,
+  "prio": 2,
+  "est_h": 0.121
+ },
+ {
+  "id": "J2.2-s1of2",
+  "kind": "cpu",
+  "cfg": {
+   "job": "J2.2",
+   "shard": 1,
+   "n_shards": 2,
+   "budget_h": 11.0
+  },
+  "gates": [
+   {
+    "job": "J1.5"
+   }
+  ],
+  "spec": true,
+  "prio": 2,
+  "est_h": 0.121
+ },
+ {
   "id": "J2.3-s0of1",
   "kind": "cpu",
   "cfg": {

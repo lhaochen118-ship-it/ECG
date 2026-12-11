@@ -541,7 +541,15 @@ def main():
     elif cmd == "loop":
         ev(f"LOOP start jobs={len(plan)} accounts={len(accs)} code_sha={git_sha()}")
         st.d["last_sync"] = 0
+        mtimes = {p: os.path.getmtime(p) for p in sys.argv[2:]}
         while True:
+            if any(os.path.getmtime(p) != t for p, t in mtimes.items()):   # plan edited: reload, no restart
+                try:
+                    plan = [j for p in sys.argv[2:] for j in json.load(open(p))]
+                    mtimes = {p: os.path.getmtime(p) for p in sys.argv[2:]}
+                    ev(f"PLAN reloaded jobs={len(plan)}")
+                except (OSError, ValueError) as e:
+                    ev(f"PLAN reload failed ({e}); keeping the previous plan")
             try:
                 cycle(plan, accs, st)
             except Exception as e:            # never die silently; state is saved every cycle
