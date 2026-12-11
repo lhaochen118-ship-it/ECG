@@ -1,0 +1,286 @@
+{
+ "job": "J2.1",
+ "shard": 0,
+ "n_shards": 2,
+ "units": 51,
+ "done_now": 51,
+ "done_before": 0,
+ "failed": 0,
+ "remaining": [],
+ "wall_s": 269.4,
+ "rss_gb": [
+  0.179,
+  5.55
+ ],
+ "workers_final": 6,
+ "code_sha": "9a4c1e2321",
+ "git": null,
+ "host": {
+  "cpu": 48,
+  "python": "3.13.16",
+  "machine": "x86_64"
+ },
+ "versions": {
+  "numpy": "2.1.3",
+  "scipy": "1.16.3",
+  "sklearn": "1.6.1",
+  "torch": "2.11.0+cu130"
+ },
+ "unit_walls": [
+  {
+   "uid": "dev-Food_Delivery_Time-n10000-s1",
+   "wall_s": 168.537,
+   "est_s": 374.0
+  },
+  {
+   "uid": "dev-houses-n10000-s2",
+   "wall_s": 181.72,
+   "est_s": 368.0
+  },
+  {
+   "uid": "dev-houses-n10000-s0",
+   "wall_s": 183.31,
+   "est_s": 368.0
+  },
+  {
+   "uid": "dev-Amazon_employee_access-n10000-s2",
+   "wall_s": 186.703,
+   "est_s": 374.0
+  },
+  {
+   "uid": "dev-miami_housing-n10000-s2",
+   "wall_s": 189.575,
+   "est_s": 410.0
+  },
+  {
+   "uid": "dev-miami_housing-n10000-s0",
+   "wall_s": 191.747,
+   "est_s": 410.0
+  },
+  {
+   "uid": "dev-heloc-n2000-s1",
+   "wall_s": 17.801,
+   "est_s": 107.6
+  },
+  {
+   "uid": "dev-jm1-n2000-s0",
+   "wall_s": 15.105,
+   "est_s": 105.2
+  },
+  {
+   "uid": "dev-jm1-n2000-s2",
+   "wall_s": 12.993,
+   "est_s": 105.2
+  },
+  {
+   "uid": "dev-heloc-n2000-s0",
+   "wall_s": 21.677,
+   "est_s": 107.6
+  },
+  {
+   "uid": "dev-churn-n2000-s1",
+   "wall_s": 17.009,
+   "est_s": 102.8
+  },
+  {
+   "uid": "dev-miami_housing-n2000-s0",
+   "wall_s": 13.988,
+   "est_s": 98.0
+  },
+  {
+   "uid": "dev-wine_quality-n2000-s2",
+   "wall_s": 9.277,
+   "est_s": 94.4
+  },
+  {
+   "uid": "dev-wine_quality-n2000-s0",
+   "wall_s": 14.654,
+   "est_s": 94.4
+  },
+  {
+   "uid": "dev-miami_housing-n2000-s2",
+   "wall_s": 18.067,
+   "est_s": 98.0
+  },
+  {
+   "uid": "dev-seismic-bumps-n2000-s1",
+   "wall_s": 18.346,
+   "est_s": 98.0
+  },
+  {
+   "uid": "dev-Amazon_employee_access-n2000-s1",
+   "wall_s": 6.762,
+   "est_s": 90.8
+  },
+  {
+   "uid": "dev-Food_Delivery_Time-n2000-s2",
+   "wall_s": 6.31,
+   "est_s": 90.8
+  },
+  {
+   "uid": "dev-Food_Delivery_Time-n2000-s0",
+   "wall_s": 7.117,
+   "est_s": 90.8
+  },
+  {
+   "uid": "dev-houses-n2000-s1",
+   "wall_s": 8.18,
+   "est_s": 89.6
+  },
+  {
+   "uid": "dev-hazelnut-spread-contaminant-detection-n500-s0",
+   "wall_s": 14.187,
+   "est_s": 44.0
+  },
+  {
+   "uid": "dev-qsar-biodeg-n500-s1",
+   "wall_s": 15.305,
+   "est_s": 47.3
+  },
+  {
+   "uid": "dev-hazelnut-spread-contaminant-detection-n500-s2",
+   "wall_s": 14.513,
+   "est_s": 44.0
+  },
+  {
+   "uid": "dev-taiwanese_bankruptcy_prediction-n2000-s1",
+   "wall_s": 74.697,
+   "est_s": 192.8
+  },
+  {
+   "uid": "dev-jm1-n500-s0",
+   "wall_s": 5.959,
+   "est_s": 41.3
+  },
+  {
+   "uid": "dev-heloc-n500-s1",
+   "wall_s": 7.696,
+   "est_s": 41.9
+  },
+  {
+   "uid": "dev-jm1-n500-s2",
+   "wall_s": 5.513,
+   "est_s": 41.3
+  },
+  {
+   "uid": "dev-churn-n500-s1",
+   "wall_s": 6.156,
+   "est_s": 40.7
+  },
+  {
+   "uid": "dev-miami_housing-n500-s0",
+   "wall_s": 4.777,
+   "est_s": 39.5
+  },
+  {
+   "uid": "dev-taiwanese_bankruptcy_prediction-n500-s0",
+   "wall_s": 29.581,
+   "est_s": 63.2
+  },
+  {
+   "uid": "dev-taiwanese_bankruptcy_prediction-n500-s2",
+   "wall_s": 29.801,
+   "est_s": 63.2
+  },
+  {
+   "uid": "dev-miami_housing-n500-s2",
+   "wall_s": 4.721,
+   "est_s": 39.5
+  },
+  {
+   "uid": "dev-wine_quality-n500-s1",
+   "wall_s": 4.583,
+   "est_s": 38.6
+  },
+  {
+   "uid": "dev-Amazon_employee_access-n500-s0",
+   "wall_s": 3.63,
+   "est_s": 37.7
+  },
+  {
+   "uid": "dev-Amazon_employee_access-n500-s2",
+   "wall_s": 3.641,
+   "est_s": 37.7
+  },
+  {
+   "uid": "dev-Is-this-a-good-customer-n500-s0",
+   "wall_s": 7.04,
+   "est_s": 38.9
+  },
+  {
+   "uid": "dev-Food_Delivery_Time-n500-s1",
+   "wall_s": 2.09,
+   "est_s": 37.7
+  },
+  {
+   "uid": "dev-Is-this-a-good-customer-n500-s2",
+   "wall_s": 6.831,
+   "est_s": 38.9
+  },
+  {
+   "uid": "dev-seismic-bumps-n500-s1",
+   "wall_s": 9.269,
+   "est_s": 39.5
+  },
+  {
+   "uid": "dev-diabetes-n500-s2",
+   "wall_s": 3.258,
+   "est_s": 37.4
+  },
+  {
+   "uid": "dev-diabetes-n500-s0",
+   "wall_s": 3.625,
+   "est_s": 37.4
+  },
+  {
+   "uid": "dev-Another-Dataset-on-used-Fiat-500-n500-s2",
+   "wall_s": 3.084,
+   "est_s": 37.1
+  },
+  {
+   "uid": "dev-Another-Dataset-on-used-Fiat-500-n500-s0",
+   "wall_s": 3.431,
+   "est_s": 37.1
+  },
+  {
+   "uid": "dev-Fitness_Club-n500-s1",
+   "wall_s": 4.105,
+   "est_s": 36.8
+  },
+  {
+   "uid": "dev-houses-n500-s1",
+   "wall_s": 5.133,
+   "est_s": 37.4
+  },
+  {
+   "uid": "dev-QSAR_fish_toxicity-n500-s0",
+   "wall_s": 3.0,
+   "est_s": 36.8
+  },
+  {
+   "uid": "dev-healthcare_insurance_expenses-n500-s1",
+   "wall_s": 2.519,
+   "est_s": 36.8
+  },
+  {
+   "uid": "dev-QSAR_fish_toxicity-n500-s2",
+   "wall_s": 3.926,
+   "est_s": 36.8
+  },
+  {
+   "uid": "dev-airfoil_self_noise-n500-s2",
+   "wall_s": 1.761,
+   "est_s": 36.5
+  },
+  {
+   "uid": "dev-blood-transfusion-service-center-n500-s1",
+   "wall_s": 2.661,
+   "est_s": 36.2
+  },
+  {
+   "uid": "dev-airfoil_self_noise-n500-s0",
+   "wall_s": 3.803,
+   "est_s": 36.5
+  }
+ ]
+}
