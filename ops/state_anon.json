@@ -2,9 +2,10 @@
  "acc": {
   "e01": {
    "cool_until": 1797006346.9936438,
-   "cpu_bad": false,
+   "cpu_bad": true,
    "fails": {
-    "J0.GPU-s0of1": 1
+    "J0.GPU-s0of1": 1,
+    "J1.5-s0of2": 1
    },
    "foreign": {
     "cpu": 2,
@@ -172,13 +173,16 @@
      "shape": "cpu"
     }
    ],
+   "avoid": {
+    "e01": true
+   },
    "code_sha": "78a7cbeecb",
    "kind": "cpu",
    "owner": "e01",
    "pushed_at": 1797005237.9432986,
    "shape": "cpu",
    "slug": "ecg-j1-5-s0of2",
-   "status": "QUEUED"
+   "status": "TODO"
   },
   "J1.5-s1of2": {
    "alias": "e02",
