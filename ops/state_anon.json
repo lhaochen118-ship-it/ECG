@@ -347,8 +347,12 @@
     {
      "alias": "e03",
      "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J2.1-s0of2/a01",
+     "finished_at": 1797009972.4269135,
+     "kaggle_state": "COMPLETE",
      "n": 1,
      "pushed_at": 1797008446.7884965,
+     "queue_s": 1211,
+     "run_s": 314,
      "shape": "rtx"
     }
    ],
@@ -358,7 +362,8 @@
    "pushed_at": 1797008446.783363,
    "shape": "rtx",
    "slug": "ecg-j2-1-s0of2",
-   "status": "QUEUED"
+   "started_at": 1797009658.055697,
+   "status": "DONE"
   },
   "J2.1-s1of2": {
    "alias": "e03",
@@ -368,6 +373,7 @@
      "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J2.1-s1of2/a01",
      "n": 1,
      "pushed_at": 1797008953.0404375,
+     "queue_s": 1073,
      "shape": "rtx"
     }
    ],
@@ -377,11 +383,27 @@
    "pushed_at": 1797008953.031342,
    "shape": "rtx",
    "slug": "ecg-j2-1-s1of2",
-   "status": "QUEUED"
+   "started_at": 1797010025.7766976,
+   "status": "RUNNING"
   },
   "J2.1k-s0of3": {
-   "attempts": [],
-   "status": "TODO"
+   "alias": "e02",
+   "attempts": [
+    {
+     "alias": "e02",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J2.1k-s0of3/a01",
+     "n": 1,
+     "pushed_at": 1797010123.83324,
+     "shape": "cpu"
+    }
+   ],
+   "code_sha": "c889511f26",
+   "kind": "cpu",
+   "owner": "e02",
+   "pushed_at": 1797010123.8292055,
+   "shape": "cpu",
+   "slug": "ecg-j2-1k-s0of3",
+   "status": "PUSHED"
   },
   "J2.1k-s1of3": {
    "attempts": [],
@@ -538,9 +560,12 @@
     {
      "alias": "e02",
      "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J2.8cpu-s1of2/a01",
+     "finished_at": 1797010112.0773218,
+     "kaggle_state": "COMPLETE",
      "n": 1,
      "pushed_at": 1797008764.8616161,
      "queue_s": 36,
+     "run_s": 1311,
      "shape": "cpu"
     }
    ],
@@ -551,7 +576,7 @@
    "shape": "cpu",
    "slug": "ecg-j2-8cpu-s1of2",
    "started_at": 1797008800.9845436,
-   "status": "RUNNING"
+   "status": "DONE"
   },
   "J2.8gpu-s0of1": {
    "attempts": [],
@@ -606,8 +631,23 @@
    "status": "DONE"
   },
   "J3.2-s0of2": {
-   "attempts": [],
-   "status": "TODO"
+   "alias": "e03",
+   "attempts": [
+    {
+     "alias": "e03",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J3.2-s0of2/a01",
+     "n": 1,
+     "pushed_at": 1797009992.3006911,
+     "shape": "rtx"
+    }
+   ],
+   "code_sha": "c889511f26",
+   "kind": "gpu",
+   "owner": "e03",
+   "pushed_at": 1797009992.295421,
+   "shape": "rtx",
+   "slug": "ecg-j3-2-s0of2",
+   "status": "QUEUED"
   },
   "J3.2-s1of2": {
    "attempts": [],
@@ -711,7 +751,7 @@
    "status": "DONE"
   }
  },
- "last_sync": 1797008940.6539598,
+ "last_sync": 1797009186.2948587,
  "ledger": [
   {
    "alias": "e01",
@@ -912,6 +952,26 @@
    "run_s": 594,
    "shape": "cpu",
    "t": 1797008442.5092938
+  },
+  {
+   "alias": "e03",
+   "job": "J2.1-s0of2",
+   "kaggle": "COMPLETE",
+   "queue_s": 1211,
+   "result": "DONE",
+   "run_s": 314,
+   "shape": "rtx",
+   "t": 1797009972.4269135
+  },
+  {
+   "alias": "e02",
+   "job": "J2.8cpu-s1of2",
+   "kaggle": "COMPLETE",
+   "queue_s": 36,
+   "result": "DONE",
+   "run_s": 1311,
+   "shape": "cpu",
+   "t": 1797010112.0773218
   }
  ]
 }
