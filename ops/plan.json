@@ -12,7 +12,40 @@
   "spec": false,
   "prio": 0,
   "est_h": 0.001,
-  "acc": "e01"
+  "acc": "e01",
+  "nomerge": true
+ },
+ {
+  "id": "J0.GPU-e02",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J0.GPU",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0
+  },
+  "gates": [],
+  "spec": false,
+  "prio": 0,
+  "est_h": 0.001,
+  "acc": "e02",
+  "nomerge": true
+ },
+ {
+  "id": "J0.GPU-e03",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J0.GPU",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0
+  },
+  "gates": [],
+  "spec": false,
+  "prio": 0,
+  "est_h": 0.001,
+  "acc": "e03",
+  "nomerge": true
  },
  {
   "id": "J0.CPU-e02",
@@ -27,7 +60,8 @@
   "spec": false,
   "prio": 0,
   "est_h": 0.001,
-  "acc": "e02"
+  "acc": "e02",
+  "nomerge": true
  },
  {
   "id": "J0.CPU-e03",
@@ -42,7 +76,8 @@
   "spec": false,
   "prio": 0,
   "est_h": 0.001,
-  "acc": "e03"
+  "acc": "e03",
+  "nomerge": true
  },
  {
   "id": "J1.5-s0of2",
@@ -79,5 +114,92 @@
   "spec": false,
   "prio": 1,
   "est_h": 0.078
+ },
+ {
+  "id": "J2.0cpu-s0of3",
+  "kind": "cpu",
+  "cfg": {
+   "job": "J2.0",
+   "shard": 0,
+   "n_shards": 3,
+   "budget_h": 11.0,
+   "job_cfg": {
+    "memories": [
+     "tabicl-v2"
+    ],
+    "device": "cpu",
+    "max_train": 3000
+   },
+   "workers": 1
+  },
+  "gates": [
+   {
+    "job": "J1.5"
+   }
+  ],
+  "spec": true,
+  "prio": 1,
+  "est_h": 0.017,
+  "pip": [
+   "tabicl==2.2.1"
+  ]
+ },
+ {
+  "id": "J2.0cpu-s1of3",
+  "kind": "cpu",
+  "cfg": {
+   "job": "J2.0",
+   "shard": 1,
+   "n_shards": 3,
+   "budget_h": 11.0,
+   "job_cfg": {
+    "memories": [
+     "tabicl-v2"
+    ],
+    "device": "cpu",
+    "max_train": 3000
+   },
+   "workers": 1
+  },
+  "gates": [
+   {
+    "job": "J1.5"
+   }
+  ],
+  "spec": true,
+  "prio": 1,
+  "est_h": 0.017,
+  "pip": [
+   "tabicl==2.2.1"
+  ]
+ },
+ {
+  "id": "J2.0cpu-s2of3",
+  "kind": "cpu",
+  "cfg": {
+   "job": "J2.0",
+   "shard": 2,
+   "n_shards": 3,
+   "budget_h": 11.0,
+   "job_cfg": {
+    "memories": [
+     "tabicl-v2"
+    ],
+    "device": "cpu",
+    "max_train": 3000
+   },
+   "workers": 1
+  },
+  "gates": [
+   {
+    "job": "J1.5"
+   }
+  ],
+  "spec": true,
+  "prio": 1,
+  "est_h": 0.017,
+  "pip": [
+   "tabicl==2.2.1"
+  ]
  }
 ]

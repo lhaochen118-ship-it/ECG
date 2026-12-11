@@ -1,0 +1,64 @@
+{
+ "gate": "G0",
+ "result": "PASS",
+ "null_checks": {
+  "heavy_upper": {
+   "rate": 0.021,
+   "k": 42,
+   "reps": 2000,
+   "threshold": 0.06462019151721345,
+   "ok": true
+  },
+  "beta_skew": {
+   "rate": 0.0135,
+   "k": 27,
+   "reps": 2000,
+   "threshold": 0.06462019151721345,
+   "ok": true
+  },
+  "discrete3": {
+   "rate": 0.021,
+   "k": 42,
+   "reps": 2000,
+   "threshold": 0.06462019151721345,
+   "ok": true
+  },
+  "skewed": {
+   "rate": 0.0135,
+   "k": 27,
+   "reps": 2000,
+   "threshold": 0.06462019151721345,
+   "ok": true
+  },
+  "rademacher": {
+   "rate": 0.022,
+   "k": 44,
+   "reps": 2000,
+   "threshold": 0.06462019151721345,
+   "ok": true
+  },
+  "small_var": {
+   "rate": 0.0,
+   "k": 0,
+   "reps": 2000,
+   "threshold": 0.06462019151721345,
+   "ok": true
+  }
+ },
+ "power": {
+  "alt_mean005": 0.9945
+ },
+ "rule": "every null rate <= alpha + 3 SE; power >= 0.9",
+ "provenance": {
+  "sources": [
+   "results/raw/J1.1/local"
+  ],
+  "n_rows": 7,
+  "code_sha": [
+   "6a16345-wip"
+  ],
+  "defaults_hash_now": "b883d7921697",
+  "defaults_hash_rows": [],
+  "merged_utc": "2026-12-11T16:01:45Z"
+ }
+}

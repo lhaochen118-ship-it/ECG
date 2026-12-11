@@ -17,13 +17,18 @@ sys.path.insert(0, ROOT)
 from experiments.runner import job_module  # noqa: E402
 
 
-def shards(job, kind="cpu", gates=(), spec=False, prio=5, n_shards=None, **kw):
-    units = job_module(job).units({})
+def shards(job, kind="cpu", gates=(), spec=False, prio=5, n_shards=None, job_cfg=None, workers=None, **kw):
+    units = job_module(job).units(job_cfg or {})
     est_h = sum(u.get("est_s", 1) for u in units) / 3600
     n = n_shards or max(1, min(len(units), math.ceil(est_h / 1.5)))
     out = []
     for k in range(n):
-        out.append(dict(id=f"{job}-s{k}of{n}", kind=kind, cfg=dict(job=job, shard=k, n_shards=n, budget_h=11.0),
+        cfg = dict(job=job, shard=k, n_shards=n, budget_h=11.0)
+        if job_cfg:
+            cfg["job_cfg"] = job_cfg
+        if workers:
+            cfg["workers"] = workers
+        out.append(dict(id=f"{job}-s{k}of{n}", kind=kind, cfg=cfg,
                         gates=[dict(job=g) for g in gates], spec=spec, prio=prio, est_h=round(est_h / n, 3), **kw))
     return out
 
@@ -31,9 +36,16 @@ def shards(job, kind="cpu", gates=(), spec=False, prio=5, n_shards=None, **kw):
 def plan_now():
     p = []
     p += shards("J0.GPU", kind="gpu", prio=0, acc="e01", nomerge=True)                    # RTX pipeline probe
+    for a in ("e02", "e03"):                                                               # RTX probes (QL-A51)
+        p += [dict(j, id=f"J0.GPU-{a}") for j in shards("J0.GPU", kind="gpu", prio=0, acc=a, nomerge=True)]
     for a in ("e02", "e03"):
         p += [dict(j, id=f"J0.CPU-{a}") for j in shards("J0.CPU", prio=0, acc=a, nomerge=True)]   # CPU queue probes (QR-A01)
     p += shards("J1.5", gates=["J1.2"], prio=1, n_shards=2)                 # critical path: G1c
+    # J2.0 on CPU (plan: "or ~10 CPU-h with n <= 3000") while RTX is unavailable (NO_GPU on e01/e02, QL-A51);
+    # speculative w.r.t. G1c (D-003): the integration test does not depend on the J1.5 outcome.
+    p += [dict(j, id=j["id"].replace("J2.0", "J2.0cpu")) for j in
+          shards("J2.0", gates=["J1.5"], spec=True, prio=1, n_shards=3, workers=1, pip=["tabicl==2.2.1"],
+                 job_cfg=dict(memories=["tabicl-v2"], device="cpu", max_train=3000))]
     return p
 
 

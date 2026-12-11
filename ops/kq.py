@@ -308,6 +308,8 @@ def pick(accs, st, job):
             continue
         if kind == "cpu" and s.get("cpu_bad"):
             continue
+        if kind == "gpu" and s.get("gpu_cool_until", 0) > time.time():
+            continue
         if st.job(job["id"]).get("avoid", {}).get(a["alias"]):
             continue
         if active(st, a["alias"], kind) < (MAXG if kind == "gpu" else MAXC):
@@ -452,11 +454,14 @@ def download(job, a, st, kstate):
             sj["prev_rows"] = os.path.join(res_dir, "rows.jsonl")
         else:
             sj["status"] = "DONE"
-    elif "ECG_NO_GPU" in log:
+    elif "ECG_NO_GPU" in log:                 # QL-A51: a property of the (account, RTX) pair, not of the attempt
         sj["status"] = "TODO"
-        sj["infra"] = sj.get("infra", 0) + 1
-        fails = st.acc(a["alias"])["fails"]
-        fails[job["id"]] = fails.get(job["id"], 0) + 1
+        acc = st.acc(a["alias"])
+        acc["nogpu"] = acc.get("nogpu", 0) + 1
+        if acc["nogpu"] >= 2:
+            acc["gpu_cool_until"] = time.time() + 2 * 3600
+            acc["nogpu"] = 0
+            ev(f"TIER-COOL {a['alias']} rtx 2h (NO_GPU x2; check competition rules / pull -m image, QL-A51)")
     elif "Traceback" in log or "ECG_JOB_FAILED" in log or ("ECG_EXIT" in log and "ECG_EXIT 0" not in log):
         sj["status"] = "NEEDS_FIX"
         sj["reason"] = "CODE: traceback in log"
@@ -515,11 +520,19 @@ def main():
             sys.exit("another kq instance holds the lock")
     st = State()
     plan = []
-    for p in sys.argv[2:]:
+    for p in (sys.argv[2:] if cmd in ("loop", "once") else []):
         plan += json.load(open(p))
     if cmd == "status":
         for jid, sj in sorted(st.d["jobs"].items()):
             print(f"{jid:28s} {sj['status']:10s} {sj.get('alias', '-'):4s} tries={len(sj['attempts'])} {sj.get('reason', '')}")
+    elif cmd == "pullmeta":                   # server-side metadata of our kernel (docker image: private-byod?)
+        sj = st.job(sys.argv[2])
+        a = next(x for x in accs if x["alias"] == sj["alias"])
+        d = os.path.join(WORK, "pull_meta")
+        rc, out = kg(a["token"], "kernels", "pull", f"{a['user']}/{sj['slug']}", "-p", d, "-m")
+        md = json.load(open(os.path.join(d, "kernel-metadata.json")))
+        print(json.dumps({k: md.get(k) for k in ("docker_image", "machine_shape", "keywords", "enable_gpu",
+                                                  "competition_sources", "enable_internet")}))
     elif cmd == "sync":
         sync(accs, st, force=True)
         st.save(accs)

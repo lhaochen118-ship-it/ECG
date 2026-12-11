@@ -1,0 +1,65 @@
+{
+ "job": "J1.1",
+ "shard": 0,
+ "n_shards": 1,
+ "units": 7,
+ "done_now": 7,
+ "done_before": 0,
+ "failed": 0,
+ "remaining": [],
+ "wall_s": 3.3,
+ "rss_gb": [
+  0.119,
+  0.247
+ ],
+ "workers_final": 4,
+ "code_sha": "6a16345-wip",
+ "git": null,
+ "host": {
+  "cpu": 4,
+  "python": "3.13.18",
+  "machine": "x86_64"
+ },
+ "versions": {
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "sklearn": "1.10.0"
+ },
+ "unit_walls": [
+  {
+   "uid": "heavy_upper",
+   "wall_s": 1.373,
+   "est_s": 20.0
+  },
+  {
+   "uid": "alt_mean005",
+   "wall_s": 1.417,
+   "est_s": 20.0
+  },
+  {
+   "uid": "beta_skew",
+   "wall_s": 1.634,
+   "est_s": 20.0
+  },
+  {
+   "uid": "discrete3",
+   "wall_s": 1.69,
+   "est_s": 20.0
+  },
+  {
+   "uid": "skewed",
+   "wall_s": 0.718,
+   "est_s": 20.0
+  },
+  {
+   "uid": "rademacher",
+   "wall_s": 0.773,
+   "est_s": 20.0
+  },
+  {
+   "uid": "small_var",
+   "wall_s": 0.853,
+   "est_s": 20.0
+  }
+ ]
+}
