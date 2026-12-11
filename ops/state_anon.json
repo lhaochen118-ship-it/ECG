@@ -36,7 +36,7 @@
    },
    "foreign": {
     "cpu": 4,
-    "gpu": 1
+    "gpu": 0
    }
   }
  },
@@ -361,8 +361,23 @@
    "status": "QUEUED"
   },
   "J2.1-s1of2": {
-   "attempts": [],
-   "status": "TODO"
+   "alias": "e03",
+   "attempts": [
+    {
+     "alias": "e03",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J2.1-s1of2/a01",
+     "n": 1,
+     "pushed_at": 1797008953.0404375,
+     "shape": "rtx"
+    }
+   ],
+   "code_sha": "eb82d42cd4",
+   "kind": "gpu",
+   "owner": "e03",
+   "pushed_at": 1797008953.031342,
+   "shape": "rtx",
+   "slug": "ecg-j2-1-s1of2",
+   "status": "QUEUED"
   },
   "J2.1k-s0of3": {
    "attempts": [],
@@ -599,16 +614,67 @@
    "status": "TODO"
   },
   "J3.2k-s0of3": {
-   "attempts": [],
-   "status": "TODO"
+   "alias": "e02",
+   "attempts": [
+    {
+     "alias": "e02",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J3.2k-s0of3/a01",
+     "n": 1,
+     "pushed_at": 1797008957.2883413,
+     "queue_s": 50,
+     "shape": "cpu"
+    }
+   ],
+   "code_sha": "eb82d42cd4",
+   "kind": "cpu",
+   "owner": "e02",
+   "pushed_at": 1797008957.2819057,
+   "shape": "cpu",
+   "slug": "ecg-j3-2k-s0of3",
+   "started_at": 1797009007.2505074,
+   "status": "RUNNING"
   },
   "J3.2k-s1of3": {
-   "attempts": [],
-   "status": "TODO"
+   "alias": "e02",
+   "attempts": [
+    {
+     "alias": "e02",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J3.2k-s1of3/a01",
+     "n": 1,
+     "pushed_at": 1797008961.5305073,
+     "queue_s": 48,
+     "shape": "cpu"
+    }
+   ],
+   "code_sha": "eb82d42cd4",
+   "kind": "cpu",
+   "owner": "e02",
+   "pushed_at": 1797008961.52319,
+   "shape": "cpu",
+   "slug": "ecg-j3-2k-s1of3",
+   "started_at": 1797009009.9693024,
+   "status": "RUNNING"
   },
   "J3.2k-s2of3": {
-   "attempts": [],
-   "status": "TODO"
+   "alias": "e02",
+   "attempts": [
+    {
+     "alias": "e02",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J3.2k-s2of3/a01",
+     "n": 1,
+     "pushed_at": 1797008965.6442895,
+     "queue_s": 47,
+     "shape": "cpu"
+    }
+   ],
+   "code_sha": "eb82d42cd4",
+   "kind": "cpu",
+   "owner": "e02",
+   "pushed_at": 1797008965.6346169,
+   "shape": "cpu",
+   "slug": "ecg-j3-2k-s2of3",
+   "started_at": 1797009012.5549695,
+   "status": "RUNNING"
   },
   "J3.5-s0of1": {
    "alias": "e02",
@@ -645,7 +711,7 @@
    "status": "DONE"
   }
  },
- "last_sync": 1797008160.9529433,
+ "last_sync": 1797008940.6539598,
  "ledger": [
   {
    "alias": "e01",
