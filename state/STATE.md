@@ -1,4 +1,4 @@
-# STATE (cập nhật 2026-12-11 16:55 UTC — kế hoạch 7 h: docs/PLAN_7H.md)
+# STATE (cập nhật 2026-12-11 17:10 UTC — kế hoạch 7 h: docs/PLAN_7H.md)
 
 ## Gate / kết quả
 | Gate | Job | Kết quả | Ghi chú |
@@ -13,13 +13,17 @@
 | — | J2.6 | SUPPORT (H18) | phân loại: không tệ hơn memory 6/6; tốt hơn rõ ở banknote, spambase (D-010) |
 | — | J2.7 | FAIL | precision thành phần < 0.7 (luật chặt) |
 | — | J2.3 | FAIL | SYN-MIX: gain cực đại ở n=1000 ✓; SYN-ADD: gain tăng đến n=5000 (không cực đại giữa) ✗; EGC dốc hơn memory ở cả hai ✓ |
-| G1d | J2.0 | GPU đang chờ (e03) | CPU n≤3000: cost 8.3–8.5× (≤10 ✓); california sai số tuyệt đối 1.3 (tương đối 6e-6) > 1e-4 tuyệt đối → vấn đề đơn vị ngưỡng, chờ chủ dự án |
-| G2 / G3 | J2.1 / J3.2 | giao thức khoá (D-011, D-012) | chạy trên RTX e03 sau J2.2; J3.2 song song (spec) |
+| G1d | J2.0 | FAIL | RTX: cost 8.3–43.5× (>10 ở 5/7 ô) ✗; diff california 1.3 tuyệt đối (~3e-5 tương đối) ✗ theo luật khoá; 0 bước chứng nhận ở mọi ô → fail_action: nhánh kernel trong J2.1/J3.2 (D-013) |
+| — | J2.2 | SUPPORT | không biến thể nào thắng mặc định → defaults giữ nguyên (I6) |
+| G3 (phần) | J3.1 | FAIL | duplicates: tỉ lệ hợp nhất sai 0.175 > 0.096 (heavy_tail 0, grouped 0) |
+| G3 (phần) | J3.5 | FAIL | độ dốc EGC đổi theo d (0.13, CI 0.08–0.19) — tuy nhỏ hơn memory (0.18) |
+| G2 / G3 | J2.1 / J3.2 | đang chạy | nhánh TFM trên RTX e03 + nhánh kernel (J2.1k/J3.2k) trên CPU; phương pháp chính chọn theo luật D-013 |
+| — | J2.4 / J2.8 | giao thức khoá (88128bb) | J2.4 chạy cục bộ; J2.8cpu trên e02, J2.8gpu trên e03 sau G2/G3 |
 
 ## 3 việc tiếp theo
-1. J2.0 GPU → G1d (+ đo chi phí GPU để chia lại shard J2.1/J3.2).
-2. J2.2 xong → defaults (I6) → J2.1 + J3.2 tự chạy trên e03.
-3. J2.4/J2.8 (agent phụ đang viết), J3.1/J3.5 đang chạy; sau đó J3.3/J3.4/J3.7.
+1. Merge J2.4 (cục bộ), J2.8, J2.1 (+k), J3.2 (+k) khi xong (`python ops/merge.py <job>`).
+2. Sau G2/G3: J3.3 (tái lập), J3.4 (phân tích lỗi), J3.7 (audit tuyên bố/báo cáo), `tests/test_invariants.py`.
+3. Chủ dự án quyết G1d (ghi `{"J2.0": {"proceed": true}}` vào state/gate_decisions.json nếu chấp nhận EGC-TFM) TRƯỚC khi đọc J2.1/J3.2.
 
 ## Blocker
 - **RTX PRO 6000:** e01, e02 xin RTX nhưng nhận máy CPU (`ECG_NO_GPU`, image `kaggle-images/python`, QL-A51);

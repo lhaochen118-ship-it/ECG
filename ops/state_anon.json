@@ -364,6 +364,18 @@
    "attempts": [],
    "status": "TODO"
   },
+  "J2.1k-s0of3": {
+   "attempts": [],
+   "status": "TODO"
+  },
+  "J2.1k-s1of3": {
+   "attempts": [],
+   "status": "TODO"
+  },
+  "J2.1k-s2of3": {
+   "attempts": [],
+   "status": "TODO"
+  },
   "J2.2-s0of2": {
    "alias": "e02",
    "attempts": [
@@ -484,6 +496,52 @@
    "started_at": 1797006240.5515249,
    "status": "DONE"
   },
+  "J2.8cpu-s0of2": {
+   "alias": "e02",
+   "attempts": [
+    {
+     "alias": "e02",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J2.8cpu-s0of2/a01",
+     "n": 1,
+     "pushed_at": 1797008760.7050369,
+     "queue_s": 38,
+     "shape": "cpu"
+    }
+   ],
+   "code_sha": "88128bbcef",
+   "kind": "cpu",
+   "owner": "e02",
+   "pushed_at": 1797008760.7005773,
+   "shape": "cpu",
+   "slug": "ecg-j2-8cpu-s0of2",
+   "started_at": 1797008798.3521917,
+   "status": "RUNNING"
+  },
+  "J2.8cpu-s1of2": {
+   "alias": "e02",
+   "attempts": [
+    {
+     "alias": "e02",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J2.8cpu-s1of2/a01",
+     "n": 1,
+     "pushed_at": 1797008764.8616161,
+     "queue_s": 36,
+     "shape": "cpu"
+    }
+   ],
+   "code_sha": "88128bbcef",
+   "kind": "cpu",
+   "owner": "e02",
+   "pushed_at": 1797008764.8579826,
+   "shape": "cpu",
+   "slug": "ecg-j2-8cpu-s1of2",
+   "started_at": 1797008800.9845436,
+   "status": "RUNNING"
+  },
+  "J2.8gpu-s0of1": {
+   "attempts": [],
+   "status": "TODO"
+  },
   "J3.1-s0of2": {
    "alias": "e02",
    "attempts": [
@@ -537,6 +595,18 @@
    "status": "TODO"
   },
   "J3.2-s1of2": {
+   "attempts": [],
+   "status": "TODO"
+  },
+  "J3.2k-s0of3": {
+   "attempts": [],
+   "status": "TODO"
+  },
+  "J3.2k-s1of3": {
+   "attempts": [],
+   "status": "TODO"
+  },
+  "J3.2k-s2of3": {
    "attempts": [],
    "status": "TODO"
   },
