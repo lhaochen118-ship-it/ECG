@@ -4,13 +4,15 @@
    "cool_until": 1797006346.9936438,
    "cpu_bad": true,
    "fails": {
-    "J0.GPU-s0of1": 1,
+    "J0.GPU-s0of1": 2,
     "J1.5-s0of2": 1
    },
    "foreign": {
-    "cpu": 2,
+    "cpu": 1,
     "gpu": 1
-   }
+   },
+   "gpu_cool_until": 1797014801.4522674,
+   "nogpu": 0
   },
   "e02": {
    "cool_until": 0,
@@ -25,8 +27,13 @@
   },
   "e03": {
    "cool_until": 0,
-   "cpu_bad": false,
-   "fails": {},
+   "cpu_bad": true,
+   "fails": {
+    "J2.0cpu-s1of3": 1,
+    "J2.2-s0of2": 1,
+    "J2.2-s1of2": 1,
+    "J3.5-s0of1": 1
+   },
    "foreign": {
     "cpu": 0,
     "gpu": 0
@@ -151,16 +158,36 @@
      "n": 2,
      "pushed_at": 1797005340.2797675,
      "shape": "rtx"
+    },
+    {
+     "alias": "e01",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J0.GPU-s0of1/a03",
+     "finished_at": 1797007547.7470024,
+     "kaggle_state": "ERROR",
+     "n": 3,
+     "pushed_at": 1797007513.7696707,
+     "run_s": 0,
+     "shape": "rtx"
+    },
+    {
+     "alias": "e01",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J0.GPU-s0of1/a04",
+     "finished_at": 1797007601.4522552,
+     "kaggle_state": "ERROR",
+     "n": 4,
+     "pushed_at": 1797007567.6430738,
+     "run_s": 0,
+     "shape": "rtx"
     }
    ],
-   "code_sha": "78a7cbeecb",
+   "code_sha": "db66fa2626-dirty",
    "infra": 1,
    "kind": "gpu",
    "owner": "e01",
-   "pushed_at": 1797005340.2706447,
+   "pushed_at": 1797007567.6385272,
    "shape": "rtx",
    "slug": "ecg-j0-gpu-s0of1",
-   "status": "QUEUED"
+   "status": "TODO"
   },
   "J1.5-s0of2": {
    "alias": "e01",
@@ -233,7 +260,7 @@
    "status": "DONE"
   },
   "J2.0cpu-s1of3": {
-   "alias": "e03",
+   "alias": "e02",
    "attempts": [
     {
      "alias": "e03",
@@ -241,15 +268,27 @@
      "n": 1,
      "pushed_at": 1797006255.1451716,
      "shape": "cpu"
+    },
+    {
+     "alias": "e02",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J2.0cpu-s1of3/a02",
+     "n": 2,
+     "pushed_at": 1797007804.4925992,
+     "queue_s": 41,
+     "shape": "cpu"
     }
    ],
-   "code_sha": "909cd32289",
+   "avoid": {
+    "e03": true
+   },
+   "code_sha": "db66fa2626-dirty",
    "kind": "cpu",
-   "owner": "e03",
-   "pushed_at": 1797006255.1406176,
+   "owner": "e02",
+   "pushed_at": 1797007804.4890363,
    "shape": "cpu",
    "slug": "ecg-j2-0cpu-s1of3",
-   "status": "QUEUED"
+   "started_at": 1797007845.9744196,
+   "status": "RUNNING"
   },
   "J2.0cpu-s2of3": {
    "alias": "e02",
@@ -276,11 +315,26 @@
    "status": "DONE"
   },
   "J2.0gpu-s0of1": {
-   "attempts": [],
-   "status": "TODO"
+   "alias": "e03",
+   "attempts": [
+    {
+     "alias": "e03",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J2.0gpu-s0of1/a01",
+     "n": 1,
+     "pushed_at": 1797007337.911035,
+     "shape": "rtx"
+    }
+   ],
+   "code_sha": "db66fa2626-dirty",
+   "kind": "gpu",
+   "owner": "e03",
+   "pushed_at": 1797007337.9071345,
+   "shape": "rtx",
+   "slug": "ecg-j2-0gpu-s0of1",
+   "status": "QUEUED"
   },
   "J2.2-s0of2": {
-   "alias": "e03",
+   "alias": "e02",
    "attempts": [
     {
      "alias": "e03",
@@ -288,18 +342,30 @@
      "n": 1,
      "pushed_at": 1797006259.2630954,
      "shape": "cpu"
+    },
+    {
+     "alias": "e02",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J2.2-s0of2/a02",
+     "n": 2,
+     "pushed_at": 1797007808.276985,
+     "queue_s": 40,
+     "shape": "cpu"
     }
    ],
-   "code_sha": "909cd32289",
+   "avoid": {
+    "e03": true
+   },
+   "code_sha": "db66fa2626-dirty",
    "kind": "cpu",
-   "owner": "e03",
-   "pushed_at": 1797006259.2589061,
+   "owner": "e02",
+   "pushed_at": 1797007808.2727659,
    "shape": "cpu",
    "slug": "ecg-j2-2-s0of2",
-   "status": "QUEUED"
+   "started_at": 1797007848.5625937,
+   "status": "RUNNING"
   },
   "J2.2-s1of2": {
-   "alias": "e03",
+   "alias": "e02",
    "attempts": [
     {
      "alias": "e03",
@@ -307,15 +373,27 @@
      "n": 1,
      "pushed_at": 1797006263.377427,
      "shape": "cpu"
+    },
+    {
+     "alias": "e02",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J2.2-s1of2/a02",
+     "n": 2,
+     "pushed_at": 1797007812.532679,
+     "queue_s": 39,
+     "shape": "cpu"
     }
    ],
-   "code_sha": "909cd32289",
+   "avoid": {
+    "e03": true
+   },
+   "code_sha": "db66fa2626-dirty",
    "kind": "cpu",
-   "owner": "e03",
-   "pushed_at": 1797006263.3728318,
+   "owner": "e02",
+   "pushed_at": 1797007812.5281773,
    "shape": "cpu",
    "slug": "ecg-j2-2-s1of2",
-   "status": "QUEUED"
+   "started_at": 1797007851.1804507,
+   "status": "RUNNING"
   },
   "J2.3-s0of1": {
    "alias": "e02",
@@ -371,9 +449,12 @@
     {
      "alias": "e02",
      "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J3.1-s0of2/a01",
+     "finished_at": 1797007442.1438158,
+     "kaggle_state": "COMPLETE",
      "n": 1,
      "pushed_at": 1797006063.9308786,
      "queue_s": 179,
+     "run_s": 1199,
      "shape": "cpu"
     }
    ],
@@ -384,7 +465,7 @@
    "shape": "cpu",
    "slug": "ecg-j3-1-s0of2",
    "started_at": 1797006243.1883793,
-   "status": "RUNNING"
+   "status": "DONE"
   },
   "J3.1-s1of2": {
    "alias": "e02",
@@ -392,9 +473,12 @@
     {
      "alias": "e02",
      "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J3.1-s1of2/a01",
+     "finished_at": 1797007691.6445293,
+     "kaggle_state": "COMPLETE",
      "n": 1,
      "pushed_at": 1797006067.9182084,
      "queue_s": 183,
+     "run_s": 1441,
      "shape": "cpu"
     }
    ],
@@ -405,10 +489,10 @@
    "shape": "cpu",
    "slug": "ecg-j3-1-s1of2",
    "started_at": 1797006251.0665462,
-   "status": "RUNNING"
+   "status": "DONE"
   },
   "J3.5-s0of1": {
-   "alias": "e03",
+   "alias": "e02",
    "attempts": [
     {
      "alias": "e03",
@@ -416,18 +500,30 @@
      "n": 1,
      "pushed_at": 1797006071.878219,
      "shape": "cpu"
+    },
+    {
+     "alias": "e02",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J3.5-s0of1/a02",
+     "n": 2,
+     "pushed_at": 1797007627.0680628,
+     "queue_s": 31,
+     "shape": "cpu"
     }
    ],
-   "code_sha": "29727cfa8d-dirty",
+   "avoid": {
+    "e03": true
+   },
+   "code_sha": "db66fa2626-dirty",
    "kind": "cpu",
-   "owner": "e03",
-   "pushed_at": 1797006071.8746173,
+   "owner": "e02",
+   "pushed_at": 1797007627.062964,
    "shape": "cpu",
    "slug": "ecg-j3-5-s0of1",
-   "status": "QUEUED"
+   "started_at": 1797007658.2082517,
+   "status": "RUNNING"
   }
  },
- "last_sync": 1797006882.4945393,
+ "last_sync": 1797007315.3609245,
  "ledger": [
   {
    "alias": "e01",
@@ -538,6 +634,46 @@
    "run_s": 897,
    "shape": "cpu",
    "t": 1797007135.1058571
+  },
+  {
+   "alias": "e02",
+   "job": "J3.1-s0of2",
+   "kaggle": "COMPLETE",
+   "queue_s": 179,
+   "result": "DONE",
+   "run_s": 1199,
+   "shape": "cpu",
+   "t": 1797007442.1438158
+  },
+  {
+   "alias": "e01",
+   "job": "J0.GPU-s0of1",
+   "kaggle": "ERROR",
+   "queue_s": null,
+   "result": "TODO",
+   "run_s": 0,
+   "shape": "rtx",
+   "t": 1797007547.7470024
+  },
+  {
+   "alias": "e01",
+   "job": "J0.GPU-s0of1",
+   "kaggle": "ERROR",
+   "queue_s": null,
+   "result": "TODO",
+   "run_s": 0,
+   "shape": "rtx",
+   "t": 1797007601.4522552
+  },
+  {
+   "alias": "e02",
+   "job": "J3.1-s1of2",
+   "kaggle": "COMPLETE",
+   "queue_s": 183,
+   "result": "DONE",
+   "run_s": 1441,
+   "shape": "cpu",
+   "t": 1797007691.6445293
   }
  ]
 }

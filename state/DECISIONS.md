@@ -82,3 +82,15 @@ marked "agent (plan rule)"; anything that changes research direction needs the o
   20. Result: holdout is all binary classification (by chance), dev = 12 binary + 8 regression.
 - Preprocessing for TabArena sets: nominal features → ordinal codes (sorted levels, NaN for missing) so d stays
   <= 200; same matrix for every method.
+
+## D-012 — J2.1/J3.2 protocol (locked by commit before any J2.1/J3.2 run) (2026-12-11, agent)
+- Binary sets: EGC-TFM classifier = EGCClassifier (§15.8) with F = TabICL v2 *regressor* in-context on the working
+  residual w (ecl/egc_tfm_clf.py), telescoped like regression. Its 0-step system is NOT the stock TabICL classifier
+  (no offset input exists), so the "never worse than TFM" certificate is relative to f0 (+) F; the stock TabICL v2
+  classifier is the TFM baseline in the G2/G3 comparison (stated in the report as a limitation).
+- Regression sets: EGCTFM (0-step refit predictor == stock TabICL v2 on all training rows).
+- Splits: test 20% (cap 5000, stratified for binary), regimes {500, 2000, 10000} ∩ pool, 3 seeds; G2 rule = per
+  dataset bootstrap CI over regimes x splits of the relative difference vs TFM (see J2_1.py docstring).
+- CatBoost is run only if importable in the image (not shipped offline); otherwise skip rows are recorded. TabPFN-2.5
+  not used until the owner accepts its licence (TabICL v2 only).
+- J3.2 = same module with the holdout list (experiments/jobs/J3_2.py), different split seed base.

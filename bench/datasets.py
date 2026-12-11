@@ -46,7 +46,18 @@ J26 = {
     "banknote": (1462, "Class", None),
     "spambase": (44, "class", None),
 }
-REGISTRY = {**J15, **J26}
+# J2.4 (plan: "4 bộ có cột miền ... chọn trước"). Rule fixed before any run (see experiments/jobs/J2_4.py): OpenML-CTR23
+# regression sets whose schema has a nominal attribute whose levels are geographic areas (region / city / zip code);
+# none is in J1.5/J2.6/TabArena. n > 10000 -> fixed subsample of 10000 rows (seed 2026). The domain attribute stays
+# in the npz as its one-hot columns ("region=...", "city=...", "zipcode=..."); J2.4 reads the domain from them and
+# drops them from the features.
+J24 = {
+    "cps88wages": (44984, "wage", 10000),
+    "kings_county": (44989, "price", 10000),
+    "brazilian_houses": (44990, "total", 10000),
+    "health_insurance": (44993, "whrswk", 10000),
+}
+REGISTRY = {**J15, **J26, **J24}
 SUBSAMPLE_SEED = 2026
 
 
@@ -66,10 +77,21 @@ def _sha(path):
     return h.hexdigest()
 
 
+def _find(fname):
+    """First existing <root>/data/<fname> over $ECG_ASSETS, its subfolders (Kaggle mounts vary), <repo>/assets."""
+    roots = [os.environ.get("ECG_ASSETS"), os.path.join(ROOT, "assets")]
+    for r in roots:
+        if r and os.path.exists(os.path.join(r, "data", fname)):
+            return os.path.join(r, "data", fname)
+        if r and os.path.exists(os.path.join(r, fname)):
+            return os.path.join(r, fname)
+    raise FileNotFoundError(fname)
+
+
 def load(name, verify=True):
     """-> X (float64, n x d), y (float64), feature names (list), meta dict."""
     man = json.load(open(MANIFEST))[name]
-    path = os.path.join(asset_root(), f"{name}.npz")
+    path = _find(f"{name}.npz")
     if verify:
         got = _sha(path)
         assert got == man["npz_sha256"], f"{name}: sha256 mismatch {got} != {man['npz_sha256']}"

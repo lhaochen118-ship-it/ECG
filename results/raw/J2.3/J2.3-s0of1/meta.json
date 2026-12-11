@@ -1,0 +1,181 @@
+{
+ "job": "J2.3",
+ "shard": 0,
+ "n_shards": 1,
+ "units": 30,
+ "done_now": 30,
+ "done_before": 0,
+ "failed": 0,
+ "remaining": [],
+ "wall_s": 997.6,
+ "rss_gb": [
+  0.178,
+  1.623
+ ],
+ "workers_final": 4,
+ "code_sha": "29727cfa8d-dirty",
+ "git": null,
+ "host": {
+  "cpu": 4,
+  "python": "3.13.18",
+  "machine": "x86_64"
+ },
+ "versions": {
+  "numpy": "2.1.3",
+  "scipy": "1.16.3",
+  "sklearn": "1.6.1",
+  "torch": "2.11.0+cpu"
+ },
+ "unit_walls": [
+  {
+   "uid": "add-n5000-s0",
+   "wall_s": 337.967,
+   "est_s": 120.0
+  },
+  {
+   "uid": "add-n5000-s1",
+   "wall_s": 341.68,
+   "est_s": 120.0
+  },
+  {
+   "uid": "add-n5000-s3",
+   "wall_s": 341.661,
+   "est_s": 120.0
+  },
+  {
+   "uid": "add-n5000-s2",
+   "wall_s": 342.427,
+   "est_s": 120.0
+  },
+  {
+   "uid": "mix-n5000-s1",
+   "wall_s": 350.113,
+   "est_s": 120.0
+  },
+  {
+   "uid": "add-n5000-s4",
+   "wall_s": 355.402,
+   "est_s": 120.0
+  },
+  {
+   "uid": "mix-n5000-s2",
+   "wall_s": 354.18,
+   "est_s": 120.0
+  },
+  {
+   "uid": "mix-n5000-s0",
+   "wall_s": 360.861,
+   "est_s": 120.0
+  },
+  {
+   "uid": "add-n1000-s1",
+   "wall_s": 18.945,
+   "est_s": 8.0
+  },
+  {
+   "uid": "add-n1000-s0",
+   "wall_s": 40.808,
+   "est_s": 8.0
+  },
+  {
+   "uid": "add-n1000-s2",
+   "wall_s": 26.642,
+   "est_s": 8.0
+  },
+  {
+   "uid": "add-n1000-s3",
+   "wall_s": 37.5,
+   "est_s": 8.0
+  },
+  {
+   "uid": "add-n1000-s4",
+   "wall_s": 30.194,
+   "est_s": 8.0
+  },
+  {
+   "uid": "mix-n1000-s0",
+   "wall_s": 24.795,
+   "est_s": 8.0
+  },
+  {
+   "uid": "mix-n1000-s1",
+   "wall_s": 32.165,
+   "est_s": 8.0
+  },
+  {
+   "uid": "mix-n1000-s2",
+   "wall_s": 31.004,
+   "est_s": 8.0
+  },
+  {
+   "uid": "mix-n1000-s3",
+   "wall_s": 22.718,
+   "est_s": 8.0
+  },
+  {
+   "uid": "add-n300-s0",
+   "wall_s": 26.978,
+   "est_s": 3.0
+  },
+  {
+   "uid": "mix-n1000-s4",
+   "wall_s": 35.165,
+   "est_s": 8.0
+  },
+  {
+   "uid": "add-n300-s1",
+   "wall_s": 24.049,
+   "est_s": 3.0
+  },
+  {
+   "uid": "add-n300-s2",
+   "wall_s": 27.339,
+   "est_s": 3.0
+  },
+  {
+   "uid": "add-n300-s3",
+   "wall_s": 25.74,
+   "est_s": 3.0
+  },
+  {
+   "uid": "add-n300-s4",
+   "wall_s": 25.313,
+   "est_s": 3.0
+  },
+  {
+   "uid": "mix-n300-s0",
+   "wall_s": 20.135,
+   "est_s": 3.0
+  },
+  {
+   "uid": "mix-n300-s1",
+   "wall_s": 20.208,
+   "est_s": 3.0
+  },
+  {
+   "uid": "mix-n300-s2",
+   "wall_s": 20.111,
+   "est_s": 3.0
+  },
+  {
+   "uid": "mix-n300-s3",
+   "wall_s": 23.6,
+   "est_s": 3.0
+  },
+  {
+   "uid": "mix-n300-s4",
+   "wall_s": 21.184,
+   "est_s": 3.0
+  },
+  {
+   "uid": "mix-n5000-s4",
+   "wall_s": 295.758,
+   "est_s": 120.0
+  },
+  {
+   "uid": "mix-n5000-s3",
+   "wall_s": 298.5,
+   "est_s": 120.0
+  }
+ ]
+}
