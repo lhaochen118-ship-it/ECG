@@ -40,3 +40,17 @@ marked "agent (plan rule)"; anything that changes research direction needs the o
 - Pre-registered G1b consequence (plan §1387, §1404): keep EGC as a technical method, drop the Go-CLS claim,
   cancel J3.6. J1.7, J2.3, J2.7 still run (triggered by J1.3 regardless). Reported as run (negative result kept).
 - Owner informed; reversing this needs a new pre-registered job, not a re-analysis.
+
+## D-007 — EGC-TFM: kernel surrogate for proposals, TFM for the certified joint system, telescoped columns (2026-12-11, agent)
+- Proposals (ranking, eta, OOF stopping curve) use the per-fold kernel memory (S only -> I1/I2 hold); the
+  certificate on V, the reference f0 + F_TFM and every prediction use the TFM memory with the general change
+  (two in-context calls, §15.3). Cumulative changes telescope, so F is evaluated only at r_0 and the certifier's
+  checkpoints (baseline mode: geometric) in ONE batched call. Tests: tests/test_egc_tfm.py (non-linear fake memory,
+  equality with step-wise formula 1e-10; y_V does not move the path).
+- Why: G1d needs cost <= 10 x TFM; full TFM proposals would need thousands of in-context calls per fit.
+- Smoke (CPU, n=300, before telescoping): 0-step diff vs stock TFM 4.5e-5 (<= 1e-4), cost 46x (35 columns).
+  After telescoping: ~log2 T + 4 columns. G1d cost is judged on the GPU run.
+
+## D-008 — J2.0 datasets: concrete, wine_quality, california_housing (+ SYN-MIX n=10000 on GPU) (2026-12-11, agent)
+- "3 bộ của J1.5": smallest / medium / largest of the frozen J1.5 sets. CPU variant (RTX unavailable, plan allows
+  CPU with n <= 3000): training rows subsampled to 3000 with a fixed seed; the n=10000 check needs the GPU run.

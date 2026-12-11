@@ -201,5 +201,95 @@
   "pip": [
    "tabicl==2.2.1"
   ]
+ },
+ {
+  "id": "J2.3-s0of1",
+  "kind": "cpu",
+  "cfg": {
+   "job": "J2.3",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0
+  },
+  "gates": [
+   {
+    "job": "J1.5"
+   }
+  ],
+  "spec": true,
+  "prio": 3,
+  "est_h": 0.364
+ },
+ {
+  "id": "J2.7-s0of1",
+  "kind": "cpu",
+  "cfg": {
+   "job": "J2.7",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0
+  },
+  "gates": [
+   {
+    "job": "J1.2"
+   }
+  ],
+  "spec": false,
+  "prio": 3,
+  "est_h": 0.133
+ },
+ {
+  "id": "J3.1-s0of2",
+  "kind": "cpu",
+  "cfg": {
+   "job": "J3.1",
+   "shard": 0,
+   "n_shards": 2,
+   "budget_h": 11.0
+  },
+  "gates": [
+   {
+    "job": "J1.2"
+   }
+  ],
+  "spec": false,
+  "prio": 4,
+  "est_h": 0.583
+ },
+ {
+  "id": "J3.1-s1of2",
+  "kind": "cpu",
+  "cfg": {
+   "job": "J3.1",
+   "shard": 1,
+   "n_shards": 2,
+   "budget_h": 11.0
+  },
+  "gates": [
+   {
+    "job": "J1.2"
+   }
+  ],
+  "spec": false,
+  "prio": 4,
+  "est_h": 0.583
+ },
+ {
+  "id": "J3.5-s0of1",
+  "kind": "cpu",
+  "cfg": {
+   "job": "J3.5",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0
+  },
+  "gates": [
+   {
+    "job": "J1.2"
+   }
+  ],
+  "spec": false,
+  "prio": 4,
+  "est_h": 0.292
  }
 ]

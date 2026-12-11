@@ -46,6 +46,11 @@ def plan_now():
     p += [dict(j, id=j["id"].replace("J2.0", "J2.0cpu")) for j in
           shards("J2.0", gates=["J1.5"], spec=True, prio=1, n_shards=3, workers=1, pip=["tabicl==2.2.1"],
                  job_cfg=dict(memories=["tabicl-v2"], device="cpu", max_train=3000))]
+    # CPU jobs that do not wait for G1c/G2 (cheap; reduce criteria of J2.7 / J3.1 are settled before reading, STATE.md)
+    p += shards("J2.3", gates=["J1.5"], spec=True, prio=3)
+    p += shards("J2.7", gates=["J1.2"], prio=3)
+    p += shards("J3.1", gates=["J1.2"], prio=4, n_shards=2)
+    p += shards("J3.5", gates=["J1.2"], prio=4)
     return p
 
 

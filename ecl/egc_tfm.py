@@ -8,8 +8,8 @@ What changes w.r.t. ecl.egc.EGC (kernel memory):
   * the PROPOSAL engine (ranking blocks, choosing eta, the OOF stopping curve) keeps the per-fold kernel memory as a
     cheap surrogate of F. It is built from S only, so validity is untouched (I1, I2: nothing reads y_V; the
     certificate is computed on V with the true TFM joint system). Rationale: G1d requires cost <= 10 x TFM; with
-    the surrogate a fit costs ONE batched TFM forward with T+1 label columns for V/S (+1 column for the default
-    refit predictor) instead of thousands (D-007).
+    the surrogate a fit costs ONE batched TFM forward over S∪V with only the label columns the certifier reads
+    (r_0 and the geometric checkpoints, by telescoping) + 1 column for the default refit predictor (D-007).
   * with 0 certified steps the predictor is exactly f0 + F(x; S, y_S - f0) = TFM(x | S, y_S) (TFMs standardise
     the target, so a constant shift is exact) and the default refit predictor is TFM(x | S∪V, y): J2.0 checks both.
 """
@@ -21,6 +21,7 @@ import numpy as np
 from sklearn.model_selection import KFold, train_test_split
 
 from .candidates import make_block
+from .core import geometric_checkpoints
 from .egc import EGC
 from .losses import HuberLoss
 from .memory_tfm import TFMMemory
@@ -61,12 +62,19 @@ class EGCTFM(EGC):
             oof_traj.append(self._joint_oof(yS))
         T = int(np.argmin(curve))
         path, hVs = path[:T], hVs[:T]
-        # certification quantities with the TFM joint system: one batched call, T+1 label columns
-        Fq = self._F_path(np.vstack([XS, XV]), path)
-        FS, FV = Fq[: len(yS)], Fq[len(yS):]
-        incS = [p["eta"] * p["hS"] + FS[:, t + 1] - FS[:, t] for t, p in enumerate(path)]
-        incV = [p["eta"] * hv + FV[:, t + 1] - FV[:, t] for t, (p, hv) in enumerate(zip(path, hVs))]
-        self._uV0 = self.f0_ + FV[:, 0]
+        # Certification quantities with the TFM joint system. The cumulative change telescopes,
+        #   sum_{t<c} Delta_t = sum_{t<c} eta_t h_t + F(r_c) - F(r_0),
+        # so F is needed only at r_0 and at the checkpoints the certifier reads (baseline mode: geometric
+        # checkpoints, ~log2 T + 2 label columns instead of T + 1; D-007). One batched call.
+        need = sorted({0, *(geometric_checkpoints(T) if self.mode == "baseline" else range(1, T + 1))})
+        Fq = self._F_at(np.vstack([XS, XV]), path, need)
+        # F~_t := F at the smallest needed index >= t; exact at every checkpoint, never read elsewhere
+        nxt = [min(c for c in need if c >= t) for t in range(T + 1)]
+        FS = {c: Fq[c][: len(yS)] for c in need}
+        FV = {c: Fq[c][len(yS):] for c in need}
+        incS = [p["eta"] * p["hS"] + FS[nxt[t + 1]] - FS[nxt[t]] for t, p in enumerate(path)]
+        incV = [p["eta"] * hv + FV[nxt[t + 1]] - FV[nxt[t]] for t, (p, hv) in enumerate(zip(path, hVs))]
+        self._uV0 = self.f0_ + FV[0]
         return dict(path=path, incV=incV, incS=incS, curve=curve, T=T, oof=np.vstack(oof_traj[: T + 1]))
 
     def _residual_columns(self, steps):
@@ -77,8 +85,11 @@ class EGCTFM(EGC):
             cols.append(self._yS - G)
         return np.column_stack(cols)
 
-    def _F_path(self, Xq, steps):
-        return self.memory_.predict_residual(Xq, self._residual_columns(steps))
+    def _F_at(self, Xq, steps, idx):
+        """{c: F(Xq; X_S, y_S - G_c(X_S))} for the requested path indices only (one batched TFM call)."""
+        R = self._residual_columns(steps)[:, idx]
+        F = self.memory_.predict_residual(Xq, R)
+        return {c: F[:, j] for j, c in enumerate(idx)}
 
     # ------------------------------------------------------------------ fit
     def fit(self, X, y):
@@ -115,13 +126,13 @@ class EGCTFM(EGC):
             for s in steps:
                 G = G + s["eta"] * np.clip(s["block"].predict(X), -s["H"], s["H"])
             return G
-        F = self._F_path(X, steps)
-        u = self.f0_ + F[:, 0]
-        for a, b, M in segs:
-            seg = np.zeros(len(X))
+        F = self._F_at(X, steps, sorted({0, *[a for a, _, _ in segs], *[b for _, b, _ in segs]}))
+        u = self.f0_ + F[0]
+        for a, b, M in segs:                  # telescoped: sum_{a<=t<b} Delta_t = sum eta h + F_b - F_a
+            seg = F[b] - F[a]
             for t in range(a, b):
                 s = steps[t]
-                seg += s["eta"] * np.clip(s["block"].predict(X), -s["H"], s["H"]) + F[:, t + 1] - F[:, t]
+                seg = seg + s["eta"] * np.clip(s["block"].predict(X), -s["H"], s["H"])
             u = u + np.clip(seg, -M, M)
         return u
 
