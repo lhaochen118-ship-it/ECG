@@ -378,7 +378,8 @@ def gate_result(job_id):
         return "PASS"
     # a pre-registered fail_action may still let dependants run (decision logged in state/DECISIONS.md)
     gd = os.path.join(ROOT, "state", "gate_decisions.json")
-    if os.path.exists(gd) and json.load(open(gd)).get(job_id, {}).get("proceed"):
+    dec = json.load(open(gd)).get(job_id, {}) if os.path.exists(gd) else {}
+    if dec.get("proceed") or dec.get("run_dependants"):   # run_dependants: fail_action keeps dependants (D-013)
         return "PASS"
     return r
 

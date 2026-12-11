@@ -1,1 +1,11 @@
-{"J1.5": {"proceed": true, "decision": "D-009", "why": "G1c FAIL on the HGB leg only; H04 holds (6/6); pre-registered fail_action continues J2.0"}}
+{
+ "J1.5": {
+  "proceed": true,
+  "decision": "D-009",
+  "why": "G1c FAIL on the HGB leg only; H04 holds (6/6); pre-registered fail_action continues J2.0"
+ },
+ "J2.0": {
+  "run_dependants": true,
+  "decision": "D-013"
+ }
+}
