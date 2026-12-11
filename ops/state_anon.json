@@ -115,8 +115,11 @@
     {
      "alias": "e03",
      "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J0.GPU-e03/a01",
+     "finished_at": 1797006725.745904,
+     "kaggle_state": "COMPLETE",
      "n": 1,
      "pushed_at": 1797005652.2623737,
+     "run_s": 0,
      "shape": "rtx"
     }
    ],
@@ -126,7 +129,7 @@
    "pushed_at": 1797005652.25884,
    "shape": "rtx",
    "slug": "ecg-j0-gpu-e03",
-   "status": "QUEUED"
+   "status": "DONE"
   },
   "J0.GPU-s0of1": {
    "alias": "e01",
@@ -209,6 +212,7 @@
      "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J2.0cpu-s0of3/a01",
      "n": 1,
      "pushed_at": 1797006043.2933753,
+     "queue_s": 192,
      "shape": "cpu"
     }
    ],
@@ -218,11 +222,27 @@
    "pushed_at": 1797006043.2889473,
    "shape": "cpu",
    "slug": "ecg-j2-0cpu-s0of3",
-   "status": "PUSHED"
+   "started_at": 1797006234.8716135,
+   "status": "RUNNING"
   },
   "J2.0cpu-s1of3": {
-   "attempts": [],
-   "status": "TODO"
+   "alias": "e03",
+   "attempts": [
+    {
+     "alias": "e03",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J2.0cpu-s1of3/a01",
+     "n": 1,
+     "pushed_at": 1797006255.1451716,
+     "shape": "cpu"
+    }
+   ],
+   "code_sha": "909cd32289",
+   "kind": "cpu",
+   "owner": "e03",
+   "pushed_at": 1797006255.1406176,
+   "shape": "cpu",
+   "slug": "ecg-j2-0cpu-s1of3",
+   "status": "QUEUED"
   },
   "J2.0cpu-s2of3": {
    "alias": "e02",
@@ -232,6 +252,7 @@
      "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J2.0cpu-s2of3/a01",
      "n": 1,
      "pushed_at": 1797006051.2884831,
+     "queue_s": 197,
      "shape": "cpu"
     }
    ],
@@ -241,7 +262,46 @@
    "pushed_at": 1797006051.282363,
    "shape": "cpu",
    "slug": "ecg-j2-0cpu-s2of3",
-   "status": "PUSHED"
+   "started_at": 1797006248.4334528,
+   "status": "RUNNING"
+  },
+  "J2.2-s0of2": {
+   "alias": "e03",
+   "attempts": [
+    {
+     "alias": "e03",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J2.2-s0of2/a01",
+     "n": 1,
+     "pushed_at": 1797006259.2630954,
+     "shape": "cpu"
+    }
+   ],
+   "code_sha": "909cd32289",
+   "kind": "cpu",
+   "owner": "e03",
+   "pushed_at": 1797006259.2589061,
+   "shape": "cpu",
+   "slug": "ecg-j2-2-s0of2",
+   "status": "QUEUED"
+  },
+  "J2.2-s1of2": {
+   "alias": "e03",
+   "attempts": [
+    {
+     "alias": "e03",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J2.2-s1of2/a01",
+     "n": 1,
+     "pushed_at": 1797006263.377427,
+     "shape": "cpu"
+    }
+   ],
+   "code_sha": "909cd32289",
+   "kind": "cpu",
+   "owner": "e03",
+   "pushed_at": 1797006263.3728318,
+   "shape": "cpu",
+   "slug": "ecg-j2-2-s1of2",
+   "status": "QUEUED"
   },
   "J2.3-s0of1": {
    "alias": "e02",
@@ -251,6 +311,7 @@
      "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J2.3-s0of1/a01",
      "n": 1,
      "pushed_at": 1797006055.3982513,
+     "queue_s": 182,
      "shape": "cpu"
     }
    ],
@@ -260,7 +321,8 @@
    "pushed_at": 1797006055.3941004,
    "shape": "cpu",
    "slug": "ecg-j2-3-s0of1",
-   "status": "PUSHED"
+   "started_at": 1797006237.8271265,
+   "status": "RUNNING"
   },
   "J2.7-s0of1": {
    "alias": "e02",
@@ -268,8 +330,12 @@
     {
      "alias": "e02",
      "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J2.7-s0of1/a01",
+     "finished_at": 1797006466.878792,
+     "kaggle_state": "COMPLETE",
      "n": 1,
      "pushed_at": 1797006059.814652,
+     "queue_s": 181,
+     "run_s": 226,
      "shape": "cpu"
     }
    ],
@@ -279,7 +345,8 @@
    "pushed_at": 1797006059.8089108,
    "shape": "cpu",
    "slug": "ecg-j2-7-s0of1",
-   "status": "PUSHED"
+   "started_at": 1797006240.5515249,
+   "status": "DONE"
   },
   "J3.1-s0of2": {
    "alias": "e02",
@@ -289,6 +356,7 @@
      "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J3.1-s0of2/a01",
      "n": 1,
      "pushed_at": 1797006063.9308786,
+     "queue_s": 179,
      "shape": "cpu"
     }
    ],
@@ -298,7 +366,8 @@
    "pushed_at": 1797006063.9264574,
    "shape": "cpu",
    "slug": "ecg-j3-1-s0of2",
-   "status": "PUSHED"
+   "started_at": 1797006243.1883793,
+   "status": "RUNNING"
   },
   "J3.1-s1of2": {
    "alias": "e02",
@@ -308,6 +377,7 @@
      "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J3.1-s1of2/a01",
      "n": 1,
      "pushed_at": 1797006067.9182084,
+     "queue_s": 183,
      "shape": "cpu"
     }
    ],
@@ -317,7 +387,8 @@
    "pushed_at": 1797006067.9142048,
    "shape": "cpu",
    "slug": "ecg-j3-1-s1of2",
-   "status": "PUSHED"
+   "started_at": 1797006251.0665462,
+   "status": "RUNNING"
   },
   "J3.5-s0of1": {
    "alias": "e03",
@@ -336,10 +407,10 @@
    "pushed_at": 1797006071.8746173,
    "shape": "cpu",
    "slug": "ecg-j3-5-s0of1",
-   "status": "PUSHED"
+   "status": "QUEUED"
   }
  },
- "last_sync": 0,
+ "last_sync": 1797006224.0699973,
  "ledger": [
   {
    "alias": "e01",
@@ -400,6 +471,26 @@
    "run_s": 0,
    "shape": "rtx",
    "t": 1797005737.946851
+  },
+  {
+   "alias": "e02",
+   "job": "J2.7-s0of1",
+   "kaggle": "COMPLETE",
+   "queue_s": 181,
+   "result": "DONE",
+   "run_s": 226,
+   "shape": "cpu",
+   "t": 1797006466.878792
+  },
+  {
+   "alias": "e03",
+   "job": "J0.GPU-e03",
+   "kaggle": "COMPLETE",
+   "queue_s": null,
+   "result": "DONE",
+   "run_s": 0,
+   "shape": "rtx",
+   "t": 1797006725.745904
   }
  ]
 }

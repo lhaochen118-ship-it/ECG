@@ -35,6 +35,18 @@ J15 = {
     "wine_quality": (44971, "quality", None),
     "california_housing": (44977, "medianHouseValue", 5000),
 }
+# J2.6 (plan: "6 bộ phân loại nhị phân OpenML nhỏ (n <= 5 000), chọn trước"). Selection rule fixed before any
+# EGC run (D-010): OpenML-CC18 binary tasks, n <= 5000, numeric features only, no missing values, spread over n.
+# Target = OpenML default target; positive class (y=1) = minority class (ties: last sorted level).
+J26 = {
+    "wdbc": (1510, "Class", None),
+    "blood_transfusion": (1464, "Class", None),
+    "diabetes": (37, "class", None),
+    "qsar_biodeg": (1494, "Class", None),
+    "banknote": (1462, "Class", None),
+    "spambase": (44, "class", None),
+}
+REGISTRY = {**J15, **J26}
 SUBSAMPLE_SEED = 2026
 
 
@@ -74,7 +86,16 @@ def _parse_arff(text):
 
 def _process(data, meta, target, drop=()):
     cols, names = [], []
-    y = np.asarray(data[target], dtype=float)
+    pos = None
+    if meta[target][0] == "nominal":          # binary classification: minority level -> 1
+        lab = np.array([v.decode() if isinstance(v, bytes) else str(v) for v in data[target]])
+        levs = sorted(set(lab) - {"?"})
+        assert len(levs) == 2, f"{target}: expected 2 classes, got {levs}"
+        cnt = {lv: int(np.sum(lab == lv)) for lv in levs}
+        pos = min(levs[::-1], key=lambda lv: cnt[lv])
+        y = np.where(lab == "?", np.nan, (lab == pos).astype(float))
+    else:
+        y = np.asarray(data[target], dtype=float)
     keep = ~np.isnan(y)
     for a in meta.names():
         if a == target or a in drop:          # OpenML ignore/row-id attributes (e.g. 2nd target cooling_load)
@@ -89,7 +110,7 @@ def _process(data, meta, target, drop=()):
         else:
             cols.append(np.asarray(col, dtype=float))
             names.append(a)
-    return np.column_stack(cols), y[keep], names
+    return np.column_stack(cols), y[keep], names, pos
 
 
 def build(names=None):
@@ -97,7 +118,7 @@ def build(names=None):
     man = json.load(open(MANIFEST)) if os.path.exists(MANIFEST) else {}
     out_dir = os.path.join(ROOT, "assets", "data")
     os.makedirs(out_dir, exist_ok=True)
-    for name, (did, target, max_rows) in J15.items():
+    for name, (did, target, max_rows) in REGISTRY.items():
         if names and name not in names:
             continue
         desc = json.load(urllib.request.urlopen(f"https://www.openml.org/api/v1/json/data/{did}", timeout=60))
@@ -110,7 +131,7 @@ def build(names=None):
         for key in ("ignore_attribute", "row_id_attribute"):
             v = desc.get(key)
             drop |= set(v if isinstance(v, list) else [v]) if v else set()
-        X, y, fnames = _process(data, meta, target, drop)
+        X, y, fnames, pos = _process(data, meta, target, drop)
         n_full = len(y)
         if max_rows and n_full > max_rows:
             idx = np.sort(np.random.default_rng(SUBSAMPLE_SEED).choice(n_full, max_rows, replace=False))
@@ -122,6 +143,8 @@ def build(names=None):
                          subsample=dict(rows=max_rows, seed=SUBSAMPLE_SEED) if max_rows else None,
                          nan_features=int(np.isnan(X).any(0).sum()), npz_sha256=_sha(path),
                          licence=desc.get("licence"))
+        if pos is not None:
+            man[name].update(task="binary", positive_class=pos, pos_rate=round(float(y.mean()), 4))
         print(name, man[name])
     with open(MANIFEST, "w") as fh:
         json.dump(man, fh, indent=1, sort_keys=True)

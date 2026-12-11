@@ -40,7 +40,7 @@ def plan_now():
         p += [dict(j, id=f"J0.GPU-{a}") for j in shards("J0.GPU", kind="gpu", prio=0, acc=a, nomerge=True)]
     for a in ("e02", "e03"):
         p += [dict(j, id=f"J0.CPU-{a}") for j in shards("J0.CPU", prio=0, acc=a, nomerge=True)]   # CPU queue probes (QR-A01)
-    p += shards("J1.5", gates=["J1.2"], prio=1, n_shards=2)                 # critical path: G1c
+    p += [dict(j, drop=True) for j in shards("J1.5", gates=["J1.2"], prio=1, n_shards=2)]   # done locally (D-009)
     # J2.0 on CPU (plan: "or ~10 CPU-h with n <= 3000") while RTX is unavailable (NO_GPU on e01/e02, QL-A51);
     # speculative w.r.t. G1c (D-003): the integration test does not depend on the J1.5 outcome.
     p += [dict(j, id=j["id"].replace("J2.0", "J2.0cpu")) for j in

@@ -95,7 +95,8 @@
   ],
   "spec": false,
   "prio": 1,
-  "est_h": 0.078
+  "est_h": 0.078,
+  "drop": true
  },
  {
   "id": "J1.5-s1of2",
@@ -113,7 +114,8 @@
   ],
   "spec": false,
   "prio": 1,
-  "est_h": 0.078
+  "est_h": 0.078,
+  "drop": true
  },
  {
   "id": "J2.0cpu-s0of3",

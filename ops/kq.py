@@ -162,7 +162,17 @@ def git_sha():
 
 
 # ----------------------------------------------------------------------------------------------- kernel build
-def code_bundle(extra_files=()):
+def job_data(job):
+    """Frozen dataset arrays a job needs: plan field "data" (list of names); default = the J1.5 regression sets
+    (jobs written before the registry grew). Only these .npz travel in the script (QL-A33 size limit)."""
+    if "data" in job:
+        return list(job["data"])
+    sys.path.insert(0, ROOT)
+    from bench.datasets import J15
+    return list(J15)
+
+
+def code_bundle(extra_files=(), data=None):
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode="w:gz") as tf:
         for d in BUNDLE_DIRS:
@@ -172,7 +182,8 @@ def code_bundle(extra_files=()):
         for rel in BUNDLE_FILES:
             tf.add(os.path.join(ROOT, rel), arcname=rel)
         for f in sorted(glob.glob(os.path.join(ROOT, "assets", "data", "*.npz"))):
-            tf.add(f, arcname=os.path.relpath(f, ROOT))
+            if data is None or os.path.basename(f)[:-4] in data:
+                tf.add(f, arcname=os.path.relpath(f, ROOT))
         for arc, path in extra_files:
             tf.add(path, arcname=arc)
     return base64.b64encode(buf.getvalue()).decode()
@@ -227,7 +238,7 @@ def build(job, owner, shape, attempt_dir, prev_rows=None):
     src = BOOT.replace("__JID__", job["id"]).replace("__GPU__", repr(gpu)).replace("__CFG__", repr(cfg)) \
         .replace("__PIPS__", repr(job.get("pip", []))) \
         .replace("__ASSET_DIRS__", repr([f"/kaggle/input/{d.split('/')[-1]}" for d in job.get("datasets", [])]))
-    src = "BUNDLE = " + repr(code_bundle(extra)) + "\n" + src
+    src = "BUNDLE = " + repr(code_bundle(extra, job_data(job))) + "\n" + src
     assert len(src.encode()) < SCRIPT_LIMIT, f"kernel script {len(src.encode())} B >= {SCRIPT_LIMIT} (QL-A33)"
     with open(os.path.join(attempt_dir, "script.py"), "w") as fh:
         fh.write(src)
@@ -341,7 +352,13 @@ def gate_result(job_id):
     if not os.path.exists(f):
         return None
     r = json.load(open(f)).get("result")
-    return "PASS" if r in ("PASS", "SUPPORT", "INFO") else r
+    if r in ("PASS", "SUPPORT", "INFO"):
+        return "PASS"
+    # a pre-registered fail_action may still let dependants run (decision logged in state/DECISIONS.md)
+    gd = os.path.join(ROOT, "state", "gate_decisions.json")
+    if os.path.exists(gd) and json.load(open(gd)).get(job_id, {}).get("proceed"):
+        return "PASS"
+    return r
 
 
 def push(job, accs, st):
@@ -393,6 +410,22 @@ def cancel_queued(job, a, st, why):
     sj["status"] = "TODO"
     ev(f"CANCEL {job['id']} on {a['alias']}: {why}")
     return True
+
+
+def drop(job, accs, st):
+    """Job no longer needed (e.g. covered by a local run): delete only if SURELY queued; a running kernel is
+    left to finish (its slot frees itself) and is simply not merged."""
+    sj = st.job(job["id"])
+    a = next(x for x in accs if x["alias"] == sj["alias"])
+    rc, out = kg(a["token"], "kernels", "status", f"{a['user']}/{sj['slug']}")
+    s = parse_status(out)
+    if s == "QUEUED":
+        kg(a["token"], "kernels", "delete", "-y", f"{a['user']}/{sj['slug']}")
+        sj["status"] = "DROPPED"
+        ev(f"DROP {job['id']} on {a['alias']}: deleted while QUEUED")
+    elif s in ("COMPLETE", "ERROR", "CANCEL_ACKNOWLEDGED", "CANCELLED"):
+        sj["status"] = "DROPPED"
+        ev(f"DROP {job['id']} on {a['alias']}: already {s}")
 
 
 def poll(job, accs, st):
@@ -500,7 +533,13 @@ def cycle(plan, accs, st):
     sync(accs, st)
     for jid, sj in list(st.d["jobs"].items()):
         if sj["status"] in ("PUSHED", "QUEUED", "RUNNING") and jid in byid:
-            poll(byid[jid], accs, st)
+            if byid[jid].get("drop"):
+                drop(byid[jid], accs, st)
+            else:
+                poll(byid[jid], accs, st)
+        elif sj["status"] == "TODO" and jid in byid and byid[jid].get("drop"):
+            sj["status"] = "DROPPED"
+            ev(f"DROP {jid} (not started)")
     merge_ready(plan, st)
     for j in sorted(plan, key=lambda j: (j.get("prio", 5), -j.get("est_h", 0))):   # critical path, then LPT
         if st.job(j["id"])["status"] == "TODO" and not j.get("hold") and deps_ok(j, st, byid):
@@ -555,7 +594,12 @@ def main():
             except Exception as e:            # never die silently; state is saved every cycle
                 ev(f"CYCLE_ERROR {type(e).__name__}: {anon_text(str(e), accs)[:300]}")
                 st.save(accs)
-            final = all(st.job(j["id"])["status"] in ("DONE", "NEEDS_FIX") for j in plan if not j.get("hold"))
+            if os.path.exists(os.path.join(WORK, "stop")):   # graceful restart point (state saved)
+                os.remove(os.path.join(WORK, "stop"))
+                ev("LOOP stop requested; exiting between cycles")
+                break
+            final = all(st.job(j["id"])["status"] in ("DONE", "NEEDS_FIX", "DROPPED") for j in plan
+                        if not j.get("hold"))
             if final:
                 ev("LOOP all jobs final")
                 break

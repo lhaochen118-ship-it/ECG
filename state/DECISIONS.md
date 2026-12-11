@@ -54,3 +54,23 @@ marked "agent (plan rule)"; anything that changes research direction needs the o
 ## D-008 — J2.0 datasets: concrete, wine_quality, california_housing (+ SYN-MIX n=10000 on GPU) (2026-12-11, agent)
 - "3 bộ của J1.5": smallest / medium / largest of the frozen J1.5 sets. CPU variant (RTX unavailable, plan allows
   CPU with n <= 3000): training rows subsampled to 3000 with a fixed seed; the n=10000 check needs the GPU run.
+
+## D-009 — G1c FAIL on the HGB leg only → pre-registered fail_action: continue (2026-12-11, agent)
+- J1.5 (local full run, 150 rows, defaults f3ea541fbf42): EGC not significantly worse than memory-only on 6/6
+  (H04 holds), but RMSE(EGC) <= 1.1 x HGB only on 3/6 (airfoil 1.22, concrete 1.19, energy 1.26) → G1c FAIL.
+- EXECUTION_PLAN G1c fail_action: "Nếu vi phạm H04: dừng, sửa. Nếu chỉ thua HGB: vẫn chạy J2.0 (TFM thay kernel)
+  nhưng ưu tiên D20/D21". H04 is not violated → J2.0 proceeds; the other G1c dependants (J2.2, J2.3, J2.6) measure
+  EGC against its own memory/ablations, not against HGB, so they also proceed (recorded in
+  state/gate_decisions.json, read by ops/kq.py). D20/D21 move up in priority. The reduce code is unchanged; the
+  gate is reported as FAIL everywhere.
+- The Kaggle shard J1.5-s0of2 (queued on e01) is dropped: the local run covers all 30 units.
+
+## D-010 — J2.6 protocol (locked before any J2.6 result on real data) (2026-12-11, agent)
+- Data: OpenML-CC18 binary tasks, n <= 5000, numeric features only, no missing values: wdbc 1510,
+  blood-transfusion 1464, diabetes 37, qsar-biodeg 1494, banknote 1462, spambase 44 (sha256 in the manifest);
+  positive class = minority class. 5 stratified 80/20 splits.
+- EGCClassifier per §15.8: memory = kernel ridge on w = clip((y-p)/max(p(1-p),0.05), ±4); Δ_η = ηh + W[w(G+ηh)-w(G)]
+  (η by golden section on [0,2]); certification with clipped log-loss, B = M + γ. Blocks fit y - p (ECL v1
+  log-loss default); the Newton-target alternative was tried on a synthetic smoke only (made larger M, no gain)
+  and is kept as an option, not used.
+- H18 rule: SUPPORT iff EGC log-loss not significantly worse than memory-only (bootstrap CI over splits) on 6/6.
