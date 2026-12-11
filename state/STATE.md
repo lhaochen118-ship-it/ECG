@@ -23,7 +23,7 @@
 ## 3 việc tiếp theo
 1. Merge J2.4 (cục bộ), J2.8, J2.1 (+k), J3.2 (+k) khi xong (`python ops/merge.py <job>`).
 2. Sau G2/G3: J3.3 (tái lập), J3.4 (phân tích lỗi), J3.7 (audit tuyên bố/báo cáo), `tests/test_invariants.py`.
-3. Chủ dự án quyết G1d (ghi `{"J2.0": {"proceed": true}}` vào state/gate_decisions.json nếu chấp nhận EGC-TFM) TRƯỚC khi đọc J2.1/J3.2.
+3. (17:13 UTC: chủ dự án đồng ý thủ tục, CHƯA ghi proceed → kernel EGC là chính theo D-013; chạy xong hết thì tự dừng.) Chủ dự án quyết G1d (ghi `{"J2.0": {"proceed": true}}` vào state/gate_decisions.json nếu chấp nhận EGC-TFM) TRƯỚC khi đọc J2.1/J3.2.
 
 ## Blocker
 - **RTX PRO 6000:** e01, e02 xin RTX nhưng nhận máy CPU (`ECG_NO_GPU`, image `kaggle-images/python`, QL-A51);
