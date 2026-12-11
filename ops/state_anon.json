@@ -26,7 +26,7 @@
    "nogpu": 0
   },
   "e03": {
-   "cool_until": 0,
+   "cool_until": 1797008240.05184,
    "cpu_bad": true,
    "fails": {
     "J2.0cpu-s1of3": 1,
@@ -395,6 +395,10 @@
    "started_at": 1797007851.1804507,
    "status": "RUNNING"
   },
+  "J2.2gpu-s0of1": {
+   "attempts": [],
+   "status": "TODO"
+  },
   "J2.3-s0of1": {
    "alias": "e02",
    "attempts": [
@@ -523,7 +527,7 @@
    "status": "RUNNING"
   }
  },
- "last_sync": 1797007315.3609245,
+ "last_sync": 0,
  "ledger": [
   {
    "alias": "e01",

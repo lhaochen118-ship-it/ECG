@@ -542,7 +542,8 @@ def merge_ready(plan, st):
     for jid, shards in by_job.items():
         if any(s.get("nomerge") for s in shards):
             continue
-        if all(st.job(s["id"])["status"] == "DONE" for s in shards):
+        live = [s for s in shards if not s.get("drop")]          # dropped shards never block a merge
+        if live and all(st.job(s["id"])["status"] == "DONE" for s in live):
             sf = os.path.join(ROOT, "results", jid, "status.json")
             if not os.path.exists(sf):
                 r = subprocess.run([sys.executable, os.path.join(ROOT, "ops", "merge.py"), jid], capture_output=True,

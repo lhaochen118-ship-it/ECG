@@ -144,7 +144,8 @@
   "est_h": 0.017,
   "pip": [
    "tabicl==2.2.1"
-  ]
+  ],
+  "nomerge": true
  },
  {
   "id": "J2.0cpu-s1of3",
@@ -173,7 +174,8 @@
   "est_h": 0.017,
   "pip": [
    "tabicl==2.2.1"
-  ]
+  ],
+  "nomerge": true
  },
  {
   "id": "J2.0cpu-s2of3",
@@ -202,7 +204,8 @@
   "est_h": 0.017,
   "pip": [
    "tabicl==2.2.1"
-  ]
+  ],
+  "nomerge": true
  },
  {
   "id": "J2.0gpu-s0of1",
@@ -286,6 +289,146 @@
   "spec": true,
   "prio": 3,
   "est_h": 0.364
+ },
+ {
+  "id": "J2.1-s0of2",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J2.1",
+   "shard": 0,
+   "n_shards": 2,
+   "budget_h": 11.0,
+   "job_cfg": {
+    "list": "dev",
+    "device": "cuda"
+   },
+   "workers": 6,
+   "threads": 8
+  },
+  "gates": [
+   {
+    "job": "J2.0"
+   }
+  ],
+  "spec": true,
+  "prio": 0,
+  "est_h": 1.417,
+  "deps": [
+   "J2.2-s0of2",
+   "J2.2-s1of2"
+  ],
+  "acc": "e03",
+  "datasets": [
+   "@ASSETS"
+  ],
+  "pip": [
+   "tabicl==2.2.1"
+  ]
+ },
+ {
+  "id": "J2.1-s1of2",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J2.1",
+   "shard": 1,
+   "n_shards": 2,
+   "budget_h": 11.0,
+   "job_cfg": {
+    "list": "dev",
+    "device": "cuda"
+   },
+   "workers": 6,
+   "threads": 8
+  },
+  "gates": [
+   {
+    "job": "J2.0"
+   }
+  ],
+  "spec": true,
+  "prio": 0,
+  "est_h": 1.417,
+  "deps": [
+   "J2.2-s0of2",
+   "J2.2-s1of2"
+  ],
+  "acc": "e03",
+  "datasets": [
+   "@ASSETS"
+  ],
+  "pip": [
+   "tabicl==2.2.1"
+  ]
+ },
+ {
+  "id": "J3.2-s0of2",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J3.2",
+   "shard": 0,
+   "n_shards": 2,
+   "budget_h": 11.0,
+   "job_cfg": {
+    "list": "holdout",
+    "device": "cuda"
+   },
+   "workers": 6,
+   "threads": 8
+  },
+  "gates": [
+   {
+    "job": "J2.0"
+   }
+  ],
+  "spec": true,
+  "prio": 1,
+  "est_h": 1.287,
+  "deps": [
+   "J2.2-s0of2",
+   "J2.2-s1of2"
+  ],
+  "acc": "e03",
+  "datasets": [
+   "@ASSETS"
+  ],
+  "pip": [
+   "tabicl==2.2.1"
+  ]
+ },
+ {
+  "id": "J3.2-s1of2",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J3.2",
+   "shard": 1,
+   "n_shards": 2,
+   "budget_h": 11.0,
+   "job_cfg": {
+    "list": "holdout",
+    "device": "cuda"
+   },
+   "workers": 6,
+   "threads": 8
+  },
+  "gates": [
+   {
+    "job": "J2.0"
+   }
+  ],
+  "spec": true,
+  "prio": 1,
+  "est_h": 1.287,
+  "deps": [
+   "J2.2-s0of2",
+   "J2.2-s1of2"
+  ],
+  "acc": "e03",
+  "datasets": [
+   "@ASSETS"
+  ],
+  "pip": [
+   "tabicl==2.2.1"
+  ]
  },
  {
   "id": "J2.7-s0of1",

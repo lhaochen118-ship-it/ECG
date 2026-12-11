@@ -49,10 +49,20 @@ def collect(job):
     base = os.path.join(ROOT, "results", "raw", job)
     shards = sorted(d for d in glob.glob(os.path.join(base, "*")) if os.path.isdir(d) and os.path.basename(d) != "local")
     if shards:
-        n_expected = {int(m.group(2)) for d in shards if (m := re.search(r"-s(\d+)of(\d+)$", d))}
-        ok = [(d, *_source_ok(d)) for d in shards]
-        good = [d for d, k, _ in ok if k]
-        if len(n_expected) == 1 and len(good) == n_expected.pop():
+        # shard families: "<plan id>-sKofN" with the same prefix and N (e.g. J2.0cpu-s*of3, J2.2gpu-s0of1); every
+        # COMPLETE family is used (a dropped / partial family is ignored), so a job re-planned on another machine
+        # shape merges without mixing in leftovers.
+        fams = {}
+        for d in shards:
+            m = re.search(r"^(.*)-s(\d+)of(\d+)$", os.path.basename(d))
+            if m:
+                fams.setdefault((m.group(1), int(m.group(3))), []).append(d)
+        good = []
+        for (pre, n), ds in sorted(fams.items()):
+            ok = [d for d in ds if _source_ok(d)[0]]
+            if len(ok) == n:
+                good += ok
+        if good:
             return [r for d in good for r in _rows(os.path.join(d, "rows.jsonl"))], [os.path.relpath(d, ROOT) for d in good]
     local = os.path.join(base, "local")
     if os.path.isdir(local):

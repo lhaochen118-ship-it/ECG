@@ -45,13 +45,22 @@ def plan_now():
     # speculative w.r.t. G1c (D-003): the integration test does not depend on the J1.5 outcome.
     p += [dict(j, id=j["id"].replace("J2.0", "J2.0cpu")) for j in
           shards("J2.0", gates=["J1.5"], spec=True, prio=1, n_shards=3, workers=1, pip=["tabicl==2.2.1"],
-                 job_cfg=dict(memories=["tabicl-v2"], device="cpu", max_train=3000))]
+                 job_cfg=dict(memories=["tabicl-v2"], device="cpu", max_train=3000), nomerge=True)]
     # CPU jobs that do not wait for G1c/G2 (cheap; reduce criteria of J2.7 / J3.1 are settled before reading, STATE.md)
     p += [dict(j, id=j["id"].replace("J2.0", "J2.0gpu")) for j in                       # G1d on RTX (e03 has it)
           shards("J2.0", kind="gpu", gates=["J1.5"], prio=0, n_shards=1, workers=1, acc="e03",
                  datasets=["@ASSETS"], pip=["tabicl==2.2.1"], job_cfg=dict(device="cuda"))]
     p += shards("J2.2", gates=["J1.5"], spec=True, prio=2, n_shards=2)
     p += shards("J2.3", gates=["J1.5"], spec=True, prio=3)
+    # G2 / G3 on RTX (48 vCPU, 95 GB): 6 workers x 8 BLAS threads share the GPU; spec on G1d (D-003), after J2.2
+    # (defaults may change via J2.2, I6). J3.2 runs concurrently, accepted only if G2 PASSes with the same hash.
+    j22 = ["J2.2-s0of2", "J2.2-s1of2"]
+    gkw = dict(kind="gpu", gates=["J2.0"], spec=True, deps=j22, workers=6, acc="e03", datasets=["@ASSETS"],
+               pip=["tabicl==2.2.1"])
+    p += [dict(j, cfg=dict(j["cfg"], threads=8)) for j in
+          shards("J2.1", prio=0, n_shards=2, job_cfg=dict(list="dev", device="cuda"), **gkw)]
+    p += [dict(j, cfg=dict(j["cfg"], threads=8)) for j in
+          shards("J3.2", prio=1, n_shards=2, job_cfg=dict(list="holdout", device="cuda"), **gkw)]
     p += shards("J2.7", gates=["J1.2"], prio=3)
     p += shards("J3.1", gates=["J1.2"], prio=4, n_shards=2)
     p += shards("J3.5", gates=["J1.2"], prio=4)

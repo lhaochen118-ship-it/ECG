@@ -21,8 +21,17 @@ from __future__ import annotations
 
 import os
 
+import sys as _sys
+
+_THREADS = "1"                                # cfg {"threads": k}: k BLAS threads per worker (big-RAM 48-core RTX
+try:                                          # sessions run few workers x several threads; default 1 x vCPU)
+    if len(_sys.argv) > 1 and _sys.argv[1].lstrip().startswith("{"):
+        import json as _json
+        _THREADS = str(int(_json.loads(_sys.argv[1]).get("threads") or 1))
+except (ValueError, TypeError):
+    pass
 for _v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
-    os.environ.setdefault(_v, "1")
+    os.environ.setdefault(_v, _THREADS)
 
 import concurrent.futures as cf
 import importlib
