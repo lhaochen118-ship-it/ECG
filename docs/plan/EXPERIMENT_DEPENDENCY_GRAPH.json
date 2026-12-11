@@ -1,0 +1,525 @@
+{
+  "algorithm": "EGC (Evidence-Gated Consolidation) v2.0 — engine chứng nhận ECL",
+  "nodes": [
+    {
+      "id": "J1.1",
+      "name": "Tính hợp lệ của e-process (kế thừa V1)",
+      "wave": 1,
+      "level": 0,
+      "hypotheses": [
+        "H01"
+      ],
+      "gate": "G0."
+    },
+    {
+      "id": "J1.2",
+      "name": "FWER của cổng hợp nhất (joint gate)",
+      "wave": 1,
+      "level": 1,
+      "hypotheses": [
+        "H02",
+        "H03"
+      ],
+      "gate": "G1a — FAIL → dừng Đợt 2; sửa rò rỉ S/V hoặc định nghĩa H0 của hệ kép."
+    },
+    {
+      "id": "J1.3",
+      "name": "Quét khả năng dự đoán (Go-CLS)",
+      "wave": 1,
+      "level": 2,
+      "hypotheses": [
+        "H05",
+        "H11",
+        "H22"
+      ],
+      "gate": "G1b — FAIL → bỏ khung Go-CLS khỏi tuyên bố khoa học, giữ EGC như phương pháp kỹ thuật."
+    },
+    {
+      "id": "J1.4",
+      "name": "Cổng mới lạ (novelty gating) và ngoại suy",
+      "wave": 1,
+      "level": 2,
+      "hypotheses": [
+        "H08",
+        "H23"
+      ],
+      "gate": "Không chặn; quyết định mặc định familiarity."
+    },
+    {
+      "id": "J1.5",
+      "name": "Sàng lọc trên dữ liệu thật nhỏ",
+      "wave": 1,
+      "level": 2,
+      "hypotheses": [
+        "H04",
+        "H10"
+      ],
+      "gate": "G1c."
+    },
+    {
+      "id": "J1.6",
+      "name": "Tiêu chí xếp hạng đề xuất (β)",
+      "wave": 1,
+      "level": 2,
+      "hypotheses": [
+        "H07"
+      ],
+      "gate": "Không chặn; quyết định mặc định β."
+    },
+    {
+      "id": "J1.7",
+      "name": "Đường cong lesion có phân bậc",
+      "wave": 1,
+      "level": 3,
+      "hypotheses": [
+        "H11"
+      ],
+      "gate": "Không chặn."
+    },
+    {
+      "id": "J2.0",
+      "name": "Tích hợp bộ nhớ TFM (TabPFN-2.5 / TabICLv2)",
+      "wave": 2,
+      "level": 3,
+      "hypotheses": [
+        "H12"
+      ],
+      "gate": "G1d."
+    },
+    {
+      "id": "J2.1",
+      "name": "EGC-TFM so với TFM trên tập con TabArena",
+      "wave": 2,
+      "level": 4,
+      "hypotheses": [
+        "H12",
+        "H13"
+      ],
+      "gate": "G2."
+    },
+    {
+      "id": "J2.2",
+      "name": "Ablation thành phần",
+      "wave": 2,
+      "level": 3,
+      "hypotheses": [
+        "H14",
+        "H24"
+      ],
+      "gate": "Không chặn."
+    },
+    {
+      "id": "J2.3",
+      "name": "Thang cỡ mẫu: gain cực đại ở n vừa",
+      "wave": 2,
+      "level": 3,
+      "hypotheses": [
+        "H06",
+        "H21"
+      ],
+      "gate": "Không chặn."
+    },
+    {
+      "id": "J2.4",
+      "name": "Dịch chuyển phân phối trên dữ liệu thật",
+      "wave": 2,
+      "level": 3,
+      "hypotheses": [
+        "H09",
+        "H15"
+      ],
+      "gate": "Không chặn; kết quả vào Mục 27/29."
+    },
+    {
+      "id": "J2.5",
+      "name": "Khối đề xuất bởi LLM qua cổng (tùy chọn)",
+      "wave": 2,
+      "level": 5,
+      "hypotheses": [
+        "H16",
+        "H17"
+      ],
+      "gate": "Không chặn; chỉ chạy nếu G2 PASS."
+    },
+    {
+      "id": "J2.6",
+      "name": "EGC cho phân loại",
+      "wave": 2,
+      "level": 3,
+      "hypotheses": [
+        "H18"
+      ],
+      "gate": "Không chặn."
+    },
+    {
+      "id": "J2.7",
+      "name": "Khôi phục cấu trúc đã hợp nhất",
+      "wave": 2,
+      "level": 3,
+      "hypotheses": [
+        "H19"
+      ],
+      "gate": "Không chặn."
+    },
+    {
+      "id": "J2.8",
+      "name": "Hồ sơ chi phí tính toán",
+      "wave": 2,
+      "level": 4,
+      "hypotheses": [
+        "H20"
+      ],
+      "gate": "Không chặn."
+    },
+    {
+      "id": "J3.1",
+      "name": "Kiểm thử đối kháng tính hợp lệ",
+      "wave": 3,
+      "level": 4,
+      "hypotheses": [
+        "H02",
+        "H03"
+      ],
+      "gate": "Vào G3."
+    },
+    {
+      "id": "J3.2",
+      "name": "Xác nhận đăng ký trước (preregistered)",
+      "wave": 3,
+      "level": 5,
+      "hypotheses": [
+        "H04",
+        "H12",
+        "H13"
+      ],
+      "gate": "Vào G3."
+    },
+    {
+      "id": "J3.3",
+      "name": "Gói tái lập",
+      "wave": 3,
+      "level": 6,
+      "hypotheses": [],
+      "gate": "Vào G3."
+    },
+    {
+      "id": "J3.4",
+      "name": "Phân tích thất bại",
+      "wave": 3,
+      "level": 6,
+      "hypotheses": [],
+      "gate": "Vào G3."
+    },
+    {
+      "id": "J3.5",
+      "name": "Kiểm tra số cho Mệnh đề giảm tốc độ (rate relief)",
+      "wave": 3,
+      "level": 4,
+      "hypotheses": [
+        "H21"
+      ],
+      "gate": "Vào G3."
+    },
+    {
+      "id": "J3.6",
+      "name": "Đối chiếu dự đoán Go-CLS",
+      "wave": 3,
+      "level": 4,
+      "hypotheses": [
+        "H11",
+        "H22"
+      ],
+      "gate": "Vào G3."
+    },
+    {
+      "id": "J3.7",
+      "name": "Kiểm toán tuyên bố và báo cáo",
+      "wave": 3,
+      "level": 7,
+      "hypotheses": [],
+      "gate": "G3."
+    }
+  ],
+  "edges": [
+    {
+      "from": "J1.1",
+      "to": "J1.2"
+    },
+    {
+      "from": "J1.2",
+      "to": "J1.3"
+    },
+    {
+      "from": "J1.2",
+      "to": "J1.4"
+    },
+    {
+      "from": "J1.2",
+      "to": "J1.5"
+    },
+    {
+      "from": "J1.2",
+      "to": "J1.6"
+    },
+    {
+      "from": "J1.3",
+      "to": "J1.7"
+    },
+    {
+      "from": "J1.5",
+      "to": "J2.0"
+    },
+    {
+      "from": "J2.0",
+      "to": "J2.1"
+    },
+    {
+      "from": "J1.4",
+      "to": "J2.1"
+    },
+    {
+      "from": "J1.6",
+      "to": "J2.1"
+    },
+    {
+      "from": "J1.4",
+      "to": "J2.2"
+    },
+    {
+      "from": "J1.5",
+      "to": "J2.2"
+    },
+    {
+      "from": "J1.6",
+      "to": "J2.2"
+    },
+    {
+      "from": "J1.3",
+      "to": "J2.3"
+    },
+    {
+      "from": "J1.5",
+      "to": "J2.3"
+    },
+    {
+      "from": "J1.4",
+      "to": "J2.4"
+    },
+    {
+      "from": "J1.5",
+      "to": "J2.4"
+    },
+    {
+      "from": "J2.1",
+      "to": "J2.5"
+    },
+    {
+      "from": "J1.5",
+      "to": "J2.6"
+    },
+    {
+      "from": "J1.3",
+      "to": "J2.7"
+    },
+    {
+      "from": "J2.0",
+      "to": "J2.8"
+    },
+    {
+      "from": "J2.2",
+      "to": "J3.1"
+    },
+    {
+      "from": "J2.1",
+      "to": "J3.2"
+    },
+    {
+      "from": "J2.2",
+      "to": "J3.2"
+    },
+    {
+      "from": "J2.3",
+      "to": "J3.2"
+    },
+    {
+      "from": "J3.2",
+      "to": "J3.3"
+    },
+    {
+      "from": "J3.2",
+      "to": "J3.4"
+    },
+    {
+      "from": "J2.4",
+      "to": "J3.4"
+    },
+    {
+      "from": "J2.3",
+      "to": "J3.5"
+    },
+    {
+      "from": "J1.7",
+      "to": "J3.6"
+    },
+    {
+      "from": "J2.3",
+      "to": "J3.6"
+    },
+    {
+      "from": "J3.1",
+      "to": "J3.7"
+    },
+    {
+      "from": "J3.3",
+      "to": "J3.7"
+    },
+    {
+      "from": "J3.4",
+      "to": "J3.7"
+    },
+    {
+      "from": "J3.5",
+      "to": "J3.7"
+    },
+    {
+      "from": "J3.6",
+      "to": "J3.7"
+    }
+  ],
+  "gates": [
+    {
+      "id": "G0",
+      "after": [
+        "J1.1"
+      ],
+      "rule": "Mọi rate null ≤ α+3SE",
+      "fail_action": "Dừng tất cả; sửa evalue.py"
+    },
+    {
+      "id": "G1a",
+      "after": [
+        "J1.2"
+      ],
+      "rule": "False-consolidation ≤ α+3SE ở mọi cấu hình (null và redund)",
+      "fail_action": "Dừng Đợt 2; sửa rò rỉ S/V hoặc H0 hệ kép; chạy lại J1.1–J1.2"
+    },
+    {
+      "id": "G1b",
+      "after": [
+        "J1.3"
+      ],
+      "rule": "Số bước chứng nhận giảm đơn điệu theo σ và EGC ≤ EGC-path ở σ=4",
+      "fail_action": "Bỏ khung Go-CLS khỏi tuyên bố khoa học (J3.6 hủy); giữ EGC như phương pháp kỹ thuật"
+    },
+    {
+      "id": "G1c",
+      "after": [
+        "J1.5"
+      ],
+      "rule": "EGC ≥ memory-only 6/6 và không tệ hơn HGB > 10% trên ≥ 4/6",
+      "fail_action": "Nếu vi phạm H04: dừng, sửa. Nếu chỉ thua HGB: vẫn chạy J2.0 (TFM thay kernel) nhưng ưu tiên D20/D21"
+    },
+    {
+      "id": "G1d",
+      "after": [
+        "J2.0"
+      ],
+      "rule": "EGC-TFM tái lập TFM khi G=hằng (≤ 1e-4), chi phí ≤ 10× TFM",
+      "fail_action": "Dùng bộ nhớ kernel trong J2.1; thu hẹp tuyên bố"
+    },
+    {
+      "id": "G2",
+      "after": [
+        "J2.1"
+      ],
+      "rule": "H12 support",
+      "fail_action": "Thu hẹp tuyên bố thực tiễn; J2.5 không chạy; J3.2 chỉ xác nhận tuyên bố hẹp"
+    },
+    {
+      "id": "G3",
+      "after": [
+        "J3.1",
+        "J3.2",
+        "J3.3",
+        "J3.7"
+      ],
+      "rule": "Tái lập 100%, không vi phạm α, kết quả lặp lại trên tập giữ lại",
+      "fail_action": "Không công bố"
+    }
+  ],
+  "critical_path": [
+    "J1.1",
+    "J1.2",
+    "J1.5",
+    "J2.0",
+    "J2.1",
+    "J3.2",
+    "J3.3",
+    "J3.7"
+  ],
+  "parallel_groups": [
+    {
+      "level": 0,
+      "jobs": [
+        "J1.1"
+      ]
+    },
+    {
+      "level": 1,
+      "jobs": [
+        "J1.2"
+      ]
+    },
+    {
+      "level": 2,
+      "jobs": [
+        "J1.3",
+        "J1.4",
+        "J1.5",
+        "J1.6"
+      ]
+    },
+    {
+      "level": 3,
+      "jobs": [
+        "J1.7",
+        "J2.0",
+        "J2.2",
+        "J2.3",
+        "J2.4",
+        "J2.6",
+        "J2.7"
+      ]
+    },
+    {
+      "level": 4,
+      "jobs": [
+        "J2.1",
+        "J2.8",
+        "J3.1",
+        "J3.5",
+        "J3.6"
+      ]
+    },
+    {
+      "level": 5,
+      "jobs": [
+        "J2.5",
+        "J3.2"
+      ]
+    },
+    {
+      "level": 6,
+      "jobs": [
+        "J3.3",
+        "J3.4"
+      ]
+    },
+    {
+      "level": 7,
+      "jobs": [
+        "J3.7"
+      ]
+    }
+  ]
+}

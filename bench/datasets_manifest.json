@@ -1,0 +1,97 @@
+{
+ "abalone": {
+  "arff_md5": "81f6d8b4dce14710077ab88389254d83",
+  "d": 10,
+  "dropped": [],
+  "licence": "CC BY 4.0",
+  "n": 4177,
+  "n_full": 4177,
+  "nan_features": 0,
+  "npz_sha256": "94b995535ae8101477141db59c24c59c421308d12a260897a4ae760a98c4a511",
+  "openml_id": 44956,
+  "openml_name": "abalone",
+  "openml_version": 15,
+  "subsample": null,
+  "target": "rings"
+ },
+ "airfoil": {
+  "arff_md5": "60e512ce65710079292e99a3acc71886",
+  "d": 5,
+  "dropped": [],
+  "licence": "CC BY 4.0",
+  "n": 1503,
+  "n_full": 1503,
+  "nan_features": 0,
+  "npz_sha256": "145b0a1e61a2470942f708669ac523ca05a5db73c4ccbd88de8c87dab6704c3f",
+  "openml_id": 44957,
+  "openml_name": "airfoil_self_noise",
+  "openml_version": 8,
+  "subsample": null,
+  "target": "sound_pressure"
+ },
+ "california_housing": {
+  "arff_md5": "56bc58068c029c331ac77c474307be5e",
+  "d": 8,
+  "dropped": [],
+  "licence": "Public",
+  "n": 5000,
+  "n_full": 20640,
+  "nan_features": 0,
+  "npz_sha256": "222c009a3cdbd0b1f9eb0f12dbbc142bed4e2d08626cd8115bdee570ad675d7b",
+  "openml_id": 44977,
+  "openml_name": "california_housing",
+  "openml_version": 7,
+  "subsample": {
+   "rows": 5000,
+   "seed": 2026
+  },
+  "target": "medianHouseValue"
+ },
+ "concrete": {
+  "arff_md5": "1906eae71bd8b8142d079a4b966549ac",
+  "d": 8,
+  "dropped": [],
+  "licence": "CC BY 4.0",
+  "n": 1030,
+  "n_full": 1030,
+  "nan_features": 0,
+  "npz_sha256": "001e91afa6f74535bf39955ab4d60159988c241879898d5168d8199d05568adf",
+  "openml_id": 44959,
+  "openml_name": "concrete_compressive_strength",
+  "openml_version": 7,
+  "subsample": null,
+  "target": "strength"
+ },
+ "energy_efficiency": {
+  "arff_md5": "9e361531fc8e672174ddb393144a60c9",
+  "d": 8,
+  "dropped": [
+   "cooling_load"
+  ],
+  "licence": "CC BY 4.0",
+  "n": 768,
+  "n_full": 768,
+  "nan_features": 0,
+  "npz_sha256": "369a5b22ac1017fed9b13b18d8fe568193e838f91de47e8b0f3c02b731a7fa57",
+  "openml_id": 44960,
+  "openml_name": "energy_efficiency",
+  "openml_version": 9,
+  "subsample": null,
+  "target": "heating_load"
+ },
+ "wine_quality": {
+  "arff_md5": "06231dd5ef55e3a9d5038f4f3ad88598",
+  "d": 11,
+  "dropped": [],
+  "licence": "CC BY 4.0",
+  "n": 4898,
+  "n_full": 4898,
+  "nan_features": 0,
+  "npz_sha256": "93796ff937c4bf865cd249791b282bb30d9675f97ce38d6553596fb9940d210c",
+  "openml_id": 44971,
+  "openml_name": "white_wine",
+  "openml_version": 7,
+  "subsample": null,
+  "target": "quality"
+ }
+}

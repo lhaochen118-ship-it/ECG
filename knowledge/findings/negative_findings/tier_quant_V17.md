@@ -1,0 +1,31 @@
+# Kết quả âm / null — V17
+
+### V17-N1 — Lỗi của seqnorm trên Llama-3-8B W2 KHÔNG nhìn thấy được trong proxy pooled: không phải lỗi bộ ước lượng (CPU, thăm dò)
+- **Bằng chứng** (`v16w4-conf-l8-w2g64-s0`, `results.jsonl`):
+  - Δ_dec = J_f0(a_seqnorm) / J_f0(a_tier) = 1,03; MoM 1,02.
+  - Tức là theo chính proxy pooled, ba phương án gần như ngang nhau.
+  - Nhưng NLL C4 thật: tier 3,836; MoM 3,892; seqnorm 4,029 nats (+0,19). PPL WikiText: 51,9 / – / 74,3.
+- Qwen2.5-3B W2 cũng vậy, mức nhỏ hơn: Δ_dec 1,00, seqnorm +0,03–0,05 nats.
+- **Hàm ý:**
+  - Giải thích "seqnorm bỏ mất tín hiệu hiếm có thật" **không** được hỗ trợ: nếu đúng, Δ_dec phải lớn.
+  - Lỗi nằm ở độ trung thực của proxy cộng tính ở W2 (finite-bit, tương tác), tức chế độ η của PDF §04.
+  - Mọi quy tắc reweight chỉ dựa vào proxy (β, CIR thuần proxy) đều không phân biệt được các phương án ở đây. Cần đo NLL thật (M3 FAR / E11).
+- **Đã đăng ký thành dự đoán P1–P3** trong `PROTOCOL_V17_W1.md` §5. Sẽ xác nhận hoặc bác bỏ bằng E03 (3 seed).
+- Mới có 1 seed.
+
+### V17-N2 — E10: cắt năng lượng / estimator bền **không** đạt gate keep ở L8 W2 s0; ở L8 W2 cả can thiệp ngẫu nhiên cũng đổi NLL ~0,07 nats
+- **Nguồn:** `experiments/qlab_docs/RESULTS_V17_W2.md`, `results_v17_w2.json` (11/12/2026 13:20 UTC), job `v17-c-l8-w2g64-s{0,1}`; tier trong job trùng bit-exact với W1.
+- **Số liệu (B − tier, nats, * = tốt hơn Holm < 0,05, ! = tệ hơn):** L8 W2 s0: clipT4med +0,249!, drop1 +0,232!, trimT90 +0,187!, drop4 +0,176!, trimmean10 +0,126!, dirmed +0,122!, droprand4 +0,022, **dup1 −0,068*** (seqnorm W1: +0,192). L8 W2 s1: droprand4 **−0,075*** (đối chứng ngẫu nhiên mà có ý nghĩa), drop4 −0,170*, trimmean10 −0,214*.
+- **Đọc:** ở L8 W2, mọi dịch chuyển khỏi tier về phía "bớt chuỗi năng lượng lớn" đều tệ hơn, còn nhân đôi chuỗi lớn lại tốt hơn — ngược hẳn Q4B (V17-A3). Đối chứng bỏ 4 chuỗi ngẫu nhiên đổi NLL tới 0,075 nats, nên ở chế độ này độ nhạy của NLL thật theo phương án vượt xa tín hiệu proxy: phù hợp giải thích finite-bit (V17-N1, P1–P3), không phải lỗi estimator. **Không estimator cố định nào (kể cả trimT90/clipT4med) đạt cả hai gate** — khớp dự đoán P2; E11 (đang chạy) sẽ kiểm tra trực tiếp phần finite-bit.
+- **Hệ quả cho W3:** không đề xuất một estimator cố định thay tier; hướng khả thi là bộ chọn trên A (V17-A2) hoặc DARQ có guard finite-bit.
+
+### V17-N3 — E06: lợi thế của estimator có số hạng chéo theo chuỗi (V17-A1) không tổng quát; 2/3 model ngược dấu
+- **Nguồn:** `experiments/results/v17-e06-{q06b-s0..2,l1b-s0,q17b-s0}/estsem.json` (11/12/2026 13:56 UTC). RTN 3 bit trung bình, ctx 128, fit 64 / eval 64 chuỗi C4.
+- **Số liệu (NLL eval):** Qwen3-0.6B: seqcoh < tokdiag < proxy (≈ −0,10 nats, 3 seed). Llama-3.2-1B s0: tokdiag 3,769 < proxy 3,799 < seqcoh_true 3,801 < seqcoh 3,837. Qwen3-1.7B s0: **proxy 3,756** < tokdiag 3,772 < seqcoh 3,778 < seqcoh_true 3,785.
+- **Đọc:** thứ tự các estimator đổi theo model; không có estimator ngữ nghĩa nào luôn tốt hơn proxy f·E. V17-A1 chỉ đúng cho Qwen3-0.6B. Khớp V17-N2/V17-A4: ở bit thấp, sai khác giữa các estimator nhỏ hơn sai số finite-bit của chính phương án.
+- **Đang chờ:** seed 1–2 của Llama-1B/Qwen3-1.7B và 3 họ thêm (Qwen2.5-0.5B/1.5B, SmolLM2-360M) trên CPU Kaggle để xác nhận.
+
+### V17-N4 — E10 hoàn tất (18 ô, 3 họ, W2/W3): không estimator bền cố định nào thắng bộ chọn β trên A → dừng hướng "estimator cố định" (kill theo gate PDF)
+- **Nguồn:** `experiments/qlab_docs/RESULTS_V17_W2.md`, `results_v17_w2.json` (11/12/2026 15:00 UTC); tier trong job trùng bit-exact W1 ở 18/18 ô. Holm trong từng job.
+- **Số liệu (số ô tốt hơn / tệ hơn có ý nghĩa; tệ nhất):** clipT4med 5/1 (+0,249 L8 W2 s0); trimT90 3/2 (+0,187); drop4 5/2 (+0,176); drop1 6/3 (+0,232); dirmed 3/6 (+0,122); coordmed 5/9; trimmean10 5/7; dup1 3/5; droprand4 3/1 (+0,022). So với bộ chọn β trên A (V17-A2): không ô nào thua tier quá +0,0006.
+- **Đọc:** mọi estimator cố định đều có ít nhất một ô thua tier có ý nghĩa, tệ nhất 0,12–0,25 nats, luôn ở L8 W2 s0 (ô finite-bit, V17-A4). Gate E10 của PDF ("phải thắng β đơn giản/bộ chọn với cùng chi phí") **không đạt** → không đưa estimator cố định (CIR/directional median/clipping) vào W3. Giữ lại: cơ chế E04 (V17-A3) như giải thích, và các estimator này như ứng viên trong pool của bộ chọn/DARQ.
