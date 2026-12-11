@@ -68,6 +68,11 @@ def plan_now():
     p += [dict(j, id=j["id"].replace("J2.8", "J2.8gpu"), cfg=dict(j["cfg"], threads=8)) for j in
           shards("J2.8", kind="gpu", gates=["J1.5"], spec=True, prio=2, n_shards=1, workers=1, acc="e03",
                  datasets=["@ASSETS"], pip=["tabicl==2.2.1"], job_cfg=dict(device="cuda"))]
+    # G1d FAILed (cost > 10x; D-013): pre-registered fail_action = kernel memory in J2.1 -> kernel arm on CPU
+    for job, lst in (("J2.1", "dev"), ("J3.2", "holdout")):
+        p += [dict(j, id=j["id"].replace(job, job + "k"), cfg=dict(j["cfg"], threads=4)) for j in
+              shards(job, gates=["J2.0"], spec=True, deps=j22, prio=1, n_shards=3, workers=1, datasets=["@ASSETS"],
+                     job_cfg=dict(list=lst, arm="kernel", device="cpu"))]
     p += shards("J2.7", gates=["J1.2"], prio=3)
     p += shards("J3.1", gates=["J1.2"], prio=4, n_shards=2)
     p += shards("J3.5", gates=["J1.2"], prio=4)

@@ -94,3 +94,14 @@ marked "agent (plan rule)"; anything that changes research direction needs the o
 - CatBoost is run only if importable in the image (not shipped offline); otherwise skip rows are recorded. TabPFN-2.5
   not used until the owner accepts its licence (TabICL v2 only).
 - J3.2 = same module with the holdout list (experiments/jobs/J3_2.py), different split seed base.
+
+## D-013 — G1d FAIL → kernel arm in J2.1/J3.2 (2026-12-11, before any J2.1/J3.2 row exists)
+- G1d (J2.0 on RTX, n ≤ 10000) FAIL on two independent legs: cost ratio EGC-TFM/TFM 8.3–43.5 (> 10 on concrete 11.7,
+  syn_mix n=10000 43.5, california 16.5, wine 16.2) and diff ≤ 1e-4 absolute (california 1.30 abs ≈ 3e-5 relative;
+  units issue flagged to the owner, rule NOT changed). The cost leg fails whichever way the threshold is read.
+- Pre-registered fail_action applies: "use the kernel memory in J2.1 and narrow the claim". J2.1/J3.2 get an extra arm
+  (job_cfg arm="kernel", method "EGC" = kernel-memory EGC, plus "EGC-cert"), run on Kaggle CPU (J2.1k/J3.2k).
+  The running EGC-TFM arm is kept and reported as secondary.
+- Primary comparison fixed by rule in `J2_1._primary()`: EGC-TFM iff G1d PASS or the owner records
+  `{"J2.0": {"proceed": true}}` in state/gate_decisions.json; else kernel EGC. Same G2/G3 thresholds, comparator TFM.
+  The owner must decide on G1d BEFORE reading J2.1/J3.2 results.

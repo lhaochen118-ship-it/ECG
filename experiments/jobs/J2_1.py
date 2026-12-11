@@ -19,6 +19,7 @@ G2 / H12-H13 rule (per dataset, pooled over regimes x splits, paired relative di
   PASS iff 0 significantly worse AND significantly better on >= 20% of datasets; FAIL iff any significantly worse
   OR < 5% better; otherwise INFO. Per-regime tables are reported, not gated.
 """
+import json
 import os
 import time
 
@@ -43,6 +44,7 @@ def _list(cfg):
 def units(cfg):
     out = []
     which = cfg.get("list", "dev")
+    arm = cfg.get("arm", "tfm")
     for di, e in enumerate(_list(cfg)):
         n_te = min(int(round(TEST_FRAC * e["n"])), TEST_CAP)
         pool = e["n"] - n_te
@@ -50,7 +52,9 @@ def units(cfg):
         for r in regs:
             for s in range(SPLITS):
                 est = 20 + 0.03 * r * (1 + e["d"] / 50)
-                out.append(dict(uid=f"{which}-{e['name']}-n{r}-s{s}", dataset=e["name"], task=e["task"], di=di,
+                if arm == "kernel":                                   # O(n^3) kernel memory, 4 BLAS threads
+                    est = 5 + 400 * (r / 10000) ** 2.7 * (1 + e["d"] / 100)
+                out.append(dict(uid=f"{which}-{e['name']}-n{r}-s{s}" + ("-k" if arm == "kernel" else ""), arm=arm, dataset=e["name"], task=e["task"], di=di,
                                 regime=r, split=s, list=which, device=cfg.get("device", "cuda"),
                                 memory=cfg.get("memory", "tabicl-v2"), est_s=round(est, 1)))
     return out
@@ -171,6 +175,24 @@ def run(u):
             return memory_only_classifier(Xtr, ytr, Xte, seed=seed, familiarity=fam), {}
         return memory_baseline(Xtr, ytr, seed, familiarity=fam)(Xte), {}
 
+    def egck():                                                       # kernel arm (G1d fail_action, D-013)
+        if binary:
+            from ecl.egc_clf import EGCClassifier
+            m = EGCClassifier(random_state=seed, **kw).fit(Xtr, ytr)
+            res["_cert"] = dict(p=m.predict_proba(Xte)[:, 1], t=0.0, n_certified_steps=len(m.steps_))
+            m.refit(Xtr, ytr)
+            return m.predict_proba(Xte, refit=True)[:, 1], dict(n_certified_steps=len(m.steps_))
+        from experiments.jobs.common import fit_egc
+        m = fit_egc(Xtr, ytr, seed)
+        res["_cert"] = dict(p=m.predict(Xte), t=0.0, n_certified_steps=len(m.steps_))
+        m.refit(Xtr, ytr)
+        return m.predict(Xte, refit=True), dict(n_certified_steps=len(m.steps_))
+
+    if u.get("arm", "tfm") == "kernel":
+        timed("EGC", egck)
+        if "_cert" in res:
+            res["EGC-cert"] = res.pop("_cert")
+        return _rows(u, res, tr, te, yte)
     timed("EGC-TFM", egc)
     if "_cert" in res:
         res["EGC-TFM-cert"] = res.pop("_cert")
@@ -179,7 +201,10 @@ def run(u):
     timed("CatBoost", catb)
     timed("ECL-v1", eclv1)
     timed("Memory", memo)
+    return _rows(u, res, tr, te, yte)
 
+
+def _rows(u, res, tr, te, yte):
     dh, gpu = defaults_hash(), _gpu_name()
     rows = []
     for k, r in res.items():
@@ -198,7 +223,34 @@ def run(u):
     return rows
 
 
+def _primary():
+    """D-013, fixed before any J2.1 row is read: the G2/G3 comparison uses EGC-TFM iff G1d PASSed (or the owner
+    recorded a proceed decision for J2.0 in state/gate_decisions.json); otherwise the pre-registered fail_action
+    of G1d applies ("use the kernel memory in J2.1") and the kernel arm "EGC" is primary. Both are reported."""
+    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    try:
+        g = json.load(open(os.path.join(root, "results", "J2.0", "status.json"))).get("result")
+    except Exception:
+        g = None
+    try:
+        dec = json.load(open(os.path.join(root, "state", "gate_decisions.json"))).get("J2.0", {})
+    except Exception:
+        dec = {}
+    return ("EGC-TFM" if g == "PASS" or dec.get("proceed") else "EGC"), g, dec.get("decision")
+
+
 def reduce(rows, cfg):
+    prim, g1d, dec = _primary()
+    arms = {m: _reduce_arm(rows, cfg, m) for m in ("EGC-TFM", "EGC")}
+    out = dict(arms[prim])
+    out.update(primary_method=prim, g1d_result=g1d, g1d_owner_decision=dec,
+               secondary={m: dict(result=a["result"], n_sig_worse=a["n_sig_worse"], n_sig_better=a["n_sig_better"],
+                                  complete=a["complete"]) for m, a in arms.items() if m != prim},
+               primary_rule="D-013: EGC-TFM iff G1d PASS or owner proceed decision on J2.0, else kernel EGC")
+    return out
+
+
+def _reduce_arm(rows, cfg, M):
     ok = [r for r in rows if "score" in r]
     errors = sorted({(r["dataset"], r["method"], r.get("error", "")[:80]) for r in rows if "error" in r})
     by = {}
@@ -206,8 +258,8 @@ def reduce(rows, cfg):
         by.setdefault(r["dataset"], {}).setdefault((r["regime"], r["split"]), {})[r["method"]] = r["score"]
     table, n_worse, n_better = {}, 0, 0
     for d, cells in sorted(by.items()):
-        keys = sorted(k for k, mm in cells.items() if "EGC-TFM" in mm and "TFM" in mm)
-        rel = [(cells[k]["EGC-TFM"] - cells[k]["TFM"]) / max(abs(cells[k]["TFM"]), 1e-12) for k in keys]
+        keys = sorted(k for k, mm in cells.items() if M in mm and "TFM" in mm)
+        rel = [(cells[k][M] - cells[k]["TFM"]) / max(abs(cells[k]["TFM"]), 1e-12) for k in keys]
         ci = boot_ci(rel, seed=21) if rel else (np.nan, np.nan, np.nan)
         worse, better = bool(ci[1] > 0), bool(ci[2] < 0)
         n_worse += worse
@@ -218,13 +270,13 @@ def reduce(rows, cfg):
         for reg in sorted({k[0] for k in keys}):
             rr = [x for k, x in zip(keys, rel) if k[0] == reg]
             per_reg[str(reg)] = dict(mean_rel_diff=float(np.mean(rr)), n=len(rr))
-        steps = [r["n_certified_steps"] for r in ok if r["dataset"] == d and r["method"] == "EGC-TFM"]
+        steps = [r["n_certified_steps"] for r in ok if r["dataset"] == d and r["method"] == M]
         table[d] = dict(mean_score=mean, rel_diff_vs_tfm_ci=ci, sig_worse=worse, sig_better=better,
                         win_rate_vs_tfm=float(np.mean([x < 0 for x in rel])) if rel else None,
                         per_regime=per_reg, cells=len(keys),
                         mean_certified_steps=float(np.mean(steps)) if steps else None)
-    expected = {(u["dataset"], u["regime"], u["split"]) for u in units(cfg)}
-    have = {(r["dataset"], r["regime"], r["split"]) for r in ok if r["method"] in ("EGC-TFM",)}
+    expected = {(u["dataset"], u["regime"], u["split"]) for u in units(dict(cfg, arm="tfm"))}
+    have = {(r["dataset"], r["regime"], r["split"]) for r in ok if r["method"] == M}
     complete = expected <= have
     n = len(_list(cfg))
     if not complete:
@@ -238,5 +290,5 @@ def reduce(rows, cfg):
     return dict(gate="G2" if cfg.get("list", "dev") == "dev" else "G3", result=result, complete=complete,
                 missing_cells=len(expected - have), n_datasets=n, n_sig_worse=n_worse, n_sig_better=n_better,
                 defaults_hashes=sorted({r.get("defaults_hash") for r in rows}), errors=errors[:50], table=table,
-                rule="per dataset: bootstrap CI of mean relative diff (EGC-TFM - TFM)/TFM over regimes x splits; "
+                method=M, rule=f"per dataset: bootstrap CI of mean relative diff ({M} - TFM)/TFM over regimes x splits; "
                      "PASS iff 0 sig. worse and sig. better on >= 20%; FAIL iff any sig. worse or < 5% better")
