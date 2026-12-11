@@ -1,0 +1,52 @@
+{
+ "gate": "G3",
+ "result": "FAIL",
+ "complete": true,
+ "cells": {
+  "heavy_tail": {
+   "rate": 0.0,
+   "k": 0,
+   "reps": 200,
+   "threshold": 0.09623310502226733,
+   "ok": true,
+   "iid": true,
+   "mean_certified_steps": 0.0,
+   "any_certified_rate": 0.0
+  },
+  "duplicates": {
+   "rate": 0.175,
+   "k": 35,
+   "reps": 200,
+   "threshold": 0.09623310502226733,
+   "ok": false,
+   "iid": true,
+   "mean_certified_steps": 29.38,
+   "any_certified_rate": 0.935
+  },
+  "grouped": {
+   "rate": 0.0,
+   "k": 0,
+   "reps": 200,
+   "threshold": 0.09623310502226733,
+   "ok": true,
+   "iid": false,
+   "mean_certified_steps": 0.0,
+   "any_certified_rate": 0.0
+  }
+ },
+ "grouped_note": "grouped (non-i.i.d., out of scope): rate=0.000 vs threshold 0.096 -> within",
+ "rule": "false_consolidation_rate <= alpha + 3 SE for the i.i.d. variants (heavy_tail, duplicates); grouped is reported/documented, not part of the pass rule",
+ "provenance": {
+  "sources": [
+   "results/raw/J3.1/J3.1-s0of2",
+   "results/raw/J3.1/J3.1-s1of2"
+  ],
+  "n_rows": 600,
+  "code_sha": [
+   "29727cfa8d-dirty"
+  ],
+  "defaults_hash_now": "f3ea541fbf42",
+  "defaults_hash_rows": [],
+  "merged_utc": "2026-12-11T17:04:46Z"
+ }
+}

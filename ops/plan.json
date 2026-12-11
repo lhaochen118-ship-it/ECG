@@ -431,6 +431,82 @@
   ]
  },
  {
+  "id": "J2.8cpu-s0of2",
+  "kind": "cpu",
+  "cfg": {
+   "job": "J2.8",
+   "shard": 0,
+   "n_shards": 2,
+   "budget_h": 11.0,
+   "job_cfg": {
+    "device": "cpu"
+   },
+   "workers": 1,
+   "threads": 4
+  },
+  "gates": [
+   {
+    "job": "J1.5"
+   }
+  ],
+  "spec": true,
+  "prio": 2,
+  "est_h": 0.624
+ },
+ {
+  "id": "J2.8cpu-s1of2",
+  "kind": "cpu",
+  "cfg": {
+   "job": "J2.8",
+   "shard": 1,
+   "n_shards": 2,
+   "budget_h": 11.0,
+   "job_cfg": {
+    "device": "cpu"
+   },
+   "workers": 1,
+   "threads": 4
+  },
+  "gates": [
+   {
+    "job": "J1.5"
+   }
+  ],
+  "spec": true,
+  "prio": 2,
+  "est_h": 0.624
+ },
+ {
+  "id": "J2.8gpu-s0of1",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J2.8",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0,
+   "job_cfg": {
+    "device": "cuda"
+   },
+   "workers": 1,
+   "threads": 8
+  },
+  "gates": [
+   {
+    "job": "J1.5"
+   }
+  ],
+  "spec": true,
+  "prio": 2,
+  "est_h": 0.417,
+  "acc": "e03",
+  "datasets": [
+   "@ASSETS"
+  ],
+  "pip": [
+   "tabicl==2.2.1"
+  ]
+ },
+ {
   "id": "J2.7-s0of1",
   "kind": "cpu",
   "cfg": {

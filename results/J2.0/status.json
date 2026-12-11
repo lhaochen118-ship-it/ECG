@@ -1,0 +1,100 @@
+{
+ "gate": "G1d",
+ "result": "FAIL",
+ "diff_ok": false,
+ "cost_ok": false,
+ "ran_n10000": true,
+ "memories_skipped": [
+  "tabpfn-2.5"
+ ],
+ "table": [
+  {
+   "memory": "tabicl-v2",
+   "dataset": "california_housing",
+   "max_abs_diff_vs_tfm_S": 1.3016977603547275,
+   "max_abs_diff_vs_tfm_full": 1.6094733839854598,
+   "cost_ratio": 8.33,
+   "rmse_egc_tfm": 48173.99966268705,
+   "rmse_tfm": 48173.99129445664,
+   "n_certified_steps": 0
+  },
+  {
+   "memory": "tabicl-v2",
+   "dataset": "concrete",
+   "max_abs_diff_vs_tfm_S": 6.69477193326884e-05,
+   "max_abs_diff_vs_tfm_full": 5.0192013631544796e-05,
+   "cost_ratio": 11.7,
+   "rmse_egc_tfm": 3.1699262515548177,
+   "rmse_tfm": 3.169927792460064,
+   "n_certified_steps": 0
+  },
+  {
+   "memory": "tabicl-v2",
+   "dataset": "wine_quality",
+   "max_abs_diff_vs_tfm_S": 8.581281045749733e-07,
+   "max_abs_diff_vs_tfm_full": 1.7737775765525043e-05,
+   "cost_ratio": 8.45,
+   "rmse_egc_tfm": 0.6271107683051733,
+   "rmse_tfm": 0.6271108335024743,
+   "n_certified_steps": 0
+  },
+  {
+   "memory": "tabicl-v2",
+   "dataset": "syn_mix_n10000",
+   "max_abs_diff_vs_tfm_S": 6.1976240095518165e-06,
+   "max_abs_diff_vs_tfm_full": 8.555354870765086e-06,
+   "cost_ratio": 43.54,
+   "rmse_egc_tfm": 1.0222128747159749,
+   "rmse_tfm": 1.0222128624605809,
+   "n_certified_steps": 0
+  },
+  {
+   "memory": "tabicl-v2",
+   "dataset": "california_housing",
+   "max_abs_diff_vs_tfm_S": 1.56364567799028,
+   "max_abs_diff_vs_tfm_full": 1.9988228385336697,
+   "cost_ratio": 16.53,
+   "rmse_egc_tfm": 47526.37694333955,
+   "rmse_tfm": 47526.38112557028,
+   "n_certified_steps": 0
+  },
+  {
+   "memory": "tabicl-v2",
+   "dataset": "concrete",
+   "max_abs_diff_vs_tfm_S": 5.59448008345953e-05,
+   "max_abs_diff_vs_tfm_full": 6.658934492165258e-05,
+   "cost_ratio": 9.05,
+   "rmse_egc_tfm": 3.1699267674473948,
+   "rmse_tfm": 3.169928650223268,
+   "n_certified_steps": 0
+  },
+  {
+   "memory": "tabicl-v2",
+   "dataset": "wine_quality",
+   "max_abs_diff_vs_tfm_S": 5.459075099523147e-06,
+   "max_abs_diff_vs_tfm_full": 5.246233979683268e-06,
+   "cost_ratio": 16.15,
+   "rmse_egc_tfm": 0.595733203962065,
+   "rmse_tfm": 0.5957332196170527,
+   "n_certified_steps": 0
+  }
+ ],
+ "rule": "EGC-TFM reproduces TFM when G is constant (<= 1e-4) and costs <= 10 x TFM; n <= 10000 runs",
+ "on_fail": "use the kernel memory in J2.1 and narrow the claim",
+ "provenance": {
+  "sources": [
+   "results/raw/J2.0/J2.0cpu-s0of3",
+   "results/raw/J2.0/J2.0cpu-s1of3",
+   "results/raw/J2.0/J2.0cpu-s2of3",
+   "results/raw/J2.0/J2.0gpu-s0of1"
+  ],
+  "n_rows": 11,
+  "code_sha": [
+   "29727cfa8d-dirty",
+   "db66fa2626-dirty"
+  ],
+  "defaults_hash_now": "f3ea541fbf42",
+  "defaults_hash_rows": [],
+  "merged_utc": "2026-12-11T17:04:45Z"
+ }
+}

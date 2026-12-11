@@ -61,6 +61,13 @@ def plan_now():
           shards("J2.1", prio=0, n_shards=2, job_cfg=dict(list="dev", device="cuda"), **gkw)]
     p += [dict(j, cfg=dict(j["cfg"], threads=8)) for j in
           shards("J3.2", prio=1, n_shards=2, job_cfg=dict(list="holdout", device="cuda"), **gkw)]
+    # J2.8 scalability (H20): kernel units on Kaggle CPU (1 worker = clean timings, n=20000 needs ~16 GB; 4 BLAS
+    # threads), TFM units on RTX after G2/G3 shards. J2.4 runs locally (D-001: ~7 min on 4 vCPU).
+    p += [dict(j, id=j["id"].replace("J2.8", "J2.8cpu"), cfg=dict(j["cfg"], threads=4)) for j in
+          shards("J2.8", gates=["J1.5"], spec=True, prio=2, n_shards=2, workers=1, job_cfg=dict(device="cpu"))]
+    p += [dict(j, id=j["id"].replace("J2.8", "J2.8gpu"), cfg=dict(j["cfg"], threads=8)) for j in
+          shards("J2.8", kind="gpu", gates=["J1.5"], spec=True, prio=2, n_shards=1, workers=1, acc="e03",
+                 datasets=["@ASSETS"], pip=["tabicl==2.2.1"], job_cfg=dict(device="cuda"))]
     p += shards("J2.7", gates=["J1.2"], prio=3)
     p += shards("J3.1", gates=["J1.2"], prio=4, n_shards=2)
     p += shards("J3.5", gates=["J1.2"], prio=4)
