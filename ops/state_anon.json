@@ -11,7 +11,7 @@
     "cpu": 0,
     "gpu": 1
    },
-   "gpu_cool_until": 1797014801.4522674,
+   "gpu_cool_until": 1797022634.403359,
    "nogpu": 0
   },
   "e02": {
@@ -22,7 +22,7 @@
     "cpu": 0,
     "gpu": 0
    },
-   "gpu_cool_until": 1797012937.946865,
+   "gpu_cool_until": 1797020594.0795345,
    "nogpu": 0
   },
   "e03": {
@@ -35,7 +35,7 @@
     "J3.5-s0of1": 1
    },
    "foreign": {
-    "cpu": 4,
+    "cpu": 2,
     "gpu": 0
    }
   }
@@ -107,12 +107,32 @@
      "pushed_at": 1797005698.664139,
      "run_s": 0,
      "shape": "rtx"
+    },
+    {
+     "alias": "e02",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J0.GPU-e02/a03",
+     "finished_at": 1797013171.3246176,
+     "kaggle_state": "ERROR",
+     "n": 3,
+     "pushed_at": 1797012955.686586,
+     "run_s": 0,
+     "shape": "rtx"
+    },
+    {
+     "alias": "e02",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J0.GPU-e02/a04",
+     "finished_at": 1797013394.0795214,
+     "kaggle_state": "ERROR",
+     "n": 4,
+     "pushed_at": 1797013269.1996012,
+     "run_s": 0,
+     "shape": "rtx"
     }
    ],
-   "code_sha": "78a7cbeecb",
+   "code_sha": "c1a0f8a0c1",
    "kind": "gpu",
    "owner": "e02",
-   "pushed_at": 1797005698.6597695,
+   "pushed_at": 1797013269.1944053,
    "shape": "rtx",
    "slug": "ecg-j0-gpu-e02",
    "status": "TODO"
@@ -178,13 +198,33 @@
      "pushed_at": 1797007567.6430738,
      "run_s": 0,
      "shape": "rtx"
+    },
+    {
+     "alias": "e01",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J0.GPU-s0of1/a05",
+     "finished_at": 1797015396.5419674,
+     "kaggle_state": "ERROR",
+     "n": 5,
+     "pushed_at": 1797015362.8834014,
+     "run_s": 0,
+     "shape": "rtx"
+    },
+    {
+     "alias": "e01",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J0.GPU-s0of1/a06",
+     "finished_at": 1797015434.403349,
+     "kaggle_state": "ERROR",
+     "n": 6,
+     "pushed_at": 1797015400.75188,
+     "run_s": 0,
+     "shape": "rtx"
     }
    ],
-   "code_sha": "db66fa2626-dirty",
+   "code_sha": "c1a0f8a0c1",
    "infra": 1,
    "kind": "gpu",
    "owner": "e01",
-   "pushed_at": 1797007567.6385272,
+   "pushed_at": 1797015400.748183,
    "shape": "rtx",
    "slug": "ecg-j0-gpu-s0of1",
    "status": "TODO"
@@ -395,9 +435,12 @@
     {
      "alias": "e02",
      "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J2.1k-s0of3/a01",
+     "finished_at": 1797012297.5087335,
+     "kaggle_state": "COMPLETE",
      "n": 1,
      "pushed_at": 1797010123.83324,
      "queue_s": 46,
+     "run_s": 2128,
      "shape": "cpu"
     }
    ],
@@ -408,7 +451,8 @@
    "shape": "cpu",
    "slug": "ecg-j2-1k-s0of3",
    "started_at": 1797010169.9354074,
-   "status": "RUNNING"
+   "status": "DONE",
+   "unknown": 1
   },
   "J2.1k-s1of3": {
    "alias": "e02",
@@ -416,9 +460,12 @@
     {
      "alias": "e02",
      "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J2.1k-s1of3/a01",
+     "finished_at": 1797012476.6899412,
+     "kaggle_state": "COMPLETE",
      "n": 1,
      "pushed_at": 1797010388.3335588,
      "queue_s": 106,
+     "run_s": 1982,
      "shape": "cpu"
     }
    ],
@@ -429,11 +476,31 @@
    "shape": "cpu",
    "slug": "ecg-j2-1k-s1of3",
    "started_at": 1797010494.5769718,
-   "status": "RUNNING"
+   "status": "DONE"
   },
   "J2.1k-s2of3": {
-   "attempts": [],
-   "status": "TODO"
+   "alias": "e02",
+   "attempts": [
+    {
+     "alias": "e02",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J2.1k-s2of3/a01",
+     "finished_at": 1797014072.9622293,
+     "kaggle_state": "COMPLETE",
+     "n": 1,
+     "pushed_at": 1797011951.721909,
+     "queue_s": 151,
+     "run_s": 1970,
+     "shape": "cpu"
+    }
+   ],
+   "code_sha": "c1a0f8a0c1",
+   "kind": "cpu",
+   "owner": "e02",
+   "pushed_at": 1797011951.7176204,
+   "shape": "cpu",
+   "slug": "ecg-j2-1k-s2of3",
+   "started_at": 1797012102.7900848,
+   "status": "DONE"
   },
   "J2.2-s0of2": {
    "alias": "e02",
@@ -604,8 +671,28 @@
    "status": "DONE"
   },
   "J2.8gpu-s0of1": {
-   "attempts": [],
-   "status": "TODO"
+   "alias": "e03",
+   "attempts": [
+    {
+     "alias": "e03",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J2.8gpu-s0of1/a01",
+     "finished_at": 1797012576.014552,
+     "kaggle_state": "COMPLETE",
+     "n": 1,
+     "pushed_at": 1797011272.7213147,
+     "queue_s": 1133,
+     "run_s": 170,
+     "shape": "rtx"
+    }
+   ],
+   "code_sha": "c1a0f8a0c1",
+   "kind": "gpu",
+   "owner": "e03",
+   "pushed_at": 1797011272.717657,
+   "shape": "rtx",
+   "slug": "ecg-j2-8gpu-s0of1",
+   "started_at": 1797012405.9672575,
+   "status": "DONE"
   },
   "J3.1-s0of2": {
    "alias": "e02",
@@ -661,9 +748,12 @@
     {
      "alias": "e03",
      "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J3.2-s0of2/a01",
+     "finished_at": 1797011253.1811638,
+     "kaggle_state": "COMPLETE",
      "n": 1,
      "pushed_at": 1797009992.3006911,
      "queue_s": 767,
+     "run_s": 494,
      "shape": "rtx"
     }
    ],
@@ -674,7 +764,7 @@
    "shape": "rtx",
    "slug": "ecg-j3-2-s0of2",
    "started_at": 1797010759.1137087,
-   "status": "RUNNING"
+   "status": "DONE"
   },
   "J3.2-s1of2": {
    "alias": "e03",
@@ -682,8 +772,12 @@
     {
      "alias": "e03",
      "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J3.2-s1of2/a01",
+     "finished_at": 1797012018.0767233,
+     "kaggle_state": "COMPLETE",
      "n": 1,
      "pushed_at": 1797010384.4613218,
+     "queue_s": 871,
+     "run_s": 762,
      "shape": "rtx"
     }
    ],
@@ -693,7 +787,8 @@
    "pushed_at": 1797010384.457435,
    "shape": "rtx",
    "slug": "ecg-j3-2-s1of2",
-   "status": "QUEUED"
+   "started_at": 1797011255.6923177,
+   "status": "DONE"
   },
   "J3.2k-s0of3": {
    "alias": "e02",
@@ -701,9 +796,12 @@
     {
      "alias": "e02",
      "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J3.2k-s0of3/a01",
+     "finished_at": 1797012056.750583,
+     "kaggle_state": "COMPLETE",
      "n": 1,
      "pushed_at": 1797008957.2883413,
      "queue_s": 50,
+     "run_s": 3050,
      "shape": "cpu"
     }
    ],
@@ -714,7 +812,7 @@
    "shape": "cpu",
    "slug": "ecg-j3-2k-s0of3",
    "started_at": 1797009007.2505074,
-   "status": "RUNNING"
+   "status": "DONE"
   },
   "J3.2k-s1of3": {
    "alias": "e02",
@@ -722,9 +820,12 @@
     {
      "alias": "e02",
      "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J3.2k-s1of3/a01",
+     "finished_at": 1797012095.0275397,
+     "kaggle_state": "COMPLETE",
      "n": 1,
      "pushed_at": 1797008961.5305073,
      "queue_s": 48,
+     "run_s": 3085,
      "shape": "cpu"
     }
    ],
@@ -735,7 +836,7 @@
    "shape": "cpu",
    "slug": "ecg-j3-2k-s1of3",
    "started_at": 1797009009.9693024,
-   "status": "RUNNING"
+   "status": "DONE"
   },
   "J3.2k-s2of3": {
    "alias": "e02",
@@ -743,9 +844,12 @@
     {
      "alias": "e02",
      "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J3.2k-s2of3/a01",
+     "finished_at": 1797011581.0084147,
+     "kaggle_state": "COMPLETE",
      "n": 1,
      "pushed_at": 1797008965.6442895,
      "queue_s": 47,
+     "run_s": 2568,
      "shape": "cpu"
     }
    ],
@@ -756,7 +860,7 @@
    "shape": "cpu",
    "slug": "ecg-j3-2k-s2of3",
    "started_at": 1797009012.5549695,
-   "status": "RUNNING"
+   "status": "DONE"
   },
   "J3.5-s0of1": {
    "alias": "e02",
@@ -793,7 +897,7 @@
    "status": "DONE"
   }
  },
- "last_sync": 1797010476.5013099,
+ "last_sync": 1797017874.4667509,
  "ledger": [
   {
    "alias": "e01",
@@ -1034,6 +1138,136 @@
    "run_s": 1572,
    "shape": "cpu",
    "t": 1797010369.8934267
+  },
+  {
+   "alias": "e03",
+   "job": "J3.2-s0of2",
+   "kaggle": "COMPLETE",
+   "queue_s": 767,
+   "result": "DONE",
+   "run_s": 494,
+   "shape": "rtx",
+   "t": 1797011253.1811638
+  },
+  {
+   "alias": "e02",
+   "job": "J3.2k-s2of3",
+   "kaggle": "COMPLETE",
+   "queue_s": 47,
+   "result": "DONE",
+   "run_s": 2568,
+   "shape": "cpu",
+   "t": 1797011581.0084147
+  },
+  {
+   "alias": "e03",
+   "job": "J3.2-s1of2",
+   "kaggle": "COMPLETE",
+   "queue_s": 871,
+   "result": "DONE",
+   "run_s": 762,
+   "shape": "rtx",
+   "t": 1797012018.0767233
+  },
+  {
+   "alias": "e02",
+   "job": "J3.2k-s0of3",
+   "kaggle": "COMPLETE",
+   "queue_s": 50,
+   "result": "DONE",
+   "run_s": 3050,
+   "shape": "cpu",
+   "t": 1797012056.750583
+  },
+  {
+   "alias": "e02",
+   "job": "J3.2k-s1of3",
+   "kaggle": "COMPLETE",
+   "queue_s": 48,
+   "result": "DONE",
+   "run_s": 3085,
+   "shape": "cpu",
+   "t": 1797012095.0275397
+  },
+  {
+   "alias": "e02",
+   "job": "J2.1k-s0of3",
+   "kaggle": "COMPLETE",
+   "queue_s": 46,
+   "result": "DONE",
+   "run_s": 2128,
+   "shape": "cpu",
+   "t": 1797012297.5087335
+  },
+  {
+   "alias": "e02",
+   "job": "J2.1k-s1of3",
+   "kaggle": "COMPLETE",
+   "queue_s": 106,
+   "result": "DONE",
+   "run_s": 1982,
+   "shape": "cpu",
+   "t": 1797012476.6899412
+  },
+  {
+   "alias": "e03",
+   "job": "J2.8gpu-s0of1",
+   "kaggle": "COMPLETE",
+   "queue_s": 1133,
+   "result": "DONE",
+   "run_s": 170,
+   "shape": "rtx",
+   "t": 1797012576.014552
+  },
+  {
+   "alias": "e02",
+   "job": "J0.GPU-e02",
+   "kaggle": "ERROR",
+   "queue_s": null,
+   "result": "TODO",
+   "run_s": 0,
+   "shape": "rtx",
+   "t": 1797013171.3246176
+  },
+  {
+   "alias": "e02",
+   "job": "J0.GPU-e02",
+   "kaggle": "ERROR",
+   "queue_s": null,
+   "result": "TODO",
+   "run_s": 0,
+   "shape": "rtx",
+   "t": 1797013394.0795214
+  },
+  {
+   "alias": "e02",
+   "job": "J2.1k-s2of3",
+   "kaggle": "COMPLETE",
+   "queue_s": 151,
+   "result": "DONE",
+   "run_s": 1970,
+   "shape": "cpu",
+   "t": 1797014072.9622293
+  },
+  {
+   "alias": "e01",
+   "job": "J0.GPU-s0of1",
+   "kaggle": "ERROR",
+   "queue_s": null,
+   "result": "TODO",
+   "run_s": 0,
+   "shape": "rtx",
+   "t": 1797015396.5419674
+  },
+  {
+   "alias": "e01",
+   "job": "J0.GPU-s0of1",
+   "kaggle": "ERROR",
+   "queue_s": null,
+   "result": "TODO",
+   "run_s": 0,
+   "shape": "rtx",
+   "t": 1797015434.403349
   }
  ]
 }

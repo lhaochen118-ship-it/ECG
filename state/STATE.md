@@ -1,4 +1,4 @@
-# STATE (cập nhật 2026-12-11 17:10 UTC — kế hoạch 7 h: docs/PLAN_7H.md)
+# STATE (cập nhật 2026-12-11 22:15 UTC — kế hoạch 7 h: docs/PLAN_7H.md)
 
 ## Gate / kết quả
 | Gate | Job | Kết quả | Ghi chú |
@@ -17,13 +17,15 @@
 | — | J2.2 | SUPPORT | không biến thể nào thắng mặc định → defaults giữ nguyên (I6) |
 | G3 (phần) | J3.1 | FAIL | duplicates: tỉ lệ hợp nhất sai 0.175 > 0.096 (heavy_tail 0, grouped 0) |
 | G3 (phần) | J3.5 | FAIL | độ dốc EGC đổi theo d (0.13, CI 0.08–0.19) — tuy nhỏ hơn memory (0.18) |
-| G2 / G3 | J2.1 / J3.2 | đang chạy | nhánh TFM trên RTX e03 + nhánh kernel (J2.1k/J3.2k) trên CPU; phương pháp chính chọn theo luật D-013 |
-| — | J2.4 / J2.8 | giao thức khoá (88128bb) | J2.4 chạy cục bộ; J2.8cpu trên e02, J2.8gpu trên e03 sau G2/G3 |
+| G2 | J2.1 | FAIL | chính = kernel EGC (D-013): kém TFM có ý nghĩa ở 17/20, tốt hơn 0/20; phụ EGC-TFM: kém 9/20, tốt hơn 1/20 |
+| G3 | J3.2 | FAIL | holdout: kernel EGC kém TFM 9/10, tốt hơn 0; EGC-TFM kém 8/10 |
+| — | J2.4 | NOT_SUPPORTED (H09) | EGC gap OOD nhỏ hơn memory 2/4 (cần ≥3/4); H09 không bị bác bỏ; lesion 3/4 |
+| — | J2.8 | SUPPORT (H20) | mọi phương pháp xong n=20000 < 30 phút (CPU + RTX) |
 
-## 3 việc tiếp theo
-1. Merge J2.4 (cục bộ), J2.8, J2.1 (+k), J3.2 (+k) khi xong (`python ops/merge.py <job>`).
-2. Sau G2/G3: J3.3 (tái lập), J3.4 (phân tích lỗi), J3.7 (audit tuyên bố/báo cáo), `tests/test_invariants.py`.
-3. (17:13 UTC: chủ dự án đồng ý thủ tục, CHƯA ghi proceed → kernel EGC là chính theo D-013; chạy xong hết thì tự dừng.) Chủ dự án quyết G1d (ghi `{"J2.0": {"proceed": true}}` vào state/gate_decisions.json nếu chấp nhận EGC-TFM) TRƯỚC khi đọc J2.1/J3.2.
+## 3 việc tiếp theo (D-014: đã DỪNG — chờ chủ dự án)
+1. G3 FAIL (J3.1, J3.2, J3.5) → fail_action plan: "Không công bố". G2 FAIL → thu hẹp tuyên bố, J2.5 không chạy.
+2. Chủ dự án quyết: có làm J3.4 (phân tích lỗi — vì sao EGC thua TFM/kém ở duplicates) / J3.3 / J3.7 (báo cáo âm) không.
+3. Probe RTX e01/e02 vẫn NO_GPU (TIER-COOL) — không chặn gì nữa.
 
 ## Blocker
 - **RTX PRO 6000:** e01, e02 xin RTX nhưng nhận máy CPU (`ECG_NO_GPU`, image `kaggle-images/python`, QL-A51);

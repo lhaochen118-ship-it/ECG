@@ -105,3 +105,8 @@ marked "agent (plan rule)"; anything that changes research direction needs the o
 - Primary comparison fixed by rule in `J2_1._primary()`: EGC-TFM iff G1d PASS or the owner records
   `{"J2.0": {"proceed": true}}` in state/gate_decisions.json; else kernel EGC. Same G2/G3 thresholds, comparator TFM.
   The owner must decide on G1d BEFORE reading J2.1/J3.2 results.
+
+## D-014 — Dừng sau G2/G3 FAIL (2026-12-11 22:15 UTC)
+- J2.1 (G2) FAIL, J3.2 (G3) FAIL ở cả nhánh chính (kernel EGC, D-013) và phụ (EGC-TFM); J3.1, J3.5 FAIL trước đó.
+- G3 không thể PASS dù J3.3/J3.7 ra sao → theo fail_action đã đăng ký ("Không công bố") và yêu cầu "chạy xong hết thì
+  tự dừng", orchestrator dừng, lịch tự chạy tắt. J3.3/J3.4/J3.7 (báo cáo âm / phân tích lỗi) chờ chủ dự án quyết.
