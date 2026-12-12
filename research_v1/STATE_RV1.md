@@ -30,5 +30,9 @@ TabPFN-3.5, LimiX-2: non-commercial; evaluation/benchmarking permitted; no disti
 Kumo: hosted API, needs key -> unavailable. LimiX-2: inference code not yet integrated.
 
 ## Next
-1. Wave 1 screens (runbook §6+): D10-S code+protocol locked (bc59a41) -> run full; then CPU-first D06, D11, D04,
-   D05, D08, D03, D12; GPU D01, D02, D07, D09 on Kaggle (1 GPU job/account). 12-point decision report per screen.
+Wave 1 in progress (protocols locked by commit before full runs):
+- D10-S: power done locally (raw/power_s0of1.jsonl, not committed yet); null on Kaggle e10 `ecg-d10-null`
+  (pull -> /home/user/rv1_kaggle/d10_e10/out/null_s0of1.jsonl) -> analyse + 12-point report.
+- D06-S: full running locally (log scratchpad logs/d06_full.log -> jobs/D06-S/raw/full.jsonl) -> analyse + report.
+- D11-S: queued locally after D06 (logs/d11_full.log).
+- Then CPU: D04, D05, D08, D03, D12; GPU (Kaggle, 1 job/account): D01, D02, D07, D09.
