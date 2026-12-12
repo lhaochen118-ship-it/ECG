@@ -36,9 +36,9 @@ def shards(job, kind="cpu", gates=(), spec=False, prio=5, n_shards=None, job_cfg
 def plan_now():
     p = []
     # RTX probes (QL-A51); e01/e02 never got a GPU (NO_GPU x4-6, TIER-COOL) -> dropped 2026-12-12 so the loop can end
-    p += [dict(j, drop=True) for j in shards("J0.GPU", kind="gpu", prio=0, acc="e01", nomerge=True)]
+    p += shards("J0.GPU", kind="gpu", prio=0, acc="e01", nomerge=True)          # e01/e02 -> T4 (owner)
     for a in ("e02", "e03"):
-        p += [dict(j, id=f"J0.GPU-{a}", drop=a == "e02") for j in
+        p += [dict(j, id=f"J0.GPU-{a}") for j in
               shards("J0.GPU", kind="gpu", prio=0, acc=a, nomerge=True)]
     for a in ("e04", "e05", "e06", "e07"):                                                 # new accounts 2026-12-12
         p += [dict(j, id=f"J0.GPU-{a}") for j in shards("J0.GPU", kind="gpu", prio=0, acc=a, nomerge=True)]

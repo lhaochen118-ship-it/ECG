@@ -10,7 +10,7 @@ Inherited rules (IDs: knowledge/experience_faults, knowledge/quy_tac_van_hanh/01
   * API calls >= 1.6 s apart (process-wide), 429 -> 90 s pause; status parsed ONLY from
     'has status "KernelWorkerStatus.X"'; UNKNOWN is never destructive                       [QL-A49, QL-B10]
   * push succeeded only if the CLI says "successfully pushed"                                [QL-A16]
-  * RTX: machine_shape NvidiaRtxPro6000 + competition_sources [generalist-gaming-agent], internet off,
+  * GPU: e01/e02 -> NvidiaTeslaT4 (secrets kinds "CPU+T4", owner 2026-12-12); others RTX: machine_shape NvidiaRtxPro6000 + competition_sources [generalist-gaming-agent], internet off,
     GPU guard is the first statement of the kernel (ECG_NO_GPU -> INFRA re-push)            [QL-A17..A20]
   * queue: RTX surely-QUEUED > 60 min -> cancel (delete OUR kernel), code check, re-push; 5 such failures on
     one account -> avoid that account (MOVE-ACC). CPU surely-QUEUED > 25 min -> same; the account is marked
@@ -57,7 +57,7 @@ ANON_STATE = os.path.join(ROOT, "ops", "state_anon.json")
 PREFIX = "ecg-"                     # every kernel of this project; anything else is foreign and never touched
 GAP = float(os.environ.get("ECG_API_GAP", "1.6"))
 MAXG, MAXC = 2, 5
-Q_TIMEOUT = {"rtx": 60 * 60, "cpu": 25 * 60}   # rtx 35 -> 60 min (owner, 2026-12-12)
+Q_TIMEOUT = {"rtx": 60 * 60, "t4": 60 * 60, "cpu": 25 * 60}   # rtx 35 -> 60 min (owner, 2026-12-12)
 MAX_TRIES_PER_ACC = 5
 SCRIPT_LIMIT = 900_000
 SYNC_EVERY = 20 * 60
@@ -254,7 +254,7 @@ def resolve_datasets(job):
 
 def build(job, owner, shape, attempt_dir, prev_rows=None):
     os.makedirs(attempt_dir, exist_ok=True)
-    gpu = shape == "rtx"
+    gpu = shape in ("rtx", "t4")
     cfg = dict(job["cfg"], code_sha=git_sha())
     extra = [("prev_rows.jsonl", prev_rows)] if prev_rows and os.path.exists(prev_rows) else []
     src = BOOT.replace("__JID__", job["id"]).replace("__GPU__", repr(gpu)).replace("__CFG__", repr(cfg)) \
@@ -268,9 +268,9 @@ def build(job, owner, shape, attempt_dir, prev_rows=None):
             "language": "python", "kernel_type": "script", "is_private": True, "enable_gpu": gpu,
             "enable_tpu": False, "enable_internet": not gpu, "dataset_sources": resolve_datasets(job),
             "kernel_sources": [], "model_sources": [],
-            "competition_sources": ["generalist-gaming-agent"] if gpu else []}
-    if gpu:
-        meta["machine_shape"] = "NvidiaRtxPro6000"
+            "competition_sources": ["generalist-gaming-agent"] if shape == "rtx" else []}
+    if gpu:   # accounts marked T4 in the secrets file (kinds column) get a T4 instead of RTX (owner, 2026-12-12)
+        meta["machine_shape"] = "NvidiaRtxPro6000" if shape == "rtx" else "NvidiaTeslaT4"
     with open(os.path.join(attempt_dir, "kernel-metadata.json"), "w") as fh:
         json.dump(meta, fh, indent=1)
     return meta
@@ -403,7 +403,7 @@ def push(job, accs, st):
         sj.update(status="NEEDS_FIX", reason=f"code_check: {e}")
         ev(f"NEEDS_FIX {job['id']} code_check {e}")
         return False
-    shape = "rtx" if kind_of(job) == "gpu" else "cpu"
+    shape = ("t4" if "T4" in a.get("kinds", "") else "rtx") if kind_of(job) == "gpu" else "cpu"
     n = len(sj["attempts"]) + 1
     adir = os.path.join(WORK, "attempts", job["id"], f"a{n:02d}")
     prev = sj.get("prev_rows")

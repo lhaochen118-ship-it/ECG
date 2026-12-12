@@ -13,8 +13,7 @@
   "prio": 0,
   "est_h": 0.001,
   "acc": "e01",
-  "nomerge": true,
-  "drop": true
+  "nomerge": true
  },
  {
   "id": "J0.GPU-e02",
@@ -30,8 +29,7 @@
   "prio": 0,
   "est_h": 0.001,
   "acc": "e02",
-  "nomerge": true,
-  "drop": true
+  "nomerge": true
  },
  {
   "id": "J0.GPU-e03",
@@ -47,8 +45,7 @@
   "prio": 0,
   "est_h": 0.001,
   "acc": "e03",
-  "nomerge": true,
-  "drop": false
+  "nomerge": true
  },
  {
   "id": "J0.GPU-e04",
