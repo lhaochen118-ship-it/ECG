@@ -1,5 +1,5 @@
 # Kinh nghiệm lỗi — dự án ECG / EGC v2.0 (2026-12-11 → 12-12)
-Chi tiết và ngữ cảnh: `docs/HANDOFF.md` §10, §13.5. Mỗi mục: lỗi → hậu quả → cách xử lý/phòng.
+Chi tiết và ngữ cảnh: `docs/HANDOFF.md` §10, §10b. Mỗi mục: lỗi → hậu quả → cách xử lý/phòng.
 
 - **ECG-OPS-01** Hàng đợi CPU trên tài khoản đã vào RTX bị kẹt (QR-A01 tái diễn): e03 4 kernel CPU QUEUED > 25 phút, e01 1 → `cpu_bad`, mọi CPU dồn qua e02. Phòng: probe J0.CPU mỗi tài khoản, đổi tài khoản tự động.
 - **ECG-OPS-02** Timeout RTX quá ngắn (35 phút) → huỷ/đẩy lại mất chỗ hàng đợi (J2.1c 3 lần, J3.3 4–5 lần). Chủ dự án nâng 60 phút (`Q_TIMEOUT`).
