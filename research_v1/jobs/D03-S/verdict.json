@@ -1,0 +1,10 @@
+{
+ "verdict": "FAIL",
+ "mean_gap_closed": 3.8940410318428507,
+ "cells_with_gap": 5,
+ "m1_better": 5,
+ "n_cells": 8,
+ "runtime_ratio": 2.760178786696722,
+ "peak_mb": 979.3483295440674,
+ "failures": 0
+}

@@ -29,16 +29,7 @@ Kaggle: RTX requires internet OFF (push with internet -> 400). Probes `ecg-probe
 TabPFN-3.5, LimiX-2: non-commercial; evaluation/benchmarking permitted; no distillation/training on outputs.
 Kumo: hosted API, needs key -> unavailable. LimiX-2: inference code not yet integrated.
 
-## Next (updated ~22:15 UTC 12-12)
-Screens done: D04-S PASS, D05-S FAIL, D06-S INCONCLUSIVE, D11-S INCONCLUSIVE, D10-S PASS (0bb573a; N05_1to50 partially
-failed: EGC Huber delta=c*MAD with MAD=0 -> needs a delta floor).
-Running (protocols locked before runs; analysis scripts written):
-- D02-S Kaggle e08 `ecg-d02-screen` -> pull /home/user/rv1_kaggle/d02_e08 ; `python jobs/D02-S/analyse_d02.py <dir>/out`.
-- D04-D Kaggle e09 `ecg-d04d` -> pull /home/user/rv1_kaggle/d04d_e09 ; `analyse_d04d.py <dir>/out/full.jsonl`
-  (smoke: M1-ms recovers G06 at n=512, M1 single start does not -> optimisation, not statistics).
-- D09-S Kaggle e10 `ecg-d09-screen` (locked 0283448) -> pull /home/user/rv1_kaggle/d09_e10 ; `analyse_d09.py <dir>/out`.
-- D03-S local (locked 8aa7f37) -> jobs/D03-S/raw/full.jsonl, log /home/user/rv1_kaggle/d03_full.log ; `analyse_d03.py`.
-Not started: D01 (TFM internals + DiagScale), D07 (router; OOF over >=12 dev tasks incl. GPU experts),
-D08 (PySR needs Julia offline -> likely blocked), D12 (23 < 30 tasks -> exploratory only). Then Wave 3: choose 2-4
-directions for confirmation (candidates: D04 (D04-D pending), D10 (power fix)); fresh holdout only.
-Kaggle e11 datasets upload unverified; e12/e13 not yet used.
+## Next (updated ~23:30 UTC 12-12)
+Wave 1 status: see WAVE1_SUMMARY.md (PASS: D04-S, D04-D, D10-S; FAIL: D02-S, D03-S, D05-S, D09-S; INCONCLUSIVE:
+D06-S, D11-S; not started D01, D07; blocked D08; D12 exploratory only). No jobs running.
+Next: owner review of Wave 3 choice (D04 with M1-ms; D10 after EGC Huber delta floor). Then D01/D07 screens (GPU).
