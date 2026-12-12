@@ -1,0 +1,145 @@
+# DECISIONS (ECG / EGC v2.0)
+
+Format: knowledge/templates/decision_log.md. Newest last. Agent decisions inside the pre-registered plan are
+marked "agent (plan rule)"; anything that changes research direction needs the owner.
+
+## D-001 — Wave-1 jobs J1.1–J1.4, J1.6 run on the Claude container, not Kaggle (2026-12-11, agent)
+- Evidence: measured with the optimized code — J1.1 3 s, J1.2 (600 fits) 305 s, J1.3 23 s, J1.4 50 s, J1.6 ~60 s
+  on 4 vCPU. A Kaggle session needs minutes of queue + boot (QR-A01: CPU queues on RTX-entered accounts can stall).
+- Rule touched: quy_tac_toi_uu T9 / quy_tac_van_hanh §5 ("> 10 min not local"): every job here is < 10 min and
+  writes per-unit rows (resumable), so the container-restart risk (QL-B13) is bounded.
+- Everything heavier (J1.5 onward, all GPU) goes to Kaggle via ops/kq.py.
+
+## D-002 — J1.5 dataset versions = OpenML-CTR23 (study 353) (2026-12-11, agent)
+- concrete 44959, airfoil 44957, energy_efficiency 44960 (target heating_load; OpenML ignore-attribute
+  cooling_load dropped: second target = leakage), abalone 44956, wine-quality -> white_wine 44971 (CTR23 has no
+  combined set), california_housing 44977 subsampled to 5000 rows with seed 2026.
+- ids, ARFF md5 and processed sha256 frozen in bench/datasets_manifest.json BEFORE any J1.5 run (plan §20.2).
+
+## D-003 — Speculative execution (launch timing only) (2026-12-11, agent)
+- A job whose gate is still unknown may start in an idle slot if marked `spec` in ops/plan.json. Its rows are
+  accepted only if the gate later PASSes and the rows' defaults_hash/code_sha equal the accepted ones
+  (results/<job>/status.json provenance); otherwise they are discarded and the job reruns. No result is read
+  before its gate is decided. Rationale: T10 (do not wait for the whole wave), boot latency dominates.
+
+## D-004 — Default memory.novelty_gate: true -> false (2026-12-11, agent (plan rule I6, J1.4))
+- J1.4 (5 seeds, n=2000, SYN-MIX/SYN-SHIFT): familiarity=True changed extrapolation RMSE by +2.1 % (shift 0.25)
+  and +2.9 % (shift 0.5), in-support -0.7 %. Pre-registered success: extrapolation -10 % or better. -> NOT_SUPPORTED.
+- Plan: "J1.4 không chặn; quyết định mặc định familiarity" -> default novelty_gate=false
+  (configs/egc_default.json, defaults hash f3ea541fbf42). Logged per invariant I6.
+- Consequences: J1.5 and every later job use the new default; J1.2 (validity) is re-run under the new default as a
+  confirmation (results/confirm/J1.2_D004) — validity does not depend on the gate, the re-run checks the code path.
+
+## D-005 — Default beta stays 0.5 (2026-12-11, agent (plan rule, J1.6))
+- J1.6: beta=0.5 better in support (0.611 vs 0.618) but worse out of support (0.773/1.035 vs 0.742/1.009) than
+  beta=0 -> MIXED. Pre-registered failure ("beta=0 wins both") not met -> keep beta=0.5. Recorded as mixed evidence
+  for H07. J1.6 ran with novelty_gate=true (old default; OFAT around the defaults of that time).
+
+## D-006 — G1b FAIL -> Go-CLS framing dropped from the scientific claims; J3.6 cancelled (2026-12-11, plan rule)
+- J1.3: mean certified steps sigma 0.5/1/4 = 14.4 / 17.6 / 0.0 (not monotone); EGC <= EGC-path at sigma=4 holds.
+- Pre-registered G1b consequence (plan §1387, §1404): keep EGC as a technical method, drop the Go-CLS claim,
+  cancel J3.6. J1.7, J2.3, J2.7 still run (triggered by J1.3 regardless). Reported as run (negative result kept).
+- Owner informed; reversing this needs a new pre-registered job, not a re-analysis.
+
+## D-007 — EGC-TFM: kernel surrogate for proposals, TFM for the certified joint system, telescoped columns (2026-12-11, agent)
+- Proposals (ranking, eta, OOF stopping curve) use the per-fold kernel memory (S only -> I1/I2 hold); the
+  certificate on V, the reference f0 + F_TFM and every prediction use the TFM memory with the general change
+  (two in-context calls, §15.3). Cumulative changes telescope, so F is evaluated only at r_0 and the certifier's
+  checkpoints (baseline mode: geometric) in ONE batched call. Tests: tests/test_egc_tfm.py (non-linear fake memory,
+  equality with step-wise formula 1e-10; y_V does not move the path).
+- Why: G1d needs cost <= 10 x TFM; full TFM proposals would need thousands of in-context calls per fit.
+- Smoke (CPU, n=300, before telescoping): 0-step diff vs stock TFM 4.5e-5 (<= 1e-4), cost 46x (35 columns).
+  After telescoping: ~log2 T + 4 columns. G1d cost is judged on the GPU run.
+
+## D-008 — J2.0 datasets: concrete, wine_quality, california_housing (+ SYN-MIX n=10000 on GPU) (2026-12-11, agent)
+- "3 bộ của J1.5": smallest / medium / largest of the frozen J1.5 sets. CPU variant (RTX unavailable, plan allows
+  CPU with n <= 3000): training rows subsampled to 3000 with a fixed seed; the n=10000 check needs the GPU run.
+
+## D-009 — G1c FAIL on the HGB leg only → pre-registered fail_action: continue (2026-12-11, agent)
+- J1.5 (local full run, 150 rows, defaults f3ea541fbf42): EGC not significantly worse than memory-only on 6/6
+  (H04 holds), but RMSE(EGC) <= 1.1 x HGB only on 3/6 (airfoil 1.22, concrete 1.19, energy 1.26) → G1c FAIL.
+- EXECUTION_PLAN G1c fail_action: "Nếu vi phạm H04: dừng, sửa. Nếu chỉ thua HGB: vẫn chạy J2.0 (TFM thay kernel)
+  nhưng ưu tiên D20/D21". H04 is not violated → J2.0 proceeds; the other G1c dependants (J2.2, J2.3, J2.6) measure
+  EGC against its own memory/ablations, not against HGB, so they also proceed (recorded in
+  state/gate_decisions.json, read by ops/kq.py). D20/D21 move up in priority. The reduce code is unchanged; the
+  gate is reported as FAIL everywhere.
+- The Kaggle shard J1.5-s0of2 (queued on e01) is dropped: the local run covers all 30 units.
+
+## D-010 — J2.6 protocol (locked before any J2.6 result on real data) (2026-12-11, agent)
+- Data: OpenML-CC18 binary tasks, n <= 5000, numeric features only, no missing values: wdbc 1510,
+  blood-transfusion 1464, diabetes 37, qsar-biodeg 1494, banknote 1462, spambase 44 (sha256 in the manifest);
+  positive class = minority class. 5 stratified 80/20 splits.
+- EGCClassifier per §15.8: memory = kernel ridge on w = clip((y-p)/max(p(1-p),0.05), ±4); Δ_η = ηh + W[w(G+ηh)-w(G)]
+  (η by golden section on [0,2]); certification with clipped log-loss, B = M + γ. Blocks fit y - p (ECL v1
+  log-loss default); the Newton-target alternative was tried on a synthetic smoke only (made larger M, no gain)
+  and is kept as an option, not used.
+- H18 rule: SUPPORT iff EGC log-loss not significantly worse than memory-only (bootstrap CI over splits) on 6/6.
+
+## D-011 — TabArena lists frozen (bench/frozen_lists.json) before J2.1 (2026-12-11, agent)
+- Rule of plan §20.2 applied literally (regression or binary, n <= 50 000, d <= 200, random with seed 2026 from
+  TabArena-v0.1 → 35 eligible). One addition, from J3.2's own definition ("bộ dữ liệu chưa từng dùng khi phát
+  triển"): the 10 holdout sets are the first 10 of the seeded order that were NOT used in J1.5/J2.6; dev = the next
+  20. Result: holdout is all binary classification (by chance), dev = 12 binary + 8 regression.
+- Preprocessing for TabArena sets: nominal features → ordinal codes (sorted levels, NaN for missing) so d stays
+  <= 200; same matrix for every method.
+
+## D-012 — J2.1/J3.2 protocol (locked by commit before any J2.1/J3.2 run) (2026-12-11, agent)
+- Binary sets: EGC-TFM classifier = EGCClassifier (§15.8) with F = TabICL v2 *regressor* in-context on the working
+  residual w (ecl/egc_tfm_clf.py), telescoped like regression. Its 0-step system is NOT the stock TabICL classifier
+  (no offset input exists), so the "never worse than TFM" certificate is relative to f0 (+) F; the stock TabICL v2
+  classifier is the TFM baseline in the G2/G3 comparison (stated in the report as a limitation).
+- Regression sets: EGCTFM (0-step refit predictor == stock TabICL v2 on all training rows).
+- Splits: test 20% (cap 5000, stratified for binary), regimes {500, 2000, 10000} ∩ pool, 3 seeds; G2 rule = per
+  dataset bootstrap CI over regimes x splits of the relative difference vs TFM (see J2_1.py docstring).
+- CatBoost is run only if importable in the image (not shipped offline); otherwise skip rows are recorded. TabPFN-2.5
+  not used until the owner accepts its licence (TabICL v2 only).
+- J3.2 = same module with the holdout list (experiments/jobs/J3_2.py), different split seed base.
+
+## D-013 — G1d FAIL → kernel arm in J2.1/J3.2 (2026-12-11, before any J2.1/J3.2 row exists)
+- G1d (J2.0 on RTX, n ≤ 10000) FAIL on two independent legs: cost ratio EGC-TFM/TFM 8.3–43.5 (> 10 on concrete 11.7,
+  syn_mix n=10000 43.5, california 16.5, wine 16.2) and diff ≤ 1e-4 absolute (california 1.30 abs ≈ 3e-5 relative;
+  units issue flagged to the owner, rule NOT changed). The cost leg fails whichever way the threshold is read.
+- Pre-registered fail_action applies: "use the kernel memory in J2.1 and narrow the claim". J2.1/J3.2 get an extra arm
+  (job_cfg arm="kernel", method "EGC" = kernel-memory EGC, plus "EGC-cert"), run on Kaggle CPU (J2.1k/J3.2k).
+  The running EGC-TFM arm is kept and reported as secondary.
+- Primary comparison fixed by rule in `J2_1._primary()`: EGC-TFM iff G1d PASS or the owner records
+  `{"J2.0": {"proceed": true}}` in state/gate_decisions.json; else kernel EGC. Same G2/G3 thresholds, comparator TFM.
+  The owner must decide on G1d BEFORE reading J2.1/J3.2 results.
+
+## D-014 — Dừng sau G2/G3 FAIL (2026-12-11 22:15 UTC)
+- J2.1 (G2) FAIL, J3.2 (G3) FAIL ở cả nhánh chính (kernel EGC, D-013) và phụ (EGC-TFM); J3.1, J3.5 FAIL trước đó.
+- G3 không thể PASS dù J3.3/J3.7 ra sao → theo fail_action đã đăng ký ("Không công bố") và yêu cầu "chạy xong hết thì
+  tự dừng", orchestrator dừng, lịch tự chạy tắt. J3.3/J3.4/J3.7 (báo cáo âm / phân tích lỗi) chờ chủ dự án quyết.
+
+## D-015 — J3.4 failure analysis + H20 scale-up (owner, 2026-12-12; locked before any diagnostic row)
+- Owner: "làm J3.4 phân tích lỗi trước. Nhánh nào support như J2.8 (H20) thì tiếp tục chạy."
+- J3.4 (`experiments/jobs/J3_4.py`): diagnostic units on all 30 J2.1/J3.2 sets (n = min(2000, pool), same splits,
+  3 splits), both arms; residual learnability of each arm's base (additive / ≤2-feature / unrestricted HGB, eta on a
+  train-internal holdout), EGC capture at default and val_frac = 0.5, logit-memory gap for EGC-TFM binary.
+  Fixed attribution rule in the module docstring (primary: MEM-KERNEL / MEM-LOGIT / TIE; secondary: MEMORY-OPTIMAL /
+  NO-LOW-DIM / CAPTURED / V-SIZE / LIBRARY). Supported branches H04/H18 read from existing cells = exploratory only.
+- J2.8x (`experiments/jobs/J2_8x.py`): exploratory H20 scale-up, n = 50000 (all methods) and 100000 (EGC-TFM, TFM,
+  HGB), RTX e03, cap 3600 s/unit; no gate. Supported H18 continues as the exploratory readout inside J3.4.
+- Dead RTX probes on e01/e02 dropped so the orchestrator can finish; loop stops itself when all jobs are final.
+
+## D-016 — EGC-TFMc + J3.3 + J3.7 (owner, 2026-12-12: "Đồng ý. Code rồi chạy đi"; locked before any row)
+- EGC-TFMc (`ecl/egc_tfm_clf_offset.py`): binary EGC whose memory is the stock TFM classifier logit, held fixed
+  (W = 0, Δ = ηh); leak-free nested cross-fit offsets; 0 certified steps ⇒ refit predictor = stock TFM (tests).
+  Evaluated by J2.1c on the 22 binary frozen sets (rule in `experiments/jobs/J2_1c.py`; exploratory, not a gate).
+- J3.3 (`experiments/jobs/J3_3.py` + `ops/repro_tables.py`): sampled re-runs of the gate jobs on RTX e03 vs original
+  rows (rel 1e-6 CPU / 1e-3 GPU-TFM) + clean-clone table regeneration. Known before running: J1.1–J1.3, J2.0, J3.1,
+  J3.5 rows came from uncommitted ("-wip"/"-dirty") code and J1.5/J2.6 from code whose ecl/bench files were
+  modified since → VERSION GAPs by rule, so J3.3 cannot PASS; their agreement at HEAD is still reported.
+- J3.7 (claims audit) after J3.3, J2.1c, J2.8x: every claim of plan §29 mapped to job + result file.
+
+## D-017 (2026-12-12, chủ dự án) — J3.3 chạy đua nhiều tài khoản
+Chủ dự án yêu cầu đẩy J3.3 sang tài khoản RTX khác ngay. J3.3 chạy song song trên e03 (bản gốc), e04–e07 (RTX), e02 (T4, probe T4 DONE).
+Luật khoá trước khi có kết quả: bản DONE đầu tiên thắng (dù GPU nào); các bản còn lại bị drop; merge.py J3.3 chỉ trên thư mục raw
+của bản thắng. Phần cứng của bản thắng được ghi vào tổng kết (T4 vs RTX có thể làm lệch số TFM vượt 1e-3 → báo như đã chạy).
+Thư mục raw của bản thắng đổi tên thành `results/raw/J3.3/J3.3e07-s0of1` (quy ước họ shard `<prefix>-sKofN` của merge.py); nội dung không đổi.
+
+## D-018 — Errata (2026-12-12, agent, kiểm toán tài liệu; không đổi quyết định nào)
+- D-005: theo tiêu chí HYPOTHESES (β = 0.5 phải ngoại suy tốt hơn), H07 là BÁC BỎ ở J1.6; "mixed" chỉ là nhãn cho quyết định
+  giữ mặc định β = 0.5. J2.2 (novelty_gate = false) cho chiều ngược lại (beta0 ngoại suy +22.7 %) ⇒ bằng chứng về β mâu thuẫn.
+- D-013: các giá trị 8.33 và 11.7 là của lần chạy CPU (california, concrete); trên RTX: california 16.53, concrete 9.05,
+  wine 16.15, syn_mix 43.54 (> 10 ở 3/4). Kết luận G1d FAIL không đổi.

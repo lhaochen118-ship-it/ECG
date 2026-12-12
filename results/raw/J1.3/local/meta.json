@@ -1,0 +1,106 @@
+{
+ "job": "J1.3",
+ "shard": 0,
+ "n_shards": 1,
+ "units": 15,
+ "done_now": 15,
+ "done_before": 0,
+ "failed": 0,
+ "remaining": [],
+ "wall_s": 22.6,
+ "rss_gb": [
+  0.12,
+  0.47
+ ],
+ "workers_final": 4,
+ "code_sha": "6a16345-wip",
+ "git": null,
+ "host": {
+  "cpu": 4,
+  "python": "3.13.18",
+  "machine": "x86_64"
+ },
+ "versions": {
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "sklearn": "1.10.0",
+  "torch": "2.15.0+cpu"
+ },
+ "unit_walls": [
+  {
+   "uid": "s0.5-seed1",
+   "wall_s": 5.016,
+   "est_s": 4.0
+  },
+  {
+   "uid": "s0.5-seed0",
+   "wall_s": 5.538,
+   "est_s": 4.0
+  },
+  {
+   "uid": "s0.5-seed2",
+   "wall_s": 6.345,
+   "est_s": 4.0
+  },
+  {
+   "uid": "s0.5-seed3",
+   "wall_s": 6.359,
+   "est_s": 4.0
+  },
+  {
+   "uid": "s1.0-seed0",
+   "wall_s": 5.21,
+   "est_s": 4.0
+  },
+  {
+   "uid": "s0.5-seed4",
+   "wall_s": 6.167,
+   "est_s": 4.0
+  },
+  {
+   "uid": "s1.0-seed2",
+   "wall_s": 5.574,
+   "est_s": 4.0
+  },
+  {
+   "uid": "s1.0-seed1",
+   "wall_s": 5.809,
+   "est_s": 4.0
+  },
+  {
+   "uid": "s4.0-seed0",
+   "wall_s": 4.112,
+   "est_s": 4.0
+  },
+  {
+   "uid": "s1.0-seed3",
+   "wall_s": 5.753,
+   "est_s": 4.0
+  },
+  {
+   "uid": "s1.0-seed4",
+   "wall_s": 5.332,
+   "est_s": 4.0
+  },
+  {
+   "uid": "s4.0-seed1",
+   "wall_s": 5.026,
+   "est_s": 4.0
+  },
+  {
+   "uid": "s4.0-seed3",
+   "wall_s": 4.563,
+   "est_s": 4.0
+  },
+  {
+   "uid": "s4.0-seed2",
+   "wall_s": 5.356,
+   "est_s": 4.0
+  },
+  {
+   "uid": "s4.0-seed4",
+   "wall_s": 5.106,
+   "est_s": 4.0
+  }
+ ]
+}

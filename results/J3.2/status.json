@@ -1,0 +1,387 @@
+{
+ "gate": "G3",
+ "result": "FAIL",
+ "complete": true,
+ "missing_cells": 0,
+ "n_datasets": 10,
+ "n_sig_worse": 9,
+ "n_sig_better": 0,
+ "defaults_hashes": [
+  "f3ea541fbf42"
+ ],
+ "errors": [],
+ "table": {
+  "E-CommereShippingData": {
+   "mean_score": {
+    "CatBoost": 0.54459270572434,
+    "ECL-v1": 0.5436453218414186,
+    "EGC": 0.5578166586663315,
+    "EGC-TFM": 0.5271518762580166,
+    "EGC-TFM-cert": 0.5305229441198885,
+    "EGC-cert": 0.5649569322121489,
+    "HGB": 0.609621923821586,
+    "Memory": 0.5730062448175898,
+    "TFM": 0.5000179725131585
+   },
+   "rel_diff_vs_tfm_ci": [
+    0.11552992808548446,
+    0.07620220680638641,
+    0.15327024971604833
+   ],
+   "sig_worse": true,
+   "sig_better": false,
+   "win_rate_vs_tfm": 0.0,
+   "per_regime": {
+    "500": {
+     "mean_rel_diff": 0.15975436802687856,
+     "n": 3
+    },
+    "2000": {
+     "mean_rel_diff": 0.07130548814409036,
+     "n": 3
+    }
+   },
+   "cells": 6,
+   "mean_certified_steps": 3.6666666666666665
+  },
+  "HR_Analytics_Job_Change_of_Data_Scientists": {
+   "mean_score": {
+    "CatBoost": 0.45717277348885094,
+    "ECL-v1": 0.4760973249057876,
+    "EGC": 0.46183358529340324,
+    "EGC-TFM": 0.44502123441017744,
+    "EGC-TFM-cert": 0.4527173079050059,
+    "EGC-cert": 0.46864695270637263,
+    "HGB": 0.5093180011245856,
+    "Memory": 0.4708261693188123,
+    "TFM": 0.43952686578525124
+   },
+   "rel_diff_vs_tfm_ci": [
+    0.05068974918144635,
+    0.0296608963401147,
+    0.07310966540820933
+   ],
+   "sig_worse": true,
+   "sig_better": false,
+   "win_rate_vs_tfm": 0.0,
+   "per_regime": {
+    "500": {
+     "mean_rel_diff": 0.07106076744843191,
+     "n": 3
+    },
+    "2000": {
+     "mean_rel_diff": 0.061651572971275555,
+     "n": 3
+    },
+    "10000": {
+     "mean_rel_diff": 0.0193569071246316,
+     "n": 3
+    }
+   },
+   "cells": 9,
+   "mean_certified_steps": 3.111111111111111
+  },
+  "Marketing_Campaign": {
+   "mean_score": {
+    "CatBoost": 0.30015388643467283,
+    "ECL-v1": 0.4226526428316871,
+    "EGC": 0.313730356315088,
+    "EGC-TFM": 0.28631586286437,
+    "EGC-TFM-cert": 0.3061992582253905,
+    "EGC-cert": 0.3246024337256927,
+    "HGB": 0.3915615363337856,
+    "Memory": 0.313730356315088,
+    "TFM": 0.25679804031308
+   },
+   "rel_diff_vs_tfm_ci": [
+    0.222613276572997,
+    0.19120402989949667,
+    0.24504742765567453
+   ],
+   "sig_worse": true,
+   "sig_better": false,
+   "win_rate_vs_tfm": 0.0,
+   "per_regime": {
+    "500": {
+     "mean_rel_diff": 0.222613276572997,
+     "n": 3
+    }
+   },
+   "cells": 3,
+   "mean_certified_steps": 0.0
+  },
+  "NATICUSdroid": {
+   "mean_score": {
+    "CatBoost": 0.16901002114125976,
+    "ECL-v1": 0.19145032532144932,
+    "EGC": 0.21586362218946853,
+    "EGC-TFM": 0.1955330380372431,
+    "EGC-TFM-cert": 0.20775561479887503,
+    "EGC-cert": 0.2394754233857382,
+    "HGB": 0.1985355609891443,
+    "Memory": 0.25458975444103127,
+    "TFM": 0.15748778198647934
+   },
+   "rel_diff_vs_tfm_ci": [
+    0.3550753749189404,
+    0.18573334975677622,
+    0.5274576380727455
+   ],
+   "sig_worse": true,
+   "sig_better": false,
+   "win_rate_vs_tfm": 0.0,
+   "per_regime": {
+    "500": {
+     "mean_rel_diff": 0.6034950977184562,
+     "n": 3
+    },
+    "2000": {
+     "mean_rel_diff": 0.10665565211942458,
+     "n": 3
+    }
+   },
+   "cells": 6,
+   "mean_certified_steps": 16.0
+  },
+  "bank-marketing": {
+   "mean_score": {
+    "CatBoost": 0.3244520671664597,
+    "ECL-v1": 0.33063883777079967,
+    "EGC": 0.32857106978370076,
+    "EGC-TFM": 0.32209533638474025,
+    "EGC-TFM-cert": 0.3260446167749467,
+    "EGC-cert": 0.33057978548732914,
+    "HGB": 0.3810452313536612,
+    "Memory": 0.3318808867198478,
+    "TFM": 0.31718084497401217
+   },
+   "rel_diff_vs_tfm_ci": [
+    0.03552323337021488,
+    0.02313744409509485,
+    0.04824944296417146
+   ],
+   "sig_worse": true,
+   "sig_better": false,
+   "win_rate_vs_tfm": 0.0,
+   "per_regime": {
+    "500": {
+     "mean_rel_diff": 0.04655103105241796,
+     "n": 3
+    },
+    "2000": {
+     "mean_rel_diff": 0.04395279132693903,
+     "n": 3
+    },
+    "10000": {
+     "mean_rel_diff": 0.016065877731287648,
+     "n": 3
+    }
+   },
+   "cells": 9,
+   "mean_certified_steps": 2.7777777777777777
+  },
+  "credit-g": {
+   "mean_score": {
+    "CatBoost": 0.5393796969756824,
+    "ECL-v1": 0.5983338313715997,
+    "EGC": 0.5382355855266376,
+    "EGC-TFM": 0.5187188674571676,
+    "EGC-TFM-cert": 0.527651968854359,
+    "EGC-cert": 0.5501566054693354,
+    "HGB": 0.670505133594351,
+    "Memory": 0.5382355855266381,
+    "TFM": 0.5228938862773006
+   },
+   "rel_diff_vs_tfm_ci": [
+    0.03124298273723559,
+    -0.029700173657858608,
+    0.11575216276439954
+   ],
+   "sig_worse": false,
+   "sig_better": false,
+   "win_rate_vs_tfm": 0.3333333333333333,
+   "per_regime": {
+    "500": {
+     "mean_rel_diff": 0.03124298273723559,
+     "n": 3
+    }
+   },
+   "cells": 3,
+   "mean_certified_steps": 0.0
+  },
+  "credit_card_clients_default": {
+   "mean_score": {
+    "CatBoost": 0.44462361402961875,
+    "ECL-v1": 0.468727942387382,
+    "EGC": 0.44816481250665574,
+    "EGC-TFM": 0.4364955899895018,
+    "EGC-TFM-cert": 0.4420279667850181,
+    "EGC-cert": 0.4531927633428108,
+    "HGB": 0.5173182868329326,
+    "Memory": 0.44973148215712794,
+    "TFM": 0.434370216140839
+   },
+   "rel_diff_vs_tfm_ci": [
+    0.03161287764491347,
+    0.024810276696554168,
+    0.039146221544017444
+   ],
+   "sig_worse": true,
+   "sig_better": false,
+   "win_rate_vs_tfm": 0.0,
+   "per_regime": {
+    "500": {
+     "mean_rel_diff": 0.03953314574754166,
+     "n": 3
+    },
+    "2000": {
+     "mean_rel_diff": 0.03280541023978656,
+     "n": 3
+    },
+    "10000": {
+     "mean_rel_diff": 0.022500076947412156,
+     "n": 3
+    }
+   },
+   "cells": 9,
+   "mean_certified_steps": 0.5555555555555556
+  },
+  "in_vehicle_coupon_recommendation": {
+   "mean_score": {
+    "CatBoost": 0.5643406906764209,
+    "ECL-v1": 0.6124829055995038,
+    "EGC": 0.6000337569658911,
+    "EGC-TFM": 0.5635322324486127,
+    "EGC-TFM-cert": 0.5808179538205849,
+    "EGC-cert": 0.6062922954406742,
+    "HGB": 0.5975419441472621,
+    "Memory": 0.6185965801313915,
+    "TFM": 0.5555734312813164
+   },
+   "rel_diff_vs_tfm_ci": [
+    0.08746846025267578,
+    0.04854680343115152,
+    0.13294740996046744
+   ],
+   "sig_worse": true,
+   "sig_better": false,
+   "win_rate_vs_tfm": 0.0,
+   "per_regime": {
+    "500": {
+     "mean_rel_diff": 0.03980072946116836,
+     "n": 3
+    },
+    "2000": {
+     "mean_rel_diff": 0.04976382297459269,
+     "n": 3
+    },
+    "10000": {
+     "mean_rel_diff": 0.1728408283222663,
+     "n": 3
+    }
+   },
+   "cells": 9,
+   "mean_certified_steps": 12.88888888888889
+  },
+  "online_shoppers_intention": {
+   "mean_score": {
+    "CatBoost": 0.2537223089675949,
+    "ECL-v1": 0.31562293783519707,
+    "EGC": 0.27963797658287487,
+    "EGC-TFM": 0.25743182476156257,
+    "EGC-TFM-cert": 0.2624735739525477,
+    "EGC-cert": 0.28672445278055425,
+    "HGB": 0.3220894896819919,
+    "Memory": 0.29539931576945655,
+    "TFM": 0.23528169955449488
+   },
+   "rel_diff_vs_tfm_ci": [
+    0.18722191708230482,
+    0.13306842702592164,
+    0.24882341473642744
+   ],
+   "sig_worse": true,
+   "sig_better": false,
+   "win_rate_vs_tfm": 0.0,
+   "per_regime": {
+    "500": {
+     "mean_rel_diff": 0.24080458443118335,
+     "n": 3
+    },
+    "2000": {
+     "mean_rel_diff": 0.13363924973342622,
+     "n": 3
+    }
+   },
+   "cells": 6,
+   "mean_certified_steps": 8.833333333333334
+  },
+  "polish_companies_bankruptcy": {
+   "mean_score": {
+    "CatBoost": 0.14121634517434672,
+    "ECL-v1": 0.20200885181483139,
+    "EGC": 0.19590054384401967,
+    "EGC-TFM": 0.15987826388980397,
+    "EGC-TFM-cert": 0.17216922546013788,
+    "EGC-cert": 0.19822835049884593,
+    "HGB": 0.20971017706927864,
+    "Memory": 0.2240533784873271,
+    "TFM": 0.1125053440351232
+   },
+   "rel_diff_vs_tfm_ci": [
+    0.7851847224003375,
+    0.6443755072263871,
+    0.9179472453819163
+   ],
+   "sig_worse": true,
+   "sig_better": false,
+   "win_rate_vs_tfm": 0.0,
+   "per_regime": {
+    "500": {
+     "mean_rel_diff": 0.638644314108685,
+     "n": 3
+    },
+    "2000": {
+     "mean_rel_diff": 0.9317251306919901,
+     "n": 3
+    }
+   },
+   "cells": 6,
+   "mean_certified_steps": 4.0
+  }
+ },
+ "method": "EGC",
+ "rule": "per dataset: bootstrap CI of mean relative diff (EGC - TFM)/TFM over regimes x splits; PASS iff 0 sig. worse and sig. better on >= 20%; FAIL iff any sig. worse or < 5% better",
+ "primary_method": "EGC",
+ "g1d_result": "FAIL",
+ "g1d_owner_decision": "D-013",
+ "secondary": {
+  "EGC-TFM": {
+   "result": "FAIL",
+   "n_sig_worse": 8,
+   "n_sig_better": 0,
+   "complete": true
+  }
+ },
+ "primary_rule": "D-013: EGC-TFM iff G1d PASS or owner proceed decision on J2.0, else kernel EGC",
+ "provenance": {
+  "sources": [
+   "results/raw/J3.2/J3.2-s0of2",
+   "results/raw/J3.2/J3.2-s1of2",
+   "results/raw/J3.2/J3.2k-s0of3",
+   "results/raw/J3.2/J3.2k-s1of3",
+   "results/raw/J3.2/J3.2k-s2of3"
+  ],
+  "n_rows": 594,
+  "code_sha": [
+   "c5bf8c827c",
+   "c889511f26",
+   "eb82d42cd4"
+  ],
+  "defaults_hash_now": "f3ea541fbf42",
+  "defaults_hash_rows": [
+   "f3ea541fbf42"
+  ],
+  "merged_utc": "2026-12-11T22:09:54Z"
+ }
+}

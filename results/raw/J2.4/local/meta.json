@@ -1,0 +1,81 @@
+{
+ "job": "J2.4",
+ "shard": 0,
+ "n_shards": 1,
+ "units": 12,
+ "done_now": 10,
+ "done_before": 2,
+ "failed": 0,
+ "remaining": [],
+ "wall_s": 424.7,
+ "rss_gb": [
+  0.121,
+  2.913
+ ],
+ "workers_final": 4,
+ "code_sha": null,
+ "git": null,
+ "host": {
+  "cpu": 4,
+  "python": "3.13.18",
+  "machine": "x86_64"
+ },
+ "versions": {
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "sklearn": "1.10.0",
+  "torch": "2.15.0+cpu"
+ },
+ "unit_walls": [
+  {
+   "uid": "cps88wages-split1",
+   "wall_s": 154.802,
+   "est_s": 120.9
+  },
+  {
+   "uid": "health_insurance-split1",
+   "wall_s": 163.336,
+   "est_s": 120.8
+  },
+  {
+   "uid": "brazilian_houses-split1",
+   "wall_s": 239.756,
+   "est_s": 157.7
+  },
+  {
+   "uid": "brazilian_houses-split2",
+   "wall_s": 254.602,
+   "est_s": 167.2
+  },
+  {
+   "uid": "kings_county-split2",
+   "wall_s": 175.221,
+   "est_s": 119.8
+  },
+  {
+   "uid": "kings_county-split1",
+   "wall_s": 182.192,
+   "est_s": 119.1
+  },
+  {
+   "uid": "health_insurance-split0",
+   "wall_s": 119.049,
+   "est_s": 104.7
+  },
+  {
+   "uid": "brazilian_houses-split0",
+   "wall_s": 52.316,
+   "est_s": 45.9
+  },
+  {
+   "uid": "kings_county-split0",
+   "wall_s": 177.687,
+   "est_s": 113.7
+  },
+  {
+   "uid": "cps88wages-split0",
+   "wall_s": 93.607,
+   "est_s": 100.6
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "gate": null,
+ "decision": "REVIEW familiarity default (log in DECISIONS)",
+ "result": "NOT_SUPPORTED",
+ "extrap_gain": {
+  "0.25": -0.02146927424109113,
+  "0.5": -0.029271179682125226
+ },
+ "in_support_cost": -0.007234924638643836,
+ "table": {
+  "ECL-v1": {
+   "rmse_in_support": 0.6922524249789139,
+   "rmse_extrapolation_0.25": 0.8631111022686886,
+   "rmse_extrapolation_0.5": 1.1651841926698494
+  },
+  "EGC(fam=False)": {
+   "rmse_in_support": 0.6171808342176528,
+   "rmse_extrapolation_0.25": 0.764158954499369,
+   "rmse_extrapolation_0.5": 1.04098910781406
+  },
+  "EGC(fam=True)": {
+   "rmse_in_support": 0.6127155773936728,
+   "rmse_extrapolation_0.25": 0.7805648926573014,
+   "rmse_extrapolation_0.5": 1.0714600870360207
+  },
+  "HGB": {
+   "rmse_in_support": 0.6170194339530624,
+   "rmse_extrapolation_0.25": 0.8480309292762174,
+   "rmse_extrapolation_0.5": 1.168014328456636
+  }
+ },
+ "rule": "familiarity=True: extrapolation RMSE -10% or better, in-support RMSE worse by <= 2%",
+ "provenance": {
+  "sources": [
+   "results/raw/J1.4/local"
+  ],
+  "n_rows": 20,
+  "code_sha": [
+   "6a16345-wip"
+  ],
+  "defaults_hash_now": "b883d7921697",
+  "defaults_hash_rows": [],
+  "merged_utc": "2026-12-11T16:01:45Z"
+ }
+}

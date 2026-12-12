@@ -1,0 +1,52 @@
+{
+ "gate": "G1a",
+ "result": "PASS",
+ "complete": true,
+ "cells": {
+  "null-n2000": {
+   "rate": 0.0,
+   "k": 0,
+   "reps": 200,
+   "threshold": 0.09623310502226733,
+   "ok": true,
+   "mean_certified_steps": 0.0
+  },
+  "null-n500": {
+   "rate": 0.0,
+   "k": 0,
+   "reps": 200,
+   "threshold": 0.09623310502226733,
+   "ok": true,
+   "mean_certified_steps": 0.0
+  },
+  "redund-n2000": {
+   "rate": 0.0,
+   "k": 0,
+   "reps": 100,
+   "threshold": 0.1153834841531101,
+   "ok": true,
+   "mean_certified_steps": 0.0
+  },
+  "redund-n500": {
+   "rate": 0.0,
+   "k": 0,
+   "reps": 100,
+   "threshold": 0.1153834841531101,
+   "ok": true,
+   "mean_certified_steps": 0.0
+  }
+ },
+ "rule": "false_consolidation_rate <= alpha + 3 SE in every configuration (null, redund)",
+ "provenance": {
+  "sources": [
+   "results/raw/J1.2/local"
+  ],
+  "n_rows": 600,
+  "code_sha": [
+   "6a16345-wip"
+  ],
+  "defaults_hash_now": "b883d7921697",
+  "defaults_hash_rows": [],
+  "merged_utc": "2026-12-11T16:01:45Z"
+ }
+}

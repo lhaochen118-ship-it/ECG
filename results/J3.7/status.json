@@ -1,0 +1,92 @@
+{
+ "gate": "G3",
+ "result": "FAIL",
+ "claims_supported": 0,
+ "n_claims": 7,
+ "claims": {
+  "C1": {
+   "jobs": [
+    "J1.2",
+    "J3.1"
+   ],
+   "verdict": "REFUTED / KH\u00d4NG \u1ee6NG H\u1ed8"
+  },
+  "C2": {
+   "jobs": [
+    "J1.2",
+    "J2.2:residual_gain_fixed"
+   ],
+   "verdict": "KH\u00d4NG C\u00d3 B\u1eb0NG CH\u1ee8NG"
+  },
+  "C3": {
+   "jobs": [
+    "J1.3",
+    "J3.6"
+   ],
+   "verdict": "REFUTED / KH\u00d4NG \u1ee6NG H\u1ed8"
+  },
+  "C4": {
+   "jobs": [
+    "J2.1",
+    "J3.2"
+   ],
+   "verdict": "REFUTED / KH\u00d4NG \u1ee6NG H\u1ed8"
+  },
+  "C5": {
+   "jobs": [
+    "J1.4",
+    "J2.4"
+   ],
+   "verdict": "REFUTED / KH\u00d4NG \u1ee6NG H\u1ed8"
+  },
+  "C6": {
+   "jobs": [
+    "J2.3"
+   ],
+   "verdict": "REFUTED / KH\u00d4NG \u1ee6NG H\u1ed8"
+  },
+  "C7": {
+   "jobs": [
+    "J3.5"
+   ],
+   "verdict": "REFUTED / KH\u00d4NG \u1ee6NG H\u1ed8"
+  },
+  "H04": {
+   "jobs": [
+    "J1.5"
+   ],
+   "verdict": "REFUTED / KH\u00d4NG \u1ee6NG H\u1ed8"
+  },
+  "H18": {
+   "jobs": [
+    "J2.6"
+   ],
+   "verdict": "\u1ee6NG H\u1ed8"
+  },
+  "H20": {
+   "jobs": [
+    "J2.8"
+   ],
+   "verdict": "\u1ee6NG H\u1ed8"
+  },
+  "H09": {
+   "jobs": [
+    "J2.4"
+   ],
+   "verdict": "REFUTED / KH\u00d4NG \u1ee6NG H\u1ed8"
+  },
+  "EGC-TFMc": {
+   "jobs": [
+    "J2.1c"
+   ],
+   "verdict": "REFUTED / KH\u00d4NG \u1ee6NG H\u1ed8"
+  },
+  "Repro": {
+   "jobs": [
+    "J3.3"
+   ],
+   "verdict": "REFUTED / KH\u00d4NG \u1ee6NG H\u1ed8"
+  }
+ },
+ "rule": "see ops/claims_audit.py"
+}

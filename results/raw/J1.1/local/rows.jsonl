@@ -1,0 +1,7 @@
+{"gen": "heavy_upper", "null": true, "rejections": 42, "reps": 2000, "rate": 0.021, "median_stopping_time": 110.5, "uid": "heavy_upper", "unit_wall_s": 1.373, "job": "J1.1", "code_sha": "6a16345-wip"}
+{"gen": "alt_mean005", "null": false, "rejections": 1989, "reps": 2000, "rate": 0.9945, "median_stopping_time": 275.0, "uid": "alt_mean005", "unit_wall_s": 1.417, "job": "J1.1", "code_sha": "6a16345-wip"}
+{"gen": "beta_skew", "null": true, "rejections": 27, "reps": 2000, "rate": 0.0135, "median_stopping_time": 162.0, "uid": "beta_skew", "unit_wall_s": 1.634, "job": "J1.1", "code_sha": "6a16345-wip"}
+{"gen": "discrete3", "null": true, "rejections": 42, "reps": 2000, "rate": 0.021, "median_stopping_time": 114.0, "uid": "discrete3", "unit_wall_s": 1.69, "job": "J1.1", "code_sha": "6a16345-wip"}
+{"gen": "skewed", "null": true, "rejections": 27, "reps": 2000, "rate": 0.0135, "median_stopping_time": 299.0, "uid": "skewed", "unit_wall_s": 0.718, "job": "J1.1", "code_sha": "6a16345-wip"}
+{"gen": "rademacher", "null": true, "rejections": 44, "reps": 2000, "rate": 0.022, "median_stopping_time": 85.5, "uid": "rademacher", "unit_wall_s": 0.773, "job": "J1.1", "code_sha": "6a16345-wip"}
+{"gen": "small_var", "null": true, "rejections": 0, "reps": 2000, "rate": 0.0, "median_stopping_time": null, "uid": "small_var", "unit_wall_s": 0.853, "job": "J1.1", "code_sha": "6a16345-wip"}

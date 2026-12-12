@@ -1,0 +1,178 @@
+{
+ "gate": "G1c",
+ "result": "FAIL",
+ "complete": true,
+ "not_worse_than_memory": "6/6",
+ "within_10pct_of_hgb": "3/6",
+ "defaults_hashes": [
+  "f3ea541fbf42"
+ ],
+ "table": {
+  "abalone": {
+   "rmse": {
+    "EGC": 2.1503122401378514,
+    "Memory": 2.1503122401378514,
+    "HGB": 2.2241537282430954,
+    "ECL-v1": 2.1895624535242617,
+    "Ridge": 2.2972582346573516
+   },
+   "rank": {
+    "EGC": 1,
+    "Memory": 2,
+    "ECL-v1": 3,
+    "HGB": 4,
+    "Ridge": 5
+   },
+   "egc_minus_memory_ci": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "egc_sig_worse_than_memory": false,
+   "egc_over_hgb": 0.9668001868901512,
+   "splits": 5,
+   "mean_certified_steps": 0.0
+  },
+  "airfoil": {
+   "rmse": {
+    "EGC": 2.2145945917510437,
+    "Memory": 2.384251470144845,
+    "HGB": 1.8219941727462032,
+    "ECL-v1": 2.394988994735923,
+    "Ridge": 4.665910808227622
+   },
+   "rank": {
+    "HGB": 1,
+    "EGC": 2,
+    "Memory": 3,
+    "ECL-v1": 4,
+    "Ridge": 5
+   },
+   "egc_minus_memory_ci": [
+    -0.16965687839380134,
+    -0.2911626618069126,
+    -0.048151094980690076
+   ],
+   "egc_sig_worse_than_memory": false,
+   "egc_over_hgb": 1.2154784163843362,
+   "splits": 5,
+   "mean_certified_steps": 15.8
+  },
+  "california_housing": {
+   "rmse": {
+    "EGC": 52075.66787119121,
+    "Memory": 59227.36185011995,
+    "HGB": 52380.68860021307,
+    "ECL-v1": 53919.9223591629,
+    "Ridge": 69920.07951101649
+   },
+   "rank": {
+    "EGC": 1,
+    "HGB": 2,
+    "ECL-v1": 3,
+    "Memory": 4,
+    "Ridge": 5
+   },
+   "egc_minus_memory_ci": [
+    -7151.693978928733,
+    -8010.793550280099,
+    -6552.934225539262
+   ],
+   "egc_sig_worse_than_memory": false,
+   "egc_over_hgb": 0.9941768476670881,
+   "splits": 5,
+   "mean_certified_steps": 28.8
+  },
+  "concrete": {
+   "rmse": {
+    "EGC": 5.223176391801014,
+    "Memory": 5.655896642917473,
+    "HGB": 4.372035092622153,
+    "ECL-v1": 5.284340791033444,
+    "Ridge": 10.609956050894521
+   },
+   "rank": {
+    "HGB": 1,
+    "EGC": 2,
+    "ECL-v1": 3,
+    "Memory": 4,
+    "Ridge": 5
+   },
+   "egc_minus_memory_ci": [
+    -0.4327202511164575,
+    -1.0544110196286696,
+    0.0
+   ],
+   "egc_sig_worse_than_memory": false,
+   "egc_over_hgb": 1.1946785149586676,
+   "splits": 5,
+   "mean_certified_steps": 12.8
+  },
+  "energy_efficiency": {
+   "rmse": {
+    "EGC": 0.7032391612473822,
+    "Memory": 0.7032391612473822,
+    "HGB": 0.5584619812052682,
+    "ECL-v1": 0.7285530951690132,
+    "Ridge": 2.8297369365373153
+   },
+   "rank": {
+    "HGB": 1,
+    "EGC": 2,
+    "Memory": 3,
+    "ECL-v1": 4,
+    "Ridge": 5
+   },
+   "egc_minus_memory_ci": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "egc_sig_worse_than_memory": false,
+   "egc_over_hgb": 1.2592426788474607,
+   "splits": 5,
+   "mean_certified_steps": 0.0
+  },
+  "wine_quality": {
+   "rmse": {
+    "EGC": 0.6808469113036048,
+    "Memory": 0.6800770572242214,
+    "HGB": 0.648330550633717,
+    "ECL-v1": 0.706094673289922,
+    "Ridge": 0.759077809367503
+   },
+   "rank": {
+    "HGB": 1,
+    "Memory": 2,
+    "EGC": 3,
+    "ECL-v1": 4,
+    "Ridge": 5
+   },
+   "egc_minus_memory_ci": [
+    0.0007698540793834807,
+    -0.0018317366425211867,
+    0.004141298880671629
+   ],
+   "egc_sig_worse_than_memory": false,
+   "egc_over_hgb": 1.0501539849357775,
+   "splits": 5,
+   "mean_certified_steps": 6.4
+  }
+ },
+ "rule": "EGC not significantly worse than memory-only on 6/6 and RMSE <= 1.1 x HGB on >= 4/6",
+ "on_fail": "H04 violated -> stop and fix; only HGB fails -> still run J2.0, prioritise D20/D21",
+ "provenance": {
+  "sources": [
+   "results/raw/J1.5/local"
+  ],
+  "n_rows": 150,
+  "code_sha": [
+   "29727cfa8d"
+  ],
+  "defaults_hash_now": "f3ea541fbf42",
+  "defaults_hash_rows": [
+   "f3ea541fbf42"
+  ],
+  "merged_utc": "2026-12-11T16:28:04Z"
+ }
+}

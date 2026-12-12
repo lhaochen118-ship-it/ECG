@@ -1,0 +1,71 @@
+{
+ "job": "J2.0",
+ "shard": 0,
+ "n_shards": 1,
+ "units": 8,
+ "done_now": 8,
+ "done_before": 0,
+ "failed": 0,
+ "remaining": [],
+ "wall_s": 83.3,
+ "rss_gb": [
+  0.037,
+  2.024
+ ],
+ "workers_final": 1,
+ "code_sha": "db66fa2626-dirty",
+ "git": null,
+ "host": {
+  "cpu": 48,
+  "python": "3.13.16",
+  "machine": "x86_64"
+ },
+ "versions": {
+  "numpy": "2.1.3",
+  "scipy": "1.16.3",
+  "sklearn": "1.6.1",
+  "torch": "2.11.0+cu130"
+ },
+ "unit_walls": [
+  {
+   "uid": "tabicl-v2-syn_mix_n10000-cuda",
+   "wall_s": 61.953,
+   "est_s": 120.0
+  },
+  {
+   "uid": "tabpfn-2.5-syn_mix_n10000-cuda",
+   "wall_s": 0.027,
+   "est_s": 120.0
+  },
+  {
+   "uid": "tabicl-v2-california_housing-cuda",
+   "wall_s": 8.072,
+   "est_s": 60.0
+  },
+  {
+   "uid": "tabicl-v2-concrete-cuda",
+   "wall_s": 2.408,
+   "est_s": 60.0
+  },
+  {
+   "uid": "tabicl-v2-wine_quality-cuda",
+   "wall_s": 8.27,
+   "est_s": 60.0
+  },
+  {
+   "uid": "tabpfn-2.5-california_housing-cuda",
+   "wall_s": 0.0,
+   "est_s": 60.0
+  },
+  {
+   "uid": "tabpfn-2.5-concrete-cuda",
+   "wall_s": 0.0,
+   "est_s": 60.0
+  },
+  {
+   "uid": "tabpfn-2.5-wine_quality-cuda",
+   "wall_s": 0.0,
+   "est_s": 60.0
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "job": "J2.8x",
+ "shard": 0,
+ "n_shards": 1,
+ "units": 8,
+ "done_now": 8,
+ "done_before": 0,
+ "failed": 0,
+ "remaining": [],
+ "wall_s": 9716.5,
+ "rss_gb": [
+  0.037,
+  115.881
+ ],
+ "workers_final": 1,
+ "code_sha": "2176ca18da",
+ "git": null,
+ "host": {
+  "cpu": 48,
+  "python": "3.13.16",
+  "machine": "x86_64"
+ },
+ "versions": {
+  "numpy": "2.1.3",
+  "scipy": "1.16.3",
+  "sklearn": "1.6.1",
+  "torch": "2.11.0+cu130"
+ },
+ "unit_walls": [
+  {
+   "uid": "egc_kernel-n50000-t16",
+   "wall_s": 3312.739,
+   "est_s": 3600.0
+  },
+  {
+   "uid": "kernel_memory_only-n50000-t16",
+   "wall_s": 2191.184,
+   "est_s": 3600.0
+  },
+  {
+   "uid": "egc_tfm-n100000-t16",
+   "wall_s": 3600.182,
+   "est_s": 2400.0
+  },
+  {
+   "uid": "egc_tfm-n50000-t16",
+   "wall_s": 594.501,
+   "est_s": 600.0
+  },
+  {
+   "uid": "tfm_stock-n100000-t16",
+   "wall_s": 10.666,
+   "est_s": 480.0
+  },
+  {
+   "uid": "tfm_stock-n50000-t16",
+   "wall_s": 5.207,
+   "est_s": 120.0
+  },
+  {
+   "uid": "hgb-n100000-t16",
+   "wall_s": 0.892,
+   "est_s": 40.0
+  },
+  {
+   "uid": "hgb-n50000-t16",
+   "wall_s": 0.819,
+   "est_s": 10.0
+  }
+ ]
+}

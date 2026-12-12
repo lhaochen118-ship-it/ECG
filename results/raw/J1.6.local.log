@@ -1,0 +1,2 @@
+ECG_START job=J1.6 shard=0/1 units=15 todo=15 workers=4 cpu=4 code_sha=6a16345-wip
+ECG_DONE job=J1.6 shard=0 wall=52.0s
