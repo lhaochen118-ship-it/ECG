@@ -1,0 +1,9 @@
+{
+ "verdict": "INCONCLUSIVE",
+ "regimes": [
+  "T04"
+ ],
+ "false_rollbacks": 0,
+ "max_rollbacks": 1,
+ "simpler_better_all": false
+}
