@@ -6,3 +6,4 @@ secrets/
 accounts.tsv
 kqwork/
 *.lock
+research_v1/jobs/*/raw/prov_probe.jsonl

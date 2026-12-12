@@ -1,0 +1,70 @@
+............................                                             [100%]
+==================================== PASSES ====================================
+____________________ test_fill_first_rtx_meta_and_lifecycle ____________________
+----------------------------- Captured stdout call -----------------------------
+2026-12-12T13:53:09Z SYNC e01 foreign_active={'cpu': 0, 'gpu': 0}
+2026-12-12T13:53:09Z SYNC e02 foreign_active={'cpu': 0, 'gpu': 0}
+2026-12-12T13:53:09Z PUSH J0.CPU-x0 -> e01 (cpu) attempt 1
+2026-12-12T13:53:09Z PUSH J0.CPU-x1 -> e01 (cpu) attempt 1
+2026-12-12T13:53:09Z PUSH J0.CPU-x2 -> e01 (cpu) attempt 1
+2026-12-12T13:53:10Z PUSH J0.CPU-x3 -> e01 (cpu) attempt 1
+2026-12-12T13:53:10Z PUSH J0.CPU-x4 -> e01 (cpu) attempt 1
+2026-12-12T13:53:10Z PUSH J0.CPU-x5 -> e02 (cpu) attempt 1
+2026-12-12T13:53:10Z PUSH J0.GPU-s0of1 -> e01 (rtx) attempt 1
+2026-12-12T13:53:10Z DONE J0.CPU-x0 (COMPLETE) on e01 run=0s
+2026-12-12T13:53:10Z DONE J0.CPU-x1 (COMPLETE) on e01 run=0s
+2026-12-12T13:53:10Z DONE J0.CPU-x2 (COMPLETE) on e01 run=0s
+2026-12-12T13:53:10Z DONE J0.CPU-x3 (COMPLETE) on e01 run=0s
+2026-12-12T13:53:10Z DONE J0.CPU-x4 (COMPLETE) on e01 run=0s
+2026-12-12T13:53:10Z DONE J0.CPU-x5 (COMPLETE) on e02 run=0s
+2026-12-12T13:53:10Z DONE J0.GPU-s0of1 (COMPLETE) on e01 run=0s
+______________ test_queued_timeout_cancels_only_queued_and_moves _______________
+----------------------------- Captured stdout call -----------------------------
+2026-12-12T13:53:10Z SYNC e01 foreign_active={'cpu': 0, 'gpu': 0}
+2026-12-12T13:53:10Z SYNC e02 foreign_active={'cpu': 0, 'gpu': 0}
+2026-12-12T13:53:10Z PUSH J0.CPU-y -> e01 (cpu) attempt 1
+2026-12-12T13:53:10Z MOVE-ACC J0.CPU-y avoid e01
+2026-12-12T13:53:10Z CANCEL J0.CPU-y on e01: QUEUED > 25 min
+2026-12-12T13:53:10Z PUSH J0.CPU-y -> e02 (cpu) attempt 2
+_______________________ test_running_is_never_cancelled ________________________
+----------------------------- Captured stdout call -----------------------------
+2026-12-12T13:53:10Z SYNC e01 foreign_active={'cpu': 0, 'gpu': 0}
+2026-12-12T13:53:10Z SYNC e02 foreign_active={'cpu': 0, 'gpu': 0}
+2026-12-12T13:53:10Z PUSH J0.GPU-z -> e01 (rtx) attempt 1
+2026-12-12T13:53:10Z RUNNING J0.GPU-z on e01 (queued 10800s)
+______________________ test_code_failure_is_not_repushed _______________________
+----------------------------- Captured stdout call -----------------------------
+2026-12-12T13:53:10Z SYNC e01 foreign_active={'cpu': 0, 'gpu': 0}
+2026-12-12T13:53:10Z SYNC e02 foreign_active={'cpu': 0, 'gpu': 0}
+2026-12-12T13:53:11Z PUSH J0.CPU-w -> e01 (cpu) attempt 1
+2026-12-12T13:53:11Z NEEDS_FIX J0.CPU-w (ERROR) on e01 run=0s
+=========================== short test summary info ============================
+PASSED tests/test_egc.py::test_proposal_and_memory_do_not_read_V
+PASSED tests/test_egc.py::test_no_certified_step_equals_memory_only
+PASSED tests/test_egc.py::test_far_query_uses_only_certified_structure
+PASSED tests/test_egc_clf.py::test_telescoping_matches_joint_system
+PASSED tests/test_egc_clf.py::test_yV_does_not_change_path
+PASSED tests/test_egc_clf.py::test_zero_steps_is_memory_only_and_probs_valid
+PASSED tests/test_egc_tfm.py::test_telescoped_certification_matches_stepwise
+PASSED tests/test_egc_tfm.py::test_telescoped_prediction_matches_stepwise
+PASSED tests/test_egc_tfm.py::test_cost_is_logarithmic_in_path_length
+PASSED tests/test_egc_tfm.py::test_validity_inputs_never_see_yV
+PASSED tests/test_egc_tfm_clf.py::test_telescoped_equals_stepwise
+PASSED tests/test_egc_tfm_clf.py::test_yV_does_not_change_path
+PASSED tests/test_egc_tfm_clf.py::test_probs_and_refit
+PASSED tests/test_egc_tfm_clf_offset.py::test_zero_steps_equals_base
+PASSED tests/test_egc_tfm_clf_offset.py::test_steps_and_probs
+PASSED tests/test_egc_tfm_clf_offset.py::test_yV_does_not_change_path
+PASSED tests/test_equivalence.py::test_egc_bitwise_equal_to_reference[signal-400-0]
+PASSED tests/test_equivalence.py::test_egc_bitwise_equal_to_reference[signal-900-1]
+PASSED tests/test_equivalence.py::test_egc_bitwise_equal_to_reference[null-400-2]
+PASSED tests/test_equivalence.py::test_egc_bitwise_equal_to_reference[nan-500-3]
+PASSED tests/test_equivalence.py::test_ecl_v1_bitwise_equal_to_reference
+PASSED tests/test_evalue.py::test_type_one_error_under_worst_case_null
+PASSED tests/test_evalue.py::test_power_under_alternative
+PASSED tests/test_evalue.py::test_class_matches_vectorised
+PASSED tests/test_kq.py::test_fill_first_rtx_meta_and_lifecycle
+PASSED tests/test_kq.py::test_queued_timeout_cancels_only_queued_and_moves
+PASSED tests/test_kq.py::test_running_is_never_cancelled
+PASSED tests/test_kq.py::test_code_failure_is_not_repushed
+28 passed in 20.31s

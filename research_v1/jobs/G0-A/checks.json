@@ -1,0 +1,185 @@
+{
+ "commit": "21ce5bfb02dd6117a9674cdaff4ca78f2c91ae84",
+ "code_hash": "0a06ebfdba57cb1be27633caeb6d8a1889ad985f4a41913448c252aaeebd259b",
+ "checks": {
+  "G0-A-01": {
+   "status": "PASS",
+   "detail": {
+    "lock": "research_v1/environment.lock",
+    "lock_sha256": "e7988fc3e8e413945869f37aa0e6f1a0a62c684d849b5edc7199433708b9c56c",
+    "env": {
+     "python": "3.13.18",
+     "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+     "machine": "x86_64",
+     "cpu_count": 4,
+     "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.10.0",
+      "pandas": "3.1.2",
+      "torch": null,
+      "tabicl": null,
+      "tabpfn": null,
+      "catboost": "1.2.10",
+      "lightgbm": "4.7.0",
+      "xgboost": "3.4.1",
+      "pytabkit": null,
+      "openml": null,
+      "statsmodels": null
+     },
+     "threads": {
+      "OMP_NUM_THREADS": null,
+      "MKL_NUM_THREADS": null,
+      "OPENBLAS_NUM_THREADS": null
+     },
+     "blas": "scipy-openblas",
+     "cuda": null,
+     "gpu": null
+    }
+   }
+  },
+  "G0-A-02": {
+   "status": "PASS",
+   "detail": {
+    "summary": "28 passed in 20.31s",
+    "seconds": 20.7,
+    "note": "TFM tests (test_egc_tfm*.py) use FakeTFM mocks; they do not cover G0-A-06"
+   }
+  },
+  "G0-A-03": {
+   "status": "PASS",
+   "detail": {
+    "tolerance": 0.0,
+    "cases": [
+     {
+      "kind": "additive",
+      "n": 300,
+      "seed": 0,
+      "max_abs_diff": 0.0,
+      "steps": 13
+     },
+     {
+      "kind": "additive",
+      "n": 800,
+      "seed": 1,
+      "max_abs_diff": 0.0,
+      "steps": 32
+     },
+     {
+      "kind": "additive",
+      "n": 1500,
+      "seed": 2,
+      "max_abs_diff": 0.0,
+      "steps": 16
+     },
+     {
+      "kind": "pair",
+      "n": 300,
+      "seed": 0,
+      "max_abs_diff": 0.0,
+      "steps": 3
+     },
+     {
+      "kind": "pair",
+      "n": 800,
+      "seed": 1,
+      "max_abs_diff": 0.0,
+      "steps": 3
+     },
+     {
+      "kind": "pair",
+      "n": 1500,
+      "seed": 2,
+      "max_abs_diff": 0.0,
+      "steps": 5
+     }
+    ]
+   }
+  },
+  "G0-A-04": {
+   "status": "PASS",
+   "detail": {
+    "same_split": true,
+    "max_abs_diff": 0.0,
+    "tolerance": 0.0
+   }
+  },
+  "G0-A-05": {
+   "status": "CLASSIFIED",
+   "detail": {
+    "cases": {
+     "constant_column": {
+      "verdict": "OK",
+      "n_bad": 0,
+      "warnings": []
+     },
+     "duplicate_rows": {
+      "verdict": "OK",
+      "n_bad": 0,
+      "warnings": []
+     },
+     "all_missing_column": {
+      "verdict": "OK",
+      "n_bad": 0,
+      "warnings": [
+       "RuntimeWarning",
+       "UserWarning"
+      ]
+     },
+     "one_class_labels": {
+      "verdict": "OK",
+      "n_bad": 0,
+      "warnings": []
+     },
+     "n_lt_d": {
+      "verdict": "OK",
+      "n_bad": 0,
+      "warnings": []
+     },
+     "d_gt_n_small": {
+      "verdict": "OK",
+      "n_bad": 0,
+      "warnings": []
+     },
+     "near_singular_kernel": {
+      "verdict": "OK",
+      "n_bad": 0,
+      "warnings": []
+     },
+     "extreme_feature_scales": {
+      "verdict": "OK",
+      "n_bad": 0,
+      "warnings": []
+     },
+     "extreme_target_scale": {
+      "verdict": "OK",
+      "n_bad": 0,
+      "warnings": []
+     },
+     "binary_rare_1pct": {
+      "verdict": "RAISED",
+      "error": "ValueError: The least populated classes in y have only 1 member, which is too few. The minimum number of groups for any class cannot be less than 2. Classes with too few me"
+     }
+    },
+    "silent_failures": [],
+    "explicit_errors": [
+     "binary_rare_1pct"
+    ],
+    "rule": "silent NaN/invalid probability = FAIL; explicit exception = classified (not silent), requires a documented input contract"
+   }
+  },
+  "G0-A-06": {
+   "status": "BLOCKED",
+   "detail": "real TFM stack unavailable here (ModuleNotFoundError: No module named 'torch'); pytorch/huggingface/kaggle hosts not reachable from this container \u2014 must run on Kaggle GPU"
+  },
+  "G0-A-07": {
+   "status": "PASS",
+   "detail": {
+    "complete_row_accepted": true,
+    "incomplete_row_refused": true,
+    "n_required": 28,
+    "tree_dirty": true
+   }
+  }
+ }
+}

@@ -153,13 +153,20 @@ class EGCClassifier(EGC):
         X, y = np.asarray(X, float), np.asarray(y, float)
         if not np.all(np.isin(y, (0.0, 1.0))):
             raise ValueError("EGCClassifier expects binary labels in {0, 1}")
-        XS, XV, yS, yV = train_test_split(X, y, test_size=self.val_frac,
-                                          random_state=self.random_state, stratify=y)
+        try:  # G0-A-05: too-rare minority class -> explicit input-contract error (valid inputs unchanged)
+            XS, XV, yS, yV = train_test_split(X, y, test_size=self.val_frac,
+                                              random_state=self.random_state, stratify=y)
+            folds = list(StratifiedKFold(self.n_folds, shuffle=True,
+                                         random_state=self.random_state).split(XS, yS))
+        except ValueError as e:
+            counts = {int(k): int(v) for k, v in zip(*np.unique(y, return_counts=True))}
+            raise ValueError(f"EGCClassifier: class counts {counts} too small for the stratified S/V split "
+                             f"(val_frac={self.val_frac}) and {self.n_folds}-fold proposal cross-fitting; "
+                             f"need every class in every fold ({e})") from e
         self._XS, self._yS = XS, yS
         self.loss_ = ClippedLogLoss()
         self.f0_ = self.loss_.init_score(yS)
-        self._folds = list(StratifiedKFold(self.n_folds, shuffle=True,
-                                           random_state=self.random_state).split(XS, yS))
+        self._folds = folds
         if self.naive_oof:
             self._folds = [(np.arange(len(yS)), np.arange(len(yS)))]
         self._w0 = self._w(yS, np.full(len(yS), self.f0_))
