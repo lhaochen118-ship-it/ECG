@@ -29,10 +29,16 @@ Kaggle: RTX requires internet OFF (push with internet -> 400). Probes `ecg-probe
 TabPFN-3.5, LimiX-2: non-commercial; evaluation/benchmarking permitted; no distillation/training on outputs.
 Kumo: hosted API, needs key -> unavailable. LimiX-2: inference code not yet integrated.
 
-## Next
-Wave 1 in progress (protocols locked by commit before full runs):
-- D10-S: power done locally (raw/power_s0of1.jsonl, not committed yet); null on Kaggle e10 `ecg-d10-null`
-  (pull -> /home/user/rv1_kaggle/d10_e10/out/null_s0of1.jsonl) -> analyse + 12-point report.
-- D06-S: full running locally (log scratchpad logs/d06_full.log -> jobs/D06-S/raw/full.jsonl) -> analyse + report.
-- D11-S: queued locally after D06 (logs/d11_full.log).
-- Then CPU: D04, D05, D08, D03, D12; GPU (Kaggle, 1 job/account): D01, D02, D07, D09.
+## Next (updated ~21:40 UTC 12-12)
+Done: D06-S INCONCLUSIVE (7c1db7a), D11-S INCONCLUSIVE (d34660a).
+Running / queued (protocols locked before runs):
+- D10-S: power raw local (jobs/D10-S/raw/power_s0of1.jsonl, gitignored until analysed); null on Kaggle e10
+  `ecg-d10-null` (pull -> /home/user/rv1_kaggle/d10_e10/out/null_s0of1.jsonl). Then write analyse + 12-point report.
+- D04-S: synth+stress on Kaggle e09 `ecg-d04-synth` (pull -> /home/user/rv1_kaggle/d04_e09/out/{synth,stress}.jsonl);
+  real part local (jobs/D04-S/raw/real.jsonl, log scratchpad logs/d04_real.log).
+- D05-S: local full run starts after D04 real (log logs/d05_full.log -> jobs/D05-S/raw/full.jsonl).
+- D02-S: Kaggle e08 `ecg-d02-screen` (smoke+full; pull -> /home/user/rv1_kaggle/d02_e08/out/*_w*.jsonl).
+Not started: D01 (needs TabICL/TabPFN internals for Q/K adapters + DiagScale), D07 (router, OOF over >=12 dev tasks),
+D09 (context compression), D03 (typed memory geometry), D08 (symbolic; PySR needs Julia, likely unavailable offline),
+D12 (>= 40 tasks needed, else exploratory). Kaggle e11 usable from 21:51, e13 from 00:00, e12 from 01:24
+(upload datasets with `kpush.py dataset` first). RTX queue waits have been 1-2 h.
