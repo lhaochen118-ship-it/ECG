@@ -70,6 +70,7 @@ def bundle(data_files):
         tf.add(os.path.join(ROOT, "research_v1/agent_runbook/RESULT_SCHEMA.json"),
                arcname="research_v1/agent_runbook/RESULT_SCHEMA.json")
         for f in data_files:
+            f = os.path.abspath(f)
             tf.add(f, arcname=os.path.relpath(f, ROOT) if f.startswith(ROOT) else os.path.basename(f))
     return base64.b64encode(buf.getvalue()).decode()
 

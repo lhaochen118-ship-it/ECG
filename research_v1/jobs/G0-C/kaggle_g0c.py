@@ -32,6 +32,8 @@ open(f"{OUT}/env/pip_freeze.txt", "w").write(
     subprocess.run([sys.executable, "-m", "pip", "freeze"], capture_output=True, text=True).stdout)
 env = dict(os.environ, RV1_DATA_DIR=data, ECG_ASSETS=w_icl, RV1_WEIGHTS=w_pfn,
            RV1_MANIFEST=os.path.join(os.getcwd(), "research_v1/jobs/G0-D/dataset_manifest.csv"))
+if not os.path.exists(env["RV1_MANIFEST"]):
+    print("RV1_FATAL manifest missing", env["RV1_MANIFEST"], flush=True); sys.exit(4)
 chk = subprocess.run([sys.executable, "-c", "import tabpfn"], env=env, capture_output=True, text=True)
 tabpfn_env = dict(env) if chk.returncode == 0 else dict(env, PYTHONPATH=ov + ":" + env.get("PYTHONPATH", ""))
 print("tabpfn import with stock sklearn:", chk.returncode == 0, chk.stderr[-300:], flush=True)
