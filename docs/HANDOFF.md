@@ -194,6 +194,22 @@ gate J1.5 (FAIL do vế HGB) dù vế H04 của J1.5 đạt 6/6 — đọc bản
 6. **Chi phí**: kernel chính xác không mở rộng quá 20k; EGC-TFM 8–44× TFM ⇒ memory mới phải tuyến tính + xấp xỉ hạng thấp.
 7. **Luật thống kê**: CI bootstrap hẹp biến chênh lệch 1e-9 thành "có ý nghĩa" (J2.1c) ⇒ giao thức sau thêm margin tối thiểu.
 
+## 7b. Lý thuyết ↔ bằng chứng (`docs/plan/THEORETICAL_ANALYSIS.md`)
+| Kết quả lý thuyết | Bằng chứng thực nghiệm |
+|---|---|
+| Định lý 1–5 (hợp lệ e-process: một chứng nhận, path, baseline, fresh, reuse) | J1.1 PASS (null ≤ α, power 0.9945) |
+| Định lý 6 (cổng trên hệ kép) + Hệ quả 2 (không tệ hơn memory, chỉ cho mô hình fit trên S) | J1.2 PASS; J1.5/J2.6 6/6; thăm dò 1/30 kém (QSAR_fish) — lưu ý số so sánh là bản refit, vốn KHÔNG có bảo đảm |
+| Mệnh đề 10 (dư thừa không được chứng nhận) | J1.2 redund 0/100 ✓; J2.0/J2.1c: memory TFM ⇒ 0 bước (dư thừa xấp xỉ) |
+| Mệnh đề 11 (cổng mới lạ) | hợp lệ nhưng không có ích thực nghiệm (J1.4, J2.2) |
+| Mệnh đề 5 (số mẫu để chứng nhận ~ 4.26 s²/μ² (log 1/a* + 3)) | giải thích 0 bước ở n nhỏ (J2.3 n = 300; nhiều bộ TabArena n = 500) |
+| Mệnh đề 9 (giảm tốc độ nhờ hợp nhất, phác thảo) | ủng hộ một phần: EGC dốc hơn memory (J2.3), ít phụ thuộc d hơn nhưng vẫn phụ thuộc (J3.5) |
+| Mệnh đề 12 (lợi ích triệt tiêu ở hai đầu; (b) memory nhất quán ⇒ gain → 0) | (b) khớp hoàn toàn với memory TFM (0 bước) — gốc lý thuyết của mâu thuẫn trung tâm hướng (b); (a) cực đại nội tại chỉ thấy ở SYN-MIX (J2.3) |
+| Mệnh đề 6 (khối nhiễu không được chứng nhận, nhưng chứng nhận ở mức đoạn ⇒ "đi nhờ") | J2.7 precision thành phần thấp (0.29–0.40) dù theo feature cao |
+| Mệnh đề 7 (witness = gradient hàm; RWK) | chưa kiểm — nền cho M3/RFM ở hướng (b) |
+| Mệnh đề 8 (cross-fit trung thực; OOF ngây thơ thiên lệch) | J2.2 naive_oof: ngoại suy +47.6 % |
+| Hệ quả 1 (cải thiện an toàn so với f0) | không áp dụng cho refit; refit tốt hơn S-only (no_refit +10.7 %) nhưng không có bảo đảm |
+| Nhiệm vụ lý thuyết còn mở | T-1 (bản hữu hạn mẫu của Mệnh đề 5, Mục 31 của plan); Mệnh đề 9, 12(a) còn là phác thảo |
+
 ## 8. Hướng phát triển
 - **(a) Dừng**: hồ sơ hoàn chỉnh, kết quả âm đã ghi.
 - **(b) Bộ nhớ mạnh hơn (đề xuất chính)**: `docs/DIRECTION_B_STRONGER_MEMORY.md` — M1 ARD, M2 kernel theo kiểu dữ liệu/rank,
@@ -229,6 +245,8 @@ gate J1.5 (FAIL do vế HGB) dù vế H04 của J1.5 đạt 6/6 — đọc bản
   e03 RTX DONE, e07 nhận RTX trong 1 phút (chạy J3.3); e01 T4, e04–e06 RTX xếp hàng > 1 h không được cấp ⇒ huỷ. RTX khan theo giờ.
 - Luật: 2 GPU + 5 CPU/tài khoản, lấp e01 trước; Q_TIMEOUT RTX/T4 60 phút, CPU 25 phút (`cpu_bad`); chỉ huỷ kernel `ecg-*`
   chắc chắn QUEUED (bản J3.3 dư trên e02 đang RUNNING được để tự kết thúc, kết quả không dùng).
+- Kernel J3.3 dư trên e02 (T4) đã RUNNING khi dừng loop: không huỷ (luật), không tải kết quả; kiểm `kaggle kernels status` nếu cần dọn.
+- Kết quả mới phải ghi vào `knowledge/findings/{positive,negative}_findings/egc_v2.md` (quy ước knowledge/).
 - Script ≤ 900 KB ⇒ dữ liệu lớn qua dataset @ASSETS (ref thật chỉ ở `kqwork/assets_ref.txt`; đã có bản chứa 12 npz OpenML).
 - Ước lượng thời gian job dư nhiều (J3.3 ước 1.08 h, chạy 5.5 phút) ⇒ đừng dựa est_s để hứa thời điểm.
 - Trước MỖI commit: `git grep --cached -nE "KGAT_[A-Za-z0-9]{6}|<tên tài khoản thật>"` phải rỗng (tên lấy từ cột 1 file secrets).
