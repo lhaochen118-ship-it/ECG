@@ -21,6 +21,9 @@ scaffold = historical `claude/egc-stronger-memory @ 9e3a996` merged; historical 
 | G0-C | harness done + smoke OK on synthetic manifest (8 models); waiting for G0-D panel + Kaggle probes | jobs/G0-C/run_g0c.py, lib/models.py |
 | G0-D | subagent curating OpenML panel -> jobs/G0-D/ | jobs/G0-D/README.md |
 
+Kaggle accounts (aliases): e08, e09, e10 (now; probes queued >1 h since 14:2x), e11 (GPU from 12-12 21:51),
+e13 (from 12-13 00:00), e12 (from 12-13 01:24). Owner rules: 1 GPU job per account at a time; if a usage limit
+(5 h window) is hit -> pause, resume automatically after reset (heartbeat via send_later keeps the run going).
 Kaggle: RTX requires internet OFF (push with internet -> 400). Probes `ecg-probe-*` queued 14:2x (e08 RTX off, e09 T4
 +net, e10 RTX off). One GPU job per account (owner rule).
 
