@@ -1151,6 +1151,82 @@
    "slug": "ecg-j3-3-s0of1",
    "status": "QUEUED"
   },
+  "J3.3-s0of1-e04": {
+   "alias": "e04",
+   "attempts": [
+    {
+     "alias": "e04",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J3.3-s0of1-e04/a01",
+     "n": 1,
+     "pushed_at": 1797065714.487198,
+     "shape": "rtx"
+    }
+   ],
+   "code_sha": "0be014f70e",
+   "kind": "gpu",
+   "owner": "e04",
+   "pushed_at": 1797065714.482277,
+   "shape": "rtx",
+   "slug": "ecg-j3-3-s0of1-e04",
+   "status": "PUSHED"
+  },
+  "J3.3-s0of1-e05": {
+   "alias": "e05",
+   "attempts": [
+    {
+     "alias": "e05",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J3.3-s0of1-e05/a01",
+     "n": 1,
+     "pushed_at": 1797065718.5887773,
+     "shape": "rtx"
+    }
+   ],
+   "code_sha": "0be014f70e",
+   "kind": "gpu",
+   "owner": "e05",
+   "pushed_at": 1797065718.5842488,
+   "shape": "rtx",
+   "slug": "ecg-j3-3-s0of1-e05",
+   "status": "PUSHED"
+  },
+  "J3.3-s0of1-e06": {
+   "alias": "e06",
+   "attempts": [
+    {
+     "alias": "e06",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J3.3-s0of1-e06/a01",
+     "n": 1,
+     "pushed_at": 1797065722.6583488,
+     "shape": "rtx"
+    }
+   ],
+   "code_sha": "0be014f70e",
+   "kind": "gpu",
+   "owner": "e06",
+   "pushed_at": 1797065722.6548333,
+   "shape": "rtx",
+   "slug": "ecg-j3-3-s0of1-e06",
+   "status": "PUSHED"
+  },
+  "J3.3-s0of1-e07": {
+   "alias": "e07",
+   "attempts": [
+    {
+     "alias": "e07",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J3.3-s0of1-e07/a01",
+     "n": 1,
+     "pushed_at": 1797065726.8638177,
+     "shape": "rtx"
+    }
+   ],
+   "code_sha": "0be014f70e",
+   "kind": "gpu",
+   "owner": "e07",
+   "pushed_at": 1797065726.8600774,
+   "shape": "rtx",
+   "slug": "ecg-j3-3-s0of1-e07",
+   "status": "PUSHED"
+  },
   "J3.4-s0of1": {
    "alias": "e03",
    "attempts": [

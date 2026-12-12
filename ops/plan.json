@@ -866,6 +866,31 @@
   "rtx_verified": true
  },
  {
+  "id": "J3.3-s0of1-e02",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J3.3",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0,
+   "workers": 4,
+   "threads": 8
+  },
+  "gates": [],
+  "spec": false,
+  "prio": 1,
+  "est_h": 1.084,
+  "data": [],
+  "acc": "e02",
+  "datasets": [
+   "@ASSETS"
+  ],
+  "pip": [
+   "tabicl==2.2.1"
+  ],
+  "nomerge": true
+ },
+ {
   "id": "J3.3-s0of1-e04",
   "kind": "gpu",
   "cfg": {

@@ -131,3 +131,8 @@ marked "agent (plan rule)"; anything that changes research direction needs the o
   J3.5 rows came from uncommitted ("-wip"/"-dirty") code and J1.5/J2.6 from code whose ecl/bench files were
   modified since → VERSION GAPs by rule, so J3.3 cannot PASS; their agreement at HEAD is still reported.
 - J3.7 (claims audit) after J3.3, J2.1c, J2.8x: every claim of plan §29 mapped to job + result file.
+
+## D-017 (2026-12-12, chủ dự án) — J3.3 chạy đua nhiều tài khoản
+Chủ dự án yêu cầu đẩy J3.3 sang tài khoản RTX khác ngay. J3.3 chạy song song trên e03 (bản gốc), e04–e07 (RTX), e02 (T4, probe T4 DONE).
+Luật khoá trước khi có kết quả: bản DONE đầu tiên thắng (dù GPU nào); các bản còn lại bị drop; merge.py J3.3 chỉ trên thư mục raw
+của bản thắng. Phần cứng của bản thắng được ghi vào tổng kết (T4 vs RTX có thể làm lệch số TFM vượt 1e-3 → báo như đã chạy).
