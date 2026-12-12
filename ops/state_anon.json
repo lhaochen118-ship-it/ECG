@@ -33,6 +33,7 @@
     "J2.1c-s0of1": 2,
     "J2.2-s0of2": 1,
     "J2.2-s1of2": 1,
+    "J3.3-s0of1": 1,
     "J3.5-s0of1": 1
    },
    "foreign": {
@@ -450,9 +451,12 @@
     {
      "alias": "e03",
      "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J2.1c-s0of1/a03",
+     "finished_at": 1797052493.9468179,
+     "kaggle_state": "COMPLETE",
      "n": 3,
      "pushed_at": 1797052025.2833996,
      "queue_s": 34,
+     "run_s": 435,
      "shape": "rtx"
     }
    ],
@@ -463,7 +467,7 @@
    "shape": "rtx",
    "slug": "ecg-j2-1c-s0of1",
    "started_at": 1797052058.8162649,
-   "status": "RUNNING"
+   "status": "DONE"
   },
   "J2.1k-s0of3": {
    "alias": "e02",
@@ -736,9 +740,12 @@
     {
      "alias": "e03",
      "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J2.8x-s0of1/a01",
+     "finished_at": 1797054424.6096985,
+     "kaggle_state": "COMPLETE",
      "n": 1,
      "pushed_at": 1797043546.8919616,
      "queue_s": 1125,
+     "run_s": 9753,
      "shape": "rtx"
     }
    ],
@@ -749,7 +756,7 @@
    "shape": "rtx",
    "slug": "ecg-j2-8x-s0of1",
    "started_at": 1797044671.5321252,
-   "status": "RUNNING"
+   "status": "DONE"
   },
   "J3.1-s0of2": {
    "alias": "e02",
@@ -920,8 +927,30 @@
    "status": "DONE"
   },
   "J3.3-s0of1": {
-   "attempts": [],
-   "status": "TODO"
+   "alias": "e03",
+   "attempts": [
+    {
+     "alias": "e03",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J3.3-s0of1/a01",
+     "n": 1,
+     "pushed_at": 1797052497.784255,
+     "shape": "rtx"
+    },
+    {
+     "alias": "e03",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J3.3-s0of1/a02",
+     "n": 2,
+     "pushed_at": 1797054615.3673415,
+     "shape": "rtx"
+    }
+   ],
+   "code_sha": "5e3cbf10bf",
+   "kind": "gpu",
+   "owner": "e03",
+   "pushed_at": 1797054615.3635457,
+   "shape": "rtx",
+   "slug": "ecg-j3-3-s0of1",
+   "status": "QUEUED"
   },
   "J3.4-s0of1": {
    "alias": "e03",
@@ -982,7 +1011,7 @@
    "status": "DONE"
   }
  },
- "last_sync": 1797052010.5220733,
+ "last_sync": 1797054541.254364,
  "ledger": [
   {
    "alias": "e01",
@@ -1363,6 +1392,26 @@
    "run_s": 591,
    "shape": "rtx",
    "t": 1797044049.2699661
+  },
+  {
+   "alias": "e03",
+   "job": "J2.1c-s0of1",
+   "kaggle": "COMPLETE",
+   "queue_s": 34,
+   "result": "DONE",
+   "run_s": 435,
+   "shape": "rtx",
+   "t": 1797052493.9468179
+  },
+  {
+   "alias": "e03",
+   "job": "J2.8x-s0of1",
+   "kaggle": "COMPLETE",
+   "queue_s": 1125,
+   "result": "DONE",
+   "run_s": 9753,
+   "shape": "rtx",
+   "t": 1797054424.6096985
   }
  ]
 }

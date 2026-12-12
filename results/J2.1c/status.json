@@ -1,0 +1,324 @@
+{
+ "result": "FAIL",
+ "complete": true,
+ "missing": 0,
+ "dev": {
+  "table": {
+   "Amazon_employee_access": {
+    "rel_diff_ci": [
+     1.7590778773002475e-10,
+     -3.4813628572120393e-10,
+     6.975673083926536e-10
+    ],
+    "sig_worse": false,
+    "sig_better": false,
+    "cells": 9,
+    "mean_steps": 0.0,
+    "auc_egc": 0.6956787026788106,
+    "auc_tfm": 0.6956787026788106
+   },
+   "Fitness_Club": {
+    "rel_diff_ci": [
+     1.4994267413713797e-09,
+     9.941148422830675e-10,
+     1.9143788474826377e-09
+    ],
+    "sig_worse": true,
+    "sig_better": false,
+    "cells": 3,
+    "mean_steps": 0.0,
+    "auc_egc": 0.805387594861279,
+    "auc_tfm": 0.805387594861279
+   },
+   "Is-this-a-good-customer": {
+    "rel_diff_ci": [
+     -1.971415409623315e-09,
+     -5.037533904419599e-09,
+     -1.2757125174648458e-10
+    ],
+    "sig_worse": false,
+    "sig_better": true,
+    "cells": 3,
+    "mean_steps": 0.0,
+    "auc_egc": 0.7429473213786939,
+    "auc_tfm": 0.7429473213786939
+   },
+   "blood-transfusion-service-center": {
+    "rel_diff_ci": [
+     -1.290092140720376e-09,
+     -2.946546696136531e-09,
+     3.5085969639753126e-10
+    ],
+    "sig_worse": false,
+    "sig_better": false,
+    "cells": 3,
+    "mean_steps": 0.0,
+    "auc_egc": 0.7346491228070174,
+    "auc_tfm": 0.7346491228070174
+   },
+   "churn": {
+    "rel_diff_ci": [
+     -2.5996201484058296e-09,
+     -4.845548034627405e-09,
+     -8.649333546605483e-10
+    ],
+    "sig_worse": false,
+    "sig_better": true,
+    "cells": 6,
+    "mean_steps": 0.0,
+    "auc_egc": 0.9193341534633982,
+    "auc_tfm": 0.9193341534633982
+   },
+   "diabetes": {
+    "rel_diff_ci": [
+     4.321137887730144e-09,
+     -3.3132239373139068e-09,
+     1.2253172420874833e-08
+    ],
+    "sig_worse": false,
+    "sig_better": false,
+    "cells": 3,
+    "mean_steps": 0.0,
+    "auc_egc": 0.8214197530864199,
+    "auc_tfm": 0.8214197530864199
+   },
+   "hazelnut-spread-contaminant-detection": {
+    "rel_diff_ci": [
+     -2.5257206513157503e-08,
+     -3.2184212748497936e-08,
+     -1.738097677087873e-08
+    ],
+    "sig_worse": false,
+    "sig_better": true,
+    "cells": 3,
+    "mean_steps": 0.0,
+    "auc_egc": 0.9775,
+    "auc_tfm": 0.9775
+   },
+   "heloc": {
+    "rel_diff_ci": [
+     1.4741010408246503e-09,
+     -1.8999560576082825e-09,
+     6.0314301164733476e-09
+    ],
+    "sig_worse": false,
+    "sig_better": false,
+    "cells": 6,
+    "mean_steps": 0.0,
+    "auc_egc": 0.7931320207570208,
+    "auc_tfm": 0.7931320207570208
+   },
+   "jm1": {
+    "rel_diff_ci": [
+     4.6238669936791896e-10,
+     -2.680841963078437e-10,
+     1.438282295250918e-09
+    ],
+    "sig_worse": false,
+    "sig_better": false,
+    "cells": 6,
+    "mean_steps": 0.0,
+    "auc_egc": 0.737353279875626,
+    "auc_tfm": 0.737353279875626
+   },
+   "qsar-biodeg": {
+    "rel_diff_ci": [
+     4.56221999044111e-08,
+     -2.3343156351162376e-10,
+     1.2682154021371956e-07
+    ],
+    "sig_worse": false,
+    "sig_better": false,
+    "cells": 3,
+    "mean_steps": 0.0,
+    "auc_egc": 0.9276659959758552,
+    "auc_tfm": 0.9276659959758552
+   },
+   "seismic-bumps": {
+    "rel_diff_ci": [
+     1.3669503124876866e-10,
+     -2.304964648238919e-09,
+     2.052350134706637e-09
+    ],
+    "sig_worse": false,
+    "sig_better": false,
+    "cells": 6,
+    "mean_steps": 0.0,
+    "auc_egc": 0.8023180286607396,
+    "auc_tfm": 0.8023180286607396
+   },
+   "taiwanese_bankruptcy_prediction": {
+    "rel_diff_ci": [
+     -8.976390717067772e-10,
+     -2.4930129869508966e-09,
+     9.13248244087657e-10
+    ],
+    "sig_worse": false,
+    "sig_better": false,
+    "cells": 6,
+    "mean_steps": 0.0,
+    "auc_egc": 0.9294651056014692,
+    "auc_tfm": 0.9294651056014692
+   }
+  },
+  "n": 12,
+  "n_sig_worse": 1,
+  "n_sig_better": 3
+ },
+ "holdout": {
+  "table": {
+   "E-CommereShippingData": {
+    "rel_diff_ci": [
+     -5.61662490804635e-10,
+     -1.4053438625416155e-09,
+     2.976313930590648e-10
+    ],
+    "sig_worse": false,
+    "sig_better": false,
+    "cells": 6,
+    "mean_steps": 0.0,
+    "auc_egc": 0.7421331305795569,
+    "auc_tfm": 0.7421331305795569
+   },
+   "HR_Analytics_Job_Change_of_Data_Scientists": {
+    "rel_diff_ci": [
+     5.181096778277218e-10,
+     1.4537324377983383e-10,
+     8.864122304360778e-10
+    ],
+    "sig_worse": true,
+    "sig_better": false,
+    "cells": 9,
+    "mean_steps": 0.0,
+    "auc_egc": 0.8027288298622423,
+    "auc_tfm": 0.8027288298622423
+   },
+   "Marketing_Campaign": {
+    "rel_diff_ci": [
+     2.954328185736441e-09,
+     1.963333781602415e-10,
+     6.6057614986996446e-09
+    ],
+    "sig_worse": true,
+    "sig_better": false,
+    "cells": 3,
+    "mean_steps": 0.0,
+    "auc_egc": 0.9035792167770073,
+    "auc_tfm": 0.9035792167770073
+   },
+   "NATICUSdroid": {
+    "rel_diff_ci": [
+     -7.545616211626848e-09,
+     -1.727991601016774e-08,
+     -7.443450970608874e-10
+    ],
+    "sig_worse": false,
+    "sig_better": true,
+    "cells": 6,
+    "mean_steps": 0.0,
+    "auc_egc": 0.983062366433384,
+    "auc_tfm": 0.983062366433384
+   },
+   "bank-marketing": {
+    "rel_diff_ci": [
+     1.1257864084235907e-09,
+     6.449094007321989e-10,
+     1.6711318514529783e-09
+    ],
+    "sig_worse": true,
+    "sig_better": false,
+    "cells": 9,
+    "mean_steps": 0.0,
+    "auc_egc": 0.7431063918115637,
+    "auc_tfm": 0.7431063918115637
+   },
+   "credit-g": {
+    "rel_diff_ci": [
+     -3.330983250347967e-09,
+     -7.786375957938367e-09,
+     -4.681831934436193e-10
+    ],
+    "sig_worse": false,
+    "sig_better": true,
+    "cells": 3,
+    "mean_steps": 0.0,
+    "auc_egc": 0.7618253968253968,
+    "auc_tfm": 0.7618253968253968
+   },
+   "credit_card_clients_default": {
+    "rel_diff_ci": [
+     -0.0002684876577665239,
+     -0.0006400908517177673,
+     4.7308374879285367e-11
+    ],
+    "sig_worse": false,
+    "sig_better": false,
+    "cells": 9,
+    "mean_steps": 0.3333333333333333,
+    "auc_egc": 0.7759334954142936,
+    "auc_tfm": 0.7759682727500793
+   },
+   "in_vehicle_coupon_recommendation": {
+    "rel_diff_ci": [
+     2.303295475719767e-10,
+     -5.815572396163163e-10,
+     9.919543654512543e-10
+    ],
+    "sig_worse": false,
+    "sig_better": false,
+    "cells": 9,
+    "mean_steps": 0.0,
+    "auc_egc": 0.7733443530358014,
+    "auc_tfm": 0.7733443530358014
+   },
+   "online_shoppers_intention": {
+    "rel_diff_ci": [
+     2.5755289152466693e-09,
+     -6.783484906929158e-11,
+     5.252759748457495e-09
+    ],
+    "sig_worse": false,
+    "sig_better": false,
+    "cells": 6,
+    "mean_steps": 0.0,
+    "auc_egc": 0.9253663958423357,
+    "auc_tfm": 0.925401463154827
+   },
+   "polish_companies_bankruptcy": {
+    "rel_diff_ci": [
+     1.176996833203352e-09,
+     -1.2277708887212394e-09,
+     3.689132608941687e-09
+    ],
+    "sig_worse": false,
+    "sig_better": false,
+    "cells": 6,
+    "mean_steps": 0.0,
+    "auc_egc": 0.9517775314116778,
+    "auc_tfm": 0.9523392461197338
+   }
+  },
+  "n": 10,
+  "n_sig_worse": 3,
+  "n_sig_better": 2
+ },
+ "defaults_hashes": [
+  "f3ea541fbf42"
+ ],
+ "errors": [],
+ "rule": "exploratory (D-016): SUPPORT iff 0 sig. worse vs stock TFM classifier on dev and holdout binary",
+ "provenance": {
+  "sources": [
+   "results/raw/J2.1c/J2.1c-s0of1"
+  ],
+  "n_rows": 369,
+  "code_sha": [
+   "4c892d772e"
+  ],
+  "defaults_hash_now": "f3ea541fbf42",
+  "defaults_hash_rows": [
+   "f3ea541fbf42"
+  ],
+  "merged_utc": "2026-12-12T05:14:54Z"
+ }
+}

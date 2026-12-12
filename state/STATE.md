@@ -1,4 +1,4 @@
-# STATE (cập nhật 2026-12-12 03:15 UTC — kế hoạch 7 h: docs/PLAN_7H.md)
+# STATE (cập nhật 2026-12-12 06:15 UTC — kế hoạch 7 h: docs/PLAN_7H.md)
 
 ## Gate / kết quả
 | Gate | Job | Kết quả | Ghi chú |
@@ -21,6 +21,8 @@
 | G3 | J3.2 | FAIL | holdout: kernel EGC kém TFM 9/10, tốt hơn 0; EGC-TFM kém 8/10 |
 | — | J2.4 | NOT_SUPPORTED (H09) | EGC gap OOD nhỏ hơn memory 2/4 (cần ≥3/4); H09 không bị bác bỏ; lesion 3/4 |
 | — | J3.4 | INCOMPLETE (40/43 quy được) | kernel: 26/26 MEM-KERNEL (EGC không hại; nút thắt = kernel memory); EGC-TFM phân loại: 14/17 MEM-LOGIT; 3 ca nhỏ chưa quy được — results/J3.4/failures.md |
+| — | J2.1c | FAIL (luật) | EGC-TFMc (memory = logit TFM gốc) ≈ TFM: 121/123 unit 0 bước; khác biệt |rel| ≤ 3e-8 (trừ 1 bộ 2.7e-4) nhưng CI hẹp → 'có ý nghĩa' kém 1+3, tốt 3+2 trên chênh lệch cỡ sai số số; không đổi luật |
+| — | J2.8x | INFO (H20 thăm dò) | n=50k: EGC-TFM 591 s ✓, kernel EGC 3310 s (119 GB) ✗; n=100k: EGC-TFM quá 1 h ✗, TFM 9 s, HGB 0.3 s |
 | — | J2.8 | SUPPORT (H20) | mọi phương pháp xong n=20000 < 30 phút (CPU + RTX) |
 
 ## 3 việc tiếp theo
