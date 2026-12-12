@@ -65,8 +65,9 @@ ALGORITHM_SPECIFICATION); để sau nếu M1–M5 âm.
    - Sửa lỗi J3.1 *duplicates* (tỉ lệ hợp nhất sai 0.175 > 0.096): chia S/V theo nhóm bản ghi trùng (hash hàng) hoặc khử
      trùng trước khi tách; chạy lại J3.1 với giao thức mới (job mới, không phân tích lại J3.1 cũ).
    - Đóng version gap (J3.3): chạy lại J1.1–J1.3, J1.5, J2.0, J2.6, J3.1, J3.5 trên code đã commit, rồi J3.3 lại.
-   - Đóng băng **holdout mới**: 10 bộ J3.2 đã bị đọc kết quả nên KHÔNG còn là holdout. Đề xuất: 5 bộ còn lại của 35 bộ
-     TabArena đủ điều kiện (35 − 20 dev − 10 holdout cũ) + bộ OpenML-CTR23/CC18 chưa dùng, chọn ngẫu nhiên seed mới, ghi
+   - Đóng băng **holdout mới**: 10 bộ J3.2 đã bị đọc kết quả nên KHÔNG còn là holdout. Đề xuất: 4 bộ TabArena đủ điều kiện chưa dùng ở đâu
+     (Bank_Customer_Churn, coil2000_insurance_policies, physiochemical_protein, superconductivity; concrete_compressive_strength
+     là bộ J1.5 nên loại) + bộ OpenML-CTR23/CC18 chưa dùng (không phải 6 bộ CTR23 của J1.5, không phải 6 bộ CC18 của J2.6), chọn ngẫu nhiên seed mới, ghi
      `bench/frozen_lists.json` + manifest sha256 trước khi chạy bất kỳ JB nào.
 1. **JB0 — memory bake-off (chẩn đoán, không gate cứng):** memory-only của M0–M7 (+ C1 cho nhị phân) trên 20 bộ dev, cùng
    split/regime J2.1 (n ∈ {500, 2000, 10000}, 3 split), đo: điểm so với TFM, thời gian, RAM, và khả năng học phần dư OOF

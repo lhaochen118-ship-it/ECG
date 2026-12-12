@@ -63,7 +63,45 @@ Nguồn sự thật: `results/<job>/status.json` (gate), `state/DECISIONS.md` (D
 | — | J2.1c | FAIL (luật) | EGC-TFMc ≈ TFM: 121/123 unit 0 bước, |rel| ≤ 3e-8 (credit_card 2.7e-4); "có ý nghĩa" trên sai số số |
 | — | J2.8x | INFO | n = 50 000: EGC-TFM 591 s ✓, kernel EGC 3 310 s/119 GB ✗, memory-only 2 191 s ✗; n = 100 000: EGC-TFM > 1 h ✗ |
 | — | J3.7 | 0/7 | xem §5 |
-| — | J2.5 (LLM, H16/H17), J3.6 | không chạy | J2.5 không nằm trong kế hoạch chạy (không có LLM offline); J3.6 huỷ theo D-006 |
+| — | J2.5 (LLM, H16/H17), J3.6 | không chạy | J2.5 mặc định bỏ (cần API LLM; PLAN_7H §6 mục 4, chủ dự án không bật); J3.6 huỷ theo D-006 |
+
+## 2b. Dữ liệu đã dùng (đóng băng; sha256 trong `bench/datasets_manifest.json`)
+- J1.5/J2.0/J2.2 (D-002, D-008): OpenML-CTR23 — concrete 44959, airfoil 44957, energy_efficiency 44960 (bỏ cooling_load =
+  rò rỉ), abalone 44956, white_wine 44971 (ghi "wine_quality"), california_housing 44977 (lấy mẫu 5000, seed 2026).
+  J2.0 dùng concrete, wine_quality, california + SYN-MIX n = 10 000.
+- J2.6 (D-010): OpenML-CC18 nhị phân — wdbc 1510, blood-transfusion 1464, diabetes 37, qsar-biodeg 1494, banknote 1462,
+  spambase 44; lớp dương = lớp thiểu số; 5 split 80/20 phân tầng.
+- J2.4: brazilian_houses (miền OOD: Sao Paulo, Rio de Janeiro, Belo Horizonte), cps88wages, health_insurance, kings_county.
+- TabArena-v0.1 (D-011, `bench/frozen_lists.json`): 35 bộ đủ điều kiện (hồi quy/nhị phân, n ≤ 50 000, d ≤ 200), hoán vị
+  seed 2026. Cột định danh → mã thứ tự (giới hạn cho kernel; xem hướng b, M2).
+  - Dev (20; B = nhị phân, R = hồi quy): blood-transfusion-service-center (B, n=748, d=4), wine_quality (R, n=6497, d=12), churn (B, n=5000, d=19), diabetes (B, n=768, d=8), taiwanese_bankruptcy_prediction (B, n=6819, d=94), healthcare_insurance_expenses (R, n=1338, d=6), jm1 (B, n=10885, d=21), Amazon_employee_access (B, n=32769, d=9), airfoil_self_noise (R, n=1503, d=5), Is-this-a-good-customer (B, n=1723, d=13), houses (R, n=20640, d=8), heloc (B, n=10459, d=23), Fitness_Club (B, n=1500, d=6), Another-Dataset-on-used-Fiat-500 (R, n=1538, d=7), hazelnut-spread-contaminant-detection (B, n=2400, d=30), Food_Delivery_Time (R, n=45451, d=9), miami_housing (R, n=13776, d=15), seismic-bumps (B, n=2584, d=15), QSAR_fish_toxicity (R, n=907, d=6), qsar-biodeg (B, n=1054, d=41).
+  - Holdout J3.2 (10, toàn nhị phân, ĐÃ BỊ ĐỌC — không dùng lại làm xác nhận): Marketing_Campaign (n=2240, d=25), credit-g (n=1000, d=20), polish_companies_bankruptcy (n=5910, d=64), bank-marketing (n=45211, d=13), NATICUSdroid (n=7491, d=86), online_shoppers_intention (n=12330, d=17), in_vehicle_coupon_recommendation (n=12684, d=24), E-CommereShippingData (n=10999, d=10), HR_Analytics_Job_Change_of_Data_Scientists (n=19158, d=12), credit_card_clients_default (n=30000, d=23).
+  - Lưu ý: dev chứa airfoil, wine_quality, diabetes, blood-transfusion, qsar-biodeg (bản TabArena) trùng chủ đề với bộ
+    J1.5/J2.6 — luật D-011 chỉ loại chúng khỏi holdout, không khỏi dev.
+  - Chưa dùng ở đâu: Bank_Customer_Churn, coil2000_insurance_policies, physiochemical_protein, superconductivity (4 bộ);
+    concrete_compressive_strength chưa vào list nhưng là bộ J1.5 (đã thấy khi phát triển).
+- Tổng hợp: SYN-MIX, SYN-ADD, SYN-SHIFT, SYN-REDUND, null (bench/synth); J3.1 heavy_tail / duplicates / grouped.
+
+## 2c. Quyết định D-001…D-017 (chi tiết `state/DECISIONS.md`)
+| D | Nội dung | Ai |
+|---|---|---|
+| D-001 | Job sóng 1 (J1.1–J1.4, J1.6) chạy cục bộ (mỗi job < 10 phút trên 4 vCPU), còn lại lên Kaggle | agent |
+| D-002 | Phiên bản bộ dữ liệu J1.5 = OpenML-CTR23 (id ở §2b), đóng băng trước khi chạy | agent |
+| D-003 | Chạy đầu cơ (spec): job chạy trước gate, chỉ nhận nếu gate PASS cùng defaults_hash/code_sha | agent |
+| D-004 | novelty_gate true → false (J1.4), defaults hash f3ea541fbf42 | luật plan I6 |
+| D-005 | Giữ β = 0.5 (J1.6 MIXED) | luật plan |
+| D-006 | G1b FAIL → bỏ khung Go-CLS khỏi tuyên bố, huỷ J3.6 (module `J3_6.py` còn nhưng không chạy) | luật plan |
+| D-007 | EGC-TFM: đề xuất bằng kernel thay thế (S-only), chứng nhận/dự đoán bằng TFM, cột telescoping (thay cho phương án "Δ tuyến tính theo η" của IMPLEMENTATION_PLAN §4) | agent |
+| D-008 | J2.0: concrete, wine_quality, california (+ SYN-MIX n = 10 000 trên GPU); bản CPU lấy mẫu 3000 | agent |
+| D-009 | G1c FAIL chỉ vế HGB → theo fail_action vẫn chạy J2.0/J2.2/J2.3/J2.6; ưu tiên D20/D21 | luật plan |
+| D-010 | Giao thức J2.6 (EGCClassifier §15.8, 6 bộ CC18, luật H18) | agent |
+| D-011 | Đóng băng danh sách TabArena dev/holdout trước J2.1 | agent |
+| D-012 | Giao thức J2.1/J3.2 (TFM hồi quy trên phần dư cho nhị phân; split 20 %; regime 500/2000/10000; 3 seed; CatBoost nếu có) | agent |
+| D-013 | G1d FAIL → nhánh kernel là phép so sánh chính trong J2.1/J3.2 (`J2_1._primary()`) | luật plan, chủ dự án đồng ý thủ tục |
+| D-014 | Dừng sau G2/G3 FAIL (không công bố) | luật plan |
+| D-015 | J3.4 phân tích lỗi + J2.8x (H20 mở rộng) | chủ dự án |
+| D-016 | EGC-TFMc + J3.3 + J3.7 | chủ dự án |
+| D-017 | J3.3 chạy đua nhiều tài khoản, bản xong đầu tiên thắng (e07) | chủ dự án |
 
 ## 3. Phát hiện chi tiết
 
@@ -92,6 +130,13 @@ Nguồn sự thật: `results/<job>/status.json` (gate), `state/DECISIONS.md` (D
   CatBoost/HGB cũng thường kém TFM; TFM tốt nhất ở hầu hết bộ.
 - J3.2 (10 bộ holdout, toàn nhị phân): kernel EGC kém 3–79 % (polish +79 %, NATICUS +36 %); EGC-TFM kém 8/10.
 - J1.5: thua HGB > 10 % ở airfoil/concrete/energy (G1c vế HGB).
+- Trung vị chênh lệch tương đối so với TFM (điểm = RMSE hồi quy / log-loss nhị phân; dương = kém hơn TFM):
+  J2.1 dev — EGC-TFM +1.0 %, CatBoost +6.9 %, kernel EGC +10.0 %, Memory +10.0 %, EGC-cert +11.5 %, ECL-v1 +13.0 %, HGB +30.4 %;
+  J3.2 holdout — EGC-TFM +3.5 %, CatBoost +5.7 %, kernel EGC +9.8 %, EGC-cert +11.1 %, ECL-v1 +12.3 %, Memory +13.0 %, HGB +24.0 %.
+  "-cert" = bộ dự đoán đã chứng nhận trên S (có bảo đảm); bản không hậu tố = refit trên S∪V (không bảo đảm, tốt hơn).
+  CatBoost có trong image và đã chạy (D-012). HGB mặc định có log-loss kém (không hiệu chỉnh).
+- Khoảng cách kernel EGC → TFM thường **tăng theo n** (TFM tận dụng dữ liệu tốt hơn): Amazon +5/+10/+22 % (n 500/2000/10000),
+  churn +37/+69 %, jm1 +4/+8 %, wine +3/+8 %; ngoại lệ Food_Delivery_Time (+4 → −1 %, EGC tốt hơn ở n = 10 000) và miami (giảm).
 
 ### 3.4 Ablation J2.2 (7 bộ, OFAT quanh mặc định; rel diff > 0 = biến thể tệ hơn)
 | Biến thể | rel diff TB | CI | Ghi chú |
@@ -250,6 +295,14 @@ gate J1.5 (FAIL do vế HGB) dù vế H04 của J1.5 đạt 6/6 — đọc bản
 - Script ≤ 900 KB ⇒ dữ liệu lớn qua dataset @ASSETS (ref thật chỉ ở `kqwork/assets_ref.txt`; đã có bản chứa 12 npz OpenML).
 - Ước lượng thời gian job dư nhiều (J3.3 ước 1.08 h, chạy 5.5 phút) ⇒ đừng dựa est_s để hứa thời điểm.
 - Trước MỖI commit: `git grep --cached -nE "KGAT_[A-Za-z0-9]{6}|<tên tài khoản thật>"` phải rỗng (tên lấy từ cột 1 file secrets).
+- Thống kê hàng đợi (ledger `ops/state_anon.json`, 42 lần đẩy): RTX e03 trung vị 17.9 phút (tối đa 20), RTX e07 0.9 phút,
+  CPU e02 0.8 phút, CPU e01 3.2 phút. e01/e02 xin RTX nhiều lần chỉ nhận máy CPU (NO_GPU, QL-A51) ⇒ TIER-COOL ⇒ đổi sang T4.
+- Probe: `experiments/jobs/J0_CPU.py`, `J0_GPU.py` (in phiên bản gói, GPU, image) — chạy trước khi dùng một tài khoản mới.
+- Chỉ thị thường trực của chủ dự án (giữ cho phiên sau): tiết kiệm token/ngữ cảnh; lỗi môi trường/tài khoản báo ngay
+  (PushNotification); hết hạn mức thì tự chạy tiếp khi reset; chạy xong thì tự dừng; GPU = RTX PRO 6000 (T4 chỉ e01/e02);
+  hỏi trước khi đổi hướng/mở PR/xoá dữ liệu/viết lại lịch sử.
+- Kiến thức kế thừa từ repo Quantization-AI- (nhiệm vụ gốc): `knowledge/` (quy tắc tối ưu T1–T10, quy tắc vận hành,
+  kinh nghiệm lỗi/tốt, findings V9–V17, mẫu biểu); ánh xạ bài học → cơ chế: `docs/OPS_PLAYBOOK.md`.
 - Bài học vận hành đầy đủ: `docs/OPS_PLAYBOOK.md`; kinh nghiệm kế thừa: `knowledge/` (tra ID bằng grep).
 
 ## 11. Bản đồ file
