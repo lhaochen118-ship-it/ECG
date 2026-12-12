@@ -1,0 +1,9 @@
+{
+ "verdict": "PASS",
+ "passing_regimes": [
+  "G01/n=4096",
+  "G05/n=4096"
+ ],
+ "rfm_ge_all": false,
+ "any_capture": true
+}
