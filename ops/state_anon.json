@@ -35,8 +35,8 @@
     "J3.5-s0of1": 1
    },
    "foreign": {
-    "cpu": 2,
-    "gpu": 0
+    "cpu": 1,
+    "gpu": 1
    }
   }
  },
@@ -135,7 +135,7 @@
    "pushed_at": 1797013269.1944053,
    "shape": "rtx",
    "slug": "ecg-j0-gpu-e02",
-   "status": "TODO"
+   "status": "DROPPED"
   },
   "J0.GPU-e03": {
    "alias": "e03",
@@ -227,7 +227,7 @@
    "pushed_at": 1797015400.748183,
    "shape": "rtx",
    "slug": "ecg-j0-gpu-s0of1",
-   "status": "TODO"
+   "status": "DROPPED"
   },
   "J1.5-s0of2": {
    "alias": "e01",
@@ -694,6 +694,10 @@
    "started_at": 1797012405.9672575,
    "status": "DONE"
   },
+  "J2.8x-s0of1": {
+   "attempts": [],
+   "status": "TODO"
+  },
   "J3.1-s0of2": {
    "alias": "e02",
    "attempts": [
@@ -862,6 +866,25 @@
    "started_at": 1797009012.5549695,
    "status": "DONE"
   },
+  "J3.4-s0of1": {
+   "alias": "e03",
+   "attempts": [
+    {
+     "alias": "e03",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J3.4-s0of1/a01",
+     "n": 1,
+     "pushed_at": 1797042282.8602788,
+     "shape": "rtx"
+    }
+   ],
+   "code_sha": "bf536c2f07",
+   "kind": "gpu",
+   "owner": "e03",
+   "pushed_at": 1797042282.8564248,
+   "shape": "rtx",
+   "slug": "ecg-j3-4-s0of1",
+   "status": "QUEUED"
+  },
   "J3.5-s0of1": {
    "alias": "e02",
    "attempts": [
@@ -897,7 +920,7 @@
    "status": "DONE"
   }
  },
- "last_sync": 1797017874.4667509,
+ "last_sync": 1797042278.642929,
  "ledger": [
   {
    "alias": "e01",
