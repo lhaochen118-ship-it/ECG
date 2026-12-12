@@ -161,6 +161,22 @@
    "slug": "ecg-j0-gpu-e03",
    "status": "DONE"
   },
+  "J0.GPU-e04": {
+   "attempts": [],
+   "status": "TODO"
+  },
+  "J0.GPU-e05": {
+   "attempts": [],
+   "status": "TODO"
+  },
+  "J0.GPU-e06": {
+   "attempts": [],
+   "status": "TODO"
+  },
+  "J0.GPU-e07": {
+   "attempts": [],
+   "status": "TODO"
+  },
   "J0.GPU-s0of1": {
    "alias": "e01",
    "attempts": [
