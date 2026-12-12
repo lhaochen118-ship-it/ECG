@@ -12,7 +12,7 @@ Inherited rules (IDs: knowledge/experience_faults, knowledge/quy_tac_van_hanh/01
   * push succeeded only if the CLI says "successfully pushed"                                [QL-A16]
   * RTX: machine_shape NvidiaRtxPro6000 + competition_sources [generalist-gaming-agent], internet off,
     GPU guard is the first statement of the kernel (ECG_NO_GPU -> INFRA re-push)            [QL-A17..A20]
-  * queue: RTX surely-QUEUED > 35 min -> cancel (delete OUR kernel), code check, re-push; 5 such failures on
+  * queue: RTX surely-QUEUED > 60 min -> cancel (delete OUR kernel), code check, re-push; 5 such failures on
     one account -> avoid that account (MOVE-ACC). CPU surely-QUEUED > 25 min -> same; the account is marked
     cpu_bad (QR-A01: CPU queues on RTX-entered accounts may stall for hours)                [rule 4, QR-A01]
   * failures: INFRA (no output, NO_GPU, external cancel) -> re-push; CODE (Traceback / ECG_JOB_FAILED / rc!=0
@@ -57,7 +57,7 @@ ANON_STATE = os.path.join(ROOT, "ops", "state_anon.json")
 PREFIX = "ecg-"                     # every kernel of this project; anything else is foreign and never touched
 GAP = float(os.environ.get("ECG_API_GAP", "1.6"))
 MAXG, MAXC = 2, 5
-Q_TIMEOUT = {"rtx": 35 * 60, "cpu": 25 * 60}
+Q_TIMEOUT = {"rtx": 60 * 60, "cpu": 25 * 60}   # rtx 35 -> 60 min (owner, 2026-12-12)
 MAX_TRIES_PER_ACC = 5
 SCRIPT_LIMIT = 900_000
 SYNC_EVERY = 20 * 60
