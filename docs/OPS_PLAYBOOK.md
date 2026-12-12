@@ -11,7 +11,7 @@ Mỗi dòng: ID bài học (tra `grep -rn ID knowledge/`) → cơ chế đã cà
 | QL-A59: "Maximum batch … session count" | tài khoản nghỉ 300 s, ép sync lại, không tính lần thử | — |
 | QL-A17…A20: RTX cần `NvidiaRtxPro6000` + grant `generalist-gaming-agent`, internet tắt | `build()` metadata; test kiểm | `test_fill_first_rtx_meta…` |
 | QL-A51: RTX nhận máy CPU (NO_GPU), image `kaggle-images/python` | guard GPU đầu kernel (`ECG_NO_GPU`, exit 3); 2 lần/tài khoản → `TIER-COOL` 2 h; `kq.py pullmeta <job>` xem image | `pullmeta` phải ra `kaggle-private-byod` |
-| Quy tắc RTX 35 phút / 5 lần → đổi tài khoản | `poll()` → `cancel_queued()` chỉ khi chắc QUEUED; `avoid` theo job | `test_queued_timeout…`, `test_running_is_never_cancelled` |
+| Quy tắc RTX 35 phút (nay 60 phút theo chủ dự án 2026-12-12; T4 60, CPU 25) / 5 lần → đổi tài khoản | `poll()` → `cancel_queued()` chỉ khi chắc QUEUED; `avoid` theo job | `test_queued_timeout…`, `test_running_is_never_cancelled` |
 | QR-A01: CPU kẹt QUEUED trên tài khoản RTX | probe `J0.CPU` mỗi tài khoản; CPU QUEUED > 25 phút → `cpu_bad` + đổi tài khoản | `make_plan.py` probes |
 | QL-A49/QL-B10: rate limit | cổng 1.6 s toàn tiến trình, 429 → nghỉ 90 s; UNKNOWN không bao giờ huỷ | — |
 | QL-A20/A27: không đẩy lại lỗi xác định | CODE (Traceback/ECG_JOB_FAILED) và OOM → `NEEDS_FIX`; chỉ INFRA mới đẩy lại, 3 INFRA → NEEDS_FIX | `test_code_failure_is_not_repushed` |

@@ -39,3 +39,5 @@ Thêm vào cuối nhóm "Dự án Quantization-AI" của file chủ đề, cập
 | `HMM-OPS-*`, `HMM-GAP-*`, `HMM-CORE-*` | `sources/hmm_develop/experience/01_KINH_NGHIEM_VAN_HANH.md`, `README.md` (dự án HMM-Develop) |
 | `HMM-M-*`, `HMM-MGAP-*` | `sources/hmm_develop/experience/02_KINH_NGHIEM_PHUONG_PHAP.md` |
 | `NEW-<ngày>-<n>` | Mục mới thêm sau 10/12/2026 (vd `NEW-20261211-1`) |
+
+- [`ecg_egc_v2_ops.md`](ecg_egc_v2_ops.md) — dự án ECG/EGC v2.0: lỗi vận hành Kaggle và phương pháp (ECG-OPS-01…13, ECG-METHOD-01…05).

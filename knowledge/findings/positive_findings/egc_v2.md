@@ -9,12 +9,12 @@ Nguồn tổng: `docs/HANDOFF.md`; số liệu gốc `results/<job>/status.json`
 
 ### H02/H03 — Cổng hợp nhất không hợp nhất sai trên dữ liệu i.i.d., kể cả khi bộ nhớ đã biểu diễn tín hiệu (REDUND)
 - **Bằng chứng:** J1.2: null n500/n2000 0/200, redund n500/n2000 0/100 (0 bước); chạy lại với mặc định D-004 vẫn 0. J3.1 heavy_tail 0/200.
-- **Độ tin cậy:** cao cho i.i.d. không trùng hàng (xem âm: duplicates). **Hàm ý:** Δ = h − W h khử trùng lặp đúng (Mệnh đề 10).
+- **Độ tin cậy:** cao cho mẫu độc lập không trùng hàng (xem âm: duplicates). **Hàm ý:** Δ = h − W h khử trùng lặp đúng (Mệnh đề 10).
 - **Nguồn:** `results/J1.2/`, `results/confirm/J1.2_D004/`, `results/J3.1/`.
 
 ### H04/H18 — EGC không bao giờ tệ hơn bộ nhớ của chính nó trên dữ liệu thật, và thường tốt hơn khi có bước chứng nhận
 - **Bằng chứng:** J1.5 hồi quy 6/6 (airfoil 2.215 vs 2.384, california 52 076 vs 59 227, concrete 5.22 vs 5.66); J2.6 phân loại 6/6
-  (banknote 0.031 vs 0.131, spambase 0.151 vs 0.243). Thăm dò J3.4 trên TabArena: kernel 30 bộ kém 1/30, tốt 13/30; nhị phân 22 bộ kém 0/22, tốt 11/22.
+  (banknote 0.031 vs 0.131, spambase 0.151 vs 0.243). Thăm dò J3.4 trên TabArena: kernel 30 bộ kém 0/30 (1/30 theo luật là nhiễu 3.7e-15), tốt 12/30; nhị phân 22 bộ kém 0/22, tốt 10/22. Holdout J3.2: 0/10 kém, 8/10 tốt.
 - **Độ tin cậy:** cao (J1.5/J2.6, luật khoá); trung bình cho phần thăm dò (sau khi thấy dữ liệu). **Hàm ý:** an toàn để đặt G lên bất kỳ memory tuyến tính nào.
 - **Nguồn:** `results/J1.5/`, `results/J2.6/`, `results/J3.4/failures.md`.
 
@@ -26,11 +26,11 @@ Nguồn tổng: `docs/HANDOFF.md`; số liệu gốc `results/<job>/status.json`
 - **Bằng chứng:** J1.3 σ = 4: EGC 1.658 vs EGC-path 1.882. **Nguồn:** `results/J1.3/`.
 
 ### H14/H23 — Cross-fit trung thực và refit có giá trị đo được
-- **Bằng chứng:** J2.2 (7 bộ): no_refit +10.7 % (CI 4.0–18.2 %); naive_oof ngoại suy SYN-MIX +47.6 %; beta0 ngoại suy +22.7 %; không biến thể nào thắng mặc định (Holm).
+- **Bằng chứng:** J2.2 (7 bộ): no_refit +10.7 % (CI 4.0–18.2 %); naive_oof ngoại suy SYN-MIX +47.6 %; beta0 ngoại suy +22.7 %; không biến thể nào thắng mặc định (Holm) — nhưng luật này không thể bác bỏ (p Holm ≥ 0.078 với 7 bộ), nên 'ủng hộ H14' là vô nghĩa; no_gate tốt hơn TB 5 %.
 - **Hàm ý:** giữ cross-fit trung thực (Mệnh đề 8) và refit trong mọi biến thể memory mới. **Nguồn:** `results/J2.2/`.
 
 ### H20 — Chạy được tới n = 20 000 dưới 30 phút; EGC-TFM tới 50 000
-- **Bằng chứng:** J2.8: kernel EGC 1 517 s/19 GB, EGC-TFM 76 s, TFM 1.5 s, HGB 0.6 s; J2.8x: EGC-TFM n = 50k 591 s; số mũ thời gian kernel 1.71, EGC-TFM 1.27.
+- **Bằng chứng:** J2.8: kernel EGC 1 517 s/19 GB, EGC-TFM 76 s, TFM 1.5 s, HGB 0.6 s; J2.8x: EGC-TFM n = 50k 591 s; số mũ thời gian kernel 1.71, EGC-TFM 1.27 (trộn phần cứng: n ≤ 20k Kaggle 4 vCPU, 50k host RTX 48 CPU — không phải luật mở rộng sạch). Độ chính xác: EGC-TFM = TFM, kernel EGC ≈ HGB, TFM ~2× tốt hơn kernel EGC trên SYN-MIX.
 - **Nguồn:** `results/J2.8/`, `results/J2.8x/`.
 
 ### NEW-20261212-1 — EGC học cấu trúc cộng tính nhanh hơn memory kernel (độ dốc log-log), nhất là khi d lớn

@@ -8,8 +8,8 @@ duyệt, ghi D-0xx, khoá giao thức bằng commit (luật bất biến của `
 | Bằng chứng | Nguồn | Ý nghĩa cho hướng (b) |
 |---|---|---|
 | 26/26 thất bại của nhánh kernel quy về **MEM-KERNEL**: phần hợp nhất không bao giờ làm tệ hơn memory (consolidation ≤ 0.01, thường âm tới −0.16), toàn bộ khoảng cách tới TFM là của kernel memory (2–113 %) | J3.4 `results/J3.4/failures.md` | Nút thắt là chất lượng F, không phải cổng/chứng nhận |
-| EGC (kernel) ≥ memory của chính nó: J1.5 6/6; thăm dò 30 bộ TabArena: kém có ý nghĩa 1/30 (QSAR_fish_toxicity), tốt hơn 13/30; phân loại 22 bộ: kém 0/22, tốt hơn 11/22 | J1.5, J2.6, J3.4 | Cơ chế G hoạt động và an toàn trên memory yếu |
-| Với memory = TFM (TabICL v2): phần dư gần như **không học được** (MEMORY-OPTIMAL 16/17 ca tfm), 0 bước chứng nhận ở J2.0 (mọi ô), J2.1c 121/123 unit 0 bước | J2.0, J3.4, J2.1c | Memory càng mạnh, chỗ cho G càng ít: **mâu thuẫn trung tâm** của hướng này |
+| EGC (kernel) ≥ memory của chính nó: J1.5 6/6; thăm dò 30 bộ TabArena: kém 0/30 (1/30 theo luật là nhiễu 3.7e-15), tốt hơn 12/30; phân loại 22 bộ: kém 0/22, tốt hơn 10/22 | J1.5, J2.6, J3.4 | Cơ chế G hoạt động và an toàn trên memory yếu |
+| Với memory = TFM (TabICL v2): phần dư gần như **không học được** (MEMORY-OPTIMAL 16/17 ca tfm), 0 bước chứng nhận ở J2.0 (mọi ô), J2.1c 121/123 unit 0 bước, J2.8 SYN-MIX 0 bước mọi n (EGC-TFM = TFM RMSE 0.451/0.231/0.164, trong khi kernel EGC 0.788/0.449/0.365 chỉ ngang HGB 0.723/0.463/0.341) | J2.0, J3.4, J2.1c | Memory càng mạnh, chỗ cho G càng ít: **mâu thuẫn trung tâm** của hướng này |
 | Ở d = 20 (cấu trúc cộng tính thấp chiều) memory kernel gần như không học (RMSE 0.57→0.52 khi n 500→4000, độ dốc −0.04) còn EGC học tốt (0.31→0.16, độ dốc −0.32) | J3.5 | Giá trị của G lớn nhất khi memory yếu trước cấu trúc thấp chiều; memory mạnh có thể "ăn" mất phần này |
 | EGC-TFM tốn 8.3–43.5× TFM (telescoping, nhiều lần gọi in-context); kernel chính xác O(n²–n³): n = 20 000 → 1 517 s/19 GB, n = 50 000 → 3 310 s/119 GB | J2.0, J2.8, J2.8x | Memory mới phải vừa mạnh vừa **tuyến tính theo nhãn** (W rẻ) vừa mở rộng được |
 | Bộ phân loại: memory = TFM hồi quy trên phần dư Newton kém bộ phân loại TabICL gốc (clf_mem_gap tới 1.42, hazelnut); memory = logit TabICL cố định ⇒ ≈ TFM, 0 bước | J3.4 (MEM-LOGIT 14/17), J2.1c | Phân loại cần memory riêng, không phải TFM-hồi quy-trên-w |
@@ -72,7 +72,7 @@ ALGORITHM_SPECIFICATION); để sau nếu M1–M5 âm.
 1. **JB0 — memory bake-off (chẩn đoán, không gate cứng):** memory-only của M0–M7 (+ C1 cho nhị phân) trên 20 bộ dev, cùng
    split/regime J2.1 (n ∈ {500, 2000, 10000}, 3 split), đo: điểm so với TFM, thời gian, RAM, và khả năng học phần dư OOF
    (bộ tăng cường add/low/full với η chọn trên holdout nội bộ — tái dùng `experiments/jobs/J3_4.py`). Ước tính: M0 tương
-   đương nhánh kernel J2.1 (~3–4 h CPU tổng cho 20 bộ); M1/M3 ×3–5; M4 cần GPU (forward TabICL, giây/bộ). Luật chọn F*
+   đương nhánh kernel J2.1 (đo thật: 3 shard × ~34 phút ≈ 1.7 h wall trên Kaggle 4 vCPU ≈ 6.8 vCPU-h cho 20 bộ); M1/M3 ×3–5; M4 cần GPU (forward TabICL, giây/bộ). Luật chọn F*
    (khoá trước): nhỏ nhất trung vị rel gap với ràng buộc tuyến tính + chi phí ≤ 10× TFM; hoà ⇒ chọn rẻ hơn.
 2. **JB-V — hợp lệ với F*:** J1.2 + J3.1 (đã sửa) với F* (null n = 500/2000, redund, heavy_tail, duplicates). Chặn JB1 nếu FAIL.
 3. **JB1 — EGC(F*) trên dev:** HB3, HB4 (dev), HB8; báo số bước, consolidation part, lesion.
@@ -92,6 +92,7 @@ ALGORITHM_SPECIFICATION); để sau nếu M1–M5 âm.
 - `ecl/memory_*.py`: lớp mới cùng giao diện `weights(Xq)` (ALGORITHM_SPECIFICATION "Giao diện bộ nhớ"); `EGC(memory=...)`
   nhận factory thay vì cố định `KernelMemory`; refit/lesion/novelty giữ nguyên.
 - Mọi tối ưu `ecl/` qua `tests/test_equivalence.py` (M0 phải bit-identical bản hiện tại).
+- Lưu ý: split phân loại phân tầng theo y (đọc y_V) — test I2 phải cố định split (`ecl/egc_clf.py:156`). Nyström chưa từng được cài (§19.3 spec yêu cầu khi n_S > 8000) ⇒ M6 là code mới. Chế độ chứng nhận monotone (`recertify("monotone")`) đã cài nhưng chưa đánh giá — thử cùng JB1 vì trần 32 bước và lưới checkpoint {1,2,4,…,32} đang ràng buộc.
 - Test bắt buộc cho mỗi memory: y_V không đổi đường đi (như `tests/test_egc_tfm_clf_offset.py`), 0 bước ⇒ refit = memory-only.
 - M4: hàm trích φ từ TabICL (offline wheel `tabicl==2.2.1` trong dataset @ASSETS), kiểm φ không phụ thuộc y (đổi y ⇒ φ y hệt).
 - M5: so Jacobian-W với telescoping chính xác (D-007) trên SYN-MIX: sai số Δ ≤ 1e-3 tương đối mới dùng.
