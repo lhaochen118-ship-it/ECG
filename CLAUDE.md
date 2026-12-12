@@ -13,7 +13,7 @@
 - **Không đụng kernel không phải của mình** (tiền tố `ecg-`); tài khoản dùng chung với dự án khác. Chỉ huỷ kernel
   `ecg-*` khi chắc chắn QUEUED.
 - **GPU = RTX PRO 6000** (ngoại lệ do chủ dự án 2026-12-12: e01/e02 dùng T4, kinds "CPU+T4" trong secrets) (`machine_shape: NvidiaRtxPro6000`, `competition_sources: ["generalist-gaming-agent"]`,
-  `enable_internet: false`, tài sản offline qua dataset). Không L4, không T4.
+  `enable_internet: false`, tài sản offline qua dataset). Không L4; T4 chỉ e01/e02.
 - **Invariant I1–I6 của plan** (S/V tách trước mọi thứ; bộ nhớ/proposal không đọc y_V; tham chiếu = memory-only;
   clip H, M; Bonferroni α/|C|; mặc định chỉ đổi qua J1.4/J1.6/J2.2 và ghi `state/DECISIONS.md`).
 - **Khoá giao thức bằng commit trước khi đọc kết quả**; kết quả âm báo như đã chạy; không chọn biến thể trên test.
