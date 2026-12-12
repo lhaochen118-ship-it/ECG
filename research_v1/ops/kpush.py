@@ -140,7 +140,9 @@ def pull(a, job, dest):
 
 def mine(a):
     rc, out = kg(a, "kernels", "list", "--mine", "--page-size", "100", "-s", "ecg-")
-    return "\n".join(l for l in out.splitlines() if "ecg-" in l or l.startswith("ref"))
+    # print only kernel slug + run time (the author column holds the real display name)
+    rows = [l.split() for l in out.splitlines() if "ecg-" in l]
+    return "\n".join(f"{r[0].split('/')[-1]}  {' '.join(r[-3:-1])}" for r in rows)
 
 
 def dataset(a, slug, path, version_msg=None):
