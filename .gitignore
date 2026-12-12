@@ -11,3 +11,5 @@ research_v1/jobs/*/raw/prov_probe.jsonl
 research_v1/jobs/G0-B/raw/null_*.jsonl
 research_v1/jobs/G0-B/raw/power_*.jsonl
 research_v1/jobs/G0-C/raw/
+research_v1/jobs/D*-S/raw/full.jsonl
+research_v1/jobs/D10-S/raw/*.jsonl
