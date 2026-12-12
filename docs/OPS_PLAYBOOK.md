@@ -42,4 +42,4 @@ Mỗi dòng: ID bài học (tra `grep -rn ID knowledge/`) → cơ chế đã cà
 | Dữ liệu đóng băng | `bench/datasets_manifest.json` (OpenML id, md5 ARFF, sha256 npz) trước khi chạy J1.5 |
 | Kết quả âm báo như đã chạy | G1b FAIL ghi D-006, không phân tích lại |
 | Mặc định chỉ đổi qua job được chỉ định | D-004 (J1.4), D-005 (J1.6), defaults_hash trong dòng kết quả |
-| Tương đương khi tối ưu | `tests/test_equivalence.py` (bit), `ecl/memory_tfm.py` batched = estimator gốc (≤ 1e-5) |
+| Tương đương khi tối ưu | `tests/test_equivalence.py` (bit), `ecl/memory_tfm.py` batched = estimator gốc (≤ 1e-5) — test này (`tests/test_memory_tfm.py`) CHƯA TỒN TẠI, chỉ có smoke prototype 4.2e-6; cần viết |

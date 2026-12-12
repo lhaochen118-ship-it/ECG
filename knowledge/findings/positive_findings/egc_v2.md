@@ -14,12 +14,12 @@ Nguồn tổng: `docs/HANDOFF.md`; số liệu gốc `results/<job>/status.json`
 
 ### H04/H18 — EGC không tệ hơn có ý nghĩa so với bộ nhớ của chính nó trên dữ liệu thật, và thường tốt hơn khi có bước chứng nhận
 - **Bằng chứng:** J1.5 hồi quy 6/6 (airfoil 2.215 vs 2.384, california 52 076 vs 59 227, concrete 5.22 vs 5.66); J2.6 phân loại 6/6
-  (banknote 0.031 vs 0.131, spambase 0.151 vs 0.243). Thăm dò J3.4 trên TabArena: kernel 30 bộ kém 0/30 (1/30 theo luật là nhiễu 3.7e-15), tốt 12/30; nhị phân 22 bộ kém 0/22, tốt 10/22. Holdout J3.2: 0/10 kém, 8/10 tốt. Ước lượng điểm có lúc kém rất nhẹ (J1.5 wine +0.00077). Hàng không tái lập ở J3.3: J1.5 chỉ 1 hàng EGC (concrete split1), J2.6 không hàng EGC nào.
+  (banknote 0.031 vs 0.131, spambase 0.151 vs 0.243). Thăm dò J3.4 trên TabArena: kernel 30 bộ kém 0/30 (1/30 theo luật là nhiễu 3.7e-15), tốt 12/30; nhị phân 22 bộ kém 0/22, tốt 10/22. Holdout J3.2: 0/10 kém, 8/10 tốt. Ước lượng điểm có lúc kém rất nhẹ (J1.5 wine +0.00077). Hàng không tái lập ở J3.3: J1.5 31/40 so với rows công bố, chỉ 1 hàng EGC (concrete split1), J2.6 không hàng EGC nào.
 - **Độ tin cậy:** cao (J1.5/J2.6, luật khoá); trung bình cho phần thăm dò (sau khi thấy dữ liệu). **Hàm ý:** an toàn để đặt G lên bất kỳ memory tuyến tính nào.
 - **Nguồn:** `results/J1.5/`, `results/J2.6/`, `results/J3.4/failures.md`.
 
 ### H11 — Amnesia phân bậc: tổn hại khi cắt memory giảm theo lượng hợp nhất ở SNR thấp-vừa
-- **Bằng chứng:** J1.7 σ = 0.5: 1.56 → 0.18 → 0.06 (k = 0, T/2, T); σ = 1: 1.40 → 0.39 → 0.04; σ = 4 phẳng 0.55.
+- **Bằng chứng:** J1.7 σ = 0.5: 1.56 → 0.18 → 0.06 (k = 0, T/2, T); σ = 1: 1.40 → 0.39 → 0.04; σ = 4 phẳng 0.55 (tầm thường: T = 0, không có gì hợp nhất).
 - **Độ tin cậy:** trung bình (tổng hợp). **Nguồn:** `results/J1.7/`.
 
 ### H22 — Ở SNR thấp, hợp nhất toàn phần không cổng tệ hơn có cổng
@@ -35,7 +35,7 @@ Nguồn tổng: `docs/HANDOFF.md`; số liệu gốc `results/<job>/status.json`
 
 ### NEW-20261212-1 — EGC dốc hơn memory kernel trên cấu trúc cộng tính (độ dốc log-log) — nhưng do thư viện khối, không do memory
 - **Bằng chứng:** J2.3: SYN-MIX EGC −0.39 vs memory −0.18; SYN-ADD −0.39 vs −0.035 (gain 23/57/72 %). J3.5 d = 20: memory 0.569 → 0.522 (n 500 → 4000), EGC 0.307 → 0.158.
-- **Cảnh báo:** ECL-v1 (không memory) dốc bằng/hơn (MIX −0.465 vs −0.391; ADD −0.342 vs −0.394) ⇒ hiệu ứng là của thư viện khối cộng tính; SYN-ADD cộng tính theo thiết kế; độ dốc từ 3 điểm; J3.5 CI chồng nhau (0.075–0.189 vs 0.167–0.198).
+- **Cảnh báo:** ECL-v1 (không memory) dốc hơn ở MIX (−0.465 vs −0.391), gần bằng ở ADD (−0.342 vs −0.394) ⇒ hiệu ứng là của thư viện khối cộng tính; SYN-ADD cộng tính theo thiết kế; độ dốc từ 3 điểm; J3.5 CI chồng nhau (0.075–0.189 vs 0.167–0.198).
 - **Độ tin cậy:** thấp–trung bình (tổng hợp, 5 seed). **Hàm ý (giả thuyết):** chế độ có giá trị của EGC là memory rẻ/yếu trước cấu trúc thấp chiều (hướng b, Q-B′).
 - **Nguồn:** `results/J2.3/`, `results/J3.5/`.
 

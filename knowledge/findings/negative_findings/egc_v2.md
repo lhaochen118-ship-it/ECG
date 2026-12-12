@@ -49,8 +49,18 @@ Nguồn tổng: `docs/HANDOFF.md`; số liệu gốc `results/<job>/status.json`
 - **Bằng chứng:** J2.2 no_gate rel −5.3 % (CI −11.1 %…−0.6 %; energy −20 %, airfoil −12 %), Holm p = 0.47 ⇒ không "thắng" theo luật. **Độ tin cậy:** thấp (7 bộ, do energy/airfoil kéo; J1.3 cổng thắng không-cổng ở mọi σ; Mệnh đề 5 chỉ là phác thảo, chưa định lượng). **Hàm ý:** D19/I17. **Nguồn:** `results/J2.2/`.
 
 ### NEW-20261212-6 — Luật "có ý nghĩa" bằng CI bootstrap biến sai số số thành kết luận
-- **Bằng chứng:** J2.1c chênh lệch 1e-15–1e-8 (J2.1c, và J3.4 thăm dò QSAR/Fitness) được gắn "kém/tốt có ý nghĩa" (dev 1/3, holdout 3/2). **Hàm ý:** giao thức sau thêm margin tuyệt đối tối thiểu. **Nguồn:** `results/J2.1c/`.
+- **Bằng chứng:** J2.1c chênh lệch 5e-10–2.5e-8 (và J3.4 thăm dò QSAR/Fitness 1e-15) được gắn "kém/tốt có ý nghĩa" (dev 1/3, holdout 3/2). **Hàm ý:** giao thức sau thêm margin tuyệt đối tối thiểu. **Nguồn:** `results/J2.1c/`.
 
 ### NEW-20261212-7 — Tái lập: 8/10 job gate có version gap
 - **Bằng chứng:** J3.3: J1.1–J1.3 (-wip), J2.0/J3.1/J3.5 (-dirty), J1.5/J2.6 (code đổi); J1.2 0/8, J1.3 0/32, J2.0 0/4 khớp ở HEAD (J2.0 0/4 chỉ do trường thời gian, J1.3 phần lớn do `_key` thiếu `k` — lỗi bộ so sánh, HANDOFF §6); J2.1 2 dòng jm1 lệch (EGC 4.1e-6, EGC-cert 1.6e-5 tương đối).
 - **Hàm ý:** luôn commit trước khi chạy; dung sai kernel CPU 1e-6 quá chặt. **Nguồn:** `results/J3.3/status.json`.
+
+### NEW-20261212-8 — CI bootstrap percentile trên ít ô thổi phồng sai số loại I
+- **Bằng chứng:** mô phỏng `bench/stats.boot_ci` không hiệu ứng: 25 % / 13 % / 11 % "có ý nghĩa" ở 3 / 6 / 9 ô (danh nghĩa 5 %); J2.1c
+  quan sát 4/5 cờ vs kỳ vọng may rủi ≈ 2.4/1.5; 7/17 bộ kernel "kém" ở G2 chỉ 3 ô (G2 không đổi). Đây là nguyên nhân chính của NEW-6.
+- **Hàm ý:** giao thức sau dùng số ô tối thiểu + kiểm định dấu/hoán vị + margin. **Nguồn:** `bench/stats.py:23–30`, HANDOFF §7, §15.
+
+### NEW-20261212-9 — Bộ so sánh tái lập J3.3 có 4 lỗi
+- **Bằng chứng:** `_cmp` không bỏ trường *_time (J2.0 0/4 giả); `_key` thiếu `k` (J1.3 lesion so nhầm); `orig.setdefault` theo thứ tự
+  thư mục (J1.5 so với shard không dùng: 33/40 báo vs 31/40 thật); `_version` bỏ qua module job. **Hàm ý:** kiểm bộ so sánh trên một
+  lần chạy lại giống hệt trước khi tin. **Nguồn:** `experiments/jobs/J3_3.py`, HANDOFF §6, §15.

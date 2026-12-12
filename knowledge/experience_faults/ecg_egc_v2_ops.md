@@ -16,6 +16,8 @@ Chi tiết và ngữ cảnh: `docs/HANDOFF.md` §10, §10b. Mỗi mục: lỗi �
 - **ECG-OPS-13** Merge nhận shard theo họ `<prefix>-sKofN`; thư mục đặt tên khác (bản đua `-e07`) bị bỏ qua → đổi tên (ghi DECISIONS).
 - **ECG-METHOD-01** Chạy từ code chưa commit ("-wip"/"-dirty") → 8/10 job gate có version gap ở J3.3. Luôn commit trước khi đẩy.
 - **ECG-METHOD-02** Ước lượng chi phí registry dư ~100–200× (GPU thực ≈ 20 phút vs ≈ 60 GPU-h) → kế hoạch "thiếu GPU" sai; đo smoke trước khi lập lịch.
-- **ECG-METHOD-03** Luật "có ý nghĩa" bằng CI bootstrap gắn nhãn cho chênh lệch 1e-15–1e-7 (J2.1c, J3.4, và G2 'EGC-TFM tốt 1/20' = healthcare 1.2e-7) → thêm margin tuyệt đối.
+- **ECG-METHOD-03** Luật "có ý nghĩa" bằng CI bootstrap percentile trên 3–9 ô gắn nhãn cho chênh lệch 1e-15–1e-7 (J2.1c, J3.4, và G2 'EGC-TFM tốt 1/20' = healthcare 1.2e-7); sai số loại I thực 25 %/13 %/11 % ở 3/6/9 ô → số ô tối thiểu + kiểm định dấu/hoán vị + margin tuyệt đối.
 - **ECG-METHOD-04** Luật Holm trên Wilcoxon 7 bộ × 5 biến thể không bao giờ bác bỏ được (p ≥ 0.078) → kiểm tra power của luật trước khi khoá.
 - **ECG-METHOD-05** Job đầu cơ (J3.2) được merge và đọc trước khi gate cha (G2) quyết → khoá merge của job spec cho tới khi gate cha có kết quả.
+- **ECG-METHOD-06** Tài liệu/docstring nhắc test không tồn tại (`tests/test_memory_tfm.py`) → mọi tuyên bố "có test" phải kiểm bằng `ls`/`git log` trước khi ghi.
+- **ECG-METHOD-07** Bộ so sánh tái lập tự viết (J3.3) có lỗi khoá/thứ tự/trường bỏ qua → chạy nó trên hai bản giống hệt trước khi dùng làm gate.

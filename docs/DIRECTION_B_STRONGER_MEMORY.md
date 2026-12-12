@@ -64,7 +64,7 @@ ALGORITHM_SPECIFICATION); để sau nếu M1–M5 âm.
 0. **Tiền đề (bắt buộc, trước JB0):**
    - Sửa lỗi J3.1 *duplicates* (tỉ lệ hợp nhất sai 0.175 > 0.096): chia S/V theo nhóm bản ghi trùng (hash hàng) hoặc khử
      trùng trước khi tách; chạy lại J3.1 với giao thức mới (job mới, không phân tích lại J3.1 cũ).
-   - Đóng version gap (J3.3): chạy lại J1.1–J1.4, J1.6 (ghim mặc định cũ b883d7921697), J1.5, J2.0, J2.2, J2.3, J2.4, J2.6, J2.7, J3.1, J3.5 trên code đã commit (sửa `J3_3._cmp/_key` trước), rồi J3.3 lại.
+   - Đóng version gap (J3.3): chạy lại J1.1–J1.4, J1.6, J1.7 (ghim mặc định cũ b883d7921697), J1.5, J2.0, J2.2, J2.3, J2.4, J2.6, J2.7, J3.1, J3.5 trên code đã commit (sửa `J3_3._cmp/_key` trước), rồi J3.3 lại.
    - Đóng băng **holdout mới**: 10 bộ J3.2 đã bị đọc kết quả nên KHÔNG còn là holdout. Đề xuất: 4 bộ TabArena đủ điều kiện chưa dùng ở đâu
      (Bank_Customer_Churn, coil2000_insurance_policies, physiochemical_protein, superconductivity; concrete_compressive_strength
      là bộ J1.5 nên loại) + bộ OpenML-CTR23/CC18 chưa dùng (không phải 6 bộ CTR23 của J1.5, không phải 4 bộ CTR23 của J2.4 — 44990, 44984, 44993, 44989 —, không phải 6 bộ CC18 của J2.6), chọn ngẫu nhiên seed mới, ghi
@@ -111,6 +111,25 @@ hoá bằng Jacobian nhãn), HB2 (đo đường biên độ chính xác ↔ ch�
   airfoil 0 bước ở J2.1 nhưng 11.7 ở J3.4. Thiết kế HB2 phải đo memory gap và gain_low ở CÙNG n.
 - **Chạy lại để đóng version gap phải ghim mặc định cũ:** J3.3 chạy J1.2/J1.3 ở HEAD với mặc định f3ea541fbf42
   (novelty_gate = false) trong khi bản gốc dùng b883d7921697 ⇒ 0/8, 0/32 lẫn hai nguyên nhân. Danh sách version gap cần chạy
-  lại: J1.1/J1.2/J1.3, J2.0, J3.1, J3.5, J1.5, J2.6 (job gate) và J1.4, J1.6 (nền D-004/D-005), J2.2, J2.4 (code_sha "?").
+  lại: J1.1/J1.2/J1.3, J2.0, J3.1, J3.5, J1.5, J2.6 (job gate), J1.4, J1.6, J1.7 (nền D-004/D-005, mặc định cũ), J2.2, J2.3, J2.4 (code_sha "?"), J2.7.
 - **HB2 hiện là giả thuyết.** Thăm dò hậu nghiệm trên 30 ca kernel J3.4: Spearman(memory gap, gain_low) ρ = 0.67 (p = 6e-5),
   gain_full ρ = 0.74 (p = 3e-6) — cùng chiều HB2 nhưng n trộn, một loại memory; JB0 phải đo ở cùng n, nhiều memory; "memory mạnh ⇒ G ≈ 0" mới chỉ đúng cho TFM ở n cố định.
+
+## 9. Sửa giao thức đề xuất sau kiểm toán vòng 5 (PHẢI xử lý trước khi khoá)
+- **HB1 gần như không thể bác bỏ:** chỉ bác bỏ khi mọi ứng viên > 15 % sau TFM, nhưng M0 hiện đã ≈ +10 % trung vị và M1 tổng quát
+  hoá M0 ⇒ điểm dừng "HB1 bác bỏ" thực tế không bao giờ kích hoạt. Cần ngưỡng bác bỏ so với M0 (ví dụ không ứng viên nào cải thiện
+  ≥ x % so với M0) và trần chi phí cùng phần cứng (§8).
+- **HB2 không chẩn đoán được:** gộp "(bộ × memory)" sẽ gần như tự đạt vì dữ liệu J3.4 một memory đã cho ρ = 0.67 thuần giữa các bộ.
+  Cần kiểm TRONG từng bộ (qua các memory) hoặc tương quan riêng phần khử hiệu ứng bộ.
+- **HB3/HB4 dùng lại luật "0 kém có ý nghĩa"** — với bootstrap 3 ô sai số loại I ≈ 25 %/bộ (HANDOFF §7 mục 7) và chênh lệch 3.7e-15
+  từng bị tính "kém" ⇒ HB3 dễ bị "bác bỏ" bởi nhiễu. Cần số ô tối thiểu, kiểm định dấu/hoán vị và margin tối thiểu.
+- **HB6 dùng ood_gap** — thưởng cho việc kém trong miền (kings_county, HANDOFF §3.5). Dùng RMSE OOD tuyệt đối (và ratio) song song.
+- **Lệch nội bộ:** HB9 thiếu duplicates (và grouped) dù JB-V chạy duplicates — ca đã FAIL; HB8 là thước đo memory-only nhưng gán cho
+  JB1 thay vì JB0; JB0 gọi là "không gate cứng" nhưng điểm dừng HB1 treo vào nó; chi phí JB0 ("M0 ≈ nhánh kernel J2.1, 34 phút") là
+  cả nhánh EGC kernel, không phải memory-only, và chưa tính bộ dò kiểu J3.4 mà JB0 cũng cần; `J3_4.py` gắn cứng 2 nhánh hiện có ở
+  n = min(2000, pool) ⇒ không "tái dùng" được nếu không refactor.
+- **M5 (TFM tuyến tính hoá) chưa chứng minh khả thi:** W·h cần một tích Jacobian–vector cho mỗi ứng viên mỗi bước; TabICL gọi qua
+  `_batch_forward` trên numpy (`ecl/memory_tfm.py:72–89`), nhãn bị z-score (`_zscore_cols`, phi tuyến theo y), AMP bật mặc định ⇒ chi
+  phí có thể bằng hoặc hơn 8–44× của telescoping.
+- **Ý tưởng nền nên dẫn:** I19 (cấu trúc ngoại suy / bộ nhớ nội suy) cho Q-B′; I43 (trần nhiễu) cho thước đo MEMORY-OPTIMAL; I03 đã
+  được J2.1/J2.1c trả lời. Nhãn MEMORY-OPTIMAL/NO-LOW-DIM của J3.4 mô tả bộ dò HGB, không phải dữ liệu (HANDOFF §3.6).

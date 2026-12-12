@@ -32,7 +32,7 @@ Tài liệu chuyển giao: `docs/HANDOFF.md`; hướng (b): `docs/DIRECTION_B_ST
 ## 3 việc tiếp theo
 1. Hết việc theo kế hoạch: G2/G3 FAIL → không công bố (D-014); loop đã dừng.
 2. Chủ dự án quyết hướng tiếp: (a) bỏ, (b) nghiên cứu memory mạnh hơn (J3.4: 26/26 lỗi kernel do memory), (c) viết báo cáo âm.
-3. Nếu cần J3.3 PASS: sửa `J3_3._cmp/_key`, chạy lại J1.1–J1.4, J1.6 (ghim mặc định cũ b883d7921697), J1.5, J2.0, J2.2, J2.3, J2.4, J2.6, J2.7, J3.1, J3.5 trên code đã commit, rồi chạy lại J3.3 (HANDOFF §6, §9).
+3. Nếu cần J3.3 PASS: sửa `J3_3._cmp/_key`, chạy lại J1.1–J1.4, J1.6, J1.7 (ghim mặc định cũ b883d7921697), J1.5, J2.0, J2.2, J2.3, J2.4, J2.6, J2.7, J3.1, J3.5 trên code đã commit, rồi chạy lại J3.3 (HANDOFF §6, §9).
 
 ## Còn mở (sau kiểm toán, xem docs/HANDOFF.md §13)
 - Nhánh: làm việc `claude/compassionate-einstein-ll3414`; chuyển giao `claude/egc-stronger-memory`.
