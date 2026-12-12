@@ -96,7 +96,7 @@ sys.exit(rc)
 '''
 
 
-def push(a, job, entry, gpu="none", internet=False, data=(), args=(), pips=()):
+def push(a, job, entry, gpu="none", internet=False, data=(), args=(), pips=(), datasets=()):
     acc = accounts()
     owner = acc[a]["user"]
     slug = "ecg-" + re.sub(r"[^a-z0-9-]", "-", job.lower())
@@ -106,7 +106,7 @@ def push(a, job, entry, gpu="none", internet=False, data=(), args=(), pips=()):
     assert len(src.encode()) < SCRIPT_LIMIT, f"script {len(src.encode())} B too large"
     meta = {"id": f"{owner}/{slug}", "title": slug, "code_file": "script.py", "language": "python",
             "kernel_type": "script", "is_private": True, "enable_gpu": gpu != "none", "enable_tpu": False,
-            "enable_internet": bool(internet), "dataset_sources": [], "kernel_sources": [], "model_sources": [],
+            "enable_internet": bool(internet), "dataset_sources": list(datasets), "kernel_sources": [], "model_sources": [],
             "competition_sources": ["generalist-gaming-agent"] if gpu == "rtx" else []}
     if gpu == "rtx":
         meta["machine_shape"] = "NvidiaRtxPro6000"
@@ -143,6 +143,19 @@ def mine(a):
     return "\n".join(l for l in out.splitlines() if "ecg-" in l or l.startswith("ref"))
 
 
+def dataset(a, slug, path, version_msg=None):
+    """Create (or version) a PRIVATE dataset <owner>/<slug> from a local dir (never --public)."""
+    meta = {"title": slug, "id": f"{accounts()[a]['user']}/{slug}", "licenses": [{"name": "other"}]}
+    json.dump(meta, open(os.path.join(path, "dataset-metadata.json"), "w"))
+    if version_msg:
+        rc, out = kg(a, "datasets", "version", "-p", path, "-m", version_msg, "-r", "zip", timeout=7200)
+    else:
+        rc, out = kg(a, "datasets", "create", "-p", path, "-r", "zip", timeout=7200)
+    os.remove(os.path.join(path, "dataset-metadata.json"))
+    print(json.dumps(dict(alias=a, dataset=slug, rc=rc)), "|", out.strip()[-300:])
+    return rc == 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd")
@@ -154,14 +167,19 @@ def main():
     ap.add_argument("--data", default="")
     ap.add_argument("--args", default="")
     ap.add_argument("--pip", default="")
+    ap.add_argument("--datasets", default="", help="own private dataset slugs to mount")
     o = ap.parse_args()
     if o.cmd == "push":
+        own = accounts()[o.alias]["user"]
         push(o.alias, o.job, o.x, o.gpu, o.internet, [p for p in o.data.split(",") if p],
-             o.args.split() if o.args else [], [p for p in o.pip.split(",") if p])
+             o.args.split() if o.args else [], [p for p in o.pip.split(",") if p],
+             [f"{own}/{d}" for d in o.datasets.split(",") if d])
     elif o.cmd == "status":
         print(status(o.alias, o.job))
     elif o.cmd == "pull":
         print(pull(o.alias, o.job, o.x))
+    elif o.cmd == "dataset":
+        dataset(o.alias, o.job, o.x)
     elif o.cmd == "mine":
         print(mine(o.alias))
 

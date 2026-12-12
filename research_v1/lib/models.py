@@ -222,12 +222,13 @@ class TabPFN35M(Model):
     def fit(self, X, y):
         from tabpfn import TabPFNClassifier, TabPFNRegressor
         kw = dict(random_state=self.seed, device=DEVICE)
-        path = _weights_path(self.CKPT)
+        ck = self.CKPT.replace(".safetensors", "_multiclass.safetensors") if self.task == "multiclass" else self.CKPT
+        path = _weights_path(ck)
         if path:
             kw["model_path"] = path
         self.m = (TabPFNClassifier if self.clf else TabPFNRegressor)(**kw)
         self.m.fit(X, y)
-        self.info["checkpoint"] = self.CKPT
+        self.info["checkpoint"] = ck
         return self
 
     def predict(self, X):
