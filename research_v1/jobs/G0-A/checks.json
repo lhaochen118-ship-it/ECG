@@ -1,5 +1,5 @@
 {
- "commit": "5088c8f23996ff10e7cb65ae7600a5fee98ab72f",
+ "commit": "3b43b5b11ef34a5e77d40a6aaf296440a146d978",
  "code_hash": "c836d20f5e87c715af8ca83a63e1788f7e364489fe82dbad4062ded34d63aee9",
  "checks": {
   "G0-A-01": {
@@ -39,10 +39,10 @@
    }
   },
   "G0-A-02": {
-   "status": "FAIL",
+   "status": "PASS",
    "detail": {
-    "summary": "1 failed, 30 passed in 27.90s",
-    "seconds": 28.9,
+    "summary": "31 passed in 27.54s",
+    "seconds": 28.6,
     "note": "TFM tests (test_egc_tfm*.py) use FakeTFM mocks; they do not cover G0-A-06"
    }
   },
@@ -170,9 +170,9 @@
    }
   },
   "G0-A-06": {
-   "status": "FAIL",
+   "status": "PASS",
    "detail": {
-    "summary": "1 failed, 2 passed in 8.74s",
+    "summary": "3 passed in 8.29s",
     "backend": "tabicl v2 (tabicl-regressor-v2-20260212.ckpt), CPU",
     "tolerance": 1e-05,
     "torch": "2.15.0+cu132",

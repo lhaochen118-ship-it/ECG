@@ -1,64 +1,43 @@
-..............................F                                          [100%]
-=================================== FAILURES ===================================
-__________________________ test_constant_label_column __________________________
-
-    def test_constant_label_column():
-        X, rng = _data(100, 3, 5)
-        Xq = rng.normal(size=(20, 3))
-        R = np.column_stack([np.full(100, 2.5), rng.normal(size=100)])
-        mem = TFMMemory(X, backend="tabicl", seed=0, n_estimators=2, device="cpu")
-        B = mem.predict_residual(Xq, R)
-        assert np.all(np.isfinite(B))
-        # Integration contract = equivalence with the stock estimator (measured 4e-7). The stock TabICL itself returns
-        # 2.4996-2.4998 for a constant 2.5 context (model behaviour, not integration): first draft's atol=1e-4 to the
-        # constant was an unverified expectation, corrected 2026-12-12 before G0-A-06 was recorded.
-        s = np.asarray(mem.stock_predict(Xq, R[:, 0]), float)
-        assert np.max(np.abs(B[:, 0] - s)) <= TOL * 2.5
->       assert np.allclose(B[:, 0], 2.5, atol=1e-3)
-E       assert False
-E        +  where False = <function allclose at 0x7f87c4da3430>(array([2.49982126, 2.49962289, 2.4997468 , 2.50062749, 2.49885346,\n       2.49925535, 2.50354727, 2.49984639, 2.500164...89, 2.50019912, 2.49821755, 2.50056588, 2.49965748,\n       2.49854159, 2.50076537, 2.5004603 , 2.49965258, 2.50086174]), 2.5, atol=0.001)
-E        +    where <function allclose at 0x7f87c4da3430> = np.allclose
-
-tests/test_memory_tfm.py:51: AssertionError
+...............................                                          [100%]
 ==================================== PASSES ====================================
 ____________________ test_fill_first_rtx_meta_and_lifecycle ____________________
 ----------------------------- Captured stdout call -----------------------------
-2026-12-12T14:01:28Z SYNC e01 foreign_active={'cpu': 0, 'gpu': 0}
-2026-12-12T14:01:28Z SYNC e02 foreign_active={'cpu': 0, 'gpu': 0}
-2026-12-12T14:01:28Z PUSH J0.CPU-x0 -> e01 (cpu) attempt 1
-2026-12-12T14:01:28Z PUSH J0.CPU-x1 -> e01 (cpu) attempt 1
-2026-12-12T14:01:29Z PUSH J0.CPU-x2 -> e01 (cpu) attempt 1
-2026-12-12T14:01:29Z PUSH J0.CPU-x3 -> e01 (cpu) attempt 1
-2026-12-12T14:01:29Z PUSH J0.CPU-x4 -> e01 (cpu) attempt 1
-2026-12-12T14:01:29Z PUSH J0.CPU-x5 -> e02 (cpu) attempt 1
-2026-12-12T14:01:29Z PUSH J0.GPU-s0of1 -> e01 (rtx) attempt 1
-2026-12-12T14:01:29Z DONE J0.CPU-x0 (COMPLETE) on e01 run=0s
-2026-12-12T14:01:29Z DONE J0.CPU-x1 (COMPLETE) on e01 run=0s
-2026-12-12T14:01:29Z DONE J0.CPU-x2 (COMPLETE) on e01 run=0s
-2026-12-12T14:01:29Z DONE J0.CPU-x3 (COMPLETE) on e01 run=0s
-2026-12-12T14:01:29Z DONE J0.CPU-x4 (COMPLETE) on e01 run=0s
-2026-12-12T14:01:29Z DONE J0.CPU-x5 (COMPLETE) on e02 run=0s
-2026-12-12T14:01:29Z DONE J0.GPU-s0of1 (COMPLETE) on e01 run=0s
+2026-12-12T14:03:27Z SYNC e01 foreign_active={'cpu': 0, 'gpu': 0}
+2026-12-12T14:03:27Z SYNC e02 foreign_active={'cpu': 0, 'gpu': 0}
+2026-12-12T14:03:27Z PUSH J0.CPU-x0 -> e01 (cpu) attempt 1
+2026-12-12T14:03:27Z PUSH J0.CPU-x1 -> e01 (cpu) attempt 1
+2026-12-12T14:03:28Z PUSH J0.CPU-x2 -> e01 (cpu) attempt 1
+2026-12-12T14:03:28Z PUSH J0.CPU-x3 -> e01 (cpu) attempt 1
+2026-12-12T14:03:28Z PUSH J0.CPU-x4 -> e01 (cpu) attempt 1
+2026-12-12T14:03:28Z PUSH J0.CPU-x5 -> e02 (cpu) attempt 1
+2026-12-12T14:03:28Z PUSH J0.GPU-s0of1 -> e01 (rtx) attempt 1
+2026-12-12T14:03:28Z DONE J0.CPU-x0 (COMPLETE) on e01 run=0s
+2026-12-12T14:03:28Z DONE J0.CPU-x1 (COMPLETE) on e01 run=0s
+2026-12-12T14:03:28Z DONE J0.CPU-x2 (COMPLETE) on e01 run=0s
+2026-12-12T14:03:28Z DONE J0.CPU-x3 (COMPLETE) on e01 run=0s
+2026-12-12T14:03:28Z DONE J0.CPU-x4 (COMPLETE) on e01 run=0s
+2026-12-12T14:03:28Z DONE J0.CPU-x5 (COMPLETE) on e02 run=0s
+2026-12-12T14:03:28Z DONE J0.GPU-s0of1 (COMPLETE) on e01 run=0s
 ______________ test_queued_timeout_cancels_only_queued_and_moves _______________
 ----------------------------- Captured stdout call -----------------------------
-2026-12-12T14:01:29Z SYNC e01 foreign_active={'cpu': 0, 'gpu': 0}
-2026-12-12T14:01:29Z SYNC e02 foreign_active={'cpu': 0, 'gpu': 0}
-2026-12-12T14:01:29Z PUSH J0.CPU-y -> e01 (cpu) attempt 1
-2026-12-12T14:01:29Z MOVE-ACC J0.CPU-y avoid e01
-2026-12-12T14:01:29Z CANCEL J0.CPU-y on e01: QUEUED > 25 min
-2026-12-12T14:01:29Z PUSH J0.CPU-y -> e02 (cpu) attempt 2
+2026-12-12T14:03:28Z SYNC e01 foreign_active={'cpu': 0, 'gpu': 0}
+2026-12-12T14:03:28Z SYNC e02 foreign_active={'cpu': 0, 'gpu': 0}
+2026-12-12T14:03:28Z PUSH J0.CPU-y -> e01 (cpu) attempt 1
+2026-12-12T14:03:28Z MOVE-ACC J0.CPU-y avoid e01
+2026-12-12T14:03:28Z CANCEL J0.CPU-y on e01: QUEUED > 25 min
+2026-12-12T14:03:28Z PUSH J0.CPU-y -> e02 (cpu) attempt 2
 _______________________ test_running_is_never_cancelled ________________________
 ----------------------------- Captured stdout call -----------------------------
-2026-12-12T14:01:29Z SYNC e01 foreign_active={'cpu': 0, 'gpu': 0}
-2026-12-12T14:01:29Z SYNC e02 foreign_active={'cpu': 0, 'gpu': 0}
-2026-12-12T14:01:30Z PUSH J0.GPU-z -> e01 (rtx) attempt 1
-2026-12-12T14:01:30Z RUNNING J0.GPU-z on e01 (queued 10800s)
+2026-12-12T14:03:28Z SYNC e01 foreign_active={'cpu': 0, 'gpu': 0}
+2026-12-12T14:03:28Z SYNC e02 foreign_active={'cpu': 0, 'gpu': 0}
+2026-12-12T14:03:28Z PUSH J0.GPU-z -> e01 (rtx) attempt 1
+2026-12-12T14:03:28Z RUNNING J0.GPU-z on e01 (queued 10800s)
 ______________________ test_code_failure_is_not_repushed _______________________
 ----------------------------- Captured stdout call -----------------------------
-2026-12-12T14:01:30Z SYNC e01 foreign_active={'cpu': 0, 'gpu': 0}
-2026-12-12T14:01:30Z SYNC e02 foreign_active={'cpu': 0, 'gpu': 0}
-2026-12-12T14:01:30Z PUSH J0.CPU-w -> e01 (cpu) attempt 1
-2026-12-12T14:01:30Z NEEDS_FIX J0.CPU-w (ERROR) on e01 run=0s
+2026-12-12T14:03:28Z SYNC e01 foreign_active={'cpu': 0, 'gpu': 0}
+2026-12-12T14:03:28Z SYNC e02 foreign_active={'cpu': 0, 'gpu': 0}
+2026-12-12T14:03:29Z PUSH J0.CPU-w -> e01 (cpu) attempt 1
+2026-12-12T14:03:29Z NEEDS_FIX J0.CPU-w (ERROR) on e01 run=0s
 =========================== short test summary info ============================
 PASSED tests/test_egc.py::test_proposal_and_memory_do_not_read_V
 PASSED tests/test_egc.py::test_no_certified_step_equals_memory_only
@@ -90,5 +69,5 @@ PASSED tests/test_kq.py::test_running_is_never_cancelled
 PASSED tests/test_kq.py::test_code_failure_is_not_repushed
 PASSED tests/test_memory_tfm.py::test_batched_equals_stock[120-4-3-0]
 PASSED tests/test_memory_tfm.py::test_batched_equals_stock[300-7-2-1]
-FAILED tests/test_memory_tfm.py::test_constant_label_column - assert False
-1 failed, 30 passed in 27.90s
+PASSED tests/test_memory_tfm.py::test_constant_label_column
+31 passed in 27.54s
