@@ -1,0 +1,283 @@
+{
+ "gate": "G3",
+ "result": "FAIL",
+ "part_a": {
+  "ok": false,
+  "per_job": {
+   "J3.2": {
+    "compared": 72,
+    "reproduced": 72,
+    "unmatched": 0,
+    "version": {
+     "c5bf8c827c": "same",
+     "c889511f26": "same",
+     "eb82d42cd4": "same"
+    }
+   },
+   "J2.1": {
+    "compared": 72,
+    "reproduced": 70,
+    "unmatched": 0,
+    "version": {
+     "9a4c1e2321": "same",
+     "c1a0f8a0c1": "same",
+     "c5bf8c827c": "same",
+     "c889511f26": "same",
+     "eb82d42cd4": "same"
+    }
+   },
+   "J3.5": {
+    "compared": 8,
+    "reproduced": 8,
+    "unmatched": 0,
+    "version": {
+     "db66fa2626-dirty": "uncommitted code"
+    }
+   },
+   "J2.0": {
+    "compared": 4,
+    "reproduced": 0,
+    "unmatched": 0,
+    "version": {
+     "29727cfa8d-dirty": "uncommitted code",
+     "db66fa2626-dirty": "uncommitted code"
+    }
+   },
+   "J1.5": {
+    "compared": 40,
+    "reproduced": 33,
+    "unmatched": 0,
+    "version": {
+     "29727cfa8d": "code changed",
+     "78a7cbeecb": "code changed"
+    }
+   },
+   "J2.6": {
+    "compared": 40,
+    "reproduced": 35,
+    "unmatched": 0,
+    "version": {
+     "bd21d1ee57": "code changed"
+    }
+   },
+   "J1.1": {
+    "compared": 7,
+    "reproduced": 7,
+    "unmatched": 0,
+    "version": {
+     "6a16345-wip": "uncommitted code"
+    }
+   },
+   "J3.1": {
+    "compared": 8,
+    "reproduced": 8,
+    "unmatched": 0,
+    "version": {
+     "29727cfa8d-dirty": "uncommitted code"
+    }
+   },
+   "J1.2": {
+    "compared": 8,
+    "reproduced": 0,
+    "unmatched": 0,
+    "version": {
+     "6a16345-wip": "uncommitted code"
+    }
+   },
+   "J1.3": {
+    "compared": 32,
+    "reproduced": 0,
+    "unmatched": 0,
+    "version": {
+     "6a16345-wip": "uncommitted code"
+    }
+   }
+  },
+  "failures": [
+   {
+    "job": "J2.1",
+    "uid": "dev-jm1-n500-s1-k",
+    "key": "(('uid', 'dev-jm1-n500-s1-k'), ('method', 'EGC'), ('dataset', 'jm1'), ('regime', 500), ('split', 1))",
+    "diffs": [
+     [
+      "auc",
+      0.6673353388991392,
+      0.6673380442486974
+     ]
+    ]
+   },
+   {
+    "job": "J2.1",
+    "uid": "dev-jm1-n500-s1-k",
+    "key": "(('uid', 'dev-jm1-n500-s1-k'), ('method', 'EGC-cert'), ('dataset', 'jm1'), ('regime', 500), ('split', 1))",
+    "diffs": [
+     [
+      "auc",
+      0.663508621949042,
+      0.6634978005508092
+     ]
+    ]
+   }
+  ],
+  "version_gaps": [
+   "J1.1",
+   "J1.2",
+   "J1.3",
+   "J1.5",
+   "J2.0",
+   "J2.6",
+   "J3.1",
+   "J3.5"
+  ]
+ },
+ "part_b": {
+  "ok": true,
+  "tables": {
+   "head": "7b6fb63",
+   "jobs": {
+    "J1.1": {
+     "identical": true,
+     "diff": {},
+     "rc": 0,
+     "stderr": ""
+    },
+    "J1.2": {
+     "identical": true,
+     "diff": {},
+     "rc": 0,
+     "stderr": ""
+    },
+    "J1.3": {
+     "identical": true,
+     "diff": {},
+     "rc": 0,
+     "stderr": ""
+    },
+    "J1.4": {
+     "identical": true,
+     "diff": {},
+     "rc": 0,
+     "stderr": ""
+    },
+    "J1.5": {
+     "identical": true,
+     "diff": {},
+     "rc": 0,
+     "stderr": ""
+    },
+    "J1.6": {
+     "identical": true,
+     "diff": {},
+     "rc": 0,
+     "stderr": ""
+    },
+    "J1.7": {
+     "identical": true,
+     "diff": {},
+     "rc": 0,
+     "stderr": ""
+    },
+    "J2.0": {
+     "identical": true,
+     "diff": {},
+     "rc": 0,
+     "stderr": ""
+    },
+    "J2.1": {
+     "identical": true,
+     "diff": {},
+     "rc": 0,
+     "stderr": ""
+    },
+    "J2.1c": {
+     "identical": true,
+     "diff": {},
+     "rc": 0,
+     "stderr": ""
+    },
+    "J2.2": {
+     "identical": true,
+     "diff": {},
+     "rc": 0,
+     "stderr": ""
+    },
+    "J2.3": {
+     "identical": true,
+     "diff": {},
+     "rc": 0,
+     "stderr": ""
+    },
+    "J2.4": {
+     "identical": true,
+     "diff": {},
+     "rc": 0,
+     "stderr": ""
+    },
+    "J2.6": {
+     "identical": true,
+     "diff": {},
+     "rc": 0,
+     "stderr": ""
+    },
+    "J2.7": {
+     "identical": true,
+     "diff": {},
+     "rc": 0,
+     "stderr": ""
+    },
+    "J2.8": {
+     "identical": true,
+     "diff": {},
+     "rc": 0,
+     "stderr": ""
+    },
+    "J2.8x": {
+     "identical": true,
+     "diff": {},
+     "rc": 0,
+     "stderr": ""
+    },
+    "J3.1": {
+     "identical": true,
+     "diff": {},
+     "rc": 0,
+     "stderr": ""
+    },
+    "J3.2": {
+     "identical": true,
+     "diff": {},
+     "rc": 0,
+     "stderr": ""
+    },
+    "J3.4": {
+     "identical": true,
+     "diff": {},
+     "rc": 0,
+     "stderr": ""
+    },
+    "J3.5": {
+     "identical": true,
+     "diff": {},
+     "rc": 0,
+     "stderr": ""
+    }
+   },
+   "all_identical": true
+  }
+ },
+ "rule": "PASS iff 100% of re-run rows match originals (rel 1e-6 CPU / 1e-3 GPU-TFM rows) and every status.json regenerates identically from a clean clone (D-016)",
+ "provenance": {
+  "sources": [
+   "results/raw/J3.3/J3.3e07-s0of1"
+  ],
+  "n_rows": 291,
+  "code_sha": [
+   "0be014f70e"
+  ],
+  "defaults_hash_now": "f3ea541fbf42",
+  "defaults_hash_rows": [
+   "f3ea541fbf42"
+  ],
+  "merged_utc": "2026-12-12T09:10:37Z"
+ }
+}

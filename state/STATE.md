@@ -1,4 +1,4 @@
-# STATE (cập nhật 2026-12-12 06:15 UTC — kế hoạch 7 h: docs/PLAN_7H.md)
+# STATE (cập nhật 2026-12-12 09:20 UTC — mọi job đã xong; loop dừng)
 
 ## Gate / kết quả
 | Gate | Job | Kết quả | Ghi chú |
@@ -24,11 +24,13 @@
 | — | J2.1c | FAIL (luật) | EGC-TFMc (memory = logit TFM gốc) ≈ TFM: 121/123 unit 0 bước; khác biệt |rel| ≤ 3e-8 (trừ 1 bộ 2.7e-4) nhưng CI hẹp → 'có ý nghĩa' kém 1+3, tốt 3+2 trên chênh lệch cỡ sai số số; không đổi luật |
 | — | J2.8x | INFO (H20 thăm dò) | n=50k: EGC-TFM 591 s ✓, kernel EGC 3310 s (119 GB) ✗; n=100k: EGC-TFM quá 1 h ✗, TFM 9 s, HGB 0.3 s |
 | — | J2.8 | SUPPORT (H20) | mọi phương pháp xong n=20000 < 30 phút (CPU + RTX) |
+| G3 (phần) | J3.3 | FAIL | A: J3.2 72/72, J2.1 70/72 (jm1 n500 s1 nhánh kernel AUC lệch ~4e-6 > 1e-6); 8 job có version gap (code đã đổi/chưa commit); B: 21/21 bảng giống hệt. Chạy trên e07 RTX (D-017) |
+| — | J3.7 | 0/7 | Mục 29: 0/7 tuyên bố ủng hộ; ngoài mục: H18, H20 ủng hộ — results/J3.7/claims_audit.md |
 
 ## 3 việc tiếp theo
-1. J2.8x (H20 n=50k/100k, thăm dò) đang chạy trên e03 → merge J2.8x, rồi tự dừng (D-015).
-2. Chủ dự án quyết: thiết kế lại memory phân loại cho EGC-TFM (dùng logit bộ phân loại TFM gốc)? J3.3/J3.7?
-3. G2/G3 FAIL giữ nguyên (không công bố, D-014).
+1. Hết việc theo kế hoạch: G2/G3 FAIL → không công bố (D-014); loop đã dừng.
+2. Chủ dự án quyết hướng tiếp: (a) bỏ, (b) nghiên cứu memory mạnh hơn (J3.4: 26/26 lỗi kernel do memory), (c) viết báo cáo âm.
+3. Nếu cần J3.3 PASS: chạy lại J1.x/J2.0/J2.6/J3.1/J3.5 trên code đã commit (đóng version gap), rồi chạy lại J3.3.
 
 ## Blocker
 - **RTX PRO 6000:** e01, e02 xin RTX nhưng nhận máy CPU (`ECG_NO_GPU`, image `kaggle-images/python`, QL-A51);

@@ -136,3 +136,4 @@ marked "agent (plan rule)"; anything that changes research direction needs the o
 Chủ dự án yêu cầu đẩy J3.3 sang tài khoản RTX khác ngay. J3.3 chạy song song trên e03 (bản gốc), e04–e07 (RTX), e02 (T4, probe T4 DONE).
 Luật khoá trước khi có kết quả: bản DONE đầu tiên thắng (dù GPU nào); các bản còn lại bị drop; merge.py J3.3 chỉ trên thư mục raw
 của bản thắng. Phần cứng của bản thắng được ghi vào tổng kết (T4 vs RTX có thể làm lệch số TFM vượt 1e-3 → báo như đã chạy).
+Thư mục raw của bản thắng đổi tên thành `results/raw/J3.3/J3.3e07-s0of1` (quy ước họ shard `<prefix>-sKofN` của merge.py); nội dung không đổi.

@@ -82,7 +82,7 @@
     "J0.GPU-e07": 1
    },
    "foreign": {
-    "cpu": 0,
+    "cpu": 5,
     "gpu": 0
    }
   }
@@ -247,7 +247,7 @@
    "pushed_at": 1797063206.9288974,
    "shape": "rtx",
    "slug": "ecg-j0-gpu-e04",
-   "status": "QUEUED"
+   "status": "DROPPED"
   },
   "J0.GPU-e05": {
    "alias": "e05",
@@ -273,7 +273,7 @@
    "pushed_at": 1797063211.1985128,
    "shape": "rtx",
    "slug": "ecg-j0-gpu-e05",
-   "status": "QUEUED"
+   "status": "DROPPED"
   },
   "J0.GPU-e06": {
    "alias": "e06",
@@ -299,7 +299,7 @@
    "pushed_at": 1797063215.31653,
    "shape": "rtx",
    "slug": "ecg-j0-gpu-e06",
-   "status": "QUEUED"
+   "status": "DROPPED"
   },
   "J0.GPU-e07": {
    "alias": "e07",
@@ -325,7 +325,7 @@
    "pushed_at": 1797063219.7589438,
    "shape": "rtx",
    "slug": "ecg-j0-gpu-e07",
-   "status": "QUEUED"
+   "status": "DROPPED"
   },
   "J0.GPU-s0of1": {
    "alias": "e01",
@@ -409,7 +409,7 @@
    "pushed_at": 1797064752.3079958,
    "shape": "t4",
    "slug": "ecg-j0-gpu-s0of1",
-   "status": "QUEUED"
+   "status": "DROPPED"
   },
   "J1.5-s0of2": {
    "alias": "e01",
@@ -1180,7 +1180,7 @@
    "pushed_at": 1797065784.61629,
    "shape": "t4",
    "slug": "ecg-j3-3-s0of1-e02",
-   "status": "QUEUED"
+   "status": "DROPPED"
   },
   "J3.3-s0of1-e04": {
    "alias": "e04",
@@ -1199,7 +1199,7 @@
    "pushed_at": 1797065714.482277,
    "shape": "rtx",
    "slug": "ecg-j3-3-s0of1-e04",
-   "status": "QUEUED"
+   "status": "DROPPED"
   },
   "J3.3-s0of1-e05": {
    "alias": "e05",
@@ -1218,7 +1218,7 @@
    "pushed_at": 1797065718.5842488,
    "shape": "rtx",
    "slug": "ecg-j3-3-s0of1-e05",
-   "status": "QUEUED"
+   "status": "DROPPED"
   },
   "J3.3-s0of1-e06": {
    "alias": "e06",
@@ -1237,7 +1237,7 @@
    "pushed_at": 1797065722.6548333,
    "shape": "rtx",
    "slug": "ecg-j3-3-s0of1-e06",
-   "status": "QUEUED"
+   "status": "DROPPED"
   },
   "J3.3-s0of1-e07": {
    "alias": "e07",
@@ -1322,7 +1322,7 @@
    "status": "DONE"
   }
  },
- "last_sync": 1797065212.1992114,
+ "last_sync": 1797066594.6893237,
  "ledger": [
   {
    "alias": "e01",
