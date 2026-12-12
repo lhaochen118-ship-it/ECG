@@ -13,7 +13,8 @@
   "prio": 0,
   "est_h": 0.001,
   "acc": "e01",
-  "nomerge": true
+  "nomerge": true,
+  "drop": true
  },
  {
   "id": "J0.GPU-e02",
@@ -29,7 +30,8 @@
   "prio": 0,
   "est_h": 0.001,
   "acc": "e02",
-  "nomerge": true
+  "nomerge": true,
+  "drop": true
  },
  {
   "id": "J0.GPU-e03",
@@ -45,7 +47,8 @@
   "prio": 0,
   "est_h": 0.001,
   "acc": "e03",
-  "nomerge": true
+  "nomerge": true,
+  "drop": false
  },
  {
   "id": "J0.CPU-e02",
@@ -696,6 +699,58 @@
   ],
   "datasets": [
    "@ASSETS"
+  ]
+ },
+ {
+  "id": "J3.4-s0of1",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J3.4",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0,
+   "job_cfg": {
+    "device": "cuda"
+   },
+   "workers": 6,
+   "threads": 8
+  },
+  "gates": [],
+  "spec": false,
+  "prio": 0,
+  "est_h": 5.127,
+  "acc": "e03",
+  "datasets": [
+   "@ASSETS"
+  ],
+  "pip": [
+   "tabicl==2.2.1"
+  ]
+ },
+ {
+  "id": "J2.8x-s0of1",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J2.8x",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0,
+   "job_cfg": {
+    "threads": 16
+   },
+   "workers": 1,
+   "threads": 16
+  },
+  "gates": [],
+  "spec": false,
+  "prio": 0,
+  "est_h": 3.014,
+  "acc": "e03",
+  "datasets": [
+   "@ASSETS"
+  ],
+  "pip": [
+   "tabicl==2.2.1"
   ]
  },
  {

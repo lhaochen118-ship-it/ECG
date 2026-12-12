@@ -35,9 +35,11 @@ def shards(job, kind="cpu", gates=(), spec=False, prio=5, n_shards=None, job_cfg
 
 def plan_now():
     p = []
-    p += shards("J0.GPU", kind="gpu", prio=0, acc="e01", nomerge=True)                    # RTX pipeline probe
-    for a in ("e02", "e03"):                                                               # RTX probes (QL-A51)
-        p += [dict(j, id=f"J0.GPU-{a}") for j in shards("J0.GPU", kind="gpu", prio=0, acc=a, nomerge=True)]
+    # RTX probes (QL-A51); e01/e02 never got a GPU (NO_GPU x4-6, TIER-COOL) -> dropped 2026-12-12 so the loop can end
+    p += [dict(j, drop=True) for j in shards("J0.GPU", kind="gpu", prio=0, acc="e01", nomerge=True)]
+    for a in ("e02", "e03"):
+        p += [dict(j, id=f"J0.GPU-{a}", drop=a == "e02") for j in
+              shards("J0.GPU", kind="gpu", prio=0, acc=a, nomerge=True)]
     for a in ("e02", "e03"):
         p += [dict(j, id=f"J0.CPU-{a}") for j in shards("J0.CPU", prio=0, acc=a, nomerge=True)]   # CPU queue probes (QR-A01)
     p += [dict(j, drop=True) for j in shards("J1.5", gates=["J1.2"], prio=1, n_shards=2)]   # done locally (D-009)
@@ -73,6 +75,12 @@ def plan_now():
         p += [dict(j, id=j["id"].replace(job, job + "k"), cfg=dict(j["cfg"], threads=4)) for j in
               shards(job, gates=["J2.0"], spec=True, deps=j22, prio=1, n_shards=3, workers=1, datasets=["@ASSETS"],
                      job_cfg=dict(list=lst, arm="kernel", device="cpu"))]
+    # after G2/G3 FAIL (D-014/D-015): J3.4 failure analysis + H20 exploratory scale-up, both on RTX e03
+    gx = dict(kind="gpu", acc="e03", datasets=["@ASSETS"], pip=["tabicl==2.2.1"])
+    p += [dict(j, cfg=dict(j["cfg"], threads=8)) for j in
+          shards("J3.4", prio=0, n_shards=1, workers=6, job_cfg=dict(device="cuda"), **gx)]
+    p += [dict(j, cfg=dict(j["cfg"], threads=16)) for j in
+          shards("J2.8x", prio=0, n_shards=1, workers=1, job_cfg=dict(threads=16), **gx)]
     p += shards("J2.7", gates=["J1.2"], prio=3)
     p += shards("J3.1", gates=["J1.2"], prio=4, n_shards=2)
     p += shards("J3.5", gates=["J1.2"], prio=4)

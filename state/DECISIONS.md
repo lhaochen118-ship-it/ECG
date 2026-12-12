@@ -110,3 +110,14 @@ marked "agent (plan rule)"; anything that changes research direction needs the o
 - J2.1 (G2) FAIL, J3.2 (G3) FAIL ở cả nhánh chính (kernel EGC, D-013) và phụ (EGC-TFM); J3.1, J3.5 FAIL trước đó.
 - G3 không thể PASS dù J3.3/J3.7 ra sao → theo fail_action đã đăng ký ("Không công bố") và yêu cầu "chạy xong hết thì
   tự dừng", orchestrator dừng, lịch tự chạy tắt. J3.3/J3.4/J3.7 (báo cáo âm / phân tích lỗi) chờ chủ dự án quyết.
+
+## D-015 — J3.4 failure analysis + H20 scale-up (owner, 2026-12-12; locked before any diagnostic row)
+- Owner: "làm J3.4 phân tích lỗi trước. Nhánh nào support như J2.8 (H20) thì tiếp tục chạy."
+- J3.4 (`experiments/jobs/J3_4.py`): diagnostic units on all 30 J2.1/J3.2 sets (n = min(2000, pool), same splits,
+  3 splits), both arms; residual learnability of each arm's base (additive / ≤2-feature / unrestricted HGB, eta on a
+  train-internal holdout), EGC capture at default and val_frac = 0.5, logit-memory gap for EGC-TFM binary.
+  Fixed attribution rule in the module docstring (primary: MEM-KERNEL / MEM-LOGIT / TIE; secondary: MEMORY-OPTIMAL /
+  NO-LOW-DIM / CAPTURED / V-SIZE / LIBRARY). Supported branches H04/H18 read from existing cells = exploratory only.
+- J2.8x (`experiments/jobs/J2_8x.py`): exploratory H20 scale-up, n = 50000 (all methods) and 100000 (EGC-TFM, TFM,
+  HGB), RTX e03, cap 3600 s/unit; no gate. Supported H18 continues as the exploratory readout inside J3.4.
+- Dead RTX probes on e01/e02 dropped so the orchestrator can finish; loop stops itself when all jobs are final.
