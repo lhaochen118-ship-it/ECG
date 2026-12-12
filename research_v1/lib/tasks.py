@@ -5,6 +5,8 @@ Split rules (registered; never tuned on test):
   group     3 repeats of a group-disjoint 80/20 split (no group on both sides), seed 2000 + r
   temporal  3 rolling origins: train = rows with time rank < q_r, test = next 10 % in time,
             q_r in {0.6, 0.7, 0.8}; never shuffled
+Time order: `time_col` may list several columns (e.g. year;month;day): rows are ranked lexicographically; numeric
+components stay as features, a raw timestamp column is used for ordering only.
 Training rows are capped at TRAIN_CAP (seeded subsample of the train side, same for every model) so that every
 model in a comparison sees identical rows; the cap is recorded in each result row.
 """
@@ -42,20 +44,45 @@ def load(slug, man=None):
     df = pd.read_parquet(raw)
     tgt = m["target_col"]
     df = df[df[tgt].notna()].reset_index(drop=True)
-    groups = df[m["group_col"]].astype(str).to_numpy() if m.get("group_col") else None
-    time_ = df[m["time_col"]] if m.get("time_col") else None
-    if time_ is not None and not np.issubdtype(time_.dtype, np.number):
-        time_ = pd.to_datetime(time_, errors="coerce")
+    groups = None
+    if m.get("group_col"):
+        gc = _split_list(m["group_col"])
+        groups = df[gc].astype(str).agg("|".join, axis=1).to_numpy()
+    time_ = None
+    tcols = _split_list(m.get("time_col"))
+    if tcols:
+        # order key: lexicographic over the listed columns (numeric where possible, else datetime, else string)
+        keys = []
+        for c in tcols:
+            v = df[c]
+            if pd.api.types.is_numeric_dtype(v):
+                keys.append(v.to_numpy(float))
+            else:
+                num = pd.to_numeric(v, errors="coerce")
+                if num.notna().mean() > 0.99:
+                    keys.append(num.to_numpy(float))
+                else:
+                    dt = pd.to_datetime(v, errors="coerce")
+                    keys.append(dt.astype("int64").to_numpy(float) if dt.notna().mean() > 0.99
+                                else pd.Series(v.astype(str)).rank(method="dense").to_numpy(float))
+        order = np.lexsort(keys[::-1])
+        time_ = np.empty(len(df))
+        time_[order] = np.arange(len(df))          # rank in time (ties broken by row order, recorded)
     drop = set(_split_list(m.get("drop_cols"))) | {tgt}
     if m.get("group_col"):
-        drop.add(m["group_col"])
-    if m.get("time_col"):
-        drop.add(m["time_col"])
+        drop |= set(_split_list(m["group_col"]))
+    if len(tcols) == 1 and not pd.api.types.is_numeric_dtype(df[tcols[0]]):
+        drop.add(tcols[0])                         # raw timestamp string/datetime: ordering only
+    # numeric time components (year, month, hour, ...) stay as features: they are known at prediction time
     X = df[[c for c in df.columns if c not in drop]].copy()
     cats = set(_split_list(m.get("cat_cols")))
     for c in X.columns:
-        if c in cats or X[c].dtype == object or str(X[c].dtype) in ("category", "bool", "string"):
-            X[c] = X[c].astype(str).where(X[c].notna(), np.nan).astype("category")
+        if c in cats or not pd.api.types.is_numeric_dtype(X[c]) or pd.api.types.is_bool_dtype(X[c]):
+            num = None if c in cats else pd.to_numeric(X[c], errors="coerce")
+            if num is not None and num.notna().sum() == X[c].notna().sum():
+                X[c] = num.astype(float)           # numbers stored as category/string (e.g. pbcseq day)
+            else:
+                X[c] = X[c].astype(str).where(X[c].notna(), np.nan).astype("category")
         else:
             X[c] = pd.to_numeric(X[c], errors="coerce").astype(float)
     task = m["task_type"]
@@ -71,7 +98,7 @@ def load(slug, man=None):
         y = (ys == str(pos)).astype(int)
     else:
         y = pd.Categorical(y.astype(str)).codes.astype(int)
-    meta = dict(m, groups=groups, time=None if time_ is None else time_.to_numpy(), n=len(y), d=X.shape[1])
+    meta = dict(m, groups=groups, time=time_, n=len(y), d=X.shape[1])
     return X, y, meta
 
 
@@ -104,8 +131,7 @@ def splits(meta, y):
             isTe = np.isin(g, ug[:k])
             te, tr = np.where(isTe)[0], np.where(~isTe)[0]
         elif rule == "temporal":
-            t = meta["time"]
-            order = np.argsort(pd.Series(t).rank(method="first").to_numpy(), kind="stable")
+            order = np.argsort(meta["time"], kind="stable")
             q = (0.6, 0.7, 0.8)[r]
             a, b = int(q * n), int(min(1.0, q + 0.1) * n)
             tr, te = np.sort(order[:a]), np.sort(order[a:b])
@@ -114,7 +140,7 @@ def splits(meta, y):
         if len(tr) > TRAIN_CAP:
             rng = np.random.default_rng(3000 + r)
             if rule == "temporal":            # keep the most recent TRAIN_CAP rows (no future leakage either way)
-                tr = np.sort(tr[np.argsort(pd.Series(meta["time"][tr]).rank(method="first").to_numpy())][-TRAIN_CAP:])
+                tr = np.sort(tr[np.argsort(meta["time"][tr], kind="stable")][-TRAIN_CAP:])
             else:
                 tr = np.sort(rng.choice(tr, TRAIN_CAP, replace=False))
         out.append((r, tr, te))
