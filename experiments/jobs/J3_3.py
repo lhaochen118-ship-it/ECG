@@ -49,7 +49,12 @@ def _cfgs(job):
     return [{}]
 
 
+UNITS_FILE = os.path.join(ROOT, "experiments", "jobs", "J3_3_units.json")   # frozen sample (bundled to Kaggle)
+
+
 def units(cfg):
+    if os.path.exists(UNITS_FILE) and not cfg.get("resample"):
+        return json.load(open(UNITS_FILE))
     from experiments.runner import job_module
     out = []
     rng = np.random.default_rng(SEED)

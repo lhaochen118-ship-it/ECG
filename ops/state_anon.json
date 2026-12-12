@@ -429,6 +429,25 @@
    "started_at": 1797010025.7766976,
    "status": "DONE"
   },
+  "J2.1c-s0of1": {
+   "alias": "e03",
+   "attempts": [
+    {
+     "alias": "e03",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J2.1c-s0of1/a01",
+     "n": 1,
+     "pushed_at": 1797047715.6362047,
+     "shape": "rtx"
+    }
+   ],
+   "code_sha": "01635a8d66",
+   "kind": "gpu",
+   "owner": "e03",
+   "pushed_at": 1797047715.6321359,
+   "shape": "rtx",
+   "slug": "ecg-j2-1c-s0of1",
+   "status": "QUEUED"
+  },
   "J2.1k-s0of3": {
    "alias": "e02",
    "attempts": [
@@ -882,6 +901,10 @@
    "slug": "ecg-j3-2k-s2of3",
    "started_at": 1797009012.5549695,
    "status": "DONE"
+  },
+  "J3.3-s0of1": {
+   "attempts": [],
+   "status": "TODO"
   },
   "J3.4-s0of1": {
    "alias": "e03",

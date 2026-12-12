@@ -81,11 +81,11 @@ def plan_now():
           shards("J3.4", prio=0, n_shards=1, workers=6, job_cfg=dict(device="cuda"), **gx)]
     p += [dict(j, cfg=dict(j["cfg"], threads=16)) for j in
           shards("J2.8x", prio=0, n_shards=1, workers=1, job_cfg=dict(threads=16), **gx)]
-    # D-016: EGC-TFMc (stock-classifier logit memory) on the binary frozen sets + J3.3 reproduction reruns (RTX e03)
+    # D-016 (J3.3 data: the OpenML npz ride in the @ASSETS dataset, too big for the script): EGC-TFMc (stock-classifier logit memory) on the binary frozen sets + J3.3 reproduction reruns (RTX e03)
     p += [dict(j, cfg=dict(j["cfg"], threads=8)) for j in
           shards("J2.1c", prio=0, n_shards=1, workers=6, job_cfg=dict(device="cuda"), **gx)]
     p += [dict(j, cfg=dict(j["cfg"], threads=8)) for j in
-          shards("J3.3", prio=1, n_shards=1, workers=4, **gx)]
+          shards("J3.3", prio=1, n_shards=1, workers=4, data=[], hold=True, **gx)]
     p += shards("J2.7", gates=["J1.2"], prio=3)
     p += shards("J3.1", gates=["J1.2"], prio=4, n_shards=2)
     p += shards("J3.5", gates=["J1.2"], prio=4)

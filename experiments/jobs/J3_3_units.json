@@ -1,0 +1,1279 @@
+[
+{
+"uid": "J1.1|rademacher",
+"job": "J1.1",
+"orig": {
+"uid": "rademacher",
+"gen": "rademacher",
+"seed": 0,
+"est_s": 20.0
+},
+"est_s": 20.0
+},
+{
+"uid": "J1.1|skewed",
+"job": "J1.1",
+"orig": {
+"uid": "skewed",
+"gen": "skewed",
+"seed": 1,
+"est_s": 20.0
+},
+"est_s": 20.0
+},
+{
+"uid": "J1.1|small_var",
+"job": "J1.1",
+"orig": {
+"uid": "small_var",
+"gen": "small_var",
+"seed": 2,
+"est_s": 20.0
+},
+"est_s": 20.0
+},
+{
+"uid": "J1.1|heavy_upper",
+"job": "J1.1",
+"orig": {
+"uid": "heavy_upper",
+"gen": "heavy_upper",
+"seed": 3,
+"est_s": 20.0
+},
+"est_s": 20.0
+},
+{
+"uid": "J1.1|beta_skew",
+"job": "J1.1",
+"orig": {
+"uid": "beta_skew",
+"gen": "beta_skew",
+"seed": 4,
+"est_s": 20.0
+},
+"est_s": 20.0
+},
+{
+"uid": "J1.1|discrete3",
+"job": "J1.1",
+"orig": {
+"uid": "discrete3",
+"gen": "discrete3",
+"seed": 5,
+"est_s": 20.0
+},
+"est_s": 20.0
+},
+{
+"uid": "J1.1|alt_mean005",
+"job": "J1.1",
+"orig": {
+"uid": "alt_mean005",
+"gen": "alt_mean005",
+"seed": 6,
+"est_s": 20.0
+},
+"est_s": 20.0
+},
+{
+"uid": "J1.2|null-n500-s65",
+"job": "J1.2",
+"orig": {
+"uid": "null-n500-s65",
+"scenario": "null",
+"n": 500,
+"seed": 65,
+"est_s": 1.2
+},
+"est_s": 1.2
+},
+{
+"uid": "J1.2|null-n500-s105",
+"job": "J1.2",
+"orig": {
+"uid": "null-n500-s105",
+"scenario": "null",
+"n": 500,
+"seed": 105,
+"est_s": 1.2
+},
+"est_s": 1.2
+},
+{
+"uid": "J1.2|null-n500-s144",
+"job": "J1.2",
+"orig": {
+"uid": "null-n500-s144",
+"scenario": "null",
+"n": 500,
+"seed": 144,
+"est_s": 1.2
+},
+"est_s": 1.2
+},
+{
+"uid": "J1.2|null-n500-s172",
+"job": "J1.2",
+"orig": {
+"uid": "null-n500-s172",
+"scenario": "null",
+"n": 500,
+"seed": 172,
+"est_s": 1.2
+},
+"est_s": 1.2
+},
+{
+"uid": "J1.2|null-n2000-s133",
+"job": "J1.2",
+"orig": {
+"uid": "null-n2000-s133",
+"scenario": "null",
+"n": 2000,
+"seed": 133,
+"est_s": 6.0
+},
+"est_s": 6.0
+},
+{
+"uid": "J1.2|null-n2000-s197",
+"job": "J1.2",
+"orig": {
+"uid": "null-n2000-s197",
+"scenario": "null",
+"n": 2000,
+"seed": 197,
+"est_s": 6.0
+},
+"est_s": 6.0
+},
+{
+"uid": "J1.2|redund-n500-s27",
+"job": "J1.2",
+"orig": {
+"uid": "redund-n500-s27",
+"scenario": "redund",
+"n": 500,
+"seed": 27,
+"est_s": 0.72
+},
+"est_s": 0.72
+},
+{
+"uid": "J1.2|redund-n2000-s93",
+"job": "J1.2",
+"orig": {
+"uid": "redund-n2000-s93",
+"scenario": "redund",
+"n": 2000,
+"seed": 93,
+"est_s": 3.5999999999999996
+},
+"est_s": 3.5999999999999996
+},
+{
+"uid": "J1.3|s0.5-seed2",
+"job": "J1.3",
+"orig": {
+"uid": "s0.5-seed2",
+"sigma": 0.5,
+"seed": 2,
+"est_s": 4.0
+},
+"est_s": 4.0
+},
+{
+"uid": "J1.3|s0.5-seed4",
+"job": "J1.3",
+"orig": {
+"uid": "s0.5-seed4",
+"sigma": 0.5,
+"seed": 4,
+"est_s": 4.0
+},
+"est_s": 4.0
+},
+{
+"uid": "J1.3|s1.0-seed0",
+"job": "J1.3",
+"orig": {
+"uid": "s1.0-seed0",
+"sigma": 1.0,
+"seed": 0,
+"est_s": 4.0
+},
+"est_s": 4.0
+},
+{
+"uid": "J1.3|s1.0-seed1",
+"job": "J1.3",
+"orig": {
+"uid": "s1.0-seed1",
+"sigma": 1.0,
+"seed": 1,
+"est_s": 4.0
+},
+"est_s": 4.0
+},
+{
+"uid": "J1.3|s1.0-seed2",
+"job": "J1.3",
+"orig": {
+"uid": "s1.0-seed2",
+"sigma": 1.0,
+"seed": 2,
+"est_s": 4.0
+},
+"est_s": 4.0
+},
+{
+"uid": "J1.3|s4.0-seed0",
+"job": "J1.3",
+"orig": {
+"uid": "s4.0-seed0",
+"sigma": 4.0,
+"seed": 0,
+"est_s": 4.0
+},
+"est_s": 4.0
+},
+{
+"uid": "J1.3|s4.0-seed1",
+"job": "J1.3",
+"orig": {
+"uid": "s4.0-seed1",
+"sigma": 4.0,
+"seed": 1,
+"est_s": 4.0
+},
+"est_s": 4.0
+},
+{
+"uid": "J1.3|s4.0-seed3",
+"job": "J1.3",
+"orig": {
+"uid": "s4.0-seed3",
+"sigma": 4.0,
+"seed": 3,
+"est_s": 4.0
+},
+"est_s": 4.0
+},
+{
+"uid": "J1.5|concrete-split1",
+"job": "J1.5",
+"orig": {
+"uid": "concrete-split1",
+"dataset": "concrete",
+"di": 0,
+"split": 1,
+"est_s": 6.8
+},
+"est_s": 6.8
+},
+{
+"uid": "J1.5|concrete-split3",
+"job": "J1.5",
+"orig": {
+"uid": "concrete-split3",
+"dataset": "concrete",
+"di": 0,
+"split": 3,
+"est_s": 6.8
+},
+"est_s": 6.8
+},
+{
+"uid": "J1.5|airfoil-split3",
+"job": "J1.5",
+"orig": {
+"uid": "airfoil-split3",
+"dataset": "airfoil",
+"di": 1,
+"split": 3,
+"est_s": 9.2
+},
+"est_s": 9.2
+},
+{
+"uid": "J1.5|abalone-split0",
+"job": "J1.5",
+"orig": {
+"uid": "abalone-split0",
+"dataset": "abalone",
+"di": 3,
+"split": 0,
+"est_s": 26.4
+},
+"est_s": 26.4
+},
+{
+"uid": "J1.5|abalone-split3",
+"job": "J1.5",
+"orig": {
+"uid": "abalone-split3",
+"dataset": "abalone",
+"di": 3,
+"split": 3,
+"est_s": 26.4
+},
+"est_s": 26.4
+},
+{
+"uid": "J1.5|abalone-split4",
+"job": "J1.5",
+"orig": {
+"uid": "abalone-split4",
+"dataset": "abalone",
+"di": 3,
+"split": 4,
+"est_s": 26.4
+},
+"est_s": 26.4
+},
+{
+"uid": "J1.5|wine_quality-split2",
+"job": "J1.5",
+"orig": {
+"uid": "wine_quality-split2",
+"dataset": "wine_quality",
+"di": 4,
+"split": 2,
+"est_s": 31.8
+},
+"est_s": 31.8
+},
+{
+"uid": "J1.5|california_housing-split2",
+"job": "J1.5",
+"orig": {
+"uid": "california_housing-split2",
+"dataset": "california_housing",
+"di": 5,
+"split": 2,
+"est_s": 32.5
+},
+"est_s": 32.5
+},
+{
+"uid": "J2.0|tabicl-v2-concrete-cuda",
+"job": "J2.0",
+"orig": {
+"uid": "tabicl-v2-concrete-cuda",
+"memory": "tabicl-v2",
+"dataset": "concrete",
+"di": 0,
+"device": "cuda",
+"max_train": null,
+"est_s": 60.0
+},
+"est_s": 60.0
+},
+{
+"uid": "J2.0|tabicl-v2-wine_quality-cuda",
+"job": "J2.0",
+"orig": {
+"uid": "tabicl-v2-wine_quality-cuda",
+"memory": "tabicl-v2",
+"dataset": "wine_quality",
+"di": 1,
+"device": "cuda",
+"max_train": null,
+"est_s": 60.0
+},
+"est_s": 60.0
+},
+{
+"uid": "J2.0|tabicl-v2-california_housing-cuda",
+"job": "J2.0",
+"orig": {
+"uid": "tabicl-v2-california_housing-cuda",
+"memory": "tabicl-v2",
+"dataset": "california_housing",
+"di": 2,
+"device": "cuda",
+"max_train": null,
+"est_s": 60.0
+},
+"est_s": 60.0
+},
+{
+"uid": "J2.0|tabicl-v2-syn_mix_n10000-cuda",
+"job": "J2.0",
+"orig": {
+"uid": "tabicl-v2-syn_mix_n10000-cuda",
+"memory": "tabicl-v2",
+"dataset": "syn_mix_n10000",
+"di": 3,
+"device": "cuda",
+"max_train": null,
+"est_s": 120.0
+},
+"est_s": 120.0
+},
+{
+"uid": "J2.6|wdbc-split1",
+"job": "J2.6",
+"orig": {
+"uid": "wdbc-split1",
+"dataset": "wdbc",
+"di": 0,
+"split": 1,
+"est_s": 6.6
+},
+"est_s": 6.6
+},
+{
+"uid": "J2.6|wdbc-split2",
+"job": "J2.6",
+"orig": {
+"uid": "wdbc-split2",
+"dataset": "wdbc",
+"di": 0,
+"split": 2,
+"est_s": 6.6
+},
+"est_s": 6.6
+},
+{
+"uid": "J2.6|blood_transfusion-split2",
+"job": "J2.6",
+"orig": {
+"uid": "blood_transfusion-split2",
+"dataset": "blood_transfusion",
+"di": 1,
+"split": 2,
+"est_s": 7.7
+},
+"est_s": 7.7
+},
+{
+"uid": "J2.6|blood_transfusion-split3",
+"job": "J2.6",
+"orig": {
+"uid": "blood_transfusion-split3",
+"dataset": "blood_transfusion",
+"di": 1,
+"split": 3,
+"est_s": 7.7
+},
+"est_s": 7.7
+},
+{
+"uid": "J2.6|blood_transfusion-split4",
+"job": "J2.6",
+"orig": {
+"uid": "blood_transfusion-split4",
+"dataset": "blood_transfusion",
+"di": 1,
+"split": 4,
+"est_s": 7.7
+},
+"est_s": 7.7
+},
+{
+"uid": "J2.6|diabetes-split0",
+"job": "J2.6",
+"orig": {
+"uid": "diabetes-split0",
+"dataset": "diabetes",
+"di": 2,
+"split": 0,
+"est_s": 7.9
+},
+"est_s": 7.9
+},
+{
+"uid": "J2.6|qsar_biodeg-split2",
+"job": "J2.6",
+"orig": {
+"uid": "qsar_biodeg-split2",
+"dataset": "qsar_biodeg",
+"di": 3,
+"split": 2,
+"est_s": 9.9
+},
+"est_s": 9.9
+},
+{
+"uid": "J2.6|spambase-split4",
+"job": "J2.6",
+"orig": {
+"uid": "spambase-split4",
+"dataset": "spambase",
+"di": 5,
+"split": 4,
+"est_s": 43.8
+},
+"est_s": 43.8
+},
+{
+"uid": "J3.1|heavy_tail-n2000-s60",
+"job": "J3.1",
+"orig": {
+"uid": "heavy_tail-n2000-s60",
+"variant": "heavy_tail",
+"n": 2000,
+"seed": 60,
+"est_s": 6.0
+},
+"est_s": 6.0
+},
+{
+"uid": "J3.1|duplicates-n2000-s4",
+"job": "J3.1",
+"orig": {
+"uid": "duplicates-n2000-s4",
+"variant": "duplicates",
+"n": 2000,
+"seed": 4,
+"est_s": 9.0
+},
+"est_s": 9.0
+},
+{
+"uid": "J3.1|duplicates-n2000-s77",
+"job": "J3.1",
+"orig": {
+"uid": "duplicates-n2000-s77",
+"variant": "duplicates",
+"n": 2000,
+"seed": 77,
+"est_s": 9.0
+},
+"est_s": 9.0
+},
+{
+"uid": "J3.1|duplicates-n2000-s129",
+"job": "J3.1",
+"orig": {
+"uid": "duplicates-n2000-s129",
+"variant": "duplicates",
+"n": 2000,
+"seed": 129,
+"est_s": 9.0
+},
+"est_s": 9.0
+},
+{
+"uid": "J3.1|duplicates-n2000-s168",
+"job": "J3.1",
+"orig": {
+"uid": "duplicates-n2000-s168",
+"variant": "duplicates",
+"n": 2000,
+"seed": 168,
+"est_s": 9.0
+},
+"est_s": 9.0
+},
+{
+"uid": "J3.1|grouped-n2000-s30",
+"job": "J3.1",
+"orig": {
+"uid": "grouped-n2000-s30",
+"variant": "grouped",
+"n": 2000,
+"seed": 30,
+"est_s": 6.0
+},
+"est_s": 6.0
+},
+{
+"uid": "J3.1|grouped-n2000-s51",
+"job": "J3.1",
+"orig": {
+"uid": "grouped-n2000-s51",
+"variant": "grouped",
+"n": 2000,
+"seed": 51,
+"est_s": 6.0
+},
+"est_s": 6.0
+},
+{
+"uid": "J3.1|grouped-n2000-s139",
+"job": "J3.1",
+"orig": {
+"uid": "grouped-n2000-s139",
+"variant": "grouped",
+"n": 2000,
+"seed": 139,
+"est_s": 6.0
+},
+"est_s": 6.0
+},
+{
+"uid": "J3.5|d5-n500-s2",
+"job": "J3.5",
+"orig": {
+"uid": "d5-n500-s2",
+"d": 5,
+"n": 500,
+"seed": 2,
+"est_s": 3.0
+},
+"est_s": 3.0
+},
+{
+"uid": "J3.5|d5-n2000-s1",
+"job": "J3.5",
+"orig": {
+"uid": "d5-n2000-s1",
+"d": 5,
+"n": 2000,
+"seed": 1,
+"est_s": 20.0
+},
+"est_s": 20.0
+},
+{
+"uid": "J3.5|d5-n4000-s2",
+"job": "J3.5",
+"orig": {
+"uid": "d5-n4000-s2",
+"d": 5,
+"n": 4000,
+"seed": 2,
+"est_s": 75.0
+},
+"est_s": 75.0
+},
+{
+"uid": "J3.5|d20-n500-s0",
+"job": "J3.5",
+"orig": {
+"uid": "d20-n500-s0",
+"d": 20,
+"n": 500,
+"seed": 0,
+"est_s": 3.0
+},
+"est_s": 3.0
+},
+{
+"uid": "J3.5|d20-n500-s2",
+"job": "J3.5",
+"orig": {
+"uid": "d20-n500-s2",
+"d": 20,
+"n": 500,
+"seed": 2,
+"est_s": 3.0
+},
+"est_s": 3.0
+},
+{
+"uid": "J3.5|d20-n2000-s1",
+"job": "J3.5",
+"orig": {
+"uid": "d20-n2000-s1",
+"d": 20,
+"n": 2000,
+"seed": 1,
+"est_s": 20.0
+},
+"est_s": 20.0
+},
+{
+"uid": "J3.5|d20-n4000-s0",
+"job": "J3.5",
+"orig": {
+"uid": "d20-n4000-s0",
+"d": 20,
+"n": 4000,
+"seed": 0,
+"est_s": 75.0
+},
+"est_s": 75.0
+},
+{
+"uid": "J3.5|d20-n4000-s2",
+"job": "J3.5",
+"orig": {
+"uid": "d20-n4000-s2",
+"d": 20,
+"n": 4000,
+"seed": 2,
+"est_s": 75.0
+},
+"est_s": 75.0
+},
+{
+"uid": "J2.1|dev-Amazon_employee_access-n500-s1",
+"job": "J2.1",
+"orig": {
+"uid": "dev-Amazon_employee_access-n500-s1",
+"arm": "tfm",
+"dataset": "Amazon_employee_access",
+"task": "binary",
+"di": 7,
+"regime": 500,
+"split": 1,
+"list": "dev",
+"device": "cuda",
+"memory": "tabicl-v2",
+"est_s": 37.7
+},
+"est_s": 37.7
+},
+{
+"uid": "J2.1|dev-Amazon_employee_access-n500-s2",
+"job": "J2.1",
+"orig": {
+"uid": "dev-Amazon_employee_access-n500-s2",
+"arm": "tfm",
+"dataset": "Amazon_employee_access",
+"task": "binary",
+"di": 7,
+"regime": 500,
+"split": 2,
+"list": "dev",
+"device": "cuda",
+"memory": "tabicl-v2",
+"est_s": 37.7
+},
+"est_s": 37.7
+},
+{
+"uid": "J2.1|dev-Amazon_employee_access-n10000-s0",
+"job": "J2.1",
+"orig": {
+"uid": "dev-Amazon_employee_access-n10000-s0",
+"arm": "tfm",
+"dataset": "Amazon_employee_access",
+"task": "binary",
+"di": 7,
+"regime": 10000,
+"split": 0,
+"list": "dev",
+"device": "cuda",
+"memory": "tabicl-v2",
+"est_s": 374.0
+},
+"est_s": 374.0
+},
+{
+"uid": "J2.1|dev-houses-n10000-s2",
+"job": "J2.1",
+"orig": {
+"uid": "dev-houses-n10000-s2",
+"arm": "tfm",
+"dataset": "houses",
+"task": "regression",
+"di": 10,
+"regime": 10000,
+"split": 2,
+"list": "dev",
+"device": "cuda",
+"memory": "tabicl-v2",
+"est_s": 368.0
+},
+"est_s": 368.0
+},
+{
+"uid": "J2.1|dev-heloc-n2000-s1",
+"job": "J2.1",
+"orig": {
+"uid": "dev-heloc-n2000-s1",
+"arm": "tfm",
+"dataset": "heloc",
+"task": "binary",
+"di": 11,
+"regime": 2000,
+"split": 1,
+"list": "dev",
+"device": "cuda",
+"memory": "tabicl-v2",
+"est_s": 107.6
+},
+"est_s": 107.6
+},
+{
+"uid": "J2.1|dev-Another-Dataset-on-used-Fiat-500-n500-s1",
+"job": "J2.1",
+"orig": {
+"uid": "dev-Another-Dataset-on-used-Fiat-500-n500-s1",
+"arm": "tfm",
+"dataset": "Another-Dataset-on-used-Fiat-500",
+"task": "regression",
+"di": 13,
+"regime": 500,
+"split": 1,
+"list": "dev",
+"device": "cuda",
+"memory": "tabicl-v2",
+"est_s": 37.1
+},
+"est_s": 37.1
+},
+{
+"uid": "J2.1|dev-hazelnut-spread-contaminant-detection-n500-s1",
+"job": "J2.1",
+"orig": {
+"uid": "dev-hazelnut-spread-contaminant-detection-n500-s1",
+"arm": "tfm",
+"dataset": "hazelnut-spread-contaminant-detection",
+"task": "binary",
+"di": 14,
+"regime": 500,
+"split": 1,
+"list": "dev",
+"device": "cuda",
+"memory": "tabicl-v2",
+"est_s": 44.0
+},
+"est_s": 44.0
+},
+{
+"uid": "J2.1|dev-QSAR_fish_toxicity-n500-s1",
+"job": "J2.1",
+"orig": {
+"uid": "dev-QSAR_fish_toxicity-n500-s1",
+"arm": "tfm",
+"dataset": "QSAR_fish_toxicity",
+"task": "regression",
+"di": 18,
+"regime": 500,
+"split": 1,
+"list": "dev",
+"device": "cuda",
+"memory": "tabicl-v2",
+"est_s": 36.8
+},
+"est_s": 36.8
+},
+{
+"uid": "J2.1|dev-taiwanese_bankruptcy_prediction-n2000-s0-k",
+"job": "J2.1",
+"orig": {
+"uid": "dev-taiwanese_bankruptcy_prediction-n2000-s0-k",
+"arm": "kernel",
+"dataset": "taiwanese_bankruptcy_prediction",
+"task": "binary",
+"di": 4,
+"regime": 2000,
+"split": 0,
+"list": "dev",
+"device": "cpu",
+"memory": "tabicl-v2",
+"est_s": 15.1
+},
+"est_s": 15.1
+},
+{
+"uid": "J2.1|dev-jm1-n500-s1-k",
+"job": "J2.1",
+"orig": {
+"uid": "dev-jm1-n500-s1-k",
+"arm": "kernel",
+"dataset": "jm1",
+"task": "binary",
+"di": 6,
+"regime": 500,
+"split": 1,
+"list": "dev",
+"device": "cpu",
+"memory": "tabicl-v2",
+"est_s": 5.1
+},
+"est_s": 5.1
+},
+{
+"uid": "J2.1|dev-Amazon_employee_access-n10000-s0-k",
+"job": "J2.1",
+"orig": {
+"uid": "dev-Amazon_employee_access-n10000-s0-k",
+"arm": "kernel",
+"dataset": "Amazon_employee_access",
+"task": "binary",
+"di": 7,
+"regime": 10000,
+"split": 0,
+"list": "dev",
+"device": "cpu",
+"memory": "tabicl-v2",
+"est_s": 441.0
+},
+"est_s": 441.0
+},
+{
+"uid": "J2.1|dev-airfoil_self_noise-n500-s1-k",
+"job": "J2.1",
+"orig": {
+"uid": "dev-airfoil_self_noise-n500-s1-k",
+"arm": "kernel",
+"dataset": "airfoil_self_noise",
+"task": "regression",
+"di": 8,
+"regime": 500,
+"split": 1,
+"list": "dev",
+"device": "cpu",
+"memory": "tabicl-v2",
+"est_s": 5.1
+},
+"est_s": 5.1
+},
+{
+"uid": "J2.1|dev-houses-n500-s1-k",
+"job": "J2.1",
+"orig": {
+"uid": "dev-houses-n500-s1-k",
+"arm": "kernel",
+"dataset": "houses",
+"task": "regression",
+"di": 10,
+"regime": 500,
+"split": 1,
+"list": "dev",
+"device": "cpu",
+"memory": "tabicl-v2",
+"est_s": 5.1
+},
+"est_s": 5.1
+},
+{
+"uid": "J2.1|dev-houses-n2000-s0-k",
+"job": "J2.1",
+"orig": {
+"uid": "dev-houses-n2000-s0-k",
+"arm": "kernel",
+"dataset": "houses",
+"task": "regression",
+"di": 10,
+"regime": 2000,
+"split": 0,
+"list": "dev",
+"device": "cpu",
+"memory": "tabicl-v2",
+"est_s": 10.6
+},
+"est_s": 10.6
+},
+{
+"uid": "J2.1|dev-houses-n2000-s1-k",
+"job": "J2.1",
+"orig": {
+"uid": "dev-houses-n2000-s1-k",
+"arm": "kernel",
+"dataset": "houses",
+"task": "regression",
+"di": 10,
+"regime": 2000,
+"split": 1,
+"list": "dev",
+"device": "cpu",
+"memory": "tabicl-v2",
+"est_s": 10.6
+},
+"est_s": 10.6
+},
+{
+"uid": "J2.1|dev-Food_Delivery_Time-n2000-s0-k",
+"job": "J2.1",
+"orig": {
+"uid": "dev-Food_Delivery_Time-n2000-s0-k",
+"arm": "kernel",
+"dataset": "Food_Delivery_Time",
+"task": "regression",
+"di": 15,
+"regime": 2000,
+"split": 0,
+"list": "dev",
+"device": "cpu",
+"memory": "tabicl-v2",
+"est_s": 10.7
+},
+"est_s": 10.7
+},
+{
+"uid": "J3.2|holdout-Marketing_Campaign-n500-s1",
+"job": "J3.2",
+"orig": {
+"uid": "holdout-Marketing_Campaign-n500-s1",
+"arm": "tfm",
+"dataset": "Marketing_Campaign",
+"task": "binary",
+"di": 0,
+"regime": 500,
+"split": 1,
+"list": "holdout",
+"device": "cuda",
+"memory": "tabicl-v2",
+"est_s": 42.5
+},
+"est_s": 42.5
+},
+{
+"uid": "J3.2|holdout-credit-g-n500-s1",
+"job": "J3.2",
+"orig": {
+"uid": "holdout-credit-g-n500-s1",
+"arm": "tfm",
+"dataset": "credit-g",
+"task": "binary",
+"di": 1,
+"regime": 500,
+"split": 1,
+"list": "holdout",
+"device": "cuda",
+"memory": "tabicl-v2",
+"est_s": 41.0
+},
+"est_s": 41.0
+},
+{
+"uid": "J3.2|holdout-credit-g-n500-s2",
+"job": "J3.2",
+"orig": {
+"uid": "holdout-credit-g-n500-s2",
+"arm": "tfm",
+"dataset": "credit-g",
+"task": "binary",
+"di": 1,
+"regime": 500,
+"split": 2,
+"list": "holdout",
+"device": "cuda",
+"memory": "tabicl-v2",
+"est_s": 41.0
+},
+"est_s": 41.0
+},
+{
+"uid": "J3.2|holdout-bank-marketing-n500-s2",
+"job": "J3.2",
+"orig": {
+"uid": "holdout-bank-marketing-n500-s2",
+"arm": "tfm",
+"dataset": "bank-marketing",
+"task": "binary",
+"di": 3,
+"regime": 500,
+"split": 2,
+"list": "holdout",
+"device": "cuda",
+"memory": "tabicl-v2",
+"est_s": 38.9
+},
+"est_s": 38.9
+},
+{
+"uid": "J3.2|holdout-NATICUSdroid-n500-s1",
+"job": "J3.2",
+"orig": {
+"uid": "holdout-NATICUSdroid-n500-s1",
+"arm": "tfm",
+"dataset": "NATICUSdroid",
+"task": "binary",
+"di": 4,
+"regime": 500,
+"split": 1,
+"list": "holdout",
+"device": "cuda",
+"memory": "tabicl-v2",
+"est_s": 60.8
+},
+"est_s": 60.8
+},
+{
+"uid": "J3.2|holdout-HR_Analytics_Job_Change_of_Data_Scientists-n500-s0",
+"job": "J3.2",
+"orig": {
+"uid": "holdout-HR_Analytics_Job_Change_of_Data_Scientists-n500-s0",
+"arm": "tfm",
+"dataset": "HR_Analytics_Job_Change_of_Data_Scientists",
+"task": "binary",
+"di": 8,
+"regime": 500,
+"split": 0,
+"list": "holdout",
+"device": "cuda",
+"memory": "tabicl-v2",
+"est_s": 38.6
+},
+"est_s": 38.6
+},
+{
+"uid": "J3.2|holdout-HR_Analytics_Job_Change_of_Data_Scientists-n10000-s0",
+"job": "J3.2",
+"orig": {
+"uid": "holdout-HR_Analytics_Job_Change_of_Data_Scientists-n10000-s0",
+"arm": "tfm",
+"dataset": "HR_Analytics_Job_Change_of_Data_Scientists",
+"task": "binary",
+"di": 8,
+"regime": 10000,
+"split": 0,
+"list": "holdout",
+"device": "cuda",
+"memory": "tabicl-v2",
+"est_s": 392.0
+},
+"est_s": 392.0
+},
+{
+"uid": "J3.2|holdout-credit_card_clients_default-n500-s2",
+"job": "J3.2",
+"orig": {
+"uid": "holdout-credit_card_clients_default-n500-s2",
+"arm": "tfm",
+"dataset": "credit_card_clients_default",
+"task": "binary",
+"di": 9,
+"regime": 500,
+"split": 2,
+"list": "holdout",
+"device": "cuda",
+"memory": "tabicl-v2",
+"est_s": 41.9
+},
+"est_s": 41.9
+},
+{
+"uid": "J3.2|holdout-bank-marketing-n2000-s0-k",
+"job": "J3.2",
+"orig": {
+"uid": "holdout-bank-marketing-n2000-s0-k",
+"arm": "kernel",
+"dataset": "bank-marketing",
+"task": "binary",
+"di": 3,
+"regime": 2000,
+"split": 0,
+"list": "holdout",
+"device": "cpu",
+"memory": "tabicl-v2",
+"est_s": 10.9
+},
+"est_s": 10.9
+},
+{
+"uid": "J3.2|holdout-online_shoppers_intention-n2000-s0-k",
+"job": "J3.2",
+"orig": {
+"uid": "holdout-online_shoppers_intention-n2000-s0-k",
+"arm": "kernel",
+"dataset": "online_shoppers_intention",
+"task": "binary",
+"di": 5,
+"regime": 2000,
+"split": 0,
+"list": "holdout",
+"device": "cpu",
+"memory": "tabicl-v2",
+"est_s": 11.1
+},
+"est_s": 11.1
+},
+{
+"uid": "J3.2|holdout-online_shoppers_intention-n2000-s1-k",
+"job": "J3.2",
+"orig": {
+"uid": "holdout-online_shoppers_intention-n2000-s1-k",
+"arm": "kernel",
+"dataset": "online_shoppers_intention",
+"task": "binary",
+"di": 5,
+"regime": 2000,
+"split": 1,
+"list": "holdout",
+"device": "cpu",
+"memory": "tabicl-v2",
+"est_s": 11.1
+},
+"est_s": 11.1
+},
+{
+"uid": "J3.2|holdout-in_vehicle_coupon_recommendation-n2000-s1-k",
+"job": "J3.2",
+"orig": {
+"uid": "holdout-in_vehicle_coupon_recommendation-n2000-s1-k",
+"arm": "kernel",
+"dataset": "in_vehicle_coupon_recommendation",
+"task": "binary",
+"di": 6,
+"regime": 2000,
+"split": 1,
+"list": "holdout",
+"device": "cpu",
+"memory": "tabicl-v2",
+"est_s": 11.4
+},
+"est_s": 11.4
+},
+{
+"uid": "J3.2|holdout-E-CommereShippingData-n500-s0-k",
+"job": "J3.2",
+"orig": {
+"uid": "holdout-E-CommereShippingData-n500-s0-k",
+"arm": "kernel",
+"dataset": "E-CommereShippingData",
+"task": "binary",
+"di": 7,
+"regime": 500,
+"split": 0,
+"list": "holdout",
+"device": "cpu",
+"memory": "tabicl-v2",
+"est_s": 5.1
+},
+"est_s": 5.1
+},
+{
+"uid": "J3.2|holdout-E-CommereShippingData-n2000-s0-k",
+"job": "J3.2",
+"orig": {
+"uid": "holdout-E-CommereShippingData-n2000-s0-k",
+"arm": "kernel",
+"dataset": "E-CommereShippingData",
+"task": "binary",
+"di": 7,
+"regime": 2000,
+"split": 0,
+"list": "holdout",
+"device": "cpu",
+"memory": "tabicl-v2",
+"est_s": 10.7
+},
+"est_s": 10.7
+},
+{
+"uid": "J3.2|holdout-credit_card_clients_default-n2000-s0-k",
+"job": "J3.2",
+"orig": {
+"uid": "holdout-credit_card_clients_default-n2000-s0-k",
+"arm": "kernel",
+"dataset": "credit_card_clients_default",
+"task": "binary",
+"di": 9,
+"regime": 2000,
+"split": 0,
+"list": "holdout",
+"device": "cpu",
+"memory": "tabicl-v2",
+"est_s": 11.4
+},
+"est_s": 11.4
+},
+{
+"uid": "J3.2|holdout-credit_card_clients_default-n10000-s1-k",
+"job": "J3.2",
+"orig": {
+"uid": "holdout-credit_card_clients_default-n10000-s1-k",
+"arm": "kernel",
+"dataset": "credit_card_clients_default",
+"task": "binary",
+"di": 9,
+"regime": 10000,
+"split": 1,
+"list": "holdout",
+"device": "cpu",
+"memory": "tabicl-v2",
+"est_s": 497.0
+},
+"est_s": 497.0
+}
+]
