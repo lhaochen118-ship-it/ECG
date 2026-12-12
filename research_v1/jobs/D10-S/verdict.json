@@ -1,0 +1,9 @@
+{
+ "verdict": "PASS",
+ "claimed_ok": true,
+ "null_stat_ok": true,
+ "partial_fail_cases": [
+  "N05_1to50"
+ ],
+ "max_upper": 0.002032762957488077
+}
