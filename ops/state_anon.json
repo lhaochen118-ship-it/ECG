@@ -30,6 +30,7 @@
    "cpu_bad": true,
    "fails": {
     "J2.0cpu-s1of3": 1,
+    "J2.1c-s0of1": 2,
     "J2.2-s0of2": 1,
     "J2.2-s1of2": 1,
     "J3.5-s0of1": 1
@@ -438,15 +439,31 @@
      "n": 1,
      "pushed_at": 1797047715.6362047,
      "shape": "rtx"
+    },
+    {
+     "alias": "e03",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J2.1c-s0of1/a02",
+     "n": 2,
+     "pushed_at": 1797049828.9270992,
+     "shape": "rtx"
+    },
+    {
+     "alias": "e03",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J2.1c-s0of1/a03",
+     "n": 3,
+     "pushed_at": 1797052025.2833996,
+     "queue_s": 34,
+     "shape": "rtx"
     }
    ],
-   "code_sha": "01635a8d66",
+   "code_sha": "4c892d772e",
    "kind": "gpu",
    "owner": "e03",
-   "pushed_at": 1797047715.6321359,
+   "pushed_at": 1797052025.279292,
    "shape": "rtx",
    "slug": "ecg-j2-1c-s0of1",
-   "status": "QUEUED"
+   "started_at": 1797052058.8162649,
+   "status": "RUNNING"
   },
   "J2.1k-s0of3": {
    "alias": "e02",
@@ -965,7 +982,7 @@
    "status": "DONE"
   }
  },
- "last_sync": 1797049479.0878527,
+ "last_sync": 1797052010.5220733,
  "ledger": [
   {
    "alias": "e01",
