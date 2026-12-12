@@ -1,17 +1,14 @@
 {
  "acc": {
   "e01": {
-   "cool_until": 1797006346.9936438,
-   "cpu_bad": true,
-   "fails": {
-    "J0.GPU-s0of1": 2,
-    "J1.5-s0of2": 1
-   },
+   "cool_until": 0,
+   "cpu_bad": false,
+   "fails": {},
    "foreign": {
     "cpu": 0,
     "gpu": 1
    },
-   "gpu_cool_until": 1797022634.403359,
+   "gpu_cool_until": 0,
    "nogpu": 0
   },
   "e02": {
@@ -22,7 +19,7 @@
     "cpu": 0,
     "gpu": 0
    },
-   "gpu_cool_until": 1797020594.0795345,
+   "gpu_cool_until": 0,
    "nogpu": 0
   },
   "e03": {
@@ -165,15 +162,22 @@
      "pushed_at": 1797013269.1996012,
      "run_s": 0,
      "shape": "rtx"
+    },
+    {
+     "alias": "e02",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J0.GPU-e02/a05",
+     "n": 5,
+     "pushed_at": 1797061099.723773,
+     "shape": "t4"
     }
    ],
-   "code_sha": "c1a0f8a0c1",
+   "code_sha": "9a1c4551af",
    "kind": "gpu",
    "owner": "e02",
-   "pushed_at": 1797013269.1944053,
-   "shape": "rtx",
+   "pushed_at": 1797061099.7196784,
+   "shape": "t4",
    "slug": "ecg-j0-gpu-e02",
-   "status": "DROPPED"
+   "status": "QUEUED"
   },
   "J0.GPU-e03": {
    "alias": "e03",
@@ -332,16 +336,23 @@
      "pushed_at": 1797015400.75188,
      "run_s": 0,
      "shape": "rtx"
+    },
+    {
+     "alias": "e01",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J0.GPU-s0of1/a07",
+     "n": 7,
+     "pushed_at": 1797061095.8742714,
+     "shape": "t4"
     }
    ],
-   "code_sha": "c1a0f8a0c1",
+   "code_sha": "9a1c4551af",
    "infra": 1,
    "kind": "gpu",
    "owner": "e01",
-   "pushed_at": 1797015400.748183,
-   "shape": "rtx",
+   "pushed_at": 1797061095.869541,
+   "shape": "t4",
    "slug": "ecg-j0-gpu-s0of1",
-   "status": "DROPPED"
+   "status": "QUEUED"
   },
   "J1.5-s0of2": {
    "alias": "e01",
@@ -354,9 +365,7 @@
      "shape": "cpu"
     }
    ],
-   "avoid": {
-    "e01": true
-   },
+   "avoid": {},
    "code_sha": "78a7cbeecb",
    "kind": "cpu",
    "owner": "e01",
@@ -1137,7 +1146,7 @@
    "status": "DONE"
   }
  },
- "last_sync": 1797060604.1850128,
+ "last_sync": 1797061079.0720851,
  "ledger": [
   {
    "alias": "e01",
