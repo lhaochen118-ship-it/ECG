@@ -89,6 +89,11 @@ def plan_now():
     p += [dict(j, cfg=dict(j["cfg"], threads=8)) for j in
           shards("J3.3", prio=1, n_shards=1, workers=4, data=[],
                  **dict(gx, acc=None, rtx_verified=True))]                 # any RTX-verified account (owner)
+    # owner 2026-12-12: race J3.3 on the RTX accounts e04-e07 too (first DONE wins; the rest are dropped; nomerge ->
+    # merge.py J3.3 is run by hand on the winner's raw dir only)
+    for a in ("e04", "e05", "e06", "e07"):
+        p += [dict(j, id=f"J3.3-s0of1-{a}", cfg=dict(j["cfg"], threads=8), nomerge=True) for j in
+              shards("J3.3", prio=1, n_shards=1, workers=4, data=[], **dict(gx, acc=a))]
     p += shards("J2.7", gates=["J1.2"], prio=3)
     p += shards("J3.1", gates=["J1.2"], prio=4, n_shards=2)
     p += shards("J3.5", gates=["J1.2"], prio=4)

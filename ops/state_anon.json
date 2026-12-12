@@ -3,7 +3,9 @@
   "e01": {
    "cool_until": 0,
    "cpu_bad": false,
-   "fails": {},
+   "fails": {
+    "J0.GPU-s0of1": 1
+   },
    "foreign": {
     "cpu": 0,
     "gpu": 1
@@ -14,7 +16,9 @@
   "e02": {
    "cool_until": 0,
    "cpu_bad": false,
-   "fails": {},
+   "fails": {
+    "J0.GPU-e02": 1
+   },
    "foreign": {
     "cpu": 0,
     "gpu": 0
@@ -41,7 +45,9 @@
   "e04": {
    "cool_until": 0,
    "cpu_bad": false,
-   "fails": {},
+   "fails": {
+    "J0.GPU-e04": 1
+   },
    "foreign": {
     "cpu": 0,
     "gpu": 0
@@ -50,7 +56,9 @@
   "e05": {
    "cool_until": 0,
    "cpu_bad": false,
-   "fails": {},
+   "fails": {
+    "J0.GPU-e05": 1
+   },
    "foreign": {
     "cpu": 0,
     "gpu": 0
@@ -59,7 +67,9 @@
   "e06": {
    "cool_until": 0,
    "cpu_bad": false,
-   "fails": {},
+   "fails": {
+    "J0.GPU-e06": 1
+   },
    "foreign": {
     "cpu": 0,
     "gpu": 0
@@ -68,7 +78,9 @@
   "e07": {
    "cool_until": 0,
    "cpu_bad": false,
-   "fails": {},
+   "fails": {
+    "J0.GPU-e07": 1
+   },
    "foreign": {
     "cpu": 0,
     "gpu": 0
@@ -169,15 +181,25 @@
      "n": 5,
      "pushed_at": 1797061099.723773,
      "shape": "t4"
+    },
+    {
+     "alias": "e02",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J0.GPU-e02/a06",
+     "finished_at": 1797064822.551917,
+     "kaggle_state": "COMPLETE",
+     "n": 6,
+     "pushed_at": 1797064756.3323412,
+     "run_s": 0,
+     "shape": "t4"
     }
    ],
-   "code_sha": "9a1c4551af",
+   "code_sha": "c1e12d83d2",
    "kind": "gpu",
    "owner": "e02",
-   "pushed_at": 1797061099.7196784,
+   "pushed_at": 1797064756.3286688,
    "shape": "t4",
    "slug": "ecg-j0-gpu-e02",
-   "status": "QUEUED"
+   "status": "DONE"
   },
   "J0.GPU-e03": {
    "alias": "e03",
@@ -210,12 +232,19 @@
      "n": 1,
      "pushed_at": 1797059561.2943943,
      "shape": "rtx"
+    },
+    {
+     "alias": "e04",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J0.GPU-e04/a02",
+     "n": 2,
+     "pushed_at": 1797063206.9334774,
+     "shape": "rtx"
     }
    ],
-   "code_sha": "ef24b83396",
+   "code_sha": "c1e12d83d2",
    "kind": "gpu",
    "owner": "e04",
-   "pushed_at": 1797059561.2907925,
+   "pushed_at": 1797063206.9288974,
    "shape": "rtx",
    "slug": "ecg-j0-gpu-e04",
    "status": "QUEUED"
@@ -229,12 +258,19 @@
      "n": 1,
      "pushed_at": 1797059565.284294,
      "shape": "rtx"
+    },
+    {
+     "alias": "e05",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J0.GPU-e05/a02",
+     "n": 2,
+     "pushed_at": 1797063211.2027464,
+     "shape": "rtx"
     }
    ],
-   "code_sha": "ef24b83396",
+   "code_sha": "c1e12d83d2",
    "kind": "gpu",
    "owner": "e05",
-   "pushed_at": 1797059565.2797463,
+   "pushed_at": 1797063211.1985128,
    "shape": "rtx",
    "slug": "ecg-j0-gpu-e05",
    "status": "QUEUED"
@@ -248,12 +284,19 @@
      "n": 1,
      "pushed_at": 1797059569.4138036,
      "shape": "rtx"
+    },
+    {
+     "alias": "e06",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J0.GPU-e06/a02",
+     "n": 2,
+     "pushed_at": 1797063215.3205402,
+     "shape": "rtx"
     }
    ],
-   "code_sha": "ef24b83396",
+   "code_sha": "c1e12d83d2",
    "kind": "gpu",
    "owner": "e06",
-   "pushed_at": 1797059569.409983,
+   "pushed_at": 1797063215.31653,
    "shape": "rtx",
    "slug": "ecg-j0-gpu-e06",
    "status": "QUEUED"
@@ -267,12 +310,19 @@
      "n": 1,
      "pushed_at": 1797059573.5773125,
      "shape": "rtx"
+    },
+    {
+     "alias": "e07",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J0.GPU-e07/a02",
+     "n": 2,
+     "pushed_at": 1797063219.7628202,
+     "shape": "rtx"
     }
    ],
-   "code_sha": "ef24b83396",
+   "code_sha": "c1e12d83d2",
    "kind": "gpu",
    "owner": "e07",
-   "pushed_at": 1797059573.5729518,
+   "pushed_at": 1797063219.7589438,
    "shape": "rtx",
    "slug": "ecg-j0-gpu-e07",
    "status": "QUEUED"
@@ -343,13 +393,20 @@
      "n": 7,
      "pushed_at": 1797061095.8742714,
      "shape": "t4"
+    },
+    {
+     "alias": "e01",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J0.GPU-s0of1/a08",
+     "n": 8,
+     "pushed_at": 1797064752.3117933,
+     "shape": "t4"
     }
    ],
-   "code_sha": "9a1c4551af",
+   "code_sha": "c1e12d83d2",
    "infra": 1,
    "kind": "gpu",
    "owner": "e01",
-   "pushed_at": 1797061095.869541,
+   "pushed_at": 1797064752.3079958,
    "shape": "t4",
    "slug": "ecg-j0-gpu-s0of1",
    "status": "QUEUED"
@@ -1153,7 +1210,7 @@
    "status": "DONE"
   }
  },
- "last_sync": 1797062456.4312727,
+ "last_sync": 1797065212.1992114,
  "ledger": [
   {
    "alias": "e01",
@@ -1554,6 +1611,16 @@
    "run_s": 9753,
    "shape": "rtx",
    "t": 1797054424.6096985
+  },
+  {
+   "alias": "e02",
+   "job": "J0.GPU-e02",
+   "kaggle": "COMPLETE",
+   "queue_s": null,
+   "result": "DONE",
+   "run_s": 0,
+   "shape": "t4",
+   "t": 1797064822.551917
   }
  ]
 }
