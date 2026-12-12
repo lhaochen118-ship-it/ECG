@@ -87,9 +87,8 @@ class CatBoostM(Model):
     def fit(self, X, y):
         from catboost import CatBoostClassifier, CatBoostRegressor
         cats = [c for c in X.columns if str(X[c].dtype) == "category"]
-        Xc = X.copy()
-        for c in cats:
-            Xc[c] = Xc[c].astype(str)
+        self.cats = cats
+        Xc = self._X(X)
         tr, va = _holdout(y, self.task, self.seed)
         kw = dict(random_seed=self.seed, thread_count=THREADS, verbose=False, cat_features=cats,
                   od_type="Iter", od_wait=100, allow_writing_files=False)
@@ -97,14 +96,14 @@ class CatBoostM(Model):
             kw["loss_function"] = "Logloss" if self.n_classes == 2 else "MultiClass"
         M = (CatBoostClassifier if self.clf else CatBoostRegressor)(**kw)
         M.fit(Xc.iloc[tr], y[tr], eval_set=(Xc.iloc[va], y[va]), use_best_model=True)
-        self.m, self.cats = M, cats
+        self.m = M
         self.info["iterations"] = int(M.get_best_iteration() or 0) + 1
         return self
 
     def _X(self, X):
         Xc = X.copy()
-        for c in self.cats:
-            Xc[c] = Xc[c].astype(str)
+        for c in self.cats:   # missing category -> its own level (pandas 3 keeps NA through astype(str))
+            Xc[c] = Xc[c].astype(object).where(Xc[c].notna(), "__nan__").astype(str)
         return Xc
 
     def predict(self, X):
