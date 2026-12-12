@@ -85,7 +85,7 @@ def plan_now():
     p += [dict(j, cfg=dict(j["cfg"], threads=8)) for j in
           shards("J2.1c", prio=0, n_shards=1, workers=6, job_cfg=dict(device="cuda"), **gx)]
     p += [dict(j, cfg=dict(j["cfg"], threads=8)) for j in
-          shards("J3.3", prio=1, n_shards=1, workers=4, data=[], hold=True, **gx)]
+          shards("J3.3", prio=1, n_shards=1, workers=4, data=[], **gx)]
     p += shards("J2.7", gates=["J1.2"], prio=3)
     p += shards("J3.1", gates=["J1.2"], prio=4, n_shards=2)
     p += shards("J3.5", gates=["J1.2"], prio=4)

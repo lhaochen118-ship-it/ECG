@@ -795,7 +795,6 @@
   "prio": 1,
   "est_h": 1.084,
   "data": [],
-  "hold": true,
   "acc": "e03",
   "datasets": [
    "@ASSETS"
