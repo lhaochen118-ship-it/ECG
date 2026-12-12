@@ -40,6 +40,42 @@
     "cpu": 0,
     "gpu": 0
    }
+  },
+  "e04": {
+   "cool_until": 0,
+   "cpu_bad": false,
+   "fails": {},
+   "foreign": {
+    "cpu": 0,
+    "gpu": 0
+   }
+  },
+  "e05": {
+   "cool_until": 0,
+   "cpu_bad": false,
+   "fails": {},
+   "foreign": {
+    "cpu": 0,
+    "gpu": 0
+   }
+  },
+  "e06": {
+   "cool_until": 0,
+   "cpu_bad": false,
+   "fails": {},
+   "foreign": {
+    "cpu": 0,
+    "gpu": 0
+   }
+  },
+  "e07": {
+   "cool_until": 0,
+   "cpu_bad": false,
+   "fails": {},
+   "foreign": {
+    "cpu": 0,
+    "gpu": 0
+   }
   }
  },
  "jobs": {
@@ -162,20 +198,80 @@
    "status": "DONE"
   },
   "J0.GPU-e04": {
-   "attempts": [],
-   "status": "TODO"
+   "alias": "e04",
+   "attempts": [
+    {
+     "alias": "e04",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J0.GPU-e04/a01",
+     "n": 1,
+     "pushed_at": 1797059561.2943943,
+     "shape": "rtx"
+    }
+   ],
+   "code_sha": "ef24b83396",
+   "kind": "gpu",
+   "owner": "e04",
+   "pushed_at": 1797059561.2907925,
+   "shape": "rtx",
+   "slug": "ecg-j0-gpu-e04",
+   "status": "QUEUED"
   },
   "J0.GPU-e05": {
-   "attempts": [],
-   "status": "TODO"
+   "alias": "e05",
+   "attempts": [
+    {
+     "alias": "e05",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J0.GPU-e05/a01",
+     "n": 1,
+     "pushed_at": 1797059565.284294,
+     "shape": "rtx"
+    }
+   ],
+   "code_sha": "ef24b83396",
+   "kind": "gpu",
+   "owner": "e05",
+   "pushed_at": 1797059565.2797463,
+   "shape": "rtx",
+   "slug": "ecg-j0-gpu-e05",
+   "status": "QUEUED"
   },
   "J0.GPU-e06": {
-   "attempts": [],
-   "status": "TODO"
+   "alias": "e06",
+   "attempts": [
+    {
+     "alias": "e06",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J0.GPU-e06/a01",
+     "n": 1,
+     "pushed_at": 1797059569.4138036,
+     "shape": "rtx"
+    }
+   ],
+   "code_sha": "ef24b83396",
+   "kind": "gpu",
+   "owner": "e06",
+   "pushed_at": 1797059569.409983,
+   "shape": "rtx",
+   "slug": "ecg-j0-gpu-e06",
+   "status": "QUEUED"
   },
   "J0.GPU-e07": {
-   "attempts": [],
-   "status": "TODO"
+   "alias": "e07",
+   "attempts": [
+    {
+     "alias": "e07",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J0.GPU-e07/a01",
+     "n": 1,
+     "pushed_at": 1797059573.5773125,
+     "shape": "rtx"
+    }
+   ],
+   "code_sha": "ef24b83396",
+   "kind": "gpu",
+   "owner": "e07",
+   "pushed_at": 1797059573.5729518,
+   "shape": "rtx",
+   "slug": "ecg-j0-gpu-e07",
+   "status": "QUEUED"
   },
   "J0.GPU-s0of1": {
    "alias": "e01",
@@ -1041,7 +1137,7 @@
    "status": "DONE"
   }
  },
- "last_sync": 1797058969.2649426,
+ "last_sync": 1797059554.7111356,
  "ledger": [
   {
    "alias": "e01",

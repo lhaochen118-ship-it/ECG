@@ -331,11 +331,19 @@ def sync(accs, st, force=False):
     st.d["last_sync"] = time.time()
 
 
+def rtx_ok(st, alias):
+    """An account counts as RTX-capable once its J0.GPU probe is DONE (NO_GPU probes never reach DONE)."""
+    ids = [f"J0.GPU-{alias}"] + (["J0.GPU-s0of1"] if alias == "e01" else [])
+    return any(st.d["jobs"].get(i, {}).get("status") == "DONE" for i in ids)
+
+
 def pick(accs, st, job):
     kind = kind_of(job)
     for a in accs:                            # file order = fill-first order (T7); backup accounts are last
         if job.get("acc") and a["alias"] != job["acc"]:
             continue                          # pinned (per-account probes, QR-A01)
+        if job.get("rtx_verified") and not rtx_ok(st, a["alias"]):
+            continue                          # only accounts whose RTX probe finished (owner, 2026-12-12)
         s = st.acc(a["alias"])
         if s["cool_until"] > time.time():
             continue
