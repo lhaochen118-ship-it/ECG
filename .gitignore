@@ -7,3 +7,7 @@ accounts.tsv
 kqwork/
 *.lock
 research_v1/jobs/*/raw/prov_probe.jsonl
+# in-progress run outputs: committed with git add -f when a run finishes
+research_v1/jobs/G0-B/raw/null_*.jsonl
+research_v1/jobs/G0-B/raw/power_*.jsonl
+research_v1/jobs/G0-C/raw/
