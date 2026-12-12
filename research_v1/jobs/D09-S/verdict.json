@@ -1,0 +1,17 @@
+{
+ "verdict": "FAIL",
+ "good": [
+  "pbcseq",
+  "moneyball"
+ ],
+ "recall_drop": {
+  "kick": 0.1988914855775784,
+  "click_prediction": 0.07241996872464451
+ },
+ "worst_group": {
+  "pbcseq": -0.2643005021399951,
+  "moneyball": -0.01957839557558083
+ },
+ "b1_also": [],
+ "failures": 0
+}
