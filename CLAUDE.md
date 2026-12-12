@@ -24,11 +24,13 @@
 - Điều phối: `python ops/kq.py loop ops/plan.json` (nền) ; trạng thái `python ops/kq.py status`; plan sinh bởi
   `python ops/make_plan.py`. State bền ở `$SCRATCH/kqwork/` (sống qua restart container), bản ẩn danh
   `ops/state_anon.json`.
-- Mỗi lượt (check-in/tin nhắn) việc đầu tiên: `pgrep -f "ops/kq.py loop"`; chết → bật lại (QL-A57). Không `sleep`
+- **Trạng thái 2026-12-12: dự án DỪNG (D-014), loop đã tắt — KHÔNG bật lại loop trừ khi chủ dự án yêu cầu; đọc `docs/HANDOFF.md`.**
+- Khi đang chạy: mỗi lượt việc đầu tiên kiểm loop sống bằng `ps -eo pid,etime,cmd | grep "[k]q.py loop"` (`pgrep -f` tự khớp
+  chính lệnh chờ, ECG-OPS-07); chết → bật lại (QL-A57). Không `sleep`
   trong turn; chờ bằng tiến trình nền hoặc `send_later` (QL-A60).
 - Slot: 2 GPU + 5 CPU mỗi tài khoản, lấp đầy e01 trước; slot trống → đẩy ngay (≤ 30 s). Kernel của dự án khác trên
   cùng tài khoản được đếm (không đụng).
-- Job < 10 phút trên 4 vCPU có thể chạy cục bộ (D-001); còn lại lên Kaggle CPU; GPU chỉ J2.0/J2.1/J2.8/J3.2.
+- Job < 10 phút trên 4 vCPU có thể chạy cục bộ (D-001); còn lại lên Kaggle CPU; GPU chỉ J2.0/J2.1/J2.8/J3.2 theo plan gốc (thực tế thêm J2.1c, J2.8x, J3.3, J3.4 trên RTX).
 - Gate: `python ops/merge.py <job>` → `results/<job>/status.json`. Job phụ thuộc chạy ngay khi gate PASS (T10);
   job `spec` chạy trước gate, chỉ được nhận nếu gate PASS cùng defaults hash (D-003).
 

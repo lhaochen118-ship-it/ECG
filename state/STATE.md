@@ -25,20 +25,20 @@
 | — | J2.8x | INFO (H20 thăm dò) | n=50k: EGC-TFM 591 s ✓, kernel EGC 3310 s (119 GB) ✗; n=100k: EGC-TFM quá 1 h ✗, TFM 9 s, HGB 0.3 s |
 | — | J2.8 | SUPPORT (H20) | mọi phương pháp xong n=20000 < 30 phút (CPU + RTX) |
 | G3 (phần) | J3.3 | FAIL | A: J3.2 72/72, J2.1 70/72 (jm1 n500 s1 nhánh kernel AUC lệch 4.1e-6 (EGC) / 1.6e-5 (EGC-cert) > 1e-6); 8 job có version gap (code đã đổi/chưa commit); B: 21/21 bảng giống hệt. Chạy trên e07 RTX (D-017) |
-| — | J3.7 | 0/7 | Mục 29: 0/7 tuyên bố ủng hộ; ngoài mục: H18, H20 ủng hộ — results/J3.7/claims_audit.md |
+| G3 | J3.7 | FAIL (0/7) | Mục 29: 0/7 tuyên bố ủng hộ; ngoài mục: H18, H20 ủng hộ — results/J3.7/claims_audit.md |
 
 Tài liệu chuyển giao: `docs/HANDOFF.md`; hướng (b): `docs/DIRECTION_B_STRONGER_MEMORY.md`.
 
 ## 3 việc tiếp theo
 1. Hết việc theo kế hoạch: G2/G3 FAIL → không công bố (D-014); loop đã dừng.
 2. Chủ dự án quyết hướng tiếp: (a) bỏ, (b) nghiên cứu memory mạnh hơn (J3.4: 26/26 lỗi kernel do memory), (c) viết báo cáo âm.
-3. Nếu cần J3.3 PASS: chạy lại J1.x/J2.0/J2.6/J3.1/J3.5 trên code đã commit (đóng version gap), rồi chạy lại J3.3.
+3. Nếu cần J3.3 PASS: sửa `J3_3._cmp/_key`, chạy lại J1.1–J1.4, J1.6 (ghim mặc định cũ b883d7921697), J1.5, J2.0, J2.2, J2.3, J2.4, J2.6, J2.7, J3.1, J3.5 trên code đã commit, rồi chạy lại J3.3 (HANDOFF §6, §9).
 
 ## Còn mở (sau kiểm toán, xem docs/HANDOFF.md §13)
 - Nhánh: làm việc `claude/compassionate-einstein-ll3414`; chuyển giao `claude/egc-stronger-memory`.
 - Kernel J3.3 thừa trên e02 (T4) RUNNING lúc dừng loop: không huỷ, không tải; cần kiểm/dọn.
 - `tests/test_invariants.py` (§19.4) chưa viết; invariant 2, 3, 4, 6 chưa có test.
-- Câu hỏi chưa trả lời: kịch bản C (thu gọn J2.1); G1d ngưỡng tuyệt đối/tương đối; chấp nhận EGC-TFM làm phép so sánh chính?
+- Câu hỏi chưa trả lời (3 câu này nay đã lỗi thời — xem HANDOFF §9b): kịch bản C (thu gọn J2.1); G1d ngưỡng tuyệt đối/tương đối; chấp nhận EGC-TFM làm phép so sánh chính?
 - TabPFN-2.5 giấy phép (đã đọc): chỉ phi thương mại, đầu ra cũng phi thương mại, không cho người tiêu dùng (BGB §13), trọng số có thể khoá HF.
 
 ## Blocker

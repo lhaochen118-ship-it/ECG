@@ -12,9 +12,9 @@ Nguồn tổng: `docs/HANDOFF.md`; số liệu gốc `results/<job>/status.json`
 - **Độ tin cậy:** cao cho mẫu độc lập không trùng hàng (xem âm: duplicates). **Hàm ý:** Δ = h − W h khử trùng lặp đúng (Mệnh đề 10).
 - **Nguồn:** `results/J1.2/`, `results/confirm/J1.2_D004/`, `results/J3.1/`.
 
-### H04/H18 — EGC không bao giờ tệ hơn bộ nhớ của chính nó trên dữ liệu thật, và thường tốt hơn khi có bước chứng nhận
+### H04/H18 — EGC không tệ hơn có ý nghĩa so với bộ nhớ của chính nó trên dữ liệu thật, và thường tốt hơn khi có bước chứng nhận
 - **Bằng chứng:** J1.5 hồi quy 6/6 (airfoil 2.215 vs 2.384, california 52 076 vs 59 227, concrete 5.22 vs 5.66); J2.6 phân loại 6/6
-  (banknote 0.031 vs 0.131, spambase 0.151 vs 0.243). Thăm dò J3.4 trên TabArena: kernel 30 bộ kém 0/30 (1/30 theo luật là nhiễu 3.7e-15), tốt 12/30; nhị phân 22 bộ kém 0/22, tốt 10/22. Holdout J3.2: 0/10 kém, 8/10 tốt.
+  (banknote 0.031 vs 0.131, spambase 0.151 vs 0.243). Thăm dò J3.4 trên TabArena: kernel 30 bộ kém 0/30 (1/30 theo luật là nhiễu 3.7e-15), tốt 12/30; nhị phân 22 bộ kém 0/22, tốt 10/22. Holdout J3.2: 0/10 kém, 8/10 tốt. Ước lượng điểm có lúc kém rất nhẹ (J1.5 wine +0.00077). Hàng không tái lập ở J3.3: J1.5 chỉ 1 hàng EGC (concrete split1), J2.6 không hàng EGC nào.
 - **Độ tin cậy:** cao (J1.5/J2.6, luật khoá); trung bình cho phần thăm dò (sau khi thấy dữ liệu). **Hàm ý:** an toàn để đặt G lên bất kỳ memory tuyến tính nào.
 - **Nguồn:** `results/J1.5/`, `results/J2.6/`, `results/J3.4/failures.md`.
 

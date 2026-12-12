@@ -19,7 +19,7 @@ Mỗi dòng: ID bài học (tra `grep -rn ID knowledge/`) → cơ chế đã cà
 | QL-A33: script < 1 MiB | assert < 900 KB khi build (J1.5 = 481 KB) | `build()` |
 | QR-A03: RTX không internet | dataset public `ecg-assets` (wheel + checkpoint TabICL); không có trọng số TabPFN-2.5 (giấy phép) | probe J0.GPU in phiên bản gói |
 | QL-A31/A55: repo public | alias e01…; `anon_text` cho state, log, kết quả tải về; grep trước commit | `test_fill_first…` kiểm anon |
-| QL-A57: container thu hồi giết orchestrator | state JSON nguyên tử trong scratchpad (sống qua restart), khoá `fcntl` một instance, `send_later` đánh thức; đầu mỗi lượt `pgrep -f "ops/kq.py loop"` | — |
+| QL-A57: container thu hồi giết orchestrator | state JSON nguyên tử trong scratchpad (sống qua restart), khoá `fcntl` một instance, `send_later` đánh thức; đầu mỗi lượt kiểm loop bằng `ps -eo pid,etime,cmd | grep "[k]q.py loop"` (`pgrep -f` tự khớp chính nó, ECG-OPS-07); dự án dừng từ D-014 — không tự bật lại | — |
 | QL-A60: không `sleep` trong turn | chờ bằng tiến trình nền / `send_later` | — |
 | QL-A61: thêm job khi orchestrator chạy bản cũ | `code_sha` (git) gắn vào mỗi lần đẩy và mỗi dòng kết quả; đổi code → commit → khởi động lại loop | — |
 

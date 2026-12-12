@@ -29,7 +29,7 @@ Nguồn tổng: `docs/HANDOFF.md`; số liệu gốc `results/<job>/status.json`
   J2.2 bật novelty +3.7 % (CI 1.3–6.8 %). **Nguồn:** `results/J1.4/`, `results/J1.6/`, `results/J2.2/`.
 
 ### H09 — Không thu hẹp rõ khoảng cách OOD trên dịch chuyển thật
-- **Bằng chứng:** J2.4 2/4 theo ước lượng điểm, mọi CI chứa 0 (brazilian_houses −28/15 390, health_insurance ≈ hoà; cps88wages hoà, kings_county EGC tệ hơn: ood_ratio 1.41 vs 1.26 dù 32 bước).
+- **Bằng chứng:** J2.4 2/4 theo ước lượng điểm, mọi CI chứa 0 (brazilian_houses −28/15 390, health_insurance ≈ hoà; cps88wages hoà, kings_county ood_ratio 1.41 vs 1.26 nhưng RMSE OOD tuyệt đối EGC 182 954 vs memory 207 798 — tốt hơn; cả 4 bộ RMSE OOD EGC ≤ memory).
 - **Nguồn:** `results/J2.4/`.
 
 ### H10 — Kernel EGC thua HGB > 10 % ở một nửa bộ CTR23
@@ -52,5 +52,5 @@ Nguồn tổng: `docs/HANDOFF.md`; số liệu gốc `results/<job>/status.json`
 - **Bằng chứng:** J2.1c chênh lệch 1e-15–1e-8 (J2.1c, và J3.4 thăm dò QSAR/Fitness) được gắn "kém/tốt có ý nghĩa" (dev 1/3, holdout 3/2). **Hàm ý:** giao thức sau thêm margin tuyệt đối tối thiểu. **Nguồn:** `results/J2.1c/`.
 
 ### NEW-20261212-7 — Tái lập: 8/10 job gate có version gap
-- **Bằng chứng:** J3.3: J1.1–J1.3 (-wip), J2.0/J3.1/J3.5 (-dirty), J1.5/J2.6 (code đổi); J1.2 0/8, J1.3 0/32, J2.0 0/4 khớp ở HEAD; J2.1 2 dòng jm1 lệch (EGC 4.1e-6, EGC-cert 1.6e-5 tương đối).
+- **Bằng chứng:** J3.3: J1.1–J1.3 (-wip), J2.0/J3.1/J3.5 (-dirty), J1.5/J2.6 (code đổi); J1.2 0/8, J1.3 0/32, J2.0 0/4 khớp ở HEAD (J2.0 0/4 chỉ do trường thời gian, J1.3 phần lớn do `_key` thiếu `k` — lỗi bộ so sánh, HANDOFF §6); J2.1 2 dòng jm1 lệch (EGC 4.1e-6, EGC-cert 1.6e-5 tương đối).
 - **Hàm ý:** luôn commit trước khi chạy; dung sai kernel CPU 1e-6 quá chặt. **Nguồn:** `results/J3.3/status.json`.
