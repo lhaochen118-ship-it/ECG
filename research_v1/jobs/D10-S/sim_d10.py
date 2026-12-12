@@ -131,6 +131,18 @@ def run_stat(u):
 
 
 def run_unit(u):
+    """Exceptions are recorded per unit (status IMPLEMENTATION_FAILURE) instead of stopping the pool; they are
+    reported separately and never silently dropped (amendment after the e10 v1 crash: HuberLoss delta = 0 when
+    MAD(y_S) = 0)."""
+    try:
+        return _run_unit(u)
+    except Exception as e:
+        import traceback
+        return dict(phase=u["phase"], case=u["case"], rep=u["rep"], seed=u["seed"], status="IMPLEMENTATION_FAILURE",
+                    error=repr(e), traceback=traceback.format_exc()[-1500:])
+
+
+def _run_unit(u):
     if u["phase"] == "power":
         return run_stat(u)
     case, rep, seed, delta, G, extra = u["case"], u["rep"], u["seed"], u.get("delta", 0.0), u.get("G"), \

@@ -11,3 +11,9 @@ Code: `sim_d10.py` (this commit); theorem: `theorem.md`.
   M1, and the statistic-level δ = 0 rejection rate of M1 compatible with ≤ 0.05; power characterised (reported).
 - **FAIL**: any claimed design with Wilson lower bound > 0.05, or proof/implementation mismatch.
 - Seeds: null 200,000,000+, 300,000,000+ (N07); power 400,000,000+; smoke 8,000,000+.
+
+## Amendment (before any null result was read; e10 v1 crashed after 72 units)
+EGC raised `HuberLoss: delta must be positive` (MAD of the S targets = 0) in one unit, stopping the pool. Units now
+record exceptions as IMPLEMENTATION_FAILURE rows. False-consolidation rates are computed over completed units, and the
+number of failures per case is reported next to them. A case with > 1 % failures is reported as
+partially failed and cannot support a PASS by itself.
