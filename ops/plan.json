@@ -754,6 +754,55 @@
   ]
  },
  {
+  "id": "J2.1c-s0of1",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J2.1c",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0,
+   "job_cfg": {
+    "device": "cuda"
+   },
+   "workers": 6,
+   "threads": 8
+  },
+  "gates": [],
+  "spec": false,
+  "prio": 0,
+  "est_h": 15.55,
+  "acc": "e03",
+  "datasets": [
+   "@ASSETS"
+  ],
+  "pip": [
+   "tabicl==2.2.1"
+  ]
+ },
+ {
+  "id": "J3.3-s0of1",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J3.3",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0,
+   "workers": 4,
+   "threads": 8
+  },
+  "gates": [],
+  "spec": false,
+  "prio": 1,
+  "est_h": 1.084,
+  "acc": "e03",
+  "datasets": [
+   "@ASSETS"
+  ],
+  "pip": [
+   "tabicl==2.2.1"
+  ]
+ },
+ {
   "id": "J2.7-s0of1",
   "kind": "cpu",
   "cfg": {

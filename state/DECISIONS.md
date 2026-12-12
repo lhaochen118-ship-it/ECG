@@ -121,3 +121,13 @@ marked "agent (plan rule)"; anything that changes research direction needs the o
 - J2.8x (`experiments/jobs/J2_8x.py`): exploratory H20 scale-up, n = 50000 (all methods) and 100000 (EGC-TFM, TFM,
   HGB), RTX e03, cap 3600 s/unit; no gate. Supported H18 continues as the exploratory readout inside J3.4.
 - Dead RTX probes on e01/e02 dropped so the orchestrator can finish; loop stops itself when all jobs are final.
+
+## D-016 — EGC-TFMc + J3.3 + J3.7 (owner, 2026-12-12: "Đồng ý. Code rồi chạy đi"; locked before any row)
+- EGC-TFMc (`ecl/egc_tfm_clf_offset.py`): binary EGC whose memory is the stock TFM classifier logit, held fixed
+  (W = 0, Δ = ηh); leak-free nested cross-fit offsets; 0 certified steps ⇒ refit predictor = stock TFM (tests).
+  Evaluated by J2.1c on the 22 binary frozen sets (rule in `experiments/jobs/J2_1c.py`; exploratory, not a gate).
+- J3.3 (`experiments/jobs/J3_3.py` + `ops/repro_tables.py`): sampled re-runs of the gate jobs on RTX e03 vs original
+  rows (rel 1e-6 CPU / 1e-3 GPU-TFM) + clean-clone table regeneration. Known before running: J1.1–J1.3, J2.0, J3.1,
+  J3.5 rows came from uncommitted ("-wip"/"-dirty") code and J1.5/J2.6 from code whose ecl/bench files were
+  modified since → VERSION GAPs by rule, so J3.3 cannot PASS; their agreement at HEAD is still reported.
+- J3.7 (claims audit) after J3.3, J2.1c, J2.8x: every claim of plan §29 mapped to job + result file.
