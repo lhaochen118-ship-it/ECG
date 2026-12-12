@@ -1,0 +1,49 @@
+{
+ "verdict": "INCONCLUSIVE",
+ "families": {
+  "covariate": "FAIL",
+  "label": "FAIL",
+  "concept": "INCONCLUSIVE"
+ },
+ "families_passed": [],
+ "g01_false_alarms": 0,
+ "ece_ok": true,
+ "per_gen": {
+  "G01": {
+   "best": "B1",
+   "red": -0.003431482019386145,
+   "agree": false,
+   "dece": 0.001742079082954373
+  },
+  "G02": {
+   "best": "B1",
+   "red": -0.025666930425915613,
+   "agree": false,
+   "dece": 0.00440469598660357
+  },
+  "G03": {
+   "best": "B1",
+   "red": -0.019777127417578866,
+   "agree": false,
+   "dece": 0.0038817260605289415
+  },
+  "G04": {
+   "best": "B2",
+   "red": -0.060674683107218685,
+   "agree": false,
+   "dece": 0.0010477959149372829
+  },
+  "G05": {
+   "best": "B2",
+   "red": 0.03522707131769409,
+   "agree": true,
+   "dece": -0.04244905658287687
+  },
+  "G06": {
+   "best": "B2",
+   "red": 0.008538307978541493,
+   "agree": false,
+   "dece": -0.04211639806881601
+  }
+ }
+}
