@@ -31,6 +31,10 @@ Kumo: hosted API, needs key -> unavailable. LimiX-2: inference code not yet inte
 
 ## Next (updated ~21:40 UTC 12-12)
 Done: D06-S INCONCLUSIVE (7c1db7a), D11-S INCONCLUSIVE (d34660a).
+D04-S: synthetic gate PASS (G01/G05 n=4096; tables via jobs/D04-S/analyse_d04.py; raw synth/stress copied to
+jobs/D04-S/raw, not yet committed) -> waiting for the local real part, then write D04S_REPORT.md + commit.
+D04-D launched on Kaggle e09 `ecg-d04d` (locked 5390af7; pull -> /home/user/rv1_kaggle/d04d_e09/out/full.jsonl).
+D10-S null relaunched on e10 after crash fix (per-unit failure capture).
 Running / queued (protocols locked before runs):
 - D10-S: power raw local (jobs/D10-S/raw/power_s0of1.jsonl, gitignored until analysed); null on Kaggle e10
   `ecg-d10-null` (pull -> /home/user/rv1_kaggle/d10_e10/out/null_s0of1.jsonl). Then write analyse + 12-point report.

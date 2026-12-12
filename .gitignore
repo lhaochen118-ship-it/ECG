@@ -15,3 +15,6 @@ research_v1/jobs/D*-S/raw/full.jsonl
 research_v1/jobs/D10-S/raw/*.jsonl
 research_v1/jobs/D*-S/raw/real.jsonl
 research_v1/jobs/D*-S/raw/*_w*.jsonl
+research_v1/jobs/D04-S/raw/synth.jsonl
+research_v1/jobs/D04-S/raw/stress.jsonl
+research_v1/jobs/D04-S/raw/pip_freeze.txt
