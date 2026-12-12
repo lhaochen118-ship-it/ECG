@@ -1,6 +1,6 @@
 # research_v1 — STATE (resume point)
 
-Updated: 2026-12-12 ~14:45 UTC. Branch `claude/determined-noether-885alh` (built on `claude/brave-gauss-uyi3g6`
+Updated: 2026-12-12 ~21:15 UTC. Branch `claude/determined-noether-885alh` (built on `claude/brave-gauss-uyi3g6`
 scaffold = historical `claude/egc-stronger-memory @ 9e3a996` merged; historical branch untouched, old loop stays off).
 
 ## Environment (this container; not durable across new containers)
@@ -13,13 +13,11 @@ scaffold = historical `claude/egc-stronger-memory @ 9e3a996` merged; historical 
 - Cloud env "ecg" network: HF (+ us.aws.cdn.hf.co), OpenML, kaggle.com, api.kaggle.com, pytorch.
 - Data: `/home/user/rv1_data/raw/<slug>.parquet` (G0-D, outside repo).
 
-## Wave 0
-| Gate | Status | Where |
-|---|---|---|
-| G0-A | PASS (CPU); TabICL GPU re-check pending | jobs/G0-A/test_report.md |
-| G0-B | null run in progress (22,000 units, local, 3 workers; log scratchpad logs/g0b_null.log); power next | jobs/G0-B/protocol.md (locked 09aaedc) |
-| G0-C | harness done + smoke OK on synthetic manifest (8 models); waiting for G0-D panel + Kaggle probes | jobs/G0-C/run_g0c.py, lib/models.py |
-| G0-D | subagent curating OpenML panel -> jobs/G0-D/ | jobs/G0-D/README.md |
+## Wave 0 — ALL PASS (see WAVE0_REPORT.md)
+G0-C primary run: Kaggle e10 `ecg-g0c-panel` v2 (raw in jobs/G0-C/raw/kaggle_e10; preds tarball outside git at
+/home/user/rv1_kaggle/g0c_e10_preds.tar.gz + in Kaggle kernel output). e08 v2 = duplicate (ignore unless needed).
+Kaggle launcher: `python research_v1/ops/kpush.py push <alias> <job> <entry.py> --gpu rtx --data <files> --datasets ecg-rv1-core,ecg-rv1-tabpfn35 --args ...`
+(datasets exist on e08, e10 only; upload with `kpush.py dataset` before using another account).
 
 Kaggle accounts (aliases): e08, e09, e10 (now; probes queued >1 h since 14:2x), e11 (GPU from 12-12 21:51),
 e13 (from 12-13 00:00), e12 (from 12-13 01:24). Owner rules: 1 GPU job per account at a time; if a usage limit
@@ -32,7 +30,5 @@ TabPFN-3.5, LimiX-2: non-commercial; evaluation/benchmarking permitted; no disti
 Kumo: hosted API, needs key -> unavailable. LimiX-2: inference code not yet integrated.
 
 ## Next
-1. G0-B: when null finishes -> `python research_v1/jobs/G0-B/sim.py power --workers 3`, then analyse.py + report.
-2. G0-D: review subagent output, commit manifest/cards/select.py.
-3. G0-C: smoke 6 tasks (3 clf + 3 reg IID) then panel; TFMs on Kaggle GPU.
-4. WAVE0_REPORT.md; then Wave-1 screens (CPU-first: D10, D06, D11, D04, D05, D08, D03; GPU: D01, D02, D07, D09).
+1. Wave 1 screens (runbook §6+): D10-S code+protocol locked (bc59a41) -> run full; then CPU-first D06, D11, D04,
+   D05, D08, D03, D12; GPU D01, D02, D07, D09 on Kaggle (1 GPU job/account). 12-point decision report per screen.
