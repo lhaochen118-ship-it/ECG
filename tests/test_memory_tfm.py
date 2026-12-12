@@ -43,9 +43,8 @@ def test_constant_label_column():
     mem = TFMMemory(X, backend="tabicl", seed=0, n_estimators=2, device="cpu")
     B = mem.predict_residual(Xq, R)
     assert np.all(np.isfinite(B))
-    # Integration contract = equivalence with the stock estimator (measured 4e-7). The stock TabICL itself returns
-    # 2.4996-2.4998 for a constant 2.5 context (model behaviour, not integration): first draft's atol=1e-4 to the
-    # constant was an unverified expectation, corrected 2026-12-12 before G0-A-06 was recorded.
+    # Integration contract = equivalence with the stock estimator (measured 4e-7). How close the stock TabICL gets
+    # to a constant context label (2.4965-2.5035 here) is model behaviour, not integration, and is not asserted:
+    # two drafts asserting it (atol 1e-4, 1e-3) failed — kept in research_v1/jobs/G0-A/raw/run2_*.
     s = np.asarray(mem.stock_predict(Xq, R[:, 0]), float)
     assert np.max(np.abs(B[:, 0] - s)) <= TOL * 2.5
-    assert np.allclose(B[:, 0], 2.5, atol=1e-3)
