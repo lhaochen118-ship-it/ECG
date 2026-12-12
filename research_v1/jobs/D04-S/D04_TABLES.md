@@ -75,9 +75,9 @@ Regimes passing: ['G01/n=4096', 'G05/n=4096']. RFM ≥ M1 in every high-dim regi
 
 | task | B0 | B1 | B2 | B3 | M1 | M1-r1 | M1-r2 | M1-r4 | M1-rand | M1-dense | M1-linhead |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| bioresponse | NOT_RUN | 2/3 | 2/3 | 2/3 | 2/3 | 2/3 | 2/3 | 2/3 | 2/3 | 2/3 | 2/3 |
-| ova_breast | NOT_RUN | 2/3 | 2/3 | 2/3 | 2/3 | 2/3 | 2/3 | 2/3 | 2/3 | 2/3 | 1/3 |
-| santander_value | NOT_RUN | 2/3 | 1/3 | 2/3 | 1/3 | 1/3 | 1/3 | 1/3 | 1/3 | 1/3 | 1/3 |
-| hiva_agnostic | NOT_RUN | 1/3 | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN |
+| bioresponse | NOT_RUN | 0.4534 | 0.5883 | 0.7063 | 0.5627 | 0.5688 | 0.5673 | 0.578 | 0.6682 | 0.5702 | 0.5364 |
+| ova_breast | NOT_RUN | 0.1308 | 0.2156 | 0.9554 | 0.1399 | 0.184 | 0.1446 | 0.126 | 0.5131 | 0.1575 | 0.1985 |
+| santander_value | NOT_RUN | 6.806e+06 | 2.222e+11 | 7.589e+06 | 5.67e+10 | 5.263e+10 | 9.628e+10 | 4.313e+10 | 2.824e+11 | 1.471e+11 | 1.887e+11 |
+| hiva_agnostic | NOT_RUN | 0.1758 | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN |
 
 Real-task failures: []
