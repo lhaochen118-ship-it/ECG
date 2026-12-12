@@ -37,7 +37,7 @@
     "J3.5-s0of1": 1
    },
    "foreign": {
-    "cpu": 1,
+    "cpu": 0,
     "gpu": 0
    }
   }
@@ -1011,7 +1011,7 @@
    "status": "DONE"
   }
  },
- "last_sync": 1797054541.254364,
+ "last_sync": 1797055811.4672542,
  "ledger": [
   {
    "alias": "e01",
