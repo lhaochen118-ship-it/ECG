@@ -1,4 +1,4 @@
-# STATE (cập nhật 2026-12-11 22:15 UTC — kế hoạch 7 h: docs/PLAN_7H.md)
+# STATE (cập nhật 2026-12-12 03:15 UTC — kế hoạch 7 h: docs/PLAN_7H.md)
 
 ## Gate / kết quả
 | Gate | Job | Kết quả | Ghi chú |
@@ -20,12 +20,13 @@
 | G2 | J2.1 | FAIL | chính = kernel EGC (D-013): kém TFM có ý nghĩa ở 17/20, tốt hơn 0/20; phụ EGC-TFM: kém 9/20, tốt hơn 1/20 |
 | G3 | J3.2 | FAIL | holdout: kernel EGC kém TFM 9/10, tốt hơn 0; EGC-TFM kém 8/10 |
 | — | J2.4 | NOT_SUPPORTED (H09) | EGC gap OOD nhỏ hơn memory 2/4 (cần ≥3/4); H09 không bị bác bỏ; lesion 3/4 |
+| — | J3.4 | INCOMPLETE (40/43 quy được) | kernel: 26/26 MEM-KERNEL (EGC không hại; nút thắt = kernel memory); EGC-TFM phân loại: 14/17 MEM-LOGIT; 3 ca nhỏ chưa quy được — results/J3.4/failures.md |
 | — | J2.8 | SUPPORT (H20) | mọi phương pháp xong n=20000 < 30 phút (CPU + RTX) |
 
-## 3 việc tiếp theo (D-014: đã DỪNG — chờ chủ dự án)
-1. G3 FAIL (J3.1, J3.2, J3.5) → fail_action plan: "Không công bố". G2 FAIL → thu hẹp tuyên bố, J2.5 không chạy.
-2. Chủ dự án quyết: có làm J3.4 (phân tích lỗi — vì sao EGC thua TFM/kém ở duplicates) / J3.3 / J3.7 (báo cáo âm) không.
-3. Probe RTX e01/e02 vẫn NO_GPU (TIER-COOL) — không chặn gì nữa.
+## 3 việc tiếp theo
+1. J2.8x (H20 n=50k/100k, thăm dò) đang chạy trên e03 → merge J2.8x, rồi tự dừng (D-015).
+2. Chủ dự án quyết: thiết kế lại memory phân loại cho EGC-TFM (dùng logit bộ phân loại TFM gốc)? J3.3/J3.7?
+3. G2/G3 FAIL giữ nguyên (không công bố, D-014).
 
 ## Blocker
 - **RTX PRO 6000:** e01, e02 xin RTX nhưng nhận máy CPU (`ECG_NO_GPU`, image `kaggle-images/python`, QL-A51);
