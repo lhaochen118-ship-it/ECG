@@ -27,6 +27,8 @@
 | G3 (phần) | J3.3 | FAIL | A: J3.2 72/72, J2.1 70/72 (jm1 n500 s1 nhánh kernel AUC lệch ~4e-6 > 1e-6); 8 job có version gap (code đã đổi/chưa commit); B: 21/21 bảng giống hệt. Chạy trên e07 RTX (D-017) |
 | — | J3.7 | 0/7 | Mục 29: 0/7 tuyên bố ủng hộ; ngoài mục: H18, H20 ủng hộ — results/J3.7/claims_audit.md |
 
+Tài liệu chuyển giao: `docs/HANDOFF.md`; hướng (b): `docs/DIRECTION_B_STRONGER_MEMORY.md`.
+
 ## 3 việc tiếp theo
 1. Hết việc theo kế hoạch: G2/G3 FAIL → không công bố (D-014); loop đã dừng.
 2. Chủ dự án quyết hướng tiếp: (a) bỏ, (b) nghiên cứu memory mạnh hơn (J3.4: 26/26 lỗi kernel do memory), (c) viết báo cáo âm.

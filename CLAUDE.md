@@ -1,7 +1,7 @@
 # CLAUDE.md — ECG (EGC v2.0: Evidence-Gated Consolidation)
 
 Đọc theo thứ tự, chỉ mở đúng phần cần (T1):
-1. File này. 2. `state/STATE.md` (3 việc tiếp theo + blocker). 3. `docs/IMPLEMENTATION_PLAN.md` (chia việc, luồng,
+1. File này. 1b. `docs/HANDOFF.md` (chuyển giao đầy đủ: kết quả, giả thuyết, suy luận, việc tiếp) + `docs/DIRECTION_B_STRONGER_MEMORY.md` (hướng b). 2. `state/STATE.md` (3 việc tiếp theo + blocker). 3. `docs/IMPLEMENTATION_PLAN.md` (chia việc, luồng,
    slot). 4. `docs/OPS_PLAYBOOK.md` (bài học → cơ chế trong code). 5. Kế hoạch gốc: `docs/plan/` (RESEARCH_MASTER_PLAN,
    EXPERIMENT_REGISTRY.json, EXECUTION_PLAN.yaml, ALGORITHM_SPECIFICATION.md) — nguồn sự thật về khoa học.
 6. Kinh nghiệm kế thừa: `knowledge/README.md` (tra theo ID bằng `grep -rn "<ID>" knowledge/`).
