@@ -51,6 +51,70 @@
   "drop": false
  },
  {
+  "id": "J0.GPU-e04",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J0.GPU",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0
+  },
+  "gates": [],
+  "spec": false,
+  "prio": 0,
+  "est_h": 0.001,
+  "acc": "e04",
+  "nomerge": true
+ },
+ {
+  "id": "J0.GPU-e05",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J0.GPU",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0
+  },
+  "gates": [],
+  "spec": false,
+  "prio": 0,
+  "est_h": 0.001,
+  "acc": "e05",
+  "nomerge": true
+ },
+ {
+  "id": "J0.GPU-e06",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J0.GPU",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0
+  },
+  "gates": [],
+  "spec": false,
+  "prio": 0,
+  "est_h": 0.001,
+  "acc": "e06",
+  "nomerge": true
+ },
+ {
+  "id": "J0.GPU-e07",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J0.GPU",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0
+  },
+  "gates": [],
+  "spec": false,
+  "prio": 0,
+  "est_h": 0.001,
+  "acc": "e07",
+  "nomerge": true
+ },
+ {
   "id": "J0.CPU-e02",
   "kind": "cpu",
   "cfg": {

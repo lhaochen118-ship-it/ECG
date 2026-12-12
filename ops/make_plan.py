@@ -40,6 +40,8 @@ def plan_now():
     for a in ("e02", "e03"):
         p += [dict(j, id=f"J0.GPU-{a}", drop=a == "e02") for j in
               shards("J0.GPU", kind="gpu", prio=0, acc=a, nomerge=True)]
+    for a in ("e04", "e05", "e06", "e07"):                                                 # new accounts 2026-12-12
+        p += [dict(j, id=f"J0.GPU-{a}") for j in shards("J0.GPU", kind="gpu", prio=0, acc=a, nomerge=True)]
     for a in ("e02", "e03"):
         p += [dict(j, id=f"J0.CPU-{a}") for j in shards("J0.CPU", prio=0, acc=a, nomerge=True)]   # CPU queue probes (QR-A01)
     p += [dict(j, drop=True) for j in shards("J1.5", gates=["J1.2"], prio=1, n_shards=2)]   # done locally (D-009)
