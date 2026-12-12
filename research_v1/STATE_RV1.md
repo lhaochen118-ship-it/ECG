@@ -29,20 +29,16 @@ Kaggle: RTX requires internet OFF (push with internet -> 400). Probes `ecg-probe
 TabPFN-3.5, LimiX-2: non-commercial; evaluation/benchmarking permitted; no distillation/training on outputs.
 Kumo: hosted API, needs key -> unavailable. LimiX-2: inference code not yet integrated.
 
-## Next (updated ~21:40 UTC 12-12)
-Done: D06-S INCONCLUSIVE (7c1db7a), D11-S INCONCLUSIVE (d34660a).
-D04-S: synthetic gate PASS (G01/G05 n=4096; tables via jobs/D04-S/analyse_d04.py; raw synth/stress copied to
-jobs/D04-S/raw, not yet committed) -> waiting for the local real part, then write D04S_REPORT.md + commit.
-D04-D launched on Kaggle e09 `ecg-d04d` (locked 5390af7; pull -> /home/user/rv1_kaggle/d04d_e09/out/full.jsonl).
-D10-S null relaunched on e10 after crash fix (per-unit failure capture).
-Running / queued (protocols locked before runs):
-- D10-S: power raw local (jobs/D10-S/raw/power_s0of1.jsonl, gitignored until analysed); null on Kaggle e10
-  `ecg-d10-null` (pull -> /home/user/rv1_kaggle/d10_e10/out/null_s0of1.jsonl). Then write analyse + 12-point report.
-- D04-S: synth+stress on Kaggle e09 `ecg-d04-synth` (pull -> /home/user/rv1_kaggle/d04_e09/out/{synth,stress}.jsonl);
-  real part local (jobs/D04-S/raw/real.jsonl, log scratchpad logs/d04_real.log).
-- D05-S: local full run starts after D04 real (log logs/d05_full.log -> jobs/D05-S/raw/full.jsonl).
-- D02-S: Kaggle e08 `ecg-d02-screen` (smoke+full; pull -> /home/user/rv1_kaggle/d02_e08/out/*_w*.jsonl).
-Not started: D01 (needs TabICL/TabPFN internals for Q/K adapters + DiagScale), D07 (router, OOF over >=12 dev tasks),
-D09 (context compression), D03 (typed memory geometry), D08 (symbolic; PySR needs Julia, likely unavailable offline),
-D12 (>= 40 tasks needed, else exploratory). Kaggle e11 usable from 21:51, e13 from 00:00, e12 from 01:24
-(upload datasets with `kpush.py dataset` first). RTX queue waits have been 1-2 h.
+## Next (updated ~22:15 UTC 12-12)
+Screens done: D04-S PASS, D05-S FAIL, D06-S INCONCLUSIVE, D11-S INCONCLUSIVE, D10-S PASS (0bb573a; N05_1to50 partially
+failed: EGC Huber delta=c*MAD with MAD=0 -> needs a delta floor).
+Running (protocols locked before runs; analysis scripts written):
+- D02-S Kaggle e08 `ecg-d02-screen` -> pull /home/user/rv1_kaggle/d02_e08 ; `python jobs/D02-S/analyse_d02.py <dir>/out`.
+- D04-D Kaggle e09 `ecg-d04d` -> pull /home/user/rv1_kaggle/d04d_e09 ; `analyse_d04d.py <dir>/out/full.jsonl`
+  (smoke: M1-ms recovers G06 at n=512, M1 single start does not -> optimisation, not statistics).
+- D09-S Kaggle e10 `ecg-d09-screen` (locked 0283448) -> pull /home/user/rv1_kaggle/d09_e10 ; `analyse_d09.py <dir>/out`.
+- D03-S local (locked 8aa7f37) -> jobs/D03-S/raw/full.jsonl, log /home/user/rv1_kaggle/d03_full.log ; `analyse_d03.py`.
+Not started: D01 (TFM internals + DiagScale), D07 (router; OOF over >=12 dev tasks incl. GPU experts),
+D08 (PySR needs Julia offline -> likely blocked), D12 (23 < 30 tasks -> exploratory only). Then Wave 3: choose 2-4
+directions for confirmation (candidates: D04 (D04-D pending), D10 (power fix)); fresh holdout only.
+Kaggle e11 datasets upload unverified; e12/e13 not yet used.
