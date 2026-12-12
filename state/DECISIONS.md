@@ -137,3 +137,9 @@ Chủ dự án yêu cầu đẩy J3.3 sang tài khoản RTX khác ngay. J3.3 ch�
 Luật khoá trước khi có kết quả: bản DONE đầu tiên thắng (dù GPU nào); các bản còn lại bị drop; merge.py J3.3 chỉ trên thư mục raw
 của bản thắng. Phần cứng của bản thắng được ghi vào tổng kết (T4 vs RTX có thể làm lệch số TFM vượt 1e-3 → báo như đã chạy).
 Thư mục raw của bản thắng đổi tên thành `results/raw/J3.3/J3.3e07-s0of1` (quy ước họ shard `<prefix>-sKofN` của merge.py); nội dung không đổi.
+
+## D-018 — Errata (2026-12-12, agent, kiểm toán tài liệu; không đổi quyết định nào)
+- D-005: theo tiêu chí HYPOTHESES (β = 0.5 phải ngoại suy tốt hơn), H07 là BÁC BỎ ở J1.6; "mixed" chỉ là nhãn cho quyết định
+  giữ mặc định β = 0.5. J2.2 (novelty_gate = false) cho chiều ngược lại (beta0 ngoại suy +22.7 %) ⇒ bằng chứng về β mâu thuẫn.
+- D-013: các giá trị 8.33 và 11.7 là của lần chạy CPU (california, concrete); trên RTX: california 16.53, concrete 9.05,
+  wine 16.15, syn_mix 43.54 (> 10 ở 3/4). Kết luận G1d FAIL không đổi.

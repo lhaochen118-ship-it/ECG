@@ -9,7 +9,7 @@ duyệt, ghi D-0xx, khoá giao thức bằng commit (luật bất biến của `
 |---|---|---|
 | 26/26 thất bại của nhánh kernel quy về **MEM-KERNEL**: phần hợp nhất không bao giờ làm tệ hơn memory (consolidation ≤ 0.01, thường âm tới −0.16), toàn bộ khoảng cách tới TFM là của kernel memory (2–113 %) | J3.4 `results/J3.4/failures.md` | Nút thắt là chất lượng F, không phải cổng/chứng nhận |
 | EGC (kernel) ≥ memory của chính nó: J1.5 6/6; thăm dò 30 bộ TabArena: kém 0/30 (1/30 theo luật là nhiễu 3.7e-15), tốt hơn 12/30; phân loại 22 bộ: kém 0/22, tốt hơn 10/22 | J1.5, J2.6, J3.4 | Cơ chế G hoạt động và an toàn trên memory yếu |
-| Với memory = TFM (TabICL v2): phần dư gần như **không học được** (MEMORY-OPTIMAL 16/17 ca tfm), 0 bước chứng nhận ở J2.0 (mọi ô), J2.1c 121/123 unit 0 bước, J2.8 SYN-MIX 0 bước mọi n (EGC-TFM = TFM RMSE 0.451/0.231/0.164, trong khi kernel EGC 0.788/0.449/0.365 chỉ ngang HGB 0.723/0.463/0.341) | J2.0, J3.4, J2.1c | Memory càng mạnh, chỗ cho G càng ít: **mâu thuẫn trung tâm** của hướng này |
+| Với memory = TFM (TabICL v2): phần dư gần như **không học được** (MEMORY-OPTIMAL 16/17 ca tfm), 0 bước chứng nhận ở J2.0 (mọi ô), J2.1c 121/123 unit 0 bước, J2.8 SYN-MIX 0 bước mọi n (EGC-TFM = TFM RMSE 0.451/0.231/0.164, trong khi kernel EGC 0.788/0.449/0.365 chỉ ngang HGB 0.723/0.463/0.341) | J2.0, J3.4, J2.1c, J2.8 | Giả thuyết (chưa kiểm — chính là HB2): memory càng mạnh, chỗ cho G càng ít — **căng thẳng trung tâm** của hướng này; có phản ví dụ (memory gap / gain_low: airfoil 1.056/0.078, Fiat 0.161/0.006, miami 0.265/≈0) |
 | Ở d = 20 (cấu trúc cộng tính thấp chiều) memory kernel gần như không học (RMSE 0.57→0.52 khi n 500→4000, độ dốc −0.04) còn EGC học tốt (0.31→0.16, độ dốc −0.32) | J3.5 | Giá trị của G lớn nhất khi memory yếu trước cấu trúc thấp chiều; memory mạnh có thể "ăn" mất phần này |
 | EGC-TFM tốn 8.3–43.5× TFM (telescoping, nhiều lần gọi in-context); kernel chính xác O(n²–n³): n = 20 000 → 1 517 s/19 GB, n = 50 000 → 3 310 s/119 GB | J2.0, J2.8, J2.8x | Memory mới phải vừa mạnh vừa **tuyến tính theo nhãn** (W rẻ) vừa mở rộng được |
 | Bộ phân loại: memory = TFM hồi quy trên phần dư Newton kém bộ phân loại TabICL gốc (clf_mem_gap tới 1.42, hazelnut); memory = logit TabICL cố định ⇒ ≈ TFM, 0 bước | J3.4 (MEM-LOGIT 14/17), J2.1c | Phân loại cần memory riêng, không phải TFM-hồi quy-trên-w |
@@ -67,12 +67,12 @@ ALGORITHM_SPECIFICATION); để sau nếu M1–M5 âm.
    - Đóng version gap (J3.3): chạy lại J1.1–J1.3, J1.5, J2.0, J2.6, J3.1, J3.5 trên code đã commit, rồi J3.3 lại.
    - Đóng băng **holdout mới**: 10 bộ J3.2 đã bị đọc kết quả nên KHÔNG còn là holdout. Đề xuất: 4 bộ TabArena đủ điều kiện chưa dùng ở đâu
      (Bank_Customer_Churn, coil2000_insurance_policies, physiochemical_protein, superconductivity; concrete_compressive_strength
-     là bộ J1.5 nên loại) + bộ OpenML-CTR23/CC18 chưa dùng (không phải 6 bộ CTR23 của J1.5, không phải 6 bộ CC18 của J2.6), chọn ngẫu nhiên seed mới, ghi
+     là bộ J1.5 nên loại) + bộ OpenML-CTR23/CC18 chưa dùng (không phải 6 bộ CTR23 của J1.5, không phải 4 bộ CTR23 của J2.4 — 44990, 44984, 44993, 44989 —, không phải 6 bộ CC18 của J2.6), chọn ngẫu nhiên seed mới, ghi
      `bench/frozen_lists.json` + manifest sha256 trước khi chạy bất kỳ JB nào.
 1. **JB0 — memory bake-off (chẩn đoán, không gate cứng):** memory-only của M0–M7 (+ C1 cho nhị phân) trên 20 bộ dev, cùng
    split/regime J2.1 (n ∈ {500, 2000, 10000}, 3 split), đo: điểm so với TFM, thời gian, RAM, và khả năng học phần dư OOF
    (bộ tăng cường add/low/full với η chọn trên holdout nội bộ — tái dùng `experiments/jobs/J3_4.py`). Ước tính: M0 tương
-   đương nhánh kernel J2.1 (đo thật: 3 shard × ~34 phút ≈ 1.7 h wall trên Kaggle 4 vCPU ≈ 6.8 vCPU-h cho 20 bộ); M1/M3 ×3–5; M4 cần GPU (forward TabICL, giây/bộ). Luật chọn F*
+   đương nhánh kernel J2.1 (đo thật: 3 shard song song × ~34 phút ⇒ ~34 phút wall, 1.7 h tổng thời gian shard (mỗi shard 1 worker) trên Kaggle 4 vCPU cho 20 bộ); M1/M3 ×3–5; M4 cần GPU (forward TabICL, giây/bộ). Luật chọn F*
    (khoá trước): nhỏ nhất trung vị rel gap với ràng buộc tuyến tính + chi phí ≤ 10× TFM; hoà ⇒ chọn rẻ hơn.
 2. **JB-V — hợp lệ với F*:** J1.2 + J3.1 (đã sửa) với F* (null n = 500/2000, redund, heavy_tail, duplicates). Chặn JB1 nếu FAIL.
 3. **JB1 — EGC(F*) trên dev:** HB3, HB4 (dev), HB8; báo số bước, consolidation part, lesion.
@@ -102,3 +102,14 @@ ALGORITHM_SPECIFICATION); để sau nếu M1–M5 âm.
 D16 (rank), D18 (nén ngữ cảnh), D21 (metric RFM/witness — plan đã ưu tiên sau D-009), D23 (khối do memory gợi ý), I09, I11,
 I13, I37, I38, I39, I40, I46. Ý tưởng mới của tài liệu này: M4 (embedding TFM không nhãn làm kernel), M5 (TFM tuyến tính
 hoá bằng Jacobian nhãn), HB2 (đo đường biên độ chính xác ↔ chỗ cho G).
+
+## 8. Ghi chú bổ sung sau kiểm toán lần 3 (2026-12-12)
+- **Trần chi phí "≤ 10× TFM" của HB1/Q-B có lẽ không đạt được với memory kernel:** J2.8 memory-only kernel vs TFM: 22 s vs
+  0.9 s ở n = 5k (≈ 24×), 1150 s vs 1.5 s ở n = 20k (≈ 770×) — và so khác phần cứng (CPU 4 vCPU vs RTX). Trước khi khoá JB0
+  phải định nghĩa luật chi phí cùng phần cứng (ví dụ cả hai trên RTX, hoặc so với TFM CPU), hoặc nới trần có lý do.
+- **J3.4 trộn cỡ mẫu:** capture/steps của J3.4 dùng n = min(2000, pool) còn cột gap lấy từ J2.1 (n = 500 với bộ nhỏ) — ví dụ
+  airfoil 0 bước ở J2.1 nhưng 11.7 ở J3.4. Thiết kế HB2 phải đo memory gap và gain_low ở CÙNG n.
+- **Chạy lại để đóng version gap phải ghim mặc định cũ:** J3.3 chạy J1.2/J1.3 ở HEAD với mặc định f3ea541fbf42
+  (novelty_gate = false) trong khi bản gốc dùng b883d7921697 ⇒ 0/8, 0/32 lẫn hai nguyên nhân. Danh sách version gap cần chạy
+  lại: J1.1/J1.2/J1.3, J2.0, J3.1, J3.5, J1.5, J2.6 (job gate) và J1.4, J1.6 (nền D-004/D-005), J2.2, J2.4 (code_sha "?").
+- **HB2 hiện là giả thuyết**, chưa có tương quan nào được tính; "memory mạnh ⇒ G ≈ 0" mới chỉ đúng cho TFM ở n cố định.

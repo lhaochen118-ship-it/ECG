@@ -14,8 +14,8 @@ Nguồn sự thật: `results/<job>/status.json` (gate), `state/DECISIONS.md` (D
    thường tốt hơn (12/30, 10/22 sau khi loại chênh lệch cỡ 1e-15) — nhưng **thua TFM** (TabICL v2) rõ ràng: kernel EGC kém có ý nghĩa 17/20 (dev), 9/10 (holdout).
 3. J3.4: 26/26 thất bại nhánh kernel do **chất lượng bộ nhớ kernel**; nhánh TFM: phần dư TFM gần như không học được ⇒ phần lớn 0 bước (J2.0, J2.1c 0 bước; J2.1/J3.2 có bước ở Food_Delivery, Amazon, NATICUS, E-Com…, §13 A6).
 4. Các tuyên bố cơ chế (Go-CLS đơn điệu, cực đại ở n vừa, cổng mới lạ, β, khôi phục cấu trúc, độ dốc độc lập d) **không
-   được ủng hộ**; J3.7: **0/7 tuyên bố Mục 29**. Được ủng hộ: H01, H02/H03 (i.i.d., không trùng hàng), H11, H18, H20, H22, H23 (H14 'ủng hộ' theo luật nhưng luật không thể bác bỏ — §13 A10).
-5. Tái lập (J3.3): 2 job cùng phiên bản khớp (J3.2 72/72, J2.1 70/72), 8 job có version gap; 21/21 bảng dựng lại giống hệt.
+   được ủng hộ**; J3.7: **0/7 tuyên bố Mục 29**. Được ủng hộ: H01, H02/H03 (i.i.d., không trùng hàng), H04 (EGC ≥ memory của chính nó), H11, H18, H20, H22, H23 (H14 'ủng hộ' theo luật nhưng luật không thể bác bỏ — §13 A10).
+5. Tái lập (J3.3): 2 job cùng phiên bản: J3.2 khớp 72/72, J2.1 70/72 (2 hàng KHÔNG khớp, lệch 4e-6/1.6e-5 > dung sai 1e-6), 8 job có version gap; 21/21 bảng dựng lại giống hệt.
 
 ---------------------------------------------------------------------------------------------------------------------
 
@@ -57,10 +57,10 @@ Nguồn sự thật: `results/<job>/status.json` (gate), `state/DECISIONS.md` (D
 | G2 | J2.1 | **FAIL** | chính = kernel EGC (D-013): kém TFM có ý nghĩa 17/20, tốt hơn 0/20; phụ EGC-TFM: kém 9/20, tốt 1/20 |
 | G3 | J3.1 | **FAIL** | duplicates 0.175 > 0.096 (29.4 bước TB, 93.5 % lần chạy có chứng nhận); heavy_tail 0, grouped 0 |
 | G3 | J3.2 | **FAIL** | holdout: kernel EGC kém TFM 9/10, tốt 0; EGC-TFM kém 8/10, tốt 0 |
-| (G3 theo J3_5.py; EXECUTION_PLAN: G3 = J3.1/J3.2/J3.3/J3.7) | J3.5 | **FAIL** | độ dốc EGC đổi theo d +0.13 (CI 0.08–0.19), nhỏ hơn memory +0.18 |
+| (G3 theo J3_5.py và REGISTRY: J3.4/J3.5/J3.6 'Vào G3'; EXECUTION_PLAN: G3 = J3.1/J3.2/J3.3/J3.7) | J3.5 | **FAIL** | độ dốc EGC đổi theo d +0.13 (CI 0.08–0.19), nhỏ hơn memory +0.18 |
 | G3 | J3.3 | **FAIL** | A: J3.2 72/72, J2.1 70/72, 8 job version gap; B: 21/21 bảng giống hệt |
-| — | J3.4 | INCOMPLETE (40/43) | kernel 26/26 MEM-KERNEL; TFM nhị phân 14 MEM-LOGIT; 3 ca không quy được |
-| — | J2.1c | FAIL (luật) | EGC-TFMc ≈ TFM: 121/123 unit 0 bước, |rel| trung bình theo bộ ≤ 1.3e-7 (qsar-biodeg 4.6e-8, credit_card 2.7e-4); AUC theo unit lệch tới 3.4e-3; "có ý nghĩa" trên sai số số |
+| (G3 theo REGISTRY) | J3.4 | INCOMPLETE (40/43) | kernel 26/26 MEM-KERNEL; TFM nhị phân 14 MEM-LOGIT; 3 ca không quy được |
+| — | J2.1c | FAIL (luật) | EGC-TFMc ≈ TFM: 121/123 unit 0 bước, |rel| trung bình theo bộ ≤ 1.3e-7 trừ credit_card 2.7e-4 (qsar-biodeg 4.6e-8); AUC theo unit lệch tới 3.4e-3; "có ý nghĩa" trên sai số số |
 | — | J2.8x | INFO | n = 50 000: EGC-TFM 591 s ✓, kernel EGC 3 310 s/119 GB ✗, memory-only 2 191 s ✗; n = 100 000: EGC-TFM > 1 h ✗ |
 | — | J3.7 | 0/7 | xem §5 |
 | — | J2.5 (LLM, H16/H17), J3.6 | không chạy | J2.5 mặc định bỏ (cần API LLM; PLAN_7H §6 mục 4, chủ dự án không bật); J3.6 huỷ theo D-006 |
@@ -76,8 +76,9 @@ Nguồn sự thật: `results/<job>/status.json` (gate), `state/DECISIONS.md` (D
   seed 2026. Cột định danh → mã thứ tự (giới hạn cho kernel; xem hướng b, M2).
   - Dev (20; B = nhị phân, R = hồi quy): blood-transfusion-service-center (B, n=748, d=4), wine_quality (R, n=6497, d=12), churn (B, n=5000, d=19), diabetes (B, n=768, d=8), taiwanese_bankruptcy_prediction (B, n=6819, d=94), healthcare_insurance_expenses (R, n=1338, d=6), jm1 (B, n=10885, d=21), Amazon_employee_access (B, n=32769, d=9), airfoil_self_noise (R, n=1503, d=5), Is-this-a-good-customer (B, n=1723, d=13), houses (R, n=20640, d=8), heloc (B, n=10459, d=23), Fitness_Club (B, n=1500, d=6), Another-Dataset-on-used-Fiat-500 (R, n=1538, d=7), hazelnut-spread-contaminant-detection (B, n=2400, d=30), Food_Delivery_Time (R, n=45451, d=9), miami_housing (R, n=13776, d=15), seismic-bumps (B, n=2584, d=15), QSAR_fish_toxicity (R, n=907, d=6), qsar-biodeg (B, n=1054, d=41).
   - Holdout J3.2 (10, toàn nhị phân, ĐÃ BỊ ĐỌC — không dùng lại làm xác nhận): Marketing_Campaign (n=2240, d=25), credit-g (n=1000, d=20), polish_companies_bankruptcy (n=5910, d=64), bank-marketing (n=45211, d=13), NATICUSdroid (n=7491, d=86), online_shoppers_intention (n=12330, d=17), in_vehicle_coupon_recommendation (n=12684, d=24), E-CommereShippingData (n=10999, d=10), HR_Analytics_Job_Change_of_Data_Scientists (n=19158, d=12), credit_card_clients_default (n=30000, d=23).
-  - Lưu ý: dev chứa airfoil, wine_quality, diabetes, blood-transfusion, qsar-biodeg (bản TabArena) trùng chủ đề với bộ
-    J1.5/J2.6 — luật D-011 chỉ loại chúng khỏi holdout, không khỏi dev.
+  - Lưu ý: dev chứa airfoil, wine_quality, diabetes, blood-transfusion, qsar-biodeg và houses (n = 20640, d = 8 — nhiều
+    khả năng chính là California housing, cùng nguồn với J1.5 california_housing/J2.0; chưa đối chiếu file) trùng chủ đề với bộ
+    J1.5/J2.6/J2.0 — luật D-011 chỉ loại chúng khỏi holdout, không khỏi dev.
   - Chưa dùng ở đâu: Bank_Customer_Churn, coil2000_insurance_policies, physiochemical_protein, superconductivity (4 bộ);
     concrete_compressive_strength chưa vào list nhưng là bộ J1.5 (đã thấy khi phát triển).
 - Tổng hợp: SYN-MIX, SYN-ADD, SYN-SHIFT, SYN-REDUND, null (bench/synth); J3.1 heavy_tail / duplicates / grouped.
@@ -124,7 +125,7 @@ Nguồn sự thật: `results/<job>/status.json` (gate), `state/DECISIONS.md` (D
 
 ### 3.3 So với SOTA (negative)
 - J2.1 (20 bộ dev TabArena, n ∈ {500, 2000, 10000}): kernel EGC kém TFM 2–106 % (airfoil +106 %, hazelnut +70 %, churn
-  +53 %, taiwanese +37 %, miami +27 %). EGC-TFM hồi quy ≈ TFM (0 bước trừ Food_Delivery_Time: 24 và 4 bước ở n = 10 000, tốt hơn TFM −1.6/−1.8 % — chính là "EGC-TFM tốt 1/20"); EGC-TFM nhị phân kém TFM (memory logit), có bước ở Amazon 10.1, seismic 0.7; J3.2: NATICUS 12.0, E-Com 3.0, bank 0.7, HR 0.2, polish 0.3.
+  +53 %, taiwanese +37 %, miami +27 %). EGC-TFM hồi quy ≈ TFM (0 bước trừ Food_Delivery_Time: 24 và 4 bước ở n = 10 000, tốt hơn TFM −1.6/−1.8 % nhưng CI (−0.0093, +2.7e-9) KHÔNG có ý nghĩa; "EGC-TFM tốt 1/20" của G2 thực ra là healthcare_insurance_expenses: 0 bước, rel −1.2e-7, CI (−2.2e-7, −3.2e-8) ⇒ nhiễu số, không phải cải thiện thật); EGC-TFM nhị phân kém TFM (memory logit), có bước ở Amazon 10.1, seismic 0.7; J3.2: NATICUS 12.0, E-Com 3.0, bank 0.7, HR 0.2, polish 0.3.
   CatBoost/HGB cũng thường kém TFM; TFM tốt nhất ở hầu hết bộ.
 - J3.2 (10 bộ holdout, toàn nhị phân): kernel EGC kém 3–79 % (polish +79 %, NATICUS +36 %); EGC-TFM kém 8/10.
 - J1.5: thua HGB > 10 % ở airfoil/concrete/energy (G1c vế HGB).
@@ -140,8 +141,8 @@ Nguồn sự thật: `results/<job>/status.json` (gate), `state/DECISIONS.md` (D
 | Biến thể | rel diff TB | CI | Ghi chú |
 |---|---|---|---|
 | no_gate (hợp nhất toàn bộ đường S) | **−0.053** | [−0.111, −0.006] | tốt hơn TB 5 % (energy −20 %, airfoil −12 %), Holm p = 0.47 ⇒ không "thắng" theo luật — **cổng có thể quá bảo thủ ở n nhỏ** |
-| naive_oof | +0.034 | [−0.014, 0.105] | ngoại suy SYN-MIX **+47.6 %** tệ hơn ⇒ cross-fit trung thực cần cho ngoại suy |
-| beta0 | +0.014 | [−0.008, 0.049] | ngoại suy +22.7 % tệ hơn |
+| naive_oof | +0.034 | [−0.014, 0.105] | ngoại suy SYN-MIX **+47.6 %** tệ hơn ⇒ gợi ý cross-fit trung thực có ích cho ngoại suy (chỉ 1 bộ tổng hợp × 3 split; CI trong vùng chứa 0) |
+| beta0 | +0.014 | [−0.008, 0.049] | ngoại suy +22.7 % tệ hơn (SYN-MIX, 3 split, novelty_gate = false) — NGƯỢC với J1.6 (novelty_gate = true: β = 0 ngoại suy tốt hơn); bằng chứng về β mâu thuẫn, chưa kết luận |
 | no_novelty (= bật novelty) | +0.037 | [0.013, 0.068] | bật cổng mới lạ tệ hơn (khớp D-004) |
 | no_refit | **+0.107** | [0.040, 0.182] | refit quan trọng (H23) |
 | residual_gain_fixed | không chạy | — | ⇒ C2 "không có bằng chứng" ở J3.7 |
@@ -150,10 +151,9 @@ Nguồn sự thật: `results/<job>/status.json` (gate), `state/DECISIONS.md` (D
 - Go-CLS (H05) bác bỏ: bước chứng nhận không đơn điệu theo σ (14.4/17.6/0). H22 giữ: ở SNR thấp hợp nhất toàn phần tệ hơn có
   cổng (1.882 vs 1.658). Amnesia phân bậc (H11, J1.7) ủng hộ.
 - J2.3: SYN-MIX gain tuyệt đối 0.000 (n300, 0 bước) → 0.523 (n1000, 15.2 bước) → 0.429 (n5000, 32 bước) ⇒ cực đại nội tại
-  ở 1000 theo luật (gain tương đối vẫn tăng: 0 → 41 % → 47 %); SYN-ADD gain tương đối 23/57/72 %, tuyệt đối tăng tới 5000 ✗. Độ dốc log-log: MIX EGC −0.39 vs memory −0.18; ADD EGC −0.39 vs memory −0.035 ⇒ **EGC học nhanh hơn memory
-  rõ rệt** trên cấu trúc cộng tính (positive phụ). **Cảnh báo:** ở SYN-MIX n = 5000 cả 5/5 seed chứng nhận đúng 32 = max_steps (trần) ⇒ gain n = 5000 bị chặn; "cực đại nội tại ở 1000" có thể là do trần, không phải hiện tượng.
+  ở 1000 theo luật (gain tương đối vẫn tăng: 0 → 41 % → 47 %); SYN-ADD gain tương đối 23/57/72 %, tuyệt đối tăng tới 5000 ✗. Độ dốc log-log: MIX EGC −0.39 vs memory −0.18; ADD EGC −0.39 vs memory −0.035 ⇒ EGC dốc hơn memory trên cấu trúc cộng tính — NHƯNG ECL-v1 (không memory) dốc bằng/hơn (MIX −0.465, ADD −0.342) ⇒ hiệu ứng đến từ thư viện khối cộng tính chứ không phải hợp nhất/memory; SYN-ADD cộng tính theo thiết kế; độ dốc từ 3 điểm (positive phụ, yếu). **Cảnh báo:** ở SYN-MIX n = 5000 cả 5/5 seed chứng nhận đúng 32 = max_steps (trần) ⇒ gain n = 5000 bị chặn; "cực đại nội tại ở 1000" có thể là do trần, không phải hiện tượng.
 - J3.5 (H21): d = 5 → 20: memory gần như ngừng học (0.569 → 0.522 khi n 500 → 4000), EGC vẫn học (0.307 → 0.158). Luật
-  "độ dốc EGC không đổi theo d" FAIL (+0.13), nhưng thay đổi nhỏ hơn memory (+0.18) ⇒ ủng hộ một phần Mệnh đề 9.
+  "độ dốc EGC không đổi theo d" FAIL (+0.13), nhưng thay đổi nhỏ hơn memory (+0.18) ⇒ gợi ý (không phải kết luận): ước lượng điểm 0.134 vs 0.183 nhưng CI chồng nhau (0.075–0.189 vs 0.167–0.198); tiêu chí bác bỏ ("không khác") cũng không đạt ⇒ H21 chưa kết luận.
 - J2.4 (mọi CI chứa 0 — chỉ là ước lượng điểm): brazilian_houses gap nhỏ hơn memory −28 trên 15 390 (24 bước; ood_ratio EGC lại kém 7.08 vs 6.93), health_insurance ≈ hoà (0.3 bước); cps88wages (0 bước, hoà) ✗,
   kings_county (32 bước) ood_ratio EGC 1.41 vs memory 1.26 ✗ — hợp nhất nhiều không đảm bảo ngoại suy tốt.
 - J2.7: khối được chứng nhận đúng feature (0.82–0.89) nhưng không đúng thành phần (0.29–0.40), không ổn định giữa seed
@@ -167,8 +167,8 @@ Nguồn sự thật: `results/<job>/status.json` (gate), `state/DECISIONS.md` (D
 - TFM nhị phân: MEM-LOGIT 14 (clf_mem_gap 0.011–1.419; hazelnut 1.42, polish 0.57, NATICUS 0.47, taiwanese 0.36, churn 0.27), OTHER 3 (blood 0.006,
   heloc 0.002, credit_card 0.001 < ngưỡng 0.01). Phần dư TFM: MEMORY-OPTIMAL 16/17 ⇒ không còn gì cho G.
 - Hồi quy EGC-TFM = TFM (TIE).
-- Suy luận: **"chỗ cho G" tỉ lệ nghịch với sức mạnh memory** — gain_low/gain_full lớn ở bộ có memory yếu (NATICUS 0.25,
-  polish 0.26, churn 0.24, hazelnut 0.17) và ≈ 0 với TFM. Đây là mâu thuẫn trung tâm cho hướng (b).
+- Giả thuyết (CHƯA KIỂM — chính là HB2; chưa tính tương quan nào): "chỗ cho G" giảm khi memory mạnh lên — gain_low/gain_full lớn ở bộ có memory yếu (NATICUS 0.25,
+  polish 0.26, churn 0.24, hazelnut 0.17) và ≈ 0 với TFM. Phản ví dụ cần giải thích (memory gap / gain_low): airfoil 1.056/0.078, Fiat 0.161/0.006, miami 0.265/≈0. Đây là căng thẳng trung tâm (giả thuyết) cho hướng (b).
 
 ### 3.7 Phân loại với logit TFM (J2.1c, negative-trung tính)
 - Memory = logit TabICL gốc ⇒ 121/123 unit 0 bước; AUC trung bình theo bộ gần như trùng TFM, nhưng không tới 1e-9: polish 0.95178 vs 0.95234, online 0.92537 vs 0.92540, credit_card 0.77593 vs 0.77597; theo unit |ΔAUC| tối đa 3.4e-3 (4 unit > 1e-6). Theo luật khoá: dev kém 1 / tốt 3, holdout kém 3 /
@@ -187,7 +187,7 @@ Nguồn sự thật: `results/<job>/status.json` (gate), `state/DECISIONS.md` (D
 | H01 | e-process hợp lệ anytime | **Ủng hộ** | J1.1 |
 | H02 | hợp nhất sai ≤ α đầu-cuối | Ủng hộ (i.i.d.); **bác bỏ khi có bản ghi trùng** | J1.2, J3.1 |
 | H03 | khối dư thừa không được chứng nhận | **Ủng hộ** | J1.2 redund 0/100 |
-| H04 | EGC ≥ memory trên dữ liệu thật | Ủng hộ (J1.5 6/6); thăm dò 30 bộ: 1/30 kém theo luật nhưng là nhiễu 3.7e-15 ⇒ thực chất 0/30; holdout J3.2 0/10 kém, 8/10 tốt | J1.5, J3.4 |
+| H04 | EGC ≥ memory trên dữ liệu thật | Ủng hộ (J1.5 6/6; lưu ý J1.5 có version gap, 7/40 hàng không tái lập ở HEAD); thăm dò 30 bộ: 1/30 kém theo luật nhưng là nhiễu 3.7e-15 ⇒ thực chất 0/30; holdout J3.2 0/10 kém, 8/10 tốt | J1.5, J3.4 |
 | H05 | bước giảm đơn điệu theo σ | **Bác bỏ** | J1.3 |
 | H06 | gain cực đại ở n vừa | Lẫn lộn (luật HYPOTHESES chỉ bác bỏ khi đơn điệu: MIX có cực đại — có thể do trần 32 bước —, ADD đơn điệu); job J2.3 FAIL | J2.3 |
 | H07 | β = 0.5 tốt hơn ngoại suy | **Bác bỏ** theo tiêu chí HYPOTHESES (β = 0.5 ngoại suy kém hơn); MIXED chỉ là quyết định mặc định | J1.6 |
@@ -196,17 +196,17 @@ Nguồn sự thật: `results/<job>/status.json` (gate), `state/DECISIONS.md` (D
 | H10 | kernel EGC ≤ 1.1× HGB ≥ 4/6 | Không kết luận (3/6) | J1.5 |
 | H11 | amnesia phân bậc | **Ủng hộ** | J1.7 |
 | H12 | EGC-TFM không kém TFM, thắng ≥ 20 % | **Bác bỏ** | J2.1, J3.2 |
-| H13 | gain tập trung ở bộ cấu trúc thấp chiều | Chưa kiểm chính thức; định tính phù hợp (gain lớn ở bộ có gain_low lớn) | J3.4 |
+| H13 | gain tập trung ở bộ cấu trúc thấp chiều | Chưa kiểm: tương quan gain ~ R² cộng tính (tiêu chí đăng ký) chưa từng tính dù J3.4 có dữ liệu gain_low; H13 nói về gain EGC-TFM (≈ 0), bằng chứng định tính hiện có là của kernel EGC ⇒ không dùng được | J3.4 |
 | H14 | mọi thành phần đóng góp không âm | 'Ủng hộ' theo luật nhưng **vô nghĩa**: Wilcoxon 7 bộ có p nhỏ nhất 0.0156, Holm ×5 ⇒ ≥ 0.078 > 0.05 — không biến thể nào có thể thắng; no_gate tốt hơn TB 5 % (CI loại 0) | J2.2 |
 | H15 | G ổn định hơn memory giữa môi trường | Chưa kết luận (lesion gap 3/4 điểm, mọi CI chứa 0; chỉ là proxy) | J2.4 |
 | H16, H17 | khối LLM | Chưa kiểm (J2.5 không chạy) | — |
-| H18 | phân loại EGC ≥ memory | **Ủng hộ** (6/6; thăm dò 0/22 kém) | J2.6, J3.4 |
+| H18 | phân loại EGC ≥ memory | **Ủng hộ** (6/6; thăm dò 0/22 kém; J2.6 có version gap, 5/40 hàng không tái lập) | J2.6, J3.4 |
 | H19 | khối = thành phần thật | **Bác bỏ** (0.29–0.40) | J2.7 |
 | H20 | n = 20 000 < 30 phút | **Ủng hộ**; n = 50k chỉ EGC-TFM; 100k không | J2.8, J2.8x |
-| H21 | độ dốc EGC ít phụ thuộc d | Bác bỏ theo luật, ủng hộ một phần (thay đổi nhỏ hơn memory) | J3.5, J2.3 |
+| H21 | độ dốc EGC ít phụ thuộc d | Job J3.5 FAIL; giả thuyết chưa kết luận (tiêu chí bác bỏ "không khác" không đạt; "nhỏ hơn memory" chỉ là ước lượng điểm, CI chồng nhau) | J3.5, J2.3 |
 | H22 | không cổng tệ hơn ở SNR thấp | **Ủng hộ** | J1.3 |
 | H23 | refit cải thiện | **Ủng hộ** (no_refit +10.7 %) | J2.2 |
-| H24 | nút thắt = memory hấp thụ tín hiệu | Phần "max_steps không ràng buộc" (smoke) **không đúng** ở chạy đầy đủ: trần 32 bị chạm ở J2.8 kernel mọi n, J2.6 spambase, J2.3 MIX n5000, J2.4 kings_county, J3.4 NATICUS (và hazelnut/churn với val_frac 0.5); phần "memory yếu hơn": chưa; J3.4 cho thấy nút thắt là memory (theo hướng ngược: memory quá yếu so với TFM) | J3.4 |
+| H24 | nút thắt = memory hấp thụ tín hiệu | Phần "max_steps không ràng buộc" (smoke) **không đúng** ở chạy đầy đủ: trần 32 bị chạm ở J2.8 kernel mọi n, J2.6 spambase, J2.3 MIX n5000, J2.4 kings_county, J3.4 NATICUS (và hazelnut/churn với val_frac 0.5); chạm trần KHÔNG chứng minh tăng max_steps sẽ giúp; tiêu chí H24 (biến thể max_steps/λ) CHƯA TỪNG chạy — J2.2 đăng ký cho H24 nhưng không có biến thể đó ⇒ H24 chưa kiểm; phần "memory yếu hơn": chưa; J3.4 cho thấy nút thắt là memory (theo hướng ngược: memory quá yếu so với TFM) | J3.4 |
 
 ## 5. J3.7 — kiểm toán tuyên bố Mục 29 (`results/J3.7/claims_audit.md`)
 C1 (kiểm soát lỗi α, kể cả REDUND/đối kháng) REFUTED (J3.1); C2 (dư thừa không chứng nhận, khác residual_gain_fixed) KHÔNG
@@ -221,6 +221,10 @@ gate J1.5 (FAIL do vế HGB) dù vế H04 của J1.5 đạt 6/6 — đọc bản
   1e-6 tương đối). Version gap (luật: không so công bằng được): J1.1/J1.2/J1.3 ("-wip"), J2.0/J3.1/J3.5 ("-dirty"),
   J1.5/J2.6 (code ecl/bench đã đổi). Dù vậy khớp: J1.1 7/7, J3.1 8/8, J3.5 8/8, J1.5 33/40, J2.6 35/40; không khớp:
   J1.2 0/8, J1.3 0/32, J2.0 0/4.
+- **Nhiễu cấu hình:** J3.3 chạy lại ở HEAD với mặc định hiện tại (novelty_gate = false, hash f3ea541fbf42) trong khi J1.2/J1.3
+  gốc chạy với b883d7921697 (novelty_gate = true) và J3.3 không lưu cfg ⇒ J1.2 0/8, J1.3 0/32 KHÔNG chỉ do trôi code. Mọi lần
+  chạy lại để đóng version gap phải ghim mặc định cũ. Version gap ngoài các job gate (J1.4, J1.6 — nền của D-004/D-005; J2.2;
+  J2.4 code_sha "?") cũng phải vào kế hoạch chạy lại.
 - Phần B (`ops/repro_tables.py`, clone sạch HEAD, chạy lại merge): 21/21 bảng giống hệt.
 - Bài học: luôn commit trước khi chạy (code_sha sạch); kernel nhánh CPU nhạy ~1e-6 (BLAS/threads) ⇒ dung sai 1e-6 quá chặt
   cho AUC kernel; T4 vs RTX có thể lệch số TFM (lý do D-017 ghi phần cứng).
@@ -228,11 +232,12 @@ gate J1.5 (FAIL do vế HGB) dù vế H04 của J1.5 đạt 6/6 — đọc bản
 ## 7. Suy luận xuyên suốt (để định hướng)
 1. **Phân tách được hai câu hỏi**: (i) cơ chế chứng nhận có an toàn không — có (trừ trùng lặp); (ii) có làm mô hình tốt hơn
    SOTA không — không, vì memory yếu và vì TFM để lại phần dư không học được.
-2. **Mâu thuẫn trung tâm**: giá trị của G ~ phần cấu trúc thấp chiều memory *chưa* nắm; memory mạnh nắm gần hết ⇒ G = 0.
-   Do đó EGC có giá trị nhất ở chế độ memory rẻ/yếu: d lớn n nhỏ (J3.5), cấu trúc cộng tính (J2.3: EGC dốc hơn).
-3. **Cổng có thể quá bảo thủ** (no_gate −5 % TB ở J2.2, CI loại 0) — nhưng no_gate mất bảo đảm; đường hướng D19 (switching
+2. **Căng thẳng trung tâm (giả thuyết, chưa kiểm — HB2)**: giá trị của G ~ phần cấu trúc thấp chiều memory *chưa* nắm; memory mạnh
+   có thể nắm gần hết ⇒ G ≈ 0 (đúng với TFM ở n cố định; chưa tính tương quan; có phản ví dụ airfoil/Fiat/miami). Gợi ý EGC có giá
+   trị nhất ở chế độ memory rẻ/yếu: d lớn n nhỏ (J3.5, CI chồng nhau), cấu trúc cộng tính (J2.3 — nhưng ECL-v1 không memory cũng dốc như vậy).
+3. **Cổng có thể quá bảo thủ** (giả thuyết yếu: no_gate −5 % TB ở J2.2, CI bootstrap cụm 7 bộ loại 0 nhưng do energy/airfoil kéo, Holm p = 0.47; ở J1.3 cổng thắng không-cổng ở mọi σ) — nhưng no_gate mất bảo đảm; đường hướng D19 (switching
    tiền định) và I17 (hợp nhất từng phần) là chỗ thử.
-4. **Cross-fit trung thực và refit là hai thành phần có giá trị đo được** (naive_oof +47.6 % ngoại suy, no_refit +10.7 %).
+4. **Refit có giá trị đo được** (no_refit +10.7 %); cross-fit trung thực có tín hiệu (naive_oof +47.6 % ngoại suy) nhưng chỉ 1 bộ tổng hợp × 3 split.
 5. **Giải thích (G = quy luật) yếu**: đúng feature, sai thành phần, không ổn định ⇒ không bán EGC như công cụ khám phá.
 6. **Chi phí**: kernel chính xác không mở rộng quá 20k; EGC-TFM 8–44× TFM ⇒ memory mới phải tuyến tính + xấp xỉ hạng thấp.
 7. **Luật thống kê**: CI bootstrap hẹp biến chênh lệch 1e-15–1e-8 thành "có ý nghĩa" (J2.1c) ⇒ giao thức sau thêm margin tối thiểu.
@@ -244,12 +249,12 @@ gate J1.5 (FAIL do vế HGB) dù vế H04 của J1.5 đạt 6/6 — đọc bản
 | Định lý 6 (cổng trên hệ kép) + Hệ quả 2 (không tệ hơn memory, chỉ cho mô hình fit trên S) | J1.2 PASS; J1.5/J2.6 6/6; thăm dò 0/30 kém thực chất (1/30 theo luật là nhiễu 3.7e-15) — lưu ý số so sánh là bản refit, vốn KHÔNG có bảo đảm |
 | Mệnh đề 10 (dư thừa không được chứng nhận) | J1.2 redund 0/100 ✓; J2.0/J2.1c: memory TFM ⇒ 0 bước (dư thừa xấp xỉ) |
 | Mệnh đề 11 (cổng mới lạ) | hợp lệ nhưng không có ích thực nghiệm (J1.4, J2.2) |
-| Mệnh đề 5 (số mẫu để chứng nhận ~ 4.26 s²/μ² (log 1/a* + 3)) | giải thích 0 bước ở n nhỏ (J2.3 n = 300; nhiều bộ TabArena n = 500) |
-| Mệnh đề 9 (giảm tốc độ nhờ hợp nhất, phác thảo) | ủng hộ một phần: EGC dốc hơn memory (J2.3), ít phụ thuộc d hơn nhưng vẫn phụ thuộc (J3.5) |
-| Mệnh đề 12 (lợi ích triệt tiêu ở hai đầu; (b) memory nhất quán ⇒ gain → 0) | (b) khớp với memory TFM (0 bước ở J2.0/J2.1c, rất ít bước ở J2.1/J3.2) — gốc lý thuyết của mâu thuẫn trung tâm hướng (b); (a) cực đại nội tại chỉ thấy ở SYN-MIX (J2.3) |
+| Mệnh đề 5 (số mẫu để chứng nhận ~ 4.26 s²/μ² (log 1/a* + 3)) | [PHÁC THẢO] phù hợp với 0 bước ở n nhỏ (J2.3 n = 300; nhiều bộ TabArena n = 500) — chưa ước lượng s²/μ², chưa tính cỡ mẫu ⇒ không phải giải thích định lượng |
+| Mệnh đề 9 (giảm tốc độ nhờ hợp nhất, phác thảo) | chưa kết luận: EGC dốc hơn memory (J2.3) nhưng ECL-v1 không memory cũng dốc như vậy; J3.5 ước lượng điểm, CI chồng nhau |
+| Mệnh đề 12 (lợi ích triệt tiêu ở hai đầu; (b) memory nhất quán ⇒ gain → 0) | (b) phù hợp (không chứng minh) với memory TFM: 0 bước ở J2.0/J2.1c, rất ít bước ở J2.1/J3.2 ở n cố định — không cho thấy R(u⁰)→R*; gốc lý thuyết của mâu thuẫn trung tâm hướng (b); (a) cực đại nội tại chỉ thấy ở SYN-MIX (J2.3) |
 | Mệnh đề 6 (khối nhiễu không được chứng nhận, nhưng chứng nhận ở mức đoạn ⇒ "đi nhờ") | J2.7 precision thành phần thấp (0.29–0.40) dù theo feature cao |
 | Mệnh đề 7 (witness = gradient hàm; RWK) | chưa kiểm — nền cho M3/RFM ở hướng (b) |
-| Mệnh đề 8 (cross-fit trung thực; OOF ngây thơ thiên lệch) | J2.2 naive_oof: ngoại suy +47.6 % |
+| Mệnh đề 8 (cross-fit trung thực; OOF ngây thơ thiên lệch) | J2.2 naive_oof: ngoại suy +47.6 % (1 bộ tổng hợp, 3 split; trong vùng CI chứa 0) |
 | Hệ quả 1 (cải thiện an toàn so với f0) | không áp dụng cho refit; refit tốt hơn S-only (no_refit +10.7 %) nhưng không có bảo đảm |
 | Nhiệm vụ lý thuyết còn mở | T-1 (bản hữu hạn mẫu của Mệnh đề 5, Mục 31 của plan); Mệnh đề 9, 12(a) còn là phác thảo |
 
@@ -283,11 +288,13 @@ gate J1.5 (FAIL do vế HGB) dù vế H04 của J1.5 đạt 6/6 — đọc bản
 - State bền: `$SCRATCH/kqwork/` (state.json, events.log); bản ẩn danh `ops/state_anon.json`. Kiểm loop sống:
   `ps -eo pid,etime,cmd | grep "[k]q.py loop" | grep -v "bash -c"` (`pgrep -f` tự khớp chính lệnh chờ).
 - Tài khoản (chỉ alias trong repo; token ở `$SCRATCH/secrets/accounts.tsv`, chmod 600, cột user/token/kinds/role):
-  e01, e02 CPU+T4 (ngoại lệ chủ dự án 2026-12-12; e01/e02 xin RTX nhiều lần chỉ nhận máy CPU — NO_GPU); e03 RTX (nhận RTX đều đặn trong ngày 11-12 nhưng ngày 12-12 J3.3 xếp hàng > 60 phút 5 lần; e03 đang bị đánh dấu cpu_bad = true) (dự
-  phòng); e04–e07 thêm 2026-12-12 (CPU+GPU, có kernel `v17-*` của dự án khác — không đụng). Kết quả probe: e02 T4 DONE (08:40),
-  e03 RTX DONE, e07 nhận RTX trong 1 phút (chạy J3.3); e01 T4, e04–e06 RTX xếp hàng > 1 h không được cấp ⇒ huỷ. RTX khan theo giờ.
+  e01, e02 CPU+T4 (ngoại lệ chủ dự án 2026-12-12; e01/e02 xin RTX nhiều lần chỉ nhận máy CPU — NO_GPU); e03 RTX (nhận RTX đều đặn trong ngày 11-12 nhưng ngày 12-12 J3.3 trên e03 đẩy 5 lần (05:14, 05:50, 06:25, 07:01, 08:02): 3 lần huỷ ở timeout cũ 35 phút, 1 lần ở 60 phút, lần cuối bị thay bằng cuộc đua D-017; trung vị chờ 17.9 phút trước đó chỉ tính lần thành công, bỏ các lần timeout ⇒ đánh giá thấp thời gian chờ; e03 đang bị đánh dấu cpu_bad = true) (dự
+  phòng); e04–e07 thêm 2026-12-12 (CPU+GPU, có kernel `v17-*` của dự án khác — không đụng). Kết quả probe: e02 T4 — lần 1 (07:38) huỷ sau ~60 phút, lần 2 (08:39) cấp trong ~1 phút, DONE 08:40;
+  e03 RTX DONE; probe RTX của chính e07 (07:12, 08:13) cũng KHÔNG được cấp và bị DROP như e04–e06; chỉ kernel đua J3.3 trên e07
+  (08:55) được RTX trong 54 s; e01 T4 không được cấp. Không rõ nguyên nhân cấp phát (giả thuyết "RTX khan theo giờ" chưa kiểm).
 - Luật: 2 GPU + 5 CPU/tài khoản, lấp e01 trước; Q_TIMEOUT RTX/T4 60 phút, CPU 25 phút (`cpu_bad`); chỉ huỷ kernel `ecg-*`
   chắc chắn QUEUED (bản J3.3 dư trên e02 đang RUNNING được để tự kết thúc, kết quả không dùng).
+- Lịch tự động: tác vụ theo giờ "ECG auto-resume hourly" bị TẮT (09:17 ngày 12-12), KHÔNG xoá (bật lại được); tác vụ send_later đã xoá.
 - Kernel J3.3 dư trên e02 (T4) đã RUNNING khi dừng loop: không huỷ (luật), không tải kết quả; kiểm `kaggle kernels status` nếu cần dọn.
 - Kết quả mới phải ghi vào `knowledge/findings/{positive,negative}_findings/egc_v2.md` (quy ước knowledge/).
 - Script ≤ 900 KB ⇒ dữ liệu lớn qua dataset @ASSETS (ref thật chỉ ở `kqwork/assets_ref.txt`; đã có bản chứa 12 npz OpenML).
@@ -345,7 +352,7 @@ A14 gap theo n chỉ đúng dev; A15 MEM-LOGIT; A16 nhãn G3; A17 manifest; A18 
   spambase 0.125 vs 0.151), EGC chỉ ở blood (= memory); wdbc EGC hạng 4 (0.184 vs LogReg 0.072, HGB 0.099). AUC cũng có trong file.
 - **J2.7 thêm:** recall 0.52/0.64; số khối duy nhất 8.6/19.3; precision_steps 0.62/0.35; ECL-v1 (không memory) precision cao
   hơn EGC (0.47/0.42); EGC-path 0.33/0.28. EBM baseline bỏ (gói `interpret` không có).
-- **J2.2 thêm:** no_gate ngoại suy cũng tốt hơn (−5.2 %); no_refit ngoại suy +25.9 % (energy +28 %); naive_oof trong vùng
+- **J2.2 thêm:** no_gate ngoại suy cũng tốt hơn (−5.2 %); no_refit ngoại suy +25.9 % (SYN-MIX — bộ duy nhất có tập ngoại suy; energy +28.5 % là TRONG vùng); naive_oof trong vùng
   syn_mix +22.6 %; no_novelty tệ hơn ở 7/7 bộ; Holm p sàn 0.078 (no_refit, no_novelty).
 - **J2.3 thêm:** ECL-v1 dốc hơn EGC ở SYN-MIX (−0.465 vs −0.391); ECL-v1 thắng EGC ở ADD n = 300 (0.398 vs 0.438). Thiết kế:
   SYN-MIX σ = 1; SYN-ADD d = 20, σ = 0.5 (SNR ≈ 3.4), không test ngoài vùng; gain = chênh RMSE tuyệt đối; yêu cầu cực đại nội
@@ -360,7 +367,7 @@ A14 gap theo n chỉ đúng dev; A15 MEM-LOGIT; A16 nhãn G3; A17 manifest; A18 
 - **J2.1c thêm:** EGC-TFMc tốn trung vị 15.6× TFM (6.5–41×, 20 lần gọi TFM/unit); EGC-TFMc-cert (chỉ S) log-loss +2.4 % trung vị
   (+5.6 % TB) so TFM = giá của việc tách S/V khi không có gì được chứng nhận.
 - **J3.1 cơ chế:** 187/200 lần chạy có chứng nhận nhưng chỉ 35 sai; trung vị worst_dR −0.022 (đa số chứng nhận cải thiện rủi ro
-  quần thể); R_ref 0.72 vs 1.46 (heavy_tail) ⇒ nghi cặp sinh đôi làm λ LOO chọn sai, tham chiếu memory yếu đi; γ = 0; grouped
+  quần thể); R_ref 0.72 vs 0.470 ở J1.2 null n2000 cùng nhiễu N(0,1) (so với heavy_tail 1.46 là sai vì nhiễu t df = 2) ⇒ nghi cặp sinh đôi làm λ LOO chọn sai, tham chiếu memory yếu đi; γ = 0; grouped
   đi tới 32 bước đường nhưng 0 chứng nhận. Thiết kế: n = 2000, t df = 2, mỗi hàng nhân đôi 1 lần, nhóm 20 ICC 0.5 jitter 0.05.
   Smoke trước chạy thật đã thấy 2/4 hợp nhất sai.
 - **J3.4 thêm:** bảng đầy đủ gain_add/low/full, cap_def/v50, steps_def/v50 (val_frac 0.5 tăng bước, ví dụ airfoil 11.7 → 23.7)
@@ -386,7 +393,8 @@ A14 gap theo n chỉ đúng dev; A15 MEM-LOGIT; A16 nhãn G3; A17 manifest; A18 
   Ghi vào I1/I2; test cho memory mới (hướng b) phải làm tương tự.
 - **Cấu hình TFM khác nhau giữa job:** J2.0 use_amp = False, batch 64, n_estimators 8; J2.8/J2.8x mặc định TabICL (AMP bật) ⇒ tỉ lệ
   chi phí J2.0 và thời gian J2.8 không so trực tiếp được.
-- **J2.0 chi phí đạt trên CPU, trượt trên GPU:** CPU n = 3000: 8.33/8.45 (≤ 10); RTX: 16/16/43 — TFM GPU quá nhanh nên chi phí cố
+- **J2.0 chi phí theo phần cứng:** CPU: california 8.33, wine 8.45 (≤ 10) nhưng concrete 11.7 (> 10, n_train 824); RTX: california
+  16.53, concrete 9.05 (≤ 10), wine 16.15, syn_mix 43.54 — TFM GPU quá nhanh nên chi phí cố
   định của đề xuất bằng kernel thay thế chiếm ưu thế.
 - **Lưới checkpoint** của chế độ baseline: {1, 2, 4, …, 32} ∪ {T} ⇒ số bước chứng nhận bị lượng tử hoá và trần 32 ràng buộc.
   Chế độ monotone (`recertify("monotone")`, lịch "evidence", rho = 3) đã cài nhưng chưa từng đánh giá — §27 của plan đề xuất
@@ -413,8 +421,9 @@ A14 gap theo n chỉ đúng dev; A15 MEM-LOGIT; A16 nhãn G3; A17 manifest; A18 
   "newton"; TFMMemory n_estimators = 8, backend tabpfn; EGCTFMOffsetClassifier inner_folds = 3; cờ naive_oof.
 
 ### 13.3 Lý thuyết bổ sung (`THEORETICAL_ANALYSIS.md`)
-- Mệnh đề 4: số bước chấp nhận A ≤ 0.10·n_V. Mệnh đề 5: hợp lệ anytime tốn ~4× cỡ mẫu so với z-test cố định ⇒ giải thích định
-  lượng "cổng quá bảo thủ". Mệnh đề 9: cây SHAPE cố định 16 lá không đạt tốc độ — số lá phải tăng theo n. Kernel ridge có
+- Mệnh đề 4(a): số bước chấp nhận A ≤ 0.10·n_V — CHỈ cho giao thức fresh, không cho đường mặc định/chế độ baseline. Mệnh đề 5
+  [PHÁC THẢO trong tài liệu lý thuyết]: hợp lệ anytime tốn ~4× cỡ mẫu so với z-test cố định ⇒ phù hợp (chưa định lượng) với
+  "cổng có thể quá bảo thủ". Mệnh đề 9: cây SHAPE cố định 16 lá không đạt tốc độ — số lá phải tăng theo n. Kernel ridge có
   W·1 ≠ 1 ⇒ CONST không dư thừa chính xác. Không khả định (§16.7). Phỏng đoán 1–4 (4 chưa kiểm vì J3.6 huỷ). Nhiệm vụ lý
   thuyết T-1, T-2, T-3 (§31).
 
@@ -422,8 +431,9 @@ A14 gap theo n chỉ đúng dev; A15 MEM-LOGIT; A16 nhãn G3; A17 manifest; A18 
 - Chưa chạy: stress test §26 (2 % ngoại lai ×10, 200 feature nhiễu, n = 150, feature hằng/trùng, y gần hằng); độ nhạy α ∈ {0.01,
   0.2}, val_frac 0.25, ngưỡng quen 2 %/10 %; J2.2 residual_gain_fixed; J1.1 median_stopping_time; J2.4 TableShift;
   `tests/test_invariants.py` (§19.4 mục 1–8; invariant 2, 3, 4, 6 chưa có test — "28 test" KHÔNG phủ hết invariant).
-- Kích hoạt backlog (§28): đã đủ điều kiện D21 (memory kernel nút thắt), D23 (LIBRARY), D20 (13/20 bộ 0 bước), D17 (proxy
-  H15); không đủ D24, D27 (cần H19 ủng hộ), D18 (J2.8 đạt nhưng J2.8x cho thấy kernel đặc không khả thi > 20k). D30–D32 và hướng
+- Kích hoạt backlog (§28): đã đủ điều kiện D21 (memory kernel nút thắt), D23 (LIBRARY); D20 KHÔNG đạt trigger gốc ("H10 refute" — H10 không kết luận),
+  chỉ được ưu tiên qua fail_action G1c (13/20 bộ 0 bước); D17 KHÔNG đạt trigger ("H09 refute hoặc H15 support" — H09 chưa bác bỏ,
+  H15 chưa kết luận); không đủ D24, D27 (cần H19 ủng hộ), D18 (J2.8 đạt nhưng J2.8x cho thấy kernel đặc không khả thi > 20k). D30–D32 và hướng
   đột phá B1–B3 ở §28 (B1, B3 chưa kích hoạt).
 - Plan đã dự đoán (§27): "memory quá yếu", "memory quá mạnh → giá trị chuyển sang giải thích", "refit đảo chiều → báo S-only";
   Phát hiện 4 của prototype (u⁰ yếu ở n nhỏ); danh sách "Những gì KHÔNG tuyên bố" §29; Phụ lục B: đường không cổng trên null
@@ -432,14 +442,14 @@ A14 gap theo n chỉ đúng dev; A15 MEM-LOGIT; A16 nhãn G3; A17 manifest; A18 
 ### 13.5 Vận hành bổ sung
 - **Chi phí thực tế vs ước lượng:** tổng wall các shard ≈ 10.7 h; J2.1 nhánh TFM 2 shard × ~265 s (~9 phút RTX), J3.2 2 × ~342 s
   (~11 phút); nhánh kernel J2.1k 3 × ~34 phút, J3.2k 3 × ~43 phút; J2.8x 2.7 h; J3.4 532 s; J2.1c 393 s; J2.2 2 × 8–9 phút;
-  J3.1 2 × 22–26 phút. Registry ước ≈ 85 CPU-h + 65 GPU-h (J2.1 ≈ 40 GPU-h, J3.2 ≈ 20) và PLAN_7H dựa vào đó để kết luận "thiếu
+  J3.1 2 × 22–26 phút. EXECUTION_PLAN.yaml/RESEARCH_MASTER_PLAN ước ≈ 85 CPU-h + 65 GPU-h (cộng ước lượng từng job trong REGISTRY ≈ 57.5 CPU-h + 63 GPU-h; J2.1 ≈ 40 GPU-h, J3.2 ≈ 20) và PLAN_7H dựa vào đó để kết luận "thiếu
   GPU ~3 h" — thực tế GPU ≈ 20 phút ⇒ ước lượng registry dư hàng trăm lần.
 - **Máy:** Kaggle CPU: py3.13, numpy 2.1.3, sklearn 1.6.1, torch 2.11 cpu, không tabicl/tabpfn, 32 GB, 4 CPU. Host RTX: 95 GB GPU,
   48 CPU, 185 GB RAM, torch 2.11 cu130. Container: 4 vCPU, 15 GB; tabpfn lỗi import với sklearn 1.10 (`is_pandas_df`) ⇒ venv
   sklearn < 1.8, tabpfn 10.3.0, tabicl 2.2.1.
 - **Sự cố:** hàng đợi CPU trên tài khoản RTX kẹt — e03 4 kernel CPU bị huỷ 16:46–16:50 (QUEUED > 25 phút), e01 1 ⇒ cpu_bad, mọi
   CPU dồn qua e02 (cờ e01/e02 reset 07:35 ngày 12-12). Timeout RTX 35 phút làm J2.1c đẩy 3 lần, J3.3 4–5 lần (mỗi lần mất chỗ)
-  ⇒ chủ dự án nâng 60 phút (OPS_PLAYBOOK còn ghi 35 — đã lỗi thời). Probe RTX e04–e06 và T4 e01 không bao giờ được cấp. Giới
+  ⇒ chủ dự án nâng 60 phút (OPS_PLAYBOOK dòng 14 đã cập nhật). Probe RTX e04–e07 và T4 e01 không bao giờ được cấp (e07 chỉ được RTX cho kernel đua J3.3). Giới
   hạn sử dụng 5 h (18:09–21:30 ngày 11-12) chặn tự khôi phục: loop chết 19:42 (giới hạn nền 2 h), bật lại 22:09 — không mất
   job nhưng là rủi ro. PUSHFAIL ×2: ref dataset phải "{owner}/{slug}"; "@ASSETS" bị loop cũ đẩy nguyên văn ("Dataset must be
   specified"). Script kernel 994 KB vượt chặn 900 KB (QL-A33 tái diễn) ⇒ chỉ đóng gói dữ liệu của chính job. Trần 2 phiên GPU
@@ -469,3 +479,25 @@ A14 gap theo n chỉ đúng dev; A15 MEM-LOGIT; A16 nhãn G3; A17 manifest; A18 
 `experiments/prelim/` (code prototype + kết quả Phụ lục B), `bench/tabarena.py`, `bench/tabarena_manifest.json`,
 `experiments/jobs/common.py`, `J0_*.py`, `J3_6.py`, `docs/plan/EXPERIMENT_DEPENDENCY_GRAPH.*`; `results/raw/J1.5/J1.5-s1of2` là shard
 Kaggle không dùng (bản cục bộ phủ 30 unit, D-009). Scratchpad (không bền, không trong repo): smoke/, clf_smoke.py, prof.py, j24.log.
+
+## 14. Errata và bổ sung sau kiểm toán độc lập lần 3 (2026-12-12)
+Đã sửa tại chỗ (§0, §2, §2b, §3.3–3.6, §4, §6, §7, §7b, §10, §13): "EGC-TFM tốt 1/20" là healthcare (nhiễu 1.2e-7), không phải
+Food_Delivery; chi phí J2.0 CPU vs RTX; J2.1c "trừ credit_card"; R_ref J3.1 so với J1.2 null 0.470; số lần đẩy J3.3 trên e03;
+probe e07/e02; OPS_PLAYBOOK đã cập nhật; houses ≈ California housing; nguồn ước lượng 85 CPU-h + 65 GPU-h; no_refit energy là
+trong vùng; D17/D20 chưa đạt trigger; Mệnh đề 4(a) chỉ cho giao thức fresh, Mệnh đề 5 là phác thảo; J3.4 cũng vào G3 theo
+REGISTRY; H04 thuộc nhóm được ủng hộ; J2.1 70/72 là 2 hàng không khớp. Các khẳng định quá mức đã hạ thành giả thuyết: "chỗ cho G
+tỉ lệ nghịch" (HB2, chưa kiểm), H13, H21, H24, naive_oof/beta0, "cổng quá bảo thủ", Mệnh đề 12(b), "RTX khan theo giờ", "EGC
+học nhanh hơn memory" (do thư viện khối), Mệnh đề 5 "giải thích 0 bước". DECISIONS thêm D-018 (errata D-005, D-013).
+
+Bổ sung chưa có ở trên:
+- **Giới hạn của J3.7 (claims_audit):** C5 được gán cho J2.4, nhưng J2.4 kiểm H09 chứ không kiểm cổng mới lạ; C3 gộp cả phần
+  H22 (J1.3 ủng hộ); C7 bỏ qua kết quả độ dốc J2.3; H09 bị gắn REFUTED dù theo luật của nó là "chưa bác bỏ" (2/4). Con số 0/7
+  vẫn đúng theo cách tính của script, nhưng không nên đọc là 7 bác bỏ độc lập.
+- **J3.4 trộn cỡ mẫu:** capture/steps dùng n = min(2000, pool), cột gap lấy từ J2.1 (n = 500 ở bộ nhỏ); airfoil 0 bước ở J2.1
+  nhưng 11.7 ở J3.4.
+- **J2.5 vốn sẽ không chạy:** REGISTRY ghi "chỉ chạy nếu G2 PASS", G2 FAIL.
+- **H13:** tiêu chí đăng ký (tương quan gain với R² cộng tính) chưa từng tính dù J3.4 có dữ liệu — việc rẻ, làm được ngay.
+- **HB1 trần chi phí "≤ 10× TFM":** kernel memory-only vs TFM đã ≈ 24× (5k) và ≈ 770× (20k) ở J2.8, khác phần cứng ⇒ cần luật
+  chi phí cùng phần cứng trước khi khoá JB0 (DIRECTION_B §8).
+- **Chạy lại version gap phải ghim mặc định cũ** (§6) và gồm cả J1.4, J1.6, J2.2, J2.4.
+- Không có kiểm toán nào khẳng định danh sách này đã đầy đủ; mỗi vòng kiểm toán độc lập đều tìm thêm lỗi.

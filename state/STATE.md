@@ -13,7 +13,7 @@
 | — | J2.6 | SUPPORT (H18) | phân loại: không tệ hơn memory 6/6; tốt hơn rõ ở banknote, spambase (D-010) |
 | — | J2.7 | FAIL | precision thành phần < 0.7 (luật chặt) |
 | — | J2.3 | FAIL | SYN-MIX: gain cực đại ở n=1000 ✓; SYN-ADD: gain tăng đến n=5000 (không cực đại giữa) ✗; EGC dốc hơn memory ở cả hai ✓ |
-| G1d | J2.0 | FAIL | RTX: cost 8.3–43.5× (>10 ở 4/7 ô; GPU 9.05–43.5, 3/4) ✗; diff california 1.3 tuyệt đối (~3e-5 tương đối) ✗ theo luật khoá; 0 bước chứng nhận ở mọi ô → fail_action: nhánh kernel trong J2.1/J3.2 (D-013) |
+| G1d | J2.0 | FAIL | cost 8.3–43.5× (>10 ở 4/7 ô; CPU 8.33/11.7/8.45, RTX 9.05–43.5 > 10 ở 3/4) ✗; diff california 1.3 tuyệt đối (~3e-5 tương đối) ✗ theo luật khoá; 0 bước chứng nhận ở mọi ô → fail_action: nhánh kernel trong J2.1/J3.2 (D-013) |
 | — | J2.2 | SUPPORT | không biến thể nào thắng mặc định → defaults giữ nguyên (I6) |
 | G3 (phần) | J3.1 | FAIL | duplicates: tỉ lệ hợp nhất sai 0.175 > 0.096 (heavy_tail 0, grouped 0) |
 | G3 (phần) | J3.5 | FAIL | độ dốc EGC đổi theo d (0.13, CI 0.08–0.19) — tuy nhỏ hơn memory (0.18) |
@@ -21,7 +21,7 @@
 | G3 | J3.2 | FAIL | holdout: kernel EGC kém TFM 9/10, tốt hơn 0; EGC-TFM kém 8/10 |
 | — | J2.4 | NOT_SUPPORTED (H09) | EGC gap OOD nhỏ hơn memory 2/4 (cần ≥3/4); H09 không bị bác bỏ; lesion 3/4 (mọi CI chứa 0) |
 | — | J3.4 | INCOMPLETE (40/43 quy được) | kernel: 26/26 MEM-KERNEL (EGC không hại; nút thắt = kernel memory); EGC-TFM phân loại: 14/17 MEM-LOGIT; 3 ca nhỏ chưa quy được — results/J3.4/failures.md |
-| — | J2.1c | FAIL (luật) | EGC-TFMc (memory = logit TFM gốc) ≈ TFM: 121/123 unit 0 bước; khác biệt |rel| ≤ 3e-8 (trừ 1 bộ 2.7e-4) nhưng CI hẹp → 'có ý nghĩa' kém 1+3, tốt 3+2 trên chênh lệch cỡ sai số số; không đổi luật |
+| — | J2.1c | FAIL (luật) | EGC-TFMc (memory = logit TFM gốc) ≈ TFM: 121/123 unit 0 bước; khác biệt |rel| trung bình theo bộ ≤ 1.3e-7 (trừ credit_card 2.7e-4) nhưng CI hẹp → 'có ý nghĩa' kém 1+3, tốt 3+2 trên chênh lệch cỡ sai số số; không đổi luật |
 | — | J2.8x | INFO (H20 thăm dò) | n=50k: EGC-TFM 591 s ✓, kernel EGC 3310 s (119 GB) ✗; n=100k: EGC-TFM quá 1 h ✗, TFM 9 s, HGB 0.3 s |
 | — | J2.8 | SUPPORT (H20) | mọi phương pháp xong n=20000 < 30 phút (CPU + RTX) |
 | G3 (phần) | J3.3 | FAIL | A: J3.2 72/72, J2.1 70/72 (jm1 n500 s1 nhánh kernel AUC lệch 4.1e-6 (EGC) / 1.6e-5 (EGC-cert) > 1e-6); 8 job có version gap (code đã đổi/chưa commit); B: 21/21 bảng giống hệt. Chạy trên e07 RTX (D-017) |
@@ -43,6 +43,7 @@ Tài liệu chuyển giao: `docs/HANDOFF.md`; hướng (b): `docs/DIRECTION_B_ST
 
 ## Blocker
 - **RTX PRO 6000:** e01, e02 xin RTX nhưng nhận máy CPU (`ECG_NO_GPU`, image `kaggle-images/python`, QL-A51);
+  [LỖI THỜI 12-12: e01/e02 nay là tài khoản T4; J3.3 bỏ ghim e03 (254628e) và chạy đua e02/e04–e07 (D-017)]
   e02 TIER-COOL; **e03 CÓ RTX PRO 6000 (Blackwell 95 GB, 48 CPU)** — mọi job GPU ghim e03. Cần chủ tài khoản kiểm tra trong giao diện Kaggle (verify điện thoại, accept
   luật cuộc thi generalist-gaming-agent, có chọn được "RTX PRO 6000" trong notebook không).
 - **TabPFN-2.5:** giấy phép phi thương mại yêu cầu người dùng tự chấp nhận — chủ dự án quyết; hiện chỉ dùng TabICL-v2.
@@ -51,3 +52,5 @@ Tài liệu chuyển giao: `docs/HANDOFF.md`; hướng (b): `docs/DIRECTION_B_ST
 - **G1d ngưỡng 1e-4:** code reduce (khoá) so sai số tuyệt đối; với mục tiêu thang 1e5 (california) float32 cho ~1
   tuyệt đối (~6e-6 tương đối). Không đổi luật sau khi thấy số; báo chủ dự án quyết. J2.1 chạy đầu cơ (spec) trên
   TFM; nếu chủ dự án giữ luật tuyệt đối → G1d FAIL → fail_action (bộ nhớ kernel trong J2.1, thu hẹp tuyên bố).
+  [ĐÃ GIẢI QUYẾT bởi D-013: vế chi phí FAIL dù dùng ngưỡng nào ⇒ G1d FAIL.]
+- **Lịch tự động:** tác vụ theo giờ "ECG auto-resume hourly" TẮT (không xoá) 09:17 ngày 12-12; loop đã dừng.

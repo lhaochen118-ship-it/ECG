@@ -3,14 +3,14 @@
 Nguồn tổng: `docs/HANDOFF.md`; số liệu gốc `results/<job>/status.json`; quyết định `state/DECISIONS.md`.
 
 ### H12/C4 — EGC (kernel hoặc TFM) không theo kịp TFM (TabICL v2) trên TabArena (G2, G3 FAIL)
-- **Bằng chứng:** J2.1 20 bộ dev: kernel EGC kém có ý nghĩa 17/20, tốt 0/20 (+2 % đến +106 %); EGC-TFM kém 9/20, tốt 1/20.
+- **Bằng chứng:** J2.1 20 bộ dev: kernel EGC kém có ý nghĩa 17/20, tốt 0/20 (+2 % đến +106 %); EGC-TFM kém 9/20, tốt 1/20 — 'tốt 1/20' là healthcare_insurance_expenses, 0 bước, rel −1.2e-7 ⇒ nhiễu số, không phải cải thiện.
   J3.2 10 bộ holdout: kernel EGC kém 9/10; EGC-TFM kém 8/10, tốt 0.
 - **Độ tin cậy:** cao (luật khoá D-012/D-013). **Hàm ý:** không công bố (D-014); xem nguyên nhân J3.4.
 - **Nguồn:** `results/J2.1/`, `results/J3.2/`.
 
 ### NEW-20261212-4 — Memory TFM không để lại phần dư học được ⇒ 0 bước chứng nhận
 - **Bằng chứng:** J2.0 0 bước mọi ô; J3.4 MEMORY-OPTIMAL 16/17 ca tfm; J2.1c (memory = logit TabICL gốc) 121/123 unit 0 bước, ≈ TFM (|rel| theo bộ ≤ 1.3e-7, trừ credit_card 2.7e-4; AUC theo unit lệch tới 3.4e-3).
-- **Hàm ý:** Mệnh đề 12(b) trên thực nghiệm: memory càng gần tối ưu, gain → 0. Mâu thuẫn trung tâm của hướng (b).
+- **Hàm ý:** phù hợp (không chứng minh) với Mệnh đề 12(b) — ở n cố định, không cho thấy R(u⁰)→R*. Giả thuyết "memory càng mạnh, gain càng nhỏ" (HB2) chưa kiểm; là căng thẳng trung tâm của hướng (b).
 - **Nguồn:** `results/J2.0/`, `results/J3.4/`, `results/J2.1c/`.
 
 ### H02/C1 (duplicates) — Bản ghi trùng (cặp sinh đôi, không i.i.d.) phá tính hợp lệ của cổng (vi phạm giả thiết, không phải phản ví dụ Định lý 6)
@@ -40,13 +40,13 @@ Nguồn tổng: `docs/HANDOFF.md`; số liệu gốc `results/<job>/status.json`
 - **Hàm ý:** không bán G như công cụ khám phá quy luật. **Nguồn:** `results/J2.7/`.
 
 ### H21/C7 — Độ dốc học của EGC vẫn phụ thuộc d
-- **Bằng chứng:** J3.5 thay đổi độ dốc d5→d20: EGC +0.13 (CI 0.08–0.19), memory +0.18. Luật FAIL (nhưng EGC ít phụ thuộc hơn — xem dương NEW-20261212-1). **Nguồn:** `results/J3.5/`.
+- **Bằng chứng:** J3.5 thay đổi độ dốc d5→d20: EGC +0.13 (CI 0.08–0.19), memory +0.18. Luật FAIL. "EGC ít phụ thuộc hơn memory" chỉ là ước lượng điểm (0.134 vs 0.183), CI chồng nhau; tiêu chí bác bỏ H21 ("không khác") cũng không đạt ⇒ H21 chưa kết luận. **Nguồn:** `results/J3.5/`.
 
 ### G1d — EGC-TFM quá đắt
-- **Bằng chứng:** J2.0 chi phí 8.3–43.5× TFM (> 10 ở 4/7 ô; GPU 3/4); diff california 1.30 tuyệt đối (CPU n = 3000; GPU 1.56/2.00). **Nguồn:** `results/J2.0/`.
+- **Bằng chứng:** J2.0 chi phí 8.3–43.5× TFM (> 10 ở 4/7 ô; CPU: 8.33/11.7/8.45; RTX: 16.53/9.05/16.15/43.54 ⇒ GPU 3/4); diff california 1.30 tuyệt đối (CPU n = 3000; GPU 1.56/2.00). **Nguồn:** `results/J2.0/`.
 
 ### NEW-20261212-5 — Cổng có thể quá bảo thủ ở n nhỏ
-- **Bằng chứng:** J2.2 no_gate rel −5.3 % (CI −11.1 %…−0.6 %; energy −20 %, airfoil −12 %), Holm p = 0.47 ⇒ không "thắng" theo luật. **Hàm ý:** D19/I17. **Nguồn:** `results/J2.2/`.
+- **Bằng chứng:** J2.2 no_gate rel −5.3 % (CI −11.1 %…−0.6 %; energy −20 %, airfoil −12 %), Holm p = 0.47 ⇒ không "thắng" theo luật. **Độ tin cậy:** thấp (7 bộ, do energy/airfoil kéo; J1.3 cổng thắng không-cổng ở mọi σ; Mệnh đề 5 chỉ là phác thảo, chưa định lượng). **Hàm ý:** D19/I17. **Nguồn:** `results/J2.2/`.
 
 ### NEW-20261212-6 — Luật "có ý nghĩa" bằng CI bootstrap biến sai số số thành kết luận
 - **Bằng chứng:** J2.1c chênh lệch 1e-15–1e-8 (J2.1c, và J3.4 thăm dò QSAR/Fitness) được gắn "kém/tốt có ý nghĩa" (dev 1/3, holdout 3/2). **Hàm ý:** giao thức sau thêm margin tuyệt đối tối thiểu. **Nguồn:** `results/J2.1c/`.
