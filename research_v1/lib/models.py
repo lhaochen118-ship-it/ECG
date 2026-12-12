@@ -237,6 +237,20 @@ class TabPFN35M(Model):
         return self.m.predict_proba(X)
 
 
+class NotApplicable(Exception):
+    """Model outside its registered envelope for this task (recorded as NOT_RUN with the reason)."""
+
+
+EGC_TRAIN_CAP = 2000   # historical protocol (J2.1/J3.4: n = min(2000, pool)); measured ~2,000 s/fit at n~3,000
+EGC_MAX_D = 300        # prepared features; EGC was only ever run with d <= 200 (TabArena eligibility)
+
+
+def _egc_rows(n, seed):
+    if n <= EGC_TRAIN_CAP:
+        return np.arange(n)
+    return np.sort(np.random.default_rng(seed + 5000).choice(n, EGC_TRAIN_CAP, replace=False))
+
+
 class _EGCBase(Model):
     refit = False
 
@@ -244,24 +258,27 @@ class _EGCBase(Model):
         from ecl.egc import EGC
         from ecl.egc_clf import EGCClassifier
         if self.task == "multiclass":
-            raise NotImplementedError("EGC is binary/regression only")
+            raise NotApplicable("EGC is binary/regression only")
+        rows = _egc_rows(len(y), self.seed)
+        X, y = X.iloc[rows], y[rows]
         self.prep = NumericPrep().fit(X)
         Z = self.prep.transform(X)
+        if Z.shape[1] > EGC_MAX_D:
+            raise NotApplicable(f"{Z.shape[1]} prepared features > EGC_MAX_D={EGC_MAX_D}")
         self.m = (EGCClassifier if self.clf else EGC)(random_state=self.seed)
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             self.m.fit(Z, y.astype(float))
-            if self.refit:
-                self.m.refit(Z, y.astype(float))
-        self.info["certified_segments"] = len(self.m.segments_)
-        self.info["path_len"] = len(self.m.path_)
+            self.m.refit(Z, y.astype(float))       # refit predictor from the same fit (not certified, RC-12)
+        self.info.update(certified_segments=len(self.m.segments_), path_len=len(self.m.path_),
+                         n_train_used=len(rows), d_prepared=int(Z.shape[1]))
         return self
 
-    def predict(self, X):
-        return self.m.predict(self.prep.transform(X), refit=self.refit)
+    def predict(self, X, refit=None):
+        return self.m.predict(self.prep.transform(X), refit=self.refit if refit is None else refit)
 
-    def predict_proba(self, X):
-        return self.m.predict_proba(self.prep.transform(X), refit=self.refit)
+    def predict_proba(self, X, refit=None):
+        return self.m.predict_proba(self.prep.transform(X), refit=self.refit if refit is None else refit)
 
 
 class EGCM(_EGCBase):
@@ -279,9 +296,14 @@ class MemoryM(Model):
     def fit(self, X, y):
         from ecl.egc import KernelMemory
         if self.task == "multiclass":
-            raise NotImplementedError("memory baseline is binary/regression only")
+            raise NotApplicable("memory baseline is binary/regression only")
+        rows = _egc_rows(len(y), self.seed)
+        X, y = X.iloc[rows], y[rows]
         self.prep = NumericPrep().fit(X)
         Z = self.prep.transform(X)
+        if Z.shape[1] > EGC_MAX_D:
+            raise NotApplicable(f"{Z.shape[1]} prepared features > EGC_MAX_D={EGC_MAX_D}")
+        self.info.update(n_train_used=len(rows), d_prepared=int(Z.shape[1]))
         self.f0 = float(np.mean(y))
         self.mem = KernelMemory(Z, y.astype(float), seed=self.seed, familiarity=False)
         self.Z, self.y = Z, y.astype(float)

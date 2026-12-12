@@ -14,6 +14,6 @@ echo "$(date -u +%H:%M) G0-B power+analyse done: $(tail -1 $LOGS/g0b_analyse.log
 while pgrep -f "run_g0c.py" >/dev/null; do sleep 60; done
 SCREEN=$(python -c "import csv; print(','.join(r['slug'] for r in csv.DictReader(open('research_v1/jobs/G0-D/dataset_manifest.csv')) if r['partition']=='screen'))")
 RV1_THREADS=2 python research_v1/jobs/G0-C/run_g0c.py --tasks "$SCREEN" \
-  --models lightgbm,xgboost,catboost,realmlp,memory,egc,egc_refit --workers 2 \
+  --models lightgbm,xgboost,catboost,realmlp,memory,egc --workers 2 \
   --out research_v1/jobs/G0-C/raw/panel_cpu > $LOGS/g0c_panel_cpu.log 2>&1
 echo "$(date -u +%H:%M) G0-C CPU panel done" >> $LOGS/pipeline.log
