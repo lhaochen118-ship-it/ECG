@@ -98,6 +98,10 @@ def plan_now():
     p += shards("J2.7", gates=["J1.2"], prio=3)
     p += shards("J3.1", gates=["J1.2"], prio=4, n_shards=2)
     p += shards("J3.5", gates=["J1.2"], prio=4)
+    # D-017: J3.3-s0of1-e07 DONE first (09:01) -> drop every other J3.3 copy
+    p = [dict(j, drop=True) if j["id"].startswith("J3.3-") and j["id"] != "J3.3-s0of1-e07" else j for j in p]
+    # nothing GPU is left to run -> the still-QUEUED probes are dropped too (lets the loop end)
+    p = [dict(j, drop=True) if j["id"].startswith("J0.GPU") and j["id"] not in ("J0.GPU-e02", "J0.GPU-e03") else j for j in p]
     return p
 
 

@@ -1,0 +1,486 @@
+{
+ "job": "J3.3",
+ "shard": 0,
+ "n_shards": 1,
+ "units": 91,
+ "done_now": 91,
+ "done_before": 0,
+ "failed": 0,
+ "remaining": [],
+ "wall_s": 303.4,
+ "rss_gb": [
+  0.035,
+  5.653
+ ],
+ "workers_final": 4,
+ "code_sha": "0be014f70e",
+ "git": null,
+ "host": {
+  "cpu": 48,
+  "python": "3.13.16",
+  "machine": "x86_64"
+ },
+ "versions": {
+  "numpy": "2.1.3",
+  "scipy": "1.16.3",
+  "sklearn": "1.6.1",
+  "torch": "2.11.0+cu130"
+ },
+ "unit_walls": [
+  {
+   "uid": "J3.2|holdout-HR_Analytics_Job_Change_of_Data_Scientists-n10000-s0",
+   "wall_s": 140.612,
+   "est_s": 392.0
+  },
+  {
+   "uid": "J2.1|dev-Amazon_employee_access-n10000-s0",
+   "wall_s": 164.228,
+   "est_s": 374.0
+  },
+  {
+   "uid": "J2.1|dev-Amazon_employee_access-n10000-s0-k",
+   "wall_s": 167.703,
+   "est_s": 441.0
+  },
+  {
+   "uid": "J3.2|holdout-credit_card_clients_default-n10000-s1-k",
+   "wall_s": 171.263,
+   "est_s": 497.0
+  },
+  {
+   "uid": "J2.1|dev-heloc-n2000-s1",
+   "wall_s": 15.326,
+   "est_s": 107.6
+  },
+  {
+   "uid": "J3.5|d20-n4000-s0",
+   "wall_s": 13.099,
+   "est_s": 75.0
+  },
+  {
+   "uid": "J3.5|d5-n4000-s2",
+   "wall_s": 11.014,
+   "est_s": 75.0
+  },
+  {
+   "uid": "J3.5|d20-n4000-s2",
+   "wall_s": 14.011,
+   "est_s": 75.0
+  },
+  {
+   "uid": "J2.0|tabicl-v2-syn_mix_n10000-cuda",
+   "wall_s": 33.946,
+   "est_s": 120.0
+  },
+  {
+   "uid": "J2.0|tabicl-v2-concrete-cuda",
+   "wall_s": 2.66,
+   "est_s": 60.0
+  },
+  {
+   "uid": "J2.0|tabicl-v2-california_housing-cuda",
+   "wall_s": 7.595,
+   "est_s": 60.0
+  },
+  {
+   "uid": "J2.0|tabicl-v2-wine_quality-cuda",
+   "wall_s": 8.744,
+   "est_s": 60.0
+  },
+  {
+   "uid": "J2.1|dev-houses-n10000-s2",
+   "wall_s": 70.839,
+   "est_s": 368.0
+  },
+  {
+   "uid": "J2.1|dev-hazelnut-spread-contaminant-detection-n500-s1",
+   "wall_s": 12.438,
+   "est_s": 44.0
+  },
+  {
+   "uid": "J3.2|holdout-Marketing_Campaign-n500-s1",
+   "wall_s": 9.551,
+   "est_s": 42.5
+  },
+  {
+   "uid": "J3.2|holdout-NATICUSdroid-n500-s1",
+   "wall_s": 25.915,
+   "est_s": 60.8
+  },
+  {
+   "uid": "J3.2|holdout-credit_card_clients_default-n500-s2",
+   "wall_s": 4.879,
+   "est_s": 41.9
+  },
+  {
+   "uid": "J3.2|holdout-bank-marketing-n500-s2",
+   "wall_s": 6.141,
+   "est_s": 38.9
+  },
+  {
+   "uid": "J3.2|holdout-credit-g-n500-s1",
+   "wall_s": 8.902,
+   "est_s": 41.0
+  },
+  {
+   "uid": "J3.2|holdout-credit-g-n500-s2",
+   "wall_s": 8.73,
+   "est_s": 41.0
+  },
+  {
+   "uid": "J3.2|holdout-HR_Analytics_Job_Change_of_Data_Scientists-n500-s0",
+   "wall_s": 3.359,
+   "est_s": 38.6
+  },
+  {
+   "uid": "J2.1|dev-Amazon_employee_access-n500-s2",
+   "wall_s": 2.747,
+   "est_s": 37.7
+  },
+  {
+   "uid": "J2.1|dev-Amazon_employee_access-n500-s1",
+   "wall_s": 3.208,
+   "est_s": 37.7
+  },
+  {
+   "uid": "J2.1|dev-Another-Dataset-on-used-Fiat-500-n500-s1",
+   "wall_s": 3.136,
+   "est_s": 37.1
+  },
+  {
+   "uid": "J2.1|dev-QSAR_fish_toxicity-n500-s1",
+   "wall_s": 2.39,
+   "est_s": 36.8
+  },
+  {
+   "uid": "J1.5|abalone-split0",
+   "wall_s": 6.0,
+   "est_s": 26.4
+  },
+  {
+   "uid": "J2.6|spambase-split4",
+   "wall_s": 32.888,
+   "est_s": 43.8
+  },
+  {
+   "uid": "J1.5|wine_quality-split2",
+   "wall_s": 12.42,
+   "est_s": 31.8
+  },
+  {
+   "uid": "J1.5|california_housing-split2",
+   "wall_s": 13.905,
+   "est_s": 32.5
+  },
+  {
+   "uid": "J1.1|alt_mean005",
+   "wall_s": 0.413,
+   "est_s": 20.0
+  },
+  {
+   "uid": "J1.1|beta_skew",
+   "wall_s": 0.487,
+   "est_s": 20.0
+  },
+  {
+   "uid": "J1.1|discrete3",
+   "wall_s": 0.416,
+   "est_s": 20.0
+  },
+  {
+   "uid": "J1.1|heavy_upper",
+   "wall_s": 0.41,
+   "est_s": 20.0
+  },
+  {
+   "uid": "J1.5|abalone-split4",
+   "wall_s": 5.722,
+   "est_s": 26.4
+  },
+  {
+   "uid": "J1.1|rademacher",
+   "wall_s": 0.404,
+   "est_s": 20.0
+  },
+  {
+   "uid": "J1.1|skewed",
+   "wall_s": 0.402,
+   "est_s": 20.0
+  },
+  {
+   "uid": "J1.1|small_var",
+   "wall_s": 0.446,
+   "est_s": 20.0
+  },
+  {
+   "uid": "J1.5|abalone-split3",
+   "wall_s": 7.825,
+   "est_s": 26.4
+  },
+  {
+   "uid": "J3.5|d5-n2000-s1",
+   "wall_s": 1.741,
+   "est_s": 20.0
+  },
+  {
+   "uid": "J3.2|holdout-credit_card_clients_default-n2000-s0-k",
+   "wall_s": 4.309,
+   "est_s": 11.4
+  },
+  {
+   "uid": "J3.5|d20-n2000-s1",
+   "wall_s": 5.378,
+   "est_s": 20.0
+  },
+  {
+   "uid": "J3.2|holdout-in_vehicle_coupon_recommendation-n2000-s1-k",
+   "wall_s": 8.715,
+   "est_s": 11.4
+  },
+  {
+   "uid": "J3.2|holdout-online_shoppers_intention-n2000-s1-k",
+   "wall_s": 6.002,
+   "est_s": 11.1
+  },
+  {
+   "uid": "J3.2|holdout-online_shoppers_intention-n2000-s0-k",
+   "wall_s": 6.605,
+   "est_s": 11.1
+  },
+  {
+   "uid": "J2.1|dev-Food_Delivery_Time-n2000-s0-k",
+   "wall_s": 1.721,
+   "est_s": 10.7
+  },
+  {
+   "uid": "J3.2|holdout-bank-marketing-n2000-s0-k",
+   "wall_s": 3.15,
+   "est_s": 10.9
+  },
+  {
+   "uid": "J2.1|dev-houses-n2000-s1-k",
+   "wall_s": 1.735,
+   "est_s": 10.6
+  },
+  {
+   "uid": "J3.2|holdout-E-CommereShippingData-n2000-s0-k",
+   "wall_s": 4.494,
+   "est_s": 10.7
+  },
+  {
+   "uid": "J2.1|dev-houses-n2000-s0-k",
+   "wall_s": 3.266,
+   "est_s": 10.6
+  },
+  {
+   "uid": "J1.5|airfoil-split3",
+   "wall_s": 1.588,
+   "est_s": 9.2
+  },
+  {
+   "uid": "J3.1|duplicates-n2000-s129",
+   "wall_s": 4.041,
+   "est_s": 9.0
+  },
+  {
+   "uid": "J3.1|duplicates-n2000-s168",
+   "wall_s": 4.111,
+   "est_s": 9.0
+  },
+  {
+   "uid": "J3.1|duplicates-n2000-s4",
+   "wall_s": 4.308,
+   "est_s": 9.0
+  },
+  {
+   "uid": "J3.1|duplicates-n2000-s77",
+   "wall_s": 4.095,
+   "est_s": 9.0
+  },
+  {
+   "uid": "J2.6|blood_transfusion-split2",
+   "wall_s": 1.512,
+   "est_s": 7.7
+  },
+  {
+   "uid": "J2.6|diabetes-split0",
+   "wall_s": 3.581,
+   "est_s": 7.9
+  },
+  {
+   "uid": "J2.6|blood_transfusion-split3",
+   "wall_s": 1.059,
+   "est_s": 7.7
+  },
+  {
+   "uid": "J2.6|qsar_biodeg-split2",
+   "wall_s": 13.118,
+   "est_s": 9.9
+  },
+  {
+   "uid": "J2.1|dev-taiwanese_bankruptcy_prediction-n2000-s0-k",
+   "wall_s": 28.27,
+   "est_s": 15.1
+  },
+  {
+   "uid": "J2.6|blood_transfusion-split4",
+   "wall_s": 1.246,
+   "est_s": 7.7
+  },
+  {
+   "uid": "J1.5|concrete-split3",
+   "wall_s": 3.419,
+   "est_s": 6.8
+  },
+  {
+   "uid": "J1.5|concrete-split1",
+   "wall_s": 3.469,
+   "est_s": 6.8
+  },
+  {
+   "uid": "J1.2|null-n2000-s133",
+   "wall_s": 1.557,
+   "est_s": 6.0
+  },
+  {
+   "uid": "J1.2|null-n2000-s197",
+   "wall_s": 1.94,
+   "est_s": 6.0
+  },
+  {
+   "uid": "J3.1|grouped-n2000-s139",
+   "wall_s": 2.612,
+   "est_s": 6.0
+  },
+  {
+   "uid": "J3.1|grouped-n2000-s30",
+   "wall_s": 3.001,
+   "est_s": 6.0
+  },
+  {
+   "uid": "J3.1|heavy_tail-n2000-s60",
+   "wall_s": 1.429,
+   "est_s": 6.0
+  },
+  {
+   "uid": "J2.6|wdbc-split1",
+   "wall_s": 9.886,
+   "est_s": 6.6
+  },
+  {
+   "uid": "J2.1|dev-airfoil_self_noise-n500-s1-k",
+   "wall_s": 0.452,
+   "est_s": 5.1
+  },
+  {
+   "uid": "J2.1|dev-houses-n500-s1-k",
+   "wall_s": 0.467,
+   "est_s": 5.1
+  },
+  {
+   "uid": "J2.6|wdbc-split2",
+   "wall_s": 9.608,
+   "est_s": 6.6
+  },
+  {
+   "uid": "J3.1|grouped-n2000-s51",
+   "wall_s": 3.692,
+   "est_s": 6.0
+  },
+  {
+   "uid": "J2.1|dev-jm1-n500-s1-k",
+   "wall_s": 1.106,
+   "est_s": 5.1
+  },
+  {
+   "uid": "J3.2|holdout-E-CommereShippingData-n500-s0-k",
+   "wall_s": 2.573,
+   "est_s": 5.1
+  },
+  {
+   "uid": "J1.3|s0.5-seed2",
+   "wall_s": 2.99,
+   "est_s": 4.0
+  },
+  {
+   "uid": "J1.3|s0.5-seed4",
+   "wall_s": 3.058,
+   "est_s": 4.0
+  },
+  {
+   "uid": "J1.3|s1.0-seed0",
+   "wall_s": 2.958,
+   "est_s": 4.0
+  },
+  {
+   "uid": "J1.3|s1.0-seed1",
+   "wall_s": 2.841,
+   "est_s": 4.0
+  },
+  {
+   "uid": "J1.3|s4.0-seed0",
+   "wall_s": 1.994,
+   "est_s": 4.0
+  },
+  {
+   "uid": "J1.3|s1.0-seed2",
+   "wall_s": 3.013,
+   "est_s": 4.0
+  },
+  {
+   "uid": "J1.3|s4.0-seed1",
+   "wall_s": 2.43,
+   "est_s": 4.0
+  },
+  {
+   "uid": "J1.2|redund-n2000-s93",
+   "wall_s": 0.593,
+   "est_s": 3.5999999999999996
+  },
+  {
+   "uid": "J3.5|d5-n500-s2",
+   "wall_s": 0.358,
+   "est_s": 3.0
+  },
+  {
+   "uid": "J1.3|s4.0-seed3",
+   "wall_s": 1.96,
+   "est_s": 4.0
+  },
+  {
+   "uid": "J1.2|null-n500-s105",
+   "wall_s": 0.573,
+   "est_s": 1.2
+  },
+  {
+   "uid": "J3.5|d20-n500-s0",
+   "wall_s": 2.037,
+   "est_s": 3.0
+  },
+  {
+   "uid": "J3.5|d20-n500-s2",
+   "wall_s": 1.894,
+   "est_s": 3.0
+  },
+  {
+   "uid": "J1.2|null-n500-s172",
+   "wall_s": 0.879,
+   "est_s": 1.2
+  },
+  {
+   "uid": "J1.2|redund-n500-s27",
+   "wall_s": 0.13,
+   "est_s": 0.72
+  },
+  {
+   "uid": "J1.2|null-n500-s144",
+   "wall_s": 0.979,
+   "est_s": 1.2
+  },
+  {
+   "uid": "J1.2|null-n500-s65",
+   "wall_s": 1.185,
+   "est_s": 1.2
+  }
+ ]
+}

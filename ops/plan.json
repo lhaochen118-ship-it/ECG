@@ -13,7 +13,8 @@
   "prio": 0,
   "est_h": 0.001,
   "acc": "e01",
-  "nomerge": true
+  "nomerge": true,
+  "drop": true
  },
  {
   "id": "J0.GPU-e02",
@@ -61,7 +62,8 @@
   "prio": 0,
   "est_h": 0.001,
   "acc": "e04",
-  "nomerge": true
+  "nomerge": true,
+  "drop": true
  },
  {
   "id": "J0.GPU-e05",
@@ -77,7 +79,8 @@
   "prio": 0,
   "est_h": 0.001,
   "acc": "e05",
-  "nomerge": true
+  "nomerge": true,
+  "drop": true
  },
  {
   "id": "J0.GPU-e06",
@@ -93,7 +96,8 @@
   "prio": 0,
   "est_h": 0.001,
   "acc": "e06",
-  "nomerge": true
+  "nomerge": true,
+  "drop": true
  },
  {
   "id": "J0.GPU-e07",
@@ -109,7 +113,8 @@
   "prio": 0,
   "est_h": 0.001,
   "acc": "e07",
-  "nomerge": true
+  "nomerge": true,
+  "drop": true
  },
  {
   "id": "J0.CPU-e02",
@@ -863,7 +868,8 @@
   "pip": [
    "tabicl==2.2.1"
   ],
-  "rtx_verified": true
+  "rtx_verified": true,
+  "drop": true
  },
  {
   "id": "J3.3-s0of1-e02",
@@ -888,7 +894,8 @@
   "pip": [
    "tabicl==2.2.1"
   ],
-  "nomerge": true
+  "nomerge": true,
+  "drop": true
  },
  {
   "id": "J3.3-s0of1-e04",
@@ -913,7 +920,8 @@
   "pip": [
    "tabicl==2.2.1"
   ],
-  "nomerge": true
+  "nomerge": true,
+  "drop": true
  },
  {
   "id": "J3.3-s0of1-e05",
@@ -938,7 +946,8 @@
   "pip": [
    "tabicl==2.2.1"
   ],
-  "nomerge": true
+  "nomerge": true,
+  "drop": true
  },
  {
   "id": "J3.3-s0of1-e06",
@@ -963,7 +972,8 @@
   "pip": [
    "tabicl==2.2.1"
   ],
-  "nomerge": true
+  "nomerge": true,
+  "drop": true
  },
  {
   "id": "J3.3-s0of1-e07",

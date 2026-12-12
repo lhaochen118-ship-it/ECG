@@ -34,7 +34,7 @@
     "J2.1c-s0of1": 2,
     "J2.2-s0of2": 1,
     "J2.2-s1of2": 1,
-    "J3.3-s0of1": 4,
+    "J3.3-s0of1": 5,
     "J3.5-s0of1": 1
    },
    "foreign": {
@@ -1105,7 +1105,7 @@
    "status": "DONE"
   },
   "J3.3-s0of1": {
-   "alias": "e03",
+   "alias": "e02",
    "attempts": [
     {
      "alias": "e03",
@@ -1141,15 +1141,27 @@
      "n": 5,
      "pushed_at": 1797062531.6004703,
      "shape": "rtx"
+    },
+    {
+     "alias": "e02",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J3.3-s0of1/a06",
+     "n": 6,
+     "pushed_at": 1797066173.4062963,
+     "queue_s": 33,
+     "shape": "t4"
     }
    ],
-   "code_sha": "bd7ec9b124",
+   "avoid": {
+    "e03": true
+   },
+   "code_sha": "977f6fc5c2",
    "kind": "gpu",
-   "owner": "e03",
-   "pushed_at": 1797062531.5961664,
-   "shape": "rtx",
+   "owner": "e02",
+   "pushed_at": 1797066173.401914,
+   "shape": "t4",
    "slug": "ecg-j3-3-s0of1",
-   "status": "QUEUED"
+   "started_at": 1797066206.8866463,
+   "status": "RUNNING"
   },
   "J3.3-s0of1-e02": {
    "alias": "e02",
@@ -1168,7 +1180,7 @@
    "pushed_at": 1797065784.61629,
    "shape": "t4",
    "slug": "ecg-j3-3-s0of1-e02",
-   "status": "PUSHED"
+   "status": "QUEUED"
   },
   "J3.3-s0of1-e04": {
    "alias": "e04",
@@ -1233,9 +1245,12 @@
     {
      "alias": "e07",
      "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J3.3-s0of1-e07/a01",
+     "finished_at": 1797066107.0237975,
+     "kaggle_state": "COMPLETE",
      "n": 1,
      "pushed_at": 1797065726.8638177,
      "queue_s": 54,
+     "run_s": 326,
      "shape": "rtx"
     }
    ],
@@ -1246,7 +1261,7 @@
    "shape": "rtx",
    "slug": "ecg-j3-3-s0of1-e07",
    "started_at": 1797065780.566157,
-   "status": "RUNNING"
+   "status": "DONE"
   },
   "J3.4-s0of1": {
    "alias": "e03",
@@ -1718,6 +1733,16 @@
    "run_s": 0,
    "shape": "t4",
    "t": 1797064822.551917
+  },
+  {
+   "alias": "e07",
+   "job": "J3.3-s0of1-e07",
+   "kaggle": "COMPLETE",
+   "queue_s": 54,
+   "result": "DONE",
+   "run_s": 326,
+   "shape": "rtx",
+   "t": 1797066107.0237975
   }
  ]
 }
