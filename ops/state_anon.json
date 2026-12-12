@@ -964,7 +964,7 @@
    "pushed_at": 1797058887.7993505,
    "shape": "rtx",
    "slug": "ecg-j3-3-s0of1",
-   "status": "PUSHED"
+   "status": "QUEUED"
   },
   "J3.4-s0of1": {
    "alias": "e03",
