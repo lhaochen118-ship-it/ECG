@@ -30,7 +30,7 @@
     "J2.1c-s0of1": 2,
     "J2.2-s0of2": 1,
     "J2.2-s1of2": 1,
-    "J3.3-s0of1": 3,
+    "J3.3-s0of1": 4,
     "J3.5-s0of1": 1
    },
    "foreign": {
@@ -1077,12 +1077,19 @@
      "n": 4,
      "pushed_at": 1797058887.8041573,
      "shape": "rtx"
+    },
+    {
+     "alias": "e03",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J3.3-s0of1/a05",
+     "n": 5,
+     "pushed_at": 1797062531.6004703,
+     "shape": "rtx"
     }
    ],
-   "code_sha": "6340b6560a",
+   "code_sha": "bd7ec9b124",
    "kind": "gpu",
    "owner": "e03",
-   "pushed_at": 1797058887.7993505,
+   "pushed_at": 1797062531.5961664,
    "shape": "rtx",
    "slug": "ecg-j3-3-s0of1",
    "status": "QUEUED"
@@ -1146,7 +1153,7 @@
    "status": "DONE"
   }
  },
- "last_sync": 1797061079.0720851,
+ "last_sync": 1797062456.4312727,
  "ledger": [
   {
    "alias": "e01",
