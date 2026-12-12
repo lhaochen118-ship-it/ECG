@@ -1151,6 +1151,25 @@
    "slug": "ecg-j3-3-s0of1",
    "status": "QUEUED"
   },
+  "J3.3-s0of1-e02": {
+   "alias": "e02",
+   "attempts": [
+    {
+     "alias": "e02",
+     "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J3.3-s0of1-e02/a01",
+     "n": 1,
+     "pushed_at": 1797065784.621226,
+     "shape": "t4"
+    }
+   ],
+   "code_sha": "8597f83ea2",
+   "kind": "gpu",
+   "owner": "e02",
+   "pushed_at": 1797065784.61629,
+   "shape": "t4",
+   "slug": "ecg-j3-3-s0of1-e02",
+   "status": "PUSHED"
+  },
   "J3.3-s0of1-e04": {
    "alias": "e04",
    "attempts": [
@@ -1168,7 +1187,7 @@
    "pushed_at": 1797065714.482277,
    "shape": "rtx",
    "slug": "ecg-j3-3-s0of1-e04",
-   "status": "PUSHED"
+   "status": "QUEUED"
   },
   "J3.3-s0of1-e05": {
    "alias": "e05",
@@ -1187,7 +1206,7 @@
    "pushed_at": 1797065718.5842488,
    "shape": "rtx",
    "slug": "ecg-j3-3-s0of1-e05",
-   "status": "PUSHED"
+   "status": "QUEUED"
   },
   "J3.3-s0of1-e06": {
    "alias": "e06",
@@ -1206,7 +1225,7 @@
    "pushed_at": 1797065722.6548333,
    "shape": "rtx",
    "slug": "ecg-j3-3-s0of1-e06",
-   "status": "PUSHED"
+   "status": "QUEUED"
   },
   "J3.3-s0of1-e07": {
    "alias": "e07",
@@ -1216,6 +1235,7 @@
      "dir": "/tmp/claude-0/s/964419559422/scratchpad/kqwork/attempts/J3.3-s0of1-e07/a01",
      "n": 1,
      "pushed_at": 1797065726.8638177,
+     "queue_s": 54,
      "shape": "rtx"
     }
    ],
@@ -1225,7 +1245,8 @@
    "pushed_at": 1797065726.8600774,
    "shape": "rtx",
    "slug": "ecg-j3-3-s0of1-e07",
-   "status": "PUSHED"
+   "started_at": 1797065780.566157,
+   "status": "RUNNING"
   },
   "J3.4-s0of1": {
    "alias": "e03",
