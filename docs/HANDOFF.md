@@ -620,3 +620,6 @@ Bổ sung khác:
 **Khẳng định hạ mức:** H09 "chưa bác bỏ" dùng chuẩn lỏng hơn H04 "thực chất 0/30": hai "thắng" của J2.4 không đáng kể (brazilian
 0.18 %, health_insurance 4.5e-4 với 0.3 bước) — lọc nhiễu như H04 thì 0–1/4, đạt luật bác bỏ (≤ 1/4) ⇒ H09 nên đọc "gần như bác bỏ
 theo gap; dương theo RMSE OOD tuyệt đối". Các sửa cho giao thức hướng (b): `docs/DIRECTION_B_STRONGER_MEMORY.md` §9.
+
+## Tiếp nối: research_v1 (12–13/12/2026)
+Gói kế hoạch mới `ECG_Research_Handoff_V1.1` được triển khai trong `research_v1/`. Chuyển giao đầy đủ: `research_v1/HANDOFF_RV1.md`.

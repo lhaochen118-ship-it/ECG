@@ -43,3 +43,6 @@ Mỗi dòng: ID bài học (tra `grep -rn ID knowledge/`) → cơ chế đã cà
 | Kết quả âm báo như đã chạy | G1b FAIL ghi D-006, không phân tích lại |
 | Mặc định chỉ đổi qua job được chỉ định | D-004 (J1.4), D-005 (J1.6), defaults_hash trong dòng kết quả |
 | Tương đương khi tối ưu | `tests/test_equivalence.py` (bit), `ecl/memory_tfm.py` batched = estimator gốc (≤ 1e-5) — test này (`tests/test_memory_tfm.py`) CHƯA TỒN TẠI, chỉ có smoke prototype 4.2e-6; cần viết |
+
+## research_v1 (12–13/12/2026)
+Bài học Kaggle/cục bộ mới (RTX internet OFF, bug bundle đường dẫn tương đối, watcher 2 h, đua job giữa 2 tài khoản, lỗi từng unit không được làm sập pool, không giết tiến trình chính khi worker còn chạy, EGC không tái lập giữa máy): `research_v1/HANDOFF_RV1.md` §3–4.

@@ -1,4 +1,5 @@
 # research_v1 — STATE (resume point)
+Đọc trước: `HANDOFF_RV1.md` (toàn bộ kết quả, bài học, giả thuyết, hướng đề xuất).
 
 Updated: 2026-12-12 ~21:15 UTC. Branch `claude/determined-noether-885alh` (built on `claude/brave-gauss-uyi3g6`
 scaffold = historical `claude/egc-stronger-memory @ 9e3a996` merged; historical branch untouched, old loop stays off).
