@@ -230,3 +230,6 @@ khoản. Quy tắc tài nguyên gốc: 2 GPU + 5 CPU mỗi tài khoản; chủ d
   *_REPORT.md, verdict.json, raw/ (jsonl đã phân tích được commit bằng `-f`; pip_freeze.txt cho chạy Kaggle).
 - Dữ liệu dự đoán G0-C (565 npz, 69 MB) ngoài git: `/home/user/rv1_kaggle/g0c_e10_preds.tar.gz` (sha256 trong
   `jobs/G0-C/raw/kaggle_e10/preds_sha256.txt`) + output kernel e10 `ecg-g0c-panel` v2.
+- G0-C bản CPU cục bộ (dùng cho kiểm tra khác máy): `jobs/G0-C/raw/panel_cpu/rows.jsonl`, smoke `jobs/G0-C/raw/smoke_local/rows.jsonl`;
+  dự đoán (npz) ngoài git ở `/home/user/rv1_kaggle/g0c_local_preds.tar.gz`, sha256 trong `preds_sha256.txt` cạnh rows.
+- Log stdout các lần chạy Kaggle/cục bộ: `/home/user/rv1_kaggle/` (ngoài git, mất khi container mới; jsonl kết quả và pip_freeze đã commit).
