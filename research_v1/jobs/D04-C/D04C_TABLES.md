@@ -15,3 +15,12 @@ Synthetic rows 640; implementation failures 0 []
 
 Cells: risk (capture). Pass = lowest risk, paired Bonferroni (8 cells) lower bound > 0 vs best comparator, capture ≥ 0.9.
 Cells passing: 6/8; every generator ≥ 1: True. **Verdict: CONFIRMED**
+
+## Real (descriptive, confirmation partition): mean RMSE over registered reps
+
+| task | M1-ms | B1 | B2 | B3 |
+|---|---|---|---|---|
+| avocado_sales | 0.3279 (k=3) | 0.2691 (k=3) | 0.3055 (k=3) | 0.2935 (k=3) |
+| beijing_pm25 | 82.94 (k=3) | 73.97 (k=3) | 80.43 (k=3) | 75.88 (k=3) |
+| mip2016_runtime | 4.028e+10 (k=3) | 2.574e+04 (k=3) | 2.017e+09 (k=3) | 2.911e+04 (k=3) |
+Real failures: 0

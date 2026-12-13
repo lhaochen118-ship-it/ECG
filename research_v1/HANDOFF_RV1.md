@@ -213,7 +213,13 @@ Bài học: trước khi viết nguyên nhân lỗi vào báo cáo, tái hiện 
   capture 0.664 với input đều — phi Gauss), H04 n=4,096 (single-index, MLP-OPG/SIR ngang — đúng như dự đoán từ smoke).
   Lợi thế lớn khi cơ chế có ≥ 2 hướng tương tác/phi tuyến; không đáng kể với single-index đơn điệu. Báo cáo:
   `jobs/D04-C/D04C_REPORT.md`. Phần thật (descriptive) chạy sau D10-C.
-- D10-C: đang chạy (cục bộ).
+- **D04-C real (descriptive)**: M1-ms tệ nhất trên avocado (0.328 vs LGB 0.269), beijing (82.9 vs 74.0), phân kỳ trên
+  mip (4e10; MLP cũng 2e9) — đúng kỳ vọng; không đổi phán quyết. M1-ms 430–515 s/fit ở n=10k.
+- **D10-C: CONFIRMED** — 17,500 unit, 0 lỗi; M1 0/2000 sai ở cả 7 null (C01–C04, R_medicare/avocado/mip), Wilson upper
+  0.0019; C05 (N05_1to50 sau sửa harness) 0/2000, 0 lỗi. Phản ví dụ: C04 trùng lặp B0 23 %, cluster boot 36 %; R_mip B0
+  6.2 %, boot 21.5 %; B1 (unit split + row e-process) 4–14 % ở Zipf/medicare/1:50. Lưu ý: R_mip (null X) M1 vẫn hợp
+  nhất 12.4 % — tất cả có gain > 0 so với memory reference (reference overfit nhiễu đơn vị ~5 dòng) → bảo đảm là
+  tương đối với reference. Báo cáo: `jobs/D10-C/D10C_REPORT.md`; tổng hợp: `CONFIRMATION_REPORT.md`.
 
 ### Quan sát smoke Wave 3 (1 unit mỗi thiết kế — KHÔNG phải kết quả)
 - D10-C smoke (11 unit, cục bộ): mọi thiết kế chạy, 0 lỗi; C04_dup_imb: B0 row e-process đã hợp nhất (dấu hiệu phản ví
@@ -248,7 +254,8 @@ G0-C e10 v2 chạy · ~21:15 Wave 0 PASS · 21:xx D06/D11 xong · ~22:05–22:31
    - **D04** với M1-ms (5 restart) là phương pháp đăng ký; claim giới hạn cơ chế tổng hợp n ≥ 4,096, d ≤ 200 + kiểm
      tra task thật mới (không kỳ vọng lợi).
    - **D10** (lỗi N05_1to50 là lỗi harness split, đã sửa 13/12), kèm báo power.
-   - Trạng thái 13/12: D04-C synthetic CONFIRMED (6/8); D10-C đang chạy. Bước tiếp sau D04-C: (a) đăng ký D04-C2 cho
+   - Trạng thái 13/12 (xong): D04-C CONFIRMED (6/8, synthetic); D10-C CONFIRMED. Đề xuất: D10 thành mặc định khi có cột
+     nhóm (qua DECISIONS + test tương đương), rồi D10-D power. Bước tiếp sau D04-C: (a) đăng ký D04-C2 cho
      vùng trượt (input phi Gauss n=4,096 — tăng restart/n; single-index — không kỳ vọng lợi) chỉ khi chủ dự án muốn mở
      rộng claim; (b) không mở rộng sang dữ liệu thật trước khi có cơ chế chống phân kỳ (clip input) đăng ký riêng.
    - Bản D04-C chạy trùng trên e08 (cùng code/seed) đã xong 04:00 UTC: 640/640 unit **bit-identical** với e09 (risk và

@@ -25,5 +25,5 @@ check), **D10** (harness split fixed; power improvement as D10-D). D03 regressio
 ## Wave 3 (13-12, owner chose D04 + D10; protocols locked 00a08e8)
 | ID | verdict | note |
 |---|---|---|
-| D04-C | CONFIRMED (synthetic, 6/8 cells) | fails H03 n=4,096 (capture 0.66, uniform inputs) and H04 n=4,096 (single index ≈ MLP-OPG/SIR); real part descriptive, pending |
-| D10-C | running | local, 17,500 units |
+| D04-C | CONFIRMED (synthetic, 6/8 cells) | fails H03 n=4,096 (capture 0.66, uniform inputs) and H04 n=4,096 (single index ≈ MLP-OPG/SIR); real part descriptive: worst arm on 3 real tasks, diverges on mip |
+| D10-C | CONFIRMED | 0/2000 false in 7 fresh null designs (3 real unit structures), 0 failures; row-level 23 % under duplication |

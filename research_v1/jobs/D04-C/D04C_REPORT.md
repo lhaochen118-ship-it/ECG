@@ -32,3 +32,17 @@ Protocol locked 00a08e8 before any run. Synthetic part: Kaggle e09 `ecg-d04c` (R
 11. **Real data:** see below (descriptive only).
 12. **Artifacts.** `raw/synth.jsonl`, `raw/smoke.jsonl` (Kaggle), `raw/smoke_local.jsonl`, `raw/pip_freeze.txt`,
     `analyse_d04c.py`.
+
+## Real data (descriptive, confirmation partition; local 4 vCPU, all arms on one machine; 36/36 units, 0 failures)
+Mean RMSE over the 3 registered reps (n_train ≤ 10,000):
+| task | M1-ms | LightGBM | MLP | RFM |
+|---|---|---|---|---|
+| avocado_sales (d = 14) | 0.328 | **0.269** | 0.306 | 0.294 |
+| beijing_pm25 (d = 14) | 82.9 | **74.0** | 80.4 | 75.9 |
+| mip2016_runtime (d = 149, n = 870) | 4.0e10 (diverges) | **2.57e4** | 2.0e9 (diverges) | 2.91e4 |
+
+As expected from D04-S, there is no real-task advantage. M1-ms is the worst arm on every task. On mip2016_runtime (heavy-
+tailed runtimes, small n) it diverges like the santander case in D04-S, and so does the MLP. These results are outside
+the confirmed claim and do not change the verdict. They reinforce the condition for any real-data use: an input/target
+robustness mechanism (clipping or robust loss) would have to be registered and tested separately. M1-ms takes 430–515 s
+per fit at n = 10,000, d = 14 (5 restarts) vs seconds for LightGBM.
