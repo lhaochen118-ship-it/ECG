@@ -37,5 +37,10 @@
   }
  },
  "d04_kaggle": "missing",
- "d04_local_probe": "missing"
+ "d04_local_probe": {
+  "units": 8,
+  "exact": 0,
+  "max_rel_diff_risk": 0.006271759722494884,
+  "failures": 0
+ }
 }
