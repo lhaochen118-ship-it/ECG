@@ -14,3 +14,9 @@
 - Compute: ~1 min, 1 core.
 - Next permitted: C1 S2 (2,000 reps at G = 100, 200 for Markov persistence .95, common shock, AR(1) .8). C3 needs
   C2 too (C2 PASS below).
+
+## S2 (13-12)
+Cases: Markov persistence .95, common shock (blocks of 5), AR(1) rho .8; G 100/200; 2,000 null / 500 alt reps.
+D10 false promotion (Wilson 95%): Markov .95: .155 (G=100), .235 (G=200); common shock .065 / .119; AR(1) .8
+.132 / .217 — miscalibration replicates in all three regimes and grows with G. Block baseline: see C1_S2_TABLES.md.
+**S2 verdict: PASS** (correction justified). Raw raw/s2.jsonl, verdict_s2.json.

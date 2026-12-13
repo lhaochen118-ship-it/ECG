@@ -15,3 +15,9 @@
 - Compute: < 1 min on 1 CPU core.
 - Next permitted: A3 S2 with <= 3 methods (aGRAPA, grid, ONS): 2,000 null / 500 alternative reps at G = 100, 200
   (+ delta = .1 if power stays low). A5 still needs A1, A2, A4 to pass.
+
+## S2 (13-12)
+Cases: grid/aGRAPA/ONS; delta {0,.1,.2} x sizes x ICC; 2,000 null / 500 alt reps; power at G = 100, 200.
+Result: all three calibrated in every null cell (Wilson lower <= .05). G = 100, delta = .2: grid .075, aGRAPA .631
+(+55.6 pp), ONS .047; median N80 grid 212, aGRAPA 147 (-31%). Raw raw/s2.jsonl, tables A3_S2_TABLES.md,
+verdict_s2.json. **S2 verdict: PASS.** Next permitted: S3 (10,000 reps on 2 key null cells, 2,000 alt reps).
