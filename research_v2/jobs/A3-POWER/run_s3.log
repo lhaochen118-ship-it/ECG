@@ -1,0 +1,5 @@
+0 0 bal 0.6
+1 0 1to50 0.6
+2 0.2 bal 0.6
+3 0.2 1to50 0.6
+PASS {"agrapa": {"calibrated": true, "power_gain_pp": 32.4, "n80_reduction": 0.223, "passes": true}}
