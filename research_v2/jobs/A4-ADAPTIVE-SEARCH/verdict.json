@@ -1,0 +1,10 @@
+{
+ "job_id": "A4-ADAPTIVE-SEARCH",
+ "verdict": "PASS",
+ "stage": "S1",
+ "failures": [],
+ "tags": [
+  "uninformative_nulls"
+ ],
+ "note": "No arm, not even the naive-reuse negative control, produced a false promotion in any null cell: the S1 nulls are too weak to discriminate. Formal gate PASS; S2 adds K=20/C=5 and 2,000 reps."
+}

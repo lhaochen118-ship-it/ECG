@@ -3,3 +3,15 @@ S1 30 1to10 {'mean_tg_inc': 0.27991711608710124, 'mean_tg_anc': -6.2126774410740
 S1 60 bal {'mean_tg_inc': 0.2845690120224134, 'mean_tg_anc': -5.998279911750358e-05, 'A_promote': 272, 'B_FS': 0, 'C_falseFS': 0}
 S1 60 1to10 {'mean_tg_inc': 0.2836870834829117, 'mean_tg_anc': -3.396165170021995e-05, 'A_promote': 240, 'B_FS': 0, 'C_falseFS': 0}
 S2 30 bal {'mean_tg_inc': -0.013186736596590398, 'mean_tg_anc': -0.013290770441200956, 'A_promote': 0, 'B_FS': 0, 'C_falseFS': 0}
+S2 30 1to10 {'mean_tg_inc': -0.008435152768058623, 'mean_tg_anc': -0.008493737549355443, 'A_promote': 0, 'B_FS': 0, 'C_falseFS': 0}
+S2 60 bal {'mean_tg_inc': -0.00744694939106914, 'mean_tg_anc': -0.00751239225301526, 'A_promote': 0, 'B_FS': 0, 'C_falseFS': 0}
+S2 60 1to10 {'mean_tg_inc': -0.004024536451340636, 'mean_tg_anc': -0.004052068161115157, 'A_promote': 0, 'B_FS': 0, 'C_falseFS': 0}
+S3 30 bal {'mean_tg_inc': 0.3806190446037892, 'mean_tg_anc': 0.5308069401150081, 'A_promote': 0, 'B_FS': 0, 'C_falseFS': 0}
+S3 30 1to10 {'mean_tg_inc': 0.3875089367812526, 'mean_tg_anc': 0.5364766922264944, 'A_promote': 0, 'B_FS': 0, 'C_falseFS': 0}
+S3 60 bal {'mean_tg_inc': 0.3934504873204087, 'mean_tg_anc': 0.5457940015534443, 'A_promote': 55, 'B_FS': 283, 'C_falseFS': 0}
+S3 60 1to10 {'mean_tg_inc': 0.39592968075741963, 'mean_tg_anc': 0.5479002840155167, 'A_promote': 56, 'B_FS': 254, 'C_falseFS': 0}
+S4 30 bal {'mean_tg_inc': -0.4163257131730477, 'mean_tg_anc': -0.758790242862749, 'A_promote': 0, 'B_FS': 0, 'C_falseFS': 0}
+S4 30 1to10 {'mean_tg_inc': -0.4016210936428848, 'mean_tg_anc': -0.7391778115794699, 'A_promote': 0, 'B_FS': 0, 'C_falseFS': 0}
+S4 60 bal {'mean_tg_inc': -0.4070618624330791, 'mean_tg_anc': -0.7485829647064247, 'A_promote': 0, 'B_FS': 0, 'C_falseFS': 0}
+S4 60 1to10 {'mean_tg_inc': -0.4037940285306024, 'mean_tg_anc': -0.7425911348870621, 'A_promote': 0, 'B_FS': 0, 'C_falseFS': 0}
+PASS []

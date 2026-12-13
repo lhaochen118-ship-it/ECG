@@ -32,7 +32,7 @@ if not s5_fail_shown: notes.append("S5: wrong-cap methods did NOT show miscalibr
 verdict = "PASS" if not fails else "FAIL"
 hdr = ["design", "cell", "G", "dC", "dP", "C-ep false", "P-ep false", "row-naive false", "C-ep rej<=0", "P-ep rej<=0",
        "CS_C cover", "CS_P cover", "CS_C width", "CS_P width", "bootC pos", "bootP pos"]
-md = ["# A2-DUAL-ESTIMAND S1 tables", "", md_table(hdr, rows), "", "## Notes", *[f"- {x}" for x in notes], "", "## Gate failures", *[f"- {x}" for x in fails] or ["- none"], "", f"**Verdict: {verdict}**"]
+md = ["# A2-DUAL-ESTIMAND S1 tables", "", md_table(hdr, rows), "", "## Notes", *[f"- {x}" for x in notes], "", "## Gate failures", *([f"- {x}" for x in fails] or ["- none"]), "", f"**Verdict: {verdict}**"]
 (HERE / "A2_TABLES.md").write_text("\n".join(md) + "\n")
 write_verdict(HERE / "verdict.json", "A2-DUAL-ESTIMAND", verdict, stage="S1", failures=fails, notes=notes, s5_failure_shown=s5_fail_shown)
 print(verdict, fails, notes)

@@ -1,0 +1,10 @@
+{
+ "job_id": "A1-DUAL-REFERENCE",
+ "verdict": "PASS",
+ "stage": "S1",
+ "failures": [],
+ "misread_cells": [
+  "S1/G60/bal",
+  "S1/G60/1to10"
+ ]
+}
