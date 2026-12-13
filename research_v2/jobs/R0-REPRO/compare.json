@@ -36,7 +36,12 @@
    }
   }
  },
- "d04_kaggle": "missing",
+ "d04_kaggle": {
+  "units": 640,
+  "exact": 640,
+  "max_rel_diff_risk": 0.0,
+  "failures": 0
+ },
  "d04_local_probe": {
   "units": 8,
   "exact": 0,

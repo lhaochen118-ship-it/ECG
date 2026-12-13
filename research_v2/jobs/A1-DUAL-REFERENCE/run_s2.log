@@ -1,0 +1,13 @@
+S1 60 bal {'mean_tg_inc': 0.28599928905587796, 'mean_tg_anc': -6.01366162646743e-05, 'A_promote': 1829, 'B_FS': 0, 'C_falseFS': 0}
+S1 60 1to10 {'mean_tg_inc': 0.2841484993864835, 'mean_tg_anc': -3.653189594025459e-05, 'A_promote': 1567, 'B_FS': 0, 'C_falseFS': 0}
+S1 60 1to50 {'mean_tg_inc': 0.28457591460368864, 'mean_tg_anc': -8.354561834835586e-06, 'A_promote': 1436, 'B_FS': 0, 'C_falseFS': 0}
+S1 100 bal {'mean_tg_inc': 0.2865106680532715, 'mean_tg_anc': -3.2138985049620787e-05, 'A_promote': 2000, 'B_FS': 0, 'C_falseFS': 0}
+S1 100 1to10 {'mean_tg_inc': 0.2854952858716436, 'mean_tg_anc': -1.543911094174953e-05, 'A_promote': 2000, 'B_FS': 0, 'C_falseFS': 0}
+S1 100 1to50 {'mean_tg_inc': 0.28497132944875236, 'mean_tg_anc': -7.718195016147136e-06, 'A_promote': 1990, 'B_FS': 0, 'C_falseFS': 0}
+S1 200 bal {'mean_tg_inc': 0.2888284970117328, 'mean_tg_anc': -1.8866264443749388e-05, 'A_promote': 2000, 'B_FS': 0, 'C_falseFS': 0}
+S1 200 1to10 {'mean_tg_inc': 0.289072990989775, 'mean_tg_anc': -1.3098261506538365e-05, 'A_promote': 2000, 'B_FS': 0, 'C_falseFS': 0}
+S1 200 1to50 {'mean_tg_inc': 0.28849476106668576, 'mean_tg_anc': -2.468029102031921e-06, 'A_promote': 2000, 'B_FS': 0, 'C_falseFS': 0}
+S2 60 bal {'mean_tg_inc': -0.007000099951845705, 'mean_tg_anc': -0.007057529886284004, 'A_promote': 0, 'B_FS': 0, 'C_falseFS': 0}
+S2 60 1to10 {'mean_tg_inc': -0.00426502866475866, 'mean_tg_anc': -0.004300376768041614, 'A_promote': 0, 'B_FS': 0, 'C_falseFS': 0}
+S2 60 1to50 {'mean_tg_inc': -0.0013874709116482608, 'mean_tg_anc': -0.0014025633217994448, 'A_promote': 0, 'B_FS': 0, 'C_falseFS': 0}
+S2 100 bal {'mean_tg_inc': -0.0042343825438534155, 'mean_tg_anc': -0.004266670198044372, 'A_promote': 0, 'B_FS': 0, 'C_falseFS': 0}
