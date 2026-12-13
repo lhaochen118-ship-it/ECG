@@ -11,3 +11,6 @@ S2 60 bal {'mean_tg_inc': -0.007000099951845705, 'mean_tg_anc': -0.0070575298862
 S2 60 1to10 {'mean_tg_inc': -0.00426502866475866, 'mean_tg_anc': -0.004300376768041614, 'A_promote': 0, 'B_FS': 0, 'C_falseFS': 0}
 S2 60 1to50 {'mean_tg_inc': -0.0013874709116482608, 'mean_tg_anc': -0.0014025633217994448, 'A_promote': 0, 'B_FS': 0, 'C_falseFS': 0}
 S2 100 bal {'mean_tg_inc': -0.0042343825438534155, 'mean_tg_anc': -0.004266670198044372, 'A_promote': 0, 'B_FS': 0, 'C_falseFS': 0}
+S2 100 1to10 {'mean_tg_inc': -0.002551364459608425, 'mean_tg_anc': -0.002573439217891737, 'A_promote': 0, 'B_FS': 0, 'C_falseFS': 0}
+S2 100 1to50 {'mean_tg_inc': -0.0007935736699524645, 'mean_tg_anc': -0.0007972176353977822, 'A_promote': 0, 'B_FS': 0, 'C_falseFS': 0}
+S2 200 bal {'mean_tg_inc': -0.0020786194339130547, 'mean_tg_anc': -0.002093280905139977, 'A_promote': 0, 'B_FS': 0, 'C_falseFS': 0}
