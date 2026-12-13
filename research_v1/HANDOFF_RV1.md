@@ -203,6 +203,13 @@ tổng hợp từ cấu trúc nhóm thật của partition confirm, C05 = N05_1t
 Trạng thái chạy: `STATE_RV1.md`. Kết quả sẽ ở `jobs/D04-C/`, `jobs/D10-C/`, tổng hợp `CONFIRMATION_REPORT.md`.
 Bài học: trước khi viết nguyên nhân lỗi vào báo cáo, tái hiện unit lỗi (D10: tôi đã ghi nhầm "MAD = 0", thật ra S rỗng).
 
+### Kết quả Wave 3
+- **D04-C synthetic: CONFIRMED** (6/8 ô, Bonferroni, 10 seed, 0 lỗi; Kaggle e09). Trượt: H03 n=4,096 (risk thấp nhất nhưng
+  capture 0.664 với input đều — phi Gauss), H04 n=4,096 (single-index, MLP-OPG/SIR ngang — đúng như dự đoán từ smoke).
+  Lợi thế lớn khi cơ chế có ≥ 2 hướng tương tác/phi tuyến; không đáng kể với single-index đơn điệu. Báo cáo:
+  `jobs/D04-C/D04C_REPORT.md`. Phần thật (descriptive) chạy sau D10-C.
+- D10-C: đang chạy (cục bộ).
+
 ### Quan sát smoke Wave 3 (1 unit mỗi thiết kế — KHÔNG phải kết quả)
 - D10-C smoke (11 unit, cục bộ): mọi thiết kế chạy, 0 lỗi; C04_dup_imb: B0 row e-process đã hợp nhất (dấu hiệu phản ví
   dụ trùng lặp lặp lại); Y_mip (target thật): M1 hợp nhất với true gain +4.1 trên đơn vị mới → M1 có power trên dữ liệu

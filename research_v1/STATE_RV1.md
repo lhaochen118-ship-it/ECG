@@ -33,7 +33,7 @@ Kumo: hosted API, needs key -> unavailable. LimiX-2: inference code not yet inte
 ## Next (updated 13-12)
 Wave 1: see WAVE1_SUMMARY.md. Owner chose Wave 3 for D04 and D10 (13-12). Protocols locked 00a08e8 before any run.
 Running:
-- D04-C synthetic: Kaggle e09 AND e08 `ecg-d04c` (race; use first COMPLETE) -> pull /home/user/rv1_kaggle/d04c_<alias>/out/synth.jsonl
+- D04-C synthetic: DONE (e09, CONFIRMED 6/8, f1e4323; e08 duplicate ignored). Was: Kaggle e09 AND e08 `ecg-d04c` (race; use first COMPLETE) -> pull /home/user/rv1_kaggle/d04c_<alias>/out/synth.jsonl
   -> copy to jobs/D04-C/raw/synth.jsonl ; `python jobs/D04-C/analyse_d04c.py`.
 - D10-C: local `jobs/D10-C/sim_d10c.py full --workers 4` (log /home/user/rv1_kaggle/d10c_full.log, resumable) ->
   jobs/D10-C/raw/full.jsonl ; `analyse_d10c.py`.
