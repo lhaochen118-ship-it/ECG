@@ -1,0 +1,4 @@
+{"job_id": "R0-PRIOR", "verdict": "PASS", "tags": ["novelty_low"],
+ "summary": "Audit complete (NOVELTY_MATRIX.md v2; arXiv full texts read for the key items, some references search-only). Classifications: A1 identical (WSR dKelly mixture, Choe-Ramdas Thm 3); A2 special case (intersection-union test); A3 direct corollary (exact only under known N_max; Lindon 2026 asymptotic cluster-robust e-process); A4 identical methods (benchmark only); A5 special case of Adaptive Learn-then-Test; B1 identical architecture to Kapla-Fertl-Bura 2022; C1 route 2 direct corollary; route 1 close variant of Abeles-Clerico-Flynn-Neu 2025.",
+ "consequence": "Per blueprint sec. 3/8: W1 may run for engineering/benchmark value, but no NeurIPS novelty claim for any of these mechanisms unless a later result goes beyond the listed prior art.",
+ "date": "2026-12-13"}
