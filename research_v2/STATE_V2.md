@@ -32,7 +32,7 @@ SMAVE, subagent-written, tests/test_sdr.py), report.py.
 | B1 | 240 units local; only Huber helps (contam .71) | FAIL → B3/B4 pruned |
 | B2 | 240 units local; R0 MSE .46x best SDR baseline (SMAVE) under contamination | PASS (B3 still pruned: B1 FAIL) |
 | X1-D03R | side: M2 < B0 7/8, beats LGB in all 8 cells; runtime 3.26x > 3x | FAIL (runtime) |
-| X2-TFM-RECENCY | side: TabPFN recency context, Kaggle RTX e11 queued (monitor task bl2a5es99) | pending |
+| X2-TFM-RECENCY | side: TabPFN recency context (Kaggle RTX e11); R1(2500)<B0 2/4 (bike −37%, wind −5%; electricity, news worse) | FAIL |
 | X3-DETECT-FLUSH | side: DF < replay only on T04 (non-recurring concept change) | FAIL |
 | W2/W3 | A5 INCONCLUSIVE, B pruned, C3 FAIL → no W3 job permitted | — |
 

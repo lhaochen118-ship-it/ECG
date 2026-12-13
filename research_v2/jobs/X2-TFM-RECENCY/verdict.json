@@ -1,0 +1,9 @@
+{
+ "job_id": "X2-TFM-RECENCY",
+ "verdict": "FAIL",
+ "gate": {
+  "R1_beats_B0": 2,
+  "R1_beats_B1": 2,
+  "mean_rel_impr_vs_B0": 0.08976894339725838
+ }
+}
