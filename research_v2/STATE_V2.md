@@ -19,17 +19,22 @@ SMAVE, subagent-written, tests/test_sdr.py), report.py.
 ## Jobs (protocol locked by commit before each run)
 | job | status | verdict |
 |---|---|---|
-| R0-REPRO | D10 half: 4000/4000 bit-identical (local). D04 half: Kaggle RTX kernels ecg-r0-d04repro on e09 + e12 QUEUED (since ~08:20); local probe 8/8 done, max rel risk diff .6% (descriptive) | pending |
+| R0-REPRO | D10 4000/4000 bit-identical; D04 Kaggle e09 640/640 exact (duplicate e12 ran late, unused); local probe .6% | PASS |
 | R0-PRIOR | NOVELTY_MATRIX.md v2 (arXiv full texts) | PASS, novelty_low (no novelty claims for A/B/C mechanisms) |
-| A1 | S1 PASS; S2 queued (scratchpad/run_a_s2.sh) | S1 PASS |
-| A2 | S1 PASS (tags participant_test_low_power, S5_failure_not_shown); S2 running | S1 PASS |
+| A1 | S1, S2 PASS (convex-mixture reference misreads 41–54% at G=200) | PASS (S2) |
+| A2 | S1, S2 PASS (tags participant_test_low_power, S5_failure_not_shown) | PASS (S2) |
 | A3 | S1, S2, S3 PASS (aGRAPA vs grid +32..58 pp) | PASS (S3) |
-| A4 | S1 PASS (tag uninformative_nulls); S2 queued | S1 PASS |
+| A4 | S1, S2 PASS (tag uninformative_nulls) | PASS (S2) |
 | C1 | S1, S2 PASS (D10 invalid under dependence) | PASS |
 | C2 | PASS (counterexample + routes 1–2) | PASS |
 | C3 (W2) | real temporal: D10 59% false alarms on electricity; route 2 calibrated but beats block on 1/4 tasks | FAIL → C4 pruned |
-| B1, B2 | code + protocols locked; waiting for D04 half of R0-REPRO | pending |
-| W2/W3 | gated | — |
+| A5 (W2) | 4 new grouped OpenML dev sets; 0/80 false FS, incumbent-only promotes 40/80 xnull; effect on 1/4 tasks | INCONCLUSIVE → A6 not run |
+| B1 | 240 units local; only Huber helps (contam .71) | FAIL → B3/B4 pruned |
+| B2 | Kaggle CPU ecg-v2-b2 (e10) queued; also runs locally if queue persists | pending |
+| X1-D03R | side: ARD memory (gradient GP fit) dev, 24 units running locally | pending |
+| X2-TFM-RECENCY | side: TabPFN recency context, Kaggle RTX e11 queued (e13 push lacks datasets, will fail) | pending |
+| X3-DETECT-FLUSH | side: replay + detector flush, D11 streams, 150 units | running |
+| W2/W3 | A5 INCONCLUSIVE, B pruned, C3 FAIL → no W3 job permitted | — |
 
 ## Proposed-direction mapping (research_v1 §7)
 D10-D power → A3; D04 robustness → B1; D04-C2 → B1/B2 non-Gaussian regimes; D10 as default when groups exist →
