@@ -1,1 +1,9 @@
-{"e08": "rtx", "e09": "rtx", "e10": "rtx", "e11": "rtx", "e12": "rtx", "e13": "rtx", "_note": "2026-12-13: NvidiaL4 probes queued > 30 min on e08,e09,e10,e13 and e12(+comp); e11/e12 without competition source fell back to T4 x2. No alias confirmed with L4 x4 yet -> RTX for all until a probe completes on L4."}
+{
+ "e08": "rtx",
+ "e09": "rtx",
+ "e10": "rtx",
+ "e11": "rtx",
+ "e12": "rtx",
+ "e13": "rtx",
+ "_note": "2026-12-13: NvidiaL4 probes stayed QUEUED ~95 min on e08,e09,e10,e13 and e12(+competition source), then deleted; e11/e12 without competition source fell back to T4 x2 at once. No alias confirmed with L4 x4 -> RTX for all. Re-probe with research_v2/ops/probe_gpu.py (--gpu shape:NvidiaL4) before setting an alias to shape:NvidiaL4."
+}
