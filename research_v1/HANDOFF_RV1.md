@@ -262,3 +262,12 @@ khoản. Quy tắc tài nguyên gốc: 2 GPU + 5 CPU mỗi tài khoản; chủ d
 - G0-C bản CPU cục bộ (dùng cho kiểm tra khác máy): `jobs/G0-C/raw/panel_cpu/rows.jsonl`, smoke `jobs/G0-C/raw/smoke_local/rows.jsonl`;
   dự đoán (npz) ngoài git ở `/home/user/rv1_kaggle/g0c_local_preds.tar.gz`, sha256 trong `preds_sha256.txt` cạnh rows.
 - Log stdout các lần chạy Kaggle/cục bộ: bản sao trong `research_v1/logs/` (cùng cấu trúc thư mục `/home/user/rv1_kaggle/`, gồm cả các lần chạy hỏng ở `failed/`); file npz dự đoán vẫn ngoài git.
+- Log cục bộ (trước ở scratchpad): `research_v1/logs/local/` — G0-B null/power/analyse, G0-C smoke + panel CPU, G0-D
+  lần tải OpenML (`g0d_fetch_run*.log`), pipeline CPU, D04 real, D05/D06/D11 full; smoke cục bộ trước khi khoá protocol
+  (`smoke/d02smoke` — bằng chứng nhiễu prior-shift dẫn tới sửa test-prevalence; `d04smoke` — plateau XOR; d05, d10, d04d);
+  kết quả probe Kaggle (`probe/e08|e10/probe.json`: RTX PRO 6000 Blackwell Server Edition, 48 CPU, 176.9 GB RAM,
+  Python 3.13, torch 2.11+cu130, không DNS ra ngoài khi internet OFF); probe T4+internet trên e09 không bao giờ chạy;
+  script trợ giúp `tools/` (inspect_meta.py, grep_desc.py dùng khi tuyển task G0-D).
+- Gói kế hoạch gốc (zip) đã đối chiếu: 19/19 file trùng khớp byte với `research_v1/agent_runbook/`.
+- Không đưa lên repo (cố ý): token/tên tài khoản (`secret_scan.sh` chứa tên thật — logic: git grep KGAT_, hf_ token và
+  danh sách tên tài khoản, chặn commit nếu khớp); wheel tabpfn 10.3.0 và cache OpenML (`dl.pkl`) — tải lại được.
