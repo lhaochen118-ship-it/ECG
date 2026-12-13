@@ -1,0 +1,24 @@
+{
+ "job_id": "A5b-TIGHT-BOUND",
+ "verdict": "FAIL",
+ "gate": {
+  "evaluable": [
+   "corporate_credit_rating",
+   "nba_shot_logs",
+   "parkinsons_telemonitoring",
+   "us_crime_state"
+  ],
+  "g1": true,
+  "xnull_FS_agrapa": "40/80",
+  "xnull_FS_grid": "20/80",
+  "g2": false,
+  "harm_flagged": [],
+  "g3": true,
+  "effect_tasks": [
+   "corporate_credit_rating"
+  ],
+  "g4": false,
+  "xnull_incumbent_only_promote": "0/80"
+ },
+ "failures": 0
+}

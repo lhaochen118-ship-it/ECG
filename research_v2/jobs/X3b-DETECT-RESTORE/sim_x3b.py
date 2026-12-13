@@ -66,7 +66,7 @@ def run(st, seed, arm):
                     h = float(d11.ll(m, X[t][hold[t]], Y[t][hold[t]]).mean())
                     if best is None or h < best[0]: best = (h, name, m, (bx, by, sn))
                 ledger.append(cur); ledger[:] = ledger[-LEDGER:]
-                buf_x, buf_y, seen = best[3][0].copy(), best[3][1].copy(), best[3][2]; active = best[2]  # copy: ledger entries stay frozen; choices.append((t + 1, best[1]))
+                buf_x, buf_y, seen = best[3][0].copy(), best[3][1].copy(), best[3][2]; active = best[2]; choices.append((t + 1, best[1]))  # copy: ledger entries stay frozen
             else:
                 active = d11.fit(np.vstack([X[t][tr], buf_x]), np.concatenate([Y[t][tr], buf_y]), rs + t)
             hx, hy = X[t][hold[t]], Y[t][hold[t]]

@@ -47,3 +47,7 @@ detector+flush → side track after V2.1 W1 (needs protocols with hypothesis + k
 - A1 S0 design calibration of the positive control; B1 S0 fix of R4 (spectral norm 1 → cap 4) — both in protocols.
 - 13-12 ~10:05: deleted own QUEUED duplicate kernels ecg-v2-b1 (e08), ecg-v2-b2 (e10) — local runs finished first —
   and ecg-v2-x2-recency (e13, account lacks the offline-asset datasets). CLAUDE.md allows cancelling queued ecg-* kernels.
+| A5b-TIGHT-BOUND | follow-up A5: S-only tight loss bound; xnull false FS 40/80 (clipping changes estimand) | FAIL |
+| X1b-D03R-CHEAP | follow-up X1: M2 800 rows/50 steps; M2<B0 8/8, −13.1% RMSE, runtime 1.10x | PASS |
+| X3b-DETECT-RESTORE | follow-up X3: detect + ledger restore; DR<B3 1/4 (T04 −6%), T01–T03 +0.9–2.3% worse | FAIL |
+

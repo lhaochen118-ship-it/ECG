@@ -1,0 +1,11 @@
+{
+ "job_id": "X1b-D03R-CHEAP",
+ "verdict": "PASS",
+ "gate": {
+  "cells": 8,
+  "M2_beats_B0": 8,
+  "mean_gap_closed": 3.945499392727224,
+  "runtime_ratio": 1.0996517654474207,
+  "M2_peak_mb": 1077.2485694885254
+ }
+}
