@@ -21,3 +21,9 @@ the full context in both D02 and D09 → candidate for a separately registered r
 
 Wave 3 candidates (2–4, fresh holdout only): **D04** (M1-ms, synthetic mechanisms n ≥ 4,096, d ≤ 200, + fresh real
 check), **D10** (harness split fixed; power improvement as D10-D). D03 regression-only ARD geometry is a possible new registered direction (not a Wave 3 candidate under its own gate). Owner review requested.
+
+## Wave 3 (13-12, owner chose D04 + D10; protocols locked 00a08e8)
+| ID | verdict | note |
+|---|---|---|
+| D04-C | CONFIRMED (synthetic, 6/8 cells) | fails H03 n=4,096 (capture 0.66, uniform inputs) and H04 n=4,096 (single index ≈ MLP-OPG/SIR); real part descriptive, pending |
+| D10-C | running | local, 17,500 units |

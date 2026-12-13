@@ -195,6 +195,11 @@ rollback sâu (protocol mới).
    được cấu trúc mục tiêu → hướng bất biến/shift cần kiểm định có điều kiện.
 8. Bug robustness cần sửa trong `ecl/`: (D10: hoá ra là lỗi harness split, đã sửa — không cần sửa `ecl/`); projection D04 cần clip input (santander);
    subsample EGC nên phân tầng cho lớp hiếm (G0-C creditcard). Mọi sửa `ecl/` phải qua `tests/test_equivalence.py`.
+9. **(từ D04-C) Lợi thế của subspace học được tỉ lệ với độ "khó" của cơ chế đối với phương pháp cổ điển**: với ≥ 2 hướng
+   tương tác/phi tuyến, SIR/SAVE thất bại và M1-ms hơn rõ; với single-index đơn điệu, SIR/MLP-OPG đã đủ. Input phi Gauss
+   (H03 đều) làm chậm việc thu hướng thứ hai (capture 0.66 ở 4,096 → 0.96 ở 8,192) dù risk vẫn thấp nhất → phương pháp
+   dự đoán tốt trước khi nhận dạng xong subspace; claim "nhận dạng" cần n lớn hơn claim "dự đoán".
+10. **(từ D10 đính chính) Lỗi harness có thể giả dạng lỗi phương pháp**: luôn tái hiện unit lỗi trước khi quy nguyên nhân.
 
 ## 6b. Wave 3 (13/12, chủ dự án chọn D04 + D10 — D-020)
 Protocol khoá 00a08e8: `jobs/D04-C/protocol.md` (4 cơ chế mới H01–H04, n 4,096/8,192, 10 seed, gate Bonferroni 8 ô,
@@ -243,6 +248,11 @@ G0-C e10 v2 chạy · ~21:15 Wave 0 PASS · 21:xx D06/D11 xong · ~22:05–22:31
    - **D04** với M1-ms (5 restart) là phương pháp đăng ký; claim giới hạn cơ chế tổng hợp n ≥ 4,096, d ≤ 200 + kiểm
      tra task thật mới (không kỳ vọng lợi).
    - **D10** (lỗi N05_1to50 là lỗi harness split, đã sửa 13/12), kèm báo power.
+   - Trạng thái 13/12: D04-C synthetic CONFIRMED (6/8); D10-C đang chạy. Bước tiếp sau D04-C: (a) đăng ký D04-C2 cho
+     vùng trượt (input phi Gauss n=4,096 — tăng restart/n; single-index — không kỳ vọng lợi) chỉ khi chủ dự án muốn mở
+     rộng claim; (b) không mở rộng sang dữ liệu thật trước khi có cơ chế chống phân kỳ (clip input) đăng ký riêng.
+   - Bản D04-C chạy trùng trên e08 (cùng code/seed): khi xong có thể dùng làm kiểm tra tái lập giữa hai kernel Kaggle
+     (không ảnh hưởng phán quyết; pull `kpush.py pull e08 d04c /home/user/rv1_kaggle/d04c_e08`).
 2. **D10-D**: cải thiện power (variance-adaptive / predictable-mixture bets), dữ liệu nhóm thật.
 3. **Đăng ký mới (không phải Wave 3)**: D03-R — ARD geometry chỉ cho hồi quy, fit length-scale khả mở rộng (nhiều dòng
    subsample hơn / gradient-based), tích hợp vào KernelMemory của EGC; bộ chọn context theo recency cho TFM dưới shift
