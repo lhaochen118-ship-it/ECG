@@ -261,4 +261,4 @@ khoản. Quy tắc tài nguyên gốc: 2 GPU + 5 CPU mỗi tài khoản; chủ d
   `jobs/G0-C/raw/kaggle_e10/preds_sha256.txt`) + output kernel e10 `ecg-g0c-panel` v2.
 - G0-C bản CPU cục bộ (dùng cho kiểm tra khác máy): `jobs/G0-C/raw/panel_cpu/rows.jsonl`, smoke `jobs/G0-C/raw/smoke_local/rows.jsonl`;
   dự đoán (npz) ngoài git ở `/home/user/rv1_kaggle/g0c_local_preds.tar.gz`, sha256 trong `preds_sha256.txt` cạnh rows.
-- Log stdout các lần chạy Kaggle/cục bộ: `/home/user/rv1_kaggle/` (ngoài git, mất khi container mới; jsonl kết quả và pip_freeze đã commit).
+- Log stdout các lần chạy Kaggle/cục bộ: bản sao trong `research_v1/logs/` (cùng cấu trúc thư mục `/home/user/rv1_kaggle/`, gồm cả các lần chạy hỏng ở `failed/`); file npz dự đoán vẫn ngoài git.

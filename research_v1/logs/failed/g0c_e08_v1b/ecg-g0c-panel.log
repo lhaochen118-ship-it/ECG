@@ -1,0 +1,18 @@
+[{"stream_name":"stdout","time":0.687426854,"data":"RV1_BOOT 2026-12-12T18:21:23Z\n"}
+,{"stream_name":"stdout","time":0.706093957,"data":"GPU: NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB\n"}
+,{"stream_name":"stderr","time":0.713401749,"data":"/kaggle/src/script.py:11: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":0.713406799,"data":"  tarfile.open(fileobj=io.BytesIO(base64.b64decode(BUNDLE)), mode=\"r:gz\").extractall(src)\n"}
+,{"stream_name":"stdout","time":2.004819458,"data":"assets /kaggle/input/datasets/e08/ecg-rv1-core/wheels /kaggle/input/datasets/e08/ecg-rv1-core/data /kaggle/input/datasets/e08/ecg-rv1-core/weights /kaggle/input/datasets/e08/ecg-rv1-tabpfn35\n"}
+,{"stream_name":"stdout","time":5.349941063,"data":"pip rc 0 \n"}
+,{"stream_name":"stdout","time":19.387127144,"data":"tabpfn import with stock sklearn: True \n"}
+,{"stream_name":"stdout","time":27.357794627,"data":"G0-A-06 GPU: 3307710166137179, \"scale\": 0.9927342534065247}, {\"n\": 2000, \"j\": 1, \"max_abs\": 0.0005089448570828603, \"scale\": 1.0164769887924194}, {\"n\": 2000, \"j\": 2, \"max_abs\": 0.0003348467063376548, \"scale\": 1.030503749847412}, {\"n\": 2000, \"j\": 3, \"max_abs\": 0.0005057323893159493, \"scale\": 1.0129603147506714}]}\n"}
+,{"stream_name":"stdout","time":27.357822147,"data":" \n"}
+,{"stream_name":"stdout","time":90.047719356,"data":"RV1_G0C_DONE\n"}
+,{"stream_name":"stdout","time":90.056976376,"data":"RV1_EXIT 0\n"}
+,{"stream_name":"stderr","time":91.148982688,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":91.149019928,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":91.299661395,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":91.299675925,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":91.673285309,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":92.24985767,"data":"[NbConvertApp] Writing 435909 bytes to __results__.html\n"}
+]

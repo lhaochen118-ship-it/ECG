@@ -1,0 +1,216 @@
+G0-C: 69 units (138 done) -> /kaggle/working/out/gpu
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  credit_approval              tabpfn35   r0 ROW      0.3113  (237.23s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  credit_approval              tabpfn35   r1 ROW      0.336  (2.28s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  credit_approval              tabpfn35   r2 ROW      0.2929  (2.25s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  horse_colic                  tabpfn35   r0 ROW      0.351  (2.27s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  horse_colic                  tabpfn35   r1 ROW      0.3172  (2.28s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  horse_colic                  tabpfn35   r2 ROW      0.3251  (2.37s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  sick_thyroid                 tabpfn35   r0 ROW      0.0258  (2.69s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  sick_thyroid                 tabpfn35   r1 ROW      0.0159  (2.59s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  sick_thyroid                 tabpfn35   r2 ROW      0.0257  (2.61s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bank_customer_churn          tabpfn35   r0 ROW      0.3122  (3.03s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bank_customer_churn          tabpfn35   r1 ROW      0.3267  (2.99s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bank_customer_churn          tabpfn35   r2 ROW      0.3188  (2.97s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  pbcseq                       tabpfn35   r0 ROW      0.5615  (2.36s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  pbcseq                       tabpfn35   r1 ROW      0.6318  (2.42s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  pbcseq                       tabpfn35   r2 ROW      0.625  (2.38s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  eucalyptus                   tabpfn35   r0 ROW      0.3774  (2.26s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  eucalyptus                   tabpfn35   r1 ROW      0.4853  (2.26s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  eucalyptus                   tabpfn35   r2 ROW      0.5514  (2.25s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  moneyball                    tabpfn35   r0 ROW      23.3406  (2.31s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  moneyball                    tabpfn35   r1 ROW      24.1786  (2.28s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  moneyball                    tabpfn35   r2 ROW      22.9854  (2.34s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  electricity_nsw              tabpfn35   r0 ROW      0.6815  (3.3s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  electricity_nsw              tabpfn35   r1 ROW      0.6906  (3.3s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  electricity_nsw              tabpfn35   r2 ROW      0.749  (3.3s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  online_news                  tabpfn35   r0 ROW      3053.488  (4.23s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  online_news                  tabpfn35   r1 ROW      2903.4922  (4.38s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  online_news                  tabpfn35   r2 ROW      2595.1525  (4.24s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bike_sharing_dc              tabpfn35   r0 ROW      130.8708  (3.21s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bike_sharing_dc              tabpfn35   r1 ROW      121.3577  (3.18s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bike_sharing_dc              tabpfn35   r2 ROW      138.786  (3.23s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  wind_ireland                 tabpfn35   r0 ROW      2.7622  (2.53s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  wind_ireland                 tabpfn35   r1 ROW      3.1725  (2.64s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  wind_ireland                 tabpfn35   r2 ROW      2.9998  (2.62s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bioresponse                  tabpfn35   r0 ROW      0.4001  (8.25s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bioresponse                  tabpfn35   r1 ROW      0.4384  (8.36s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bioresponse                  tabpfn35   r2 ROW      0.4355  (8.61s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  hiva_agnostic                tabpfn35   r0 ROW      0.175  (245.58s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  hiva_agnostic                tabpfn35   r1 ROW      0.1738  (11.54s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  hiva_agnostic                tabpfn35   r2 ROW      0.1741  (11.58s)
+/usr/local/lib/python3.13/dist-packages/tabpfn/classifier.py:1008: UserWarning: Running 8 estimators covers at most 6144 of 10935 features (max_features_per_estimator=768); the remaining features are never sampled by any ensemble member. Pass n_estimators >= 15 to cover all features.
+  self.n_estimators_ = scale_n_estimators_for_feature_coverage(
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  ova_breast                   tabpfn35   r0 ROW      0.104  (6.33s)
+/usr/local/lib/python3.13/dist-packages/tabpfn/classifier.py:1008: UserWarning: Running 8 estimators covers at most 6144 of 10935 features (max_features_per_estimator=768); the remaining features are never sampled by any ensemble member. Pass n_estimators >= 15 to cover all features.
+  self.n_estimators_ = scale_n_estimators_for_feature_coverage(
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  ova_breast                   tabpfn35   r1 ROW      0.1424  (6.33s)
+/usr/local/lib/python3.13/dist-packages/tabpfn/classifier.py:1008: UserWarning: Running 8 estimators covers at most 6144 of 10935 features (max_features_per_estimator=768); the remaining features are never sampled by any ensemble member. Pass n_estimators >= 15 to cover all features.
+  self.n_estimators_ = scale_n_estimators_for_feature_coverage(
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  ova_breast                   tabpfn35   r2 ROW      0.0692  (6.36s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  santander_value              tabpfn35   r0 ROW      4507244.6311  (10.28s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  santander_value              tabpfn35   r1 ROW      4478018.5331  (10.54s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  santander_value              tabpfn35   r2 ROW      4576596.8664  (10.64s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  click_prediction             tabpfn35   r0 ROW      0.4222  (3.88s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  click_prediction             tabpfn35   r1 ROW      0.4233  (3.88s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  click_prediction             tabpfn35   r2 ROW      0.4172  (3.94s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  satellite                    tabpfn35   r0 ROW      0.015  (2.88s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  satellite                    tabpfn35   r1 ROW      0.0139  (2.7s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  satellite                    tabpfn35   r2 ROW      0.0153  (2.7s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  kick                         tabpfn35   r0 ROW      0.2885  (4.9s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  kick                         tabpfn35   r1 ROW      0.2851  (4.88s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  kick                         tabpfn35   r2 ROW      0.2825  (4.96s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  creditcard_fraud             tabpfn35   r0 ROW      0.0029  (8.45s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  creditcard_fraud             tabpfn35   r1 ROW      0.0029  (8.43s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  creditcard_fraud             tabpfn35   r2 ROW      0.0042  (8.47s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  aps_failure                  tabpfn35   r0 ROW      0.0197  (9.27s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  aps_failure                  tabpfn35   r1 ROW      0.0233  (9.32s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  aps_failure                  tabpfn35   r2 ROW      0.0212  (9.31s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  diamonds                     tabpfn35   r0 ROW      530.9392  (3.77s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  diamonds                     tabpfn35   r1 ROW      529.5815  (3.77s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  diamonds                     tabpfn35   r2 ROW      532.4586  (3.76s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  porto_seguro                 tabpfn35   r0 ROW      0.1535  (20.29s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  porto_seguro                 tabpfn35   r1 ROW      0.1544  (20.26s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  porto_seguro                 tabpfn35   r2 ROW      0.1536  (20.26s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  kdd98                        tabpfn35   r0 ROW      0.3536  (22.51s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  kdd98                        tabpfn35   r1 ROW      0.3513  (22.46s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  kdd98                        tabpfn35   r2 ROW      0.3514  (22.48s)
+/usr/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/loky-94238-icwqgblx'}
+  warnings.warn(

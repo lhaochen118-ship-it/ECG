@@ -1,0 +1,53 @@
+[{"stream_name":"stdout","time":0.622495427,"data":"RV1_BOOT 2026-12-12T21:31:46Z\n"}
+,{"stream_name":"stdout","time":0.638864233,"data":"GPU: NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB\n"}
+,{"stream_name":"stderr","time":0.644586618,"data":"/kaggle/src/script.py:11: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":0.644599838,"data":"  tarfile.open(fileobj=io.BytesIO(base64.b64decode(BUNDLE)), mode=\"r:gz\").extractall(src)\n"}
+,{"stream_name":"stdout","time":4.594245459,"data":"D10 null shard 0/1: 30000 units\n"}
+,{"stream_name":"stderr","time":6.833670436,"data":"multiprocessing.pool.RemoteTraceback: \n"}
+,{"stream_name":"stderr","time":6.833697766,"data":"\"\"\"\n"}
+,{"stream_name":"stderr","time":6.833699846,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":6.833701226,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 125, in worker\n"}
+,{"stream_name":"stderr","time":6.833702536,"data":"    result = (True, func(*args, **kwds))\n"}
+,{"stream_name":"stderr","time":6.833703566,"data":"                    ~~~~^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":6.833704626,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 48, in mapstar\n"}
+,{"stream_name":"stderr","time":6.833705686,"data":"    return list(map(*args))\n"}
+,{"stream_name":"stderr","time":6.833706866,"data":"  File \"/kaggle/working/src/research_v1/jobs/D10-S/sim_d10.py\", line 163, in run_unit\n"}
+,{"stream_name":"stderr","time":6.833707906,"data":"    mg, _, _ = S._fit(S.EGCr, X, y, g, \"group\", seed, group_level=True, **extra)\n"}
+,{"stream_name":"stderr","time":6.833708946,"data":"               ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":6.833709926,"data":"  File \"/kaggle/working/src/research_v1/jobs/G0-B/sim.py\", line 209, in _fit\n"}
+,{"stream_name":"stderr","time":6.833710996,"data":"    m.fit(X, y)\n"}
+,{"stream_name":"stderr","time":6.833711936,"data":"    ~~~~~^^^^^^\n"}
+,{"stream_name":"stderr","time":6.833712876,"data":"  File \"/kaggle/working/src/ecl/egc.py\", line 201, in fit\n"}
+,{"stream_name":"stderr","time":6.833713896,"data":"    self.loss_ = HuberLoss.from_targets(yS)\n"}
+,{"stream_name":"stderr","time":6.833714866,"data":"                 ~~~~~~~~~~~~~~~~~~~~~~^^^^\n"}
+,{"stream_name":"stderr","time":6.833715836,"data":"  File \"/kaggle/working/src/ecl/losses.py\", line 41, in from_targets\n"}
+,{"stream_name":"stderr","time":6.833716876,"data":"    return cls(c * mad)\n"}
+,{"stream_name":"stderr","time":6.833717836,"data":"  File \"/kaggle/working/src/ecl/losses.py\", line 33, in __init__\n"}
+,{"stream_name":"stderr","time":6.833718866,"data":"    raise ValueError(\"delta must be positive\")\n"}
+,{"stream_name":"stderr","time":6.833719906,"data":"ValueError: delta must be positive\n"}
+,{"stream_name":"stderr","time":6.833720896,"data":"\"\"\"\n"}
+,{"stream_name":"stderr","time":6.833723856,"data":"\n"}
+,{"stream_name":"stderr","time":6.8337249060000005,"data":"The above exception was the direct cause of the following exception:\n"}
+,{"stream_name":"stderr","time":6.833725926,"data":"\n"}
+,{"stream_name":"stderr","time":6.833726836,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":6.834060166,"data":"  File \"/kaggle/working/src/research_v1/jobs/D10-S/sim_d10.py\", line 222, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":6.834072456,"data":"    main()\n"}
+,{"stream_name":"stderr","time":6.834083836,"data":"    ~~~~^^\n"}
+,{"stream_name":"stderr","time":6.834085076,"data":"  File \"/kaggle/working/src/research_v1/jobs/D10-S/sim_d10.py\", line 213, in main\n"}
+,{"stream_name":"stderr","time":6.834086036,"data":"    for i, r in enumerate(pool.imap_unordered(run_unit, U, chunksize=4)):\n"}
+,{"stream_name":"stderr","time":6.834086866,"data":"                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":6.834087636,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 451, in \u003cgenexpr\u003e\n"}
+,{"stream_name":"stderr","time":6.834088586,"data":"    return (item for chunk in result for item in chunk)\n"}
+,{"stream_name":"stderr","time":6.8340893860000005,"data":"                              ^^^^^^\n"}
+,{"stream_name":"stderr","time":6.834090146,"data":"  File \"/usr/lib/python3.13/multiprocessing/pool.py\", line 873, in next\n"}
+,{"stream_name":"stderr","time":6.834091016,"data":"    raise value\n"}
+,{"stream_name":"stderr","time":6.834092366,"data":"ValueError: delta must be positive\n"}
+,{"stream_name":"stdout","time":6.988457558,"data":"RV1_D10_DONE 1\n"}
+,{"stream_name":"stdout","time":6.997670297,"data":"RV1_EXIT 0\n"}
+,{"stream_name":"stderr","time":8.126238499,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":8.126257649,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":8.281768412,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":8.281776302,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":8.813356812,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":9.370294449,"data":"[NbConvertApp] Writing 395265 bytes to __results__.html\n"}
+]

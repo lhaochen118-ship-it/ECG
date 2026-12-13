@@ -1,0 +1,238 @@
+G0-C: 69 units (0 done) -> /kaggle/working/out/gpu
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  credit_approval              tabicl     r0 ROW      0.2943  (20.25s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  credit_approval              tabicl     r1 ROW      0.3513  (44.31s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  credit_approval              tabicl     r2 ROW      0.2937  (67.47s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  horse_colic                  tabicl     r0 ROW      0.3561  (65.64s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  horse_colic                  tabicl     r1 ROW      0.3538  (58.32s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  horse_colic                  tabicl     r2 ROW      0.3404  (51.1s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  sick_thyroid                 tabicl     r0 ROW      0.0346  (53.79s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  sick_thyroid                 tabicl     r1 ROW      0.0211  (61.52s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  sick_thyroid                 tabicl     r2 ROW      0.0307  (66.06s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bank_customer_churn          tabicl     r0 ROW      0.317  (71.58s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bank_customer_churn          tabicl     r1 ROW      0.3352  (70.11s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bank_customer_churn          tabicl     r2 ROW      0.3234  (47.04s)
+/usr/local/lib/python3.13/dist-packages/tabicl/_sklearn/preprocessing.py:107: UserWarning: The following categorical columns have a cardinality above 40: ['day']. High-cardinality columns might benefit from a better encoding than ordinal encoding, e.g. Skrub's TableVectorizer for strings.
+  warnings.warn(
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  pbcseq                       tabicl     r0 ROW      0.6674  (38.56s)
+/usr/local/lib/python3.13/dist-packages/tabicl/_sklearn/preprocessing.py:107: UserWarning: The following categorical columns have a cardinality above 40: ['day']. High-cardinality columns might benefit from a better encoding than ordinal encoding, e.g. Skrub's TableVectorizer for strings.
+  warnings.warn(
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  pbcseq                       tabicl     r1 ROW      0.6441  (35.5s)
+/usr/local/lib/python3.13/dist-packages/tabicl/_sklearn/preprocessing.py:107: UserWarning: The following categorical columns have a cardinality above 40: ['day']. High-cardinality columns might benefit from a better encoding than ordinal encoding, e.g. Skrub's TableVectorizer for strings.
+  warnings.warn(
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  pbcseq                       tabicl     r2 ROW      0.7126  (27.52s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  eucalyptus                   tabicl     r0 ROW      0.3608  (27.33s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  eucalyptus                   tabicl     r1 ROW      0.5371  (22.02s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  eucalyptus                   tabicl     r2 ROW      0.5907  (30.47s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  moneyball                    tabicl     r0 ROW      23.2611  (36.59s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  moneyball                    tabicl     r1 ROW      24.2363  (36.26s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  moneyball                    tabicl     r2 ROW      22.9189  (35.67s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  electricity_nsw              tabicl     r0 ROW      0.742  (37.78s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  electricity_nsw              tabicl     r1 ROW      0.7532  (37.59s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  electricity_nsw              tabicl     r2 ROW      0.7481  (42.14s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  online_news                  tabicl     r0 ROW      3428.7192  (43.47s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  online_news                  tabicl     r1 ROW      3117.2917  (46.25s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  online_news                  tabicl     r2 ROW      2764.413  (52.9s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bike_sharing_dc              tabicl     r0 ROW      131.9389  (43.76s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bike_sharing_dc              tabicl     r1 ROW      120.6705  (34.33s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bike_sharing_dc              tabicl     r2 ROW      139.1999  (32.11s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  wind_ireland                 tabicl     r0 ROW      2.8163  (30.22s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  wind_ireland                 tabicl     r1 ROW      3.1695  (30.31s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  wind_ireland                 tabicl     r2 ROW      3.0341  (51.11s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bioresponse                  tabicl     r0 ROW      0.4145  (93.26s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bioresponse                  tabicl     r1 ROW      0.4759  (73.35s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bioresponse                  tabicl     r2 ROW      0.4776  (58.35s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  hiva_agnostic                tabicl     r0 ROW      0.1984  (86.81s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  hiva_agnostic                tabicl     r1 ROW      0.1844  (74.96s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  hiva_agnostic                tabicl     r2 ROW      0.1963  (52.93s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  ova_breast                   tabicl     r0 ROW      0.0983  (85.14s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  ova_breast                   tabicl     r1 ROW      0.1673  (82.49s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  ova_breast                   tabicl     r2 ROW      0.0683  (87.46s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  santander_value              tabicl     r0 ROW      4728744.5757  (80.48s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  santander_value              tabicl     r1 ROW      4722310.529  (72.43s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  santander_value              tabicl     r2 ROW      4779622.217  (61.51s)
+/usr/local/lib/python3.13/dist-packages/tabicl/_sklearn/preprocessing.py:107: UserWarning: The following categorical columns have a cardinality above 40: ['ad_id', 'advertiser_id', 'keyword_id', 'title_id', 'description_id', 'user_id']. High-cardinality columns might benefit from a better encoding than ordinal encoding, e.g. Skrub's TableVectorizer for strings.
+  warnings.warn(
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  click_prediction             tabicl     r0 ROW      0.4617  (12.92s)
+/usr/local/lib/python3.13/dist-packages/tabicl/_sklearn/preprocessing.py:107: UserWarning: The following categorical columns have a cardinality above 40: ['ad_id', 'advertiser_id', 'keyword_id', 'title_id', 'description_id', 'user_id']. High-cardinality columns might benefit from a better encoding than ordinal encoding, e.g. Skrub's TableVectorizer for strings.
+  warnings.warn(
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  click_prediction             tabicl     r1 ROW      0.4917  (10.44s)
+/usr/local/lib/python3.13/dist-packages/tabicl/_sklearn/preprocessing.py:107: UserWarning: The following categorical columns have a cardinality above 40: ['ad_id', 'advertiser_id', 'keyword_id', 'title_id', 'description_id', 'user_id']. High-cardinality columns might benefit from a better encoding than ordinal encoding, e.g. Skrub's TableVectorizer for strings.
+  warnings.warn(
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  click_prediction             tabicl     r2 ROW      0.4589  (12.98s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  satellite                    tabicl     r0 ROW      0.0143  (8.06s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  satellite                    tabicl     r1 ROW      0.0139  (9.2s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  satellite                    tabicl     r2 ROW      0.0136  (7.72s)
+/usr/local/lib/python3.13/dist-packages/tabicl/_sklearn/preprocessing.py:107: UserWarning: The following categorical columns have a cardinality above 40: ['Model', 'Trim', 'SubModel', 'BYRNO', 'VNZIP1']. High-cardinality columns might benefit from a better encoding than ordinal encoding, e.g. Skrub's TableVectorizer for strings.
+  warnings.warn(
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  kick                         tabicl     r0 ROW      0.2974  (11.44s)
+/usr/local/lib/python3.13/dist-packages/tabicl/_sklearn/preprocessing.py:107: UserWarning: The following categorical columns have a cardinality above 40: ['Model', 'Trim', 'SubModel', 'BYRNO', 'VNZIP1']. High-cardinality columns might benefit from a better encoding than ordinal encoding, e.g. Skrub's TableVectorizer for strings.
+  warnings.warn(
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  kick                         tabicl     r1 ROW      0.2951  (14.76s)
+/usr/local/lib/python3.13/dist-packages/tabicl/_sklearn/preprocessing.py:107: UserWarning: The following categorical columns have a cardinality above 40: ['Model', 'Trim', 'SubModel', 'BYRNO', 'VNZIP1']. High-cardinality columns might benefit from a better encoding than ordinal encoding, e.g. Skrub's TableVectorizer for strings.
+  warnings.warn(
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  kick                         tabicl     r2 ROW      0.2939  (14.36s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  creditcard_fraud             tabicl     r0 ROW      0.003  (15.13s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  creditcard_fraud             tabicl     r1 ROW      0.0033  (13.74s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  creditcard_fraud             tabicl     r2 ROW      0.0049  (9.87s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  aps_failure                  tabicl     r0 ROW      0.0193  (14.0s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  aps_failure                  tabicl     r1 ROW      0.0223  (16.05s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  aps_failure                  tabicl     r2 ROW      0.0208  (19.86s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  diamonds                     tabicl     r0 ROW      543.8115  (8.62s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  diamonds                     tabicl     r1 ROW      533.5783  (6.89s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  diamonds                     tabicl     r2 ROW      540.558  (2.3s)
+/usr/local/lib/python3.13/dist-packages/tabicl/_sklearn/preprocessing.py:107: UserWarning: The following categorical columns have a cardinality above 40: ['ps_car_11_cat']. High-cardinality columns might benefit from a better encoding than ordinal encoding, e.g. Skrub's TableVectorizer for strings.
+  warnings.warn(
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  porto_seguro                 tabicl     r0 ROW      0.156  (9.64s)
+/usr/local/lib/python3.13/dist-packages/tabicl/_sklearn/preprocessing.py:107: UserWarning: The following categorical columns have a cardinality above 40: ['ps_car_11_cat']. High-cardinality columns might benefit from a better encoding than ordinal encoding, e.g. Skrub's TableVectorizer for strings.
+  warnings.warn(
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  porto_seguro                 tabicl     r1 ROW      0.1566  (9.58s)
+/usr/local/lib/python3.13/dist-packages/tabicl/_sklearn/preprocessing.py:107: UserWarning: The following categorical columns have a cardinality above 40: ['ps_car_11_cat']. High-cardinality columns might benefit from a better encoding than ordinal encoding, e.g. Skrub's TableVectorizer for strings.
+  warnings.warn(
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  porto_seguro                 tabicl     r2 ROW      0.1544  (9.6s)
+/usr/local/lib/python3.13/dist-packages/tabicl/_sklearn/preprocessing.py:107: UserWarning: The following categorical columns have a cardinality above 40: ['ADI', 'CLUSTER', 'DMA', 'DOB', 'FISTDATE', 'MAXRDATE', 'MINRDATE', 'MSA', 'NEXTDATE', 'OSOURCE', 'RFA_10', 'RFA_11', 'RFA_12', 'RFA_13', 'RFA_14', 'RFA_16', 'RFA_17', 'RFA_18', 'RFA_19', 'RFA_20', 'RFA_21', 'RFA_22', 'RFA_23', 'RFA_24', 'RFA_3', 'RFA_4', 'RFA_6', 'RFA_7', 'RFA_8', 'RFA_9', 'STATE', 'ZIP']. High-cardinality columns might benefit from a better encoding than ordinal encoding, e.g. Skrub's TableVectorizer for strings.
+  warnings.warn(
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  kdd98                        tabicl     r0 ROW      0.3551  (14.13s)
+/usr/local/lib/python3.13/dist-packages/tabicl/_sklearn/preprocessing.py:107: UserWarning: The following categorical columns have a cardinality above 40: ['ADI', 'CLUSTER', 'DMA', 'DOB', 'FISTDATE', 'MAXRDATE', 'MINRDATE', 'MSA', 'NEXTDATE', 'OSOURCE', 'RFA_10', 'RFA_11', 'RFA_12', 'RFA_13', 'RFA_14', 'RFA_16', 'RFA_17', 'RFA_18', 'RFA_19', 'RFA_20', 'RFA_21', 'RFA_22', 'RFA_23', 'RFA_24', 'RFA_3', 'RFA_4', 'RFA_6', 'RFA_7', 'RFA_8', 'RFA_9', 'STATE', 'ZIP']. High-cardinality columns might benefit from a better encoding than ordinal encoding, e.g. Skrub's TableVectorizer for strings.
+  warnings.warn(
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  kdd98                        tabicl     r1 ROW      0.3539  (14.07s)
+/usr/local/lib/python3.13/dist-packages/tabicl/_sklearn/preprocessing.py:107: UserWarning: The following categorical columns have a cardinality above 40: ['ADI', 'CLUSTER', 'DMA', 'DOB', 'FISTDATE', 'MAXRDATE', 'MINRDATE', 'MSA', 'NEXTDATE', 'OSOURCE', 'RFA_10', 'RFA_11', 'RFA_12', 'RFA_13', 'RFA_14', 'RFA_16', 'RFA_17', 'RFA_18', 'RFA_19', 'RFA_20', 'RFA_21', 'RFA_22', 'RFA_23', 'RFA_24', 'RFA_3', 'RFA_4', 'RFA_6', 'RFA_7', 'RFA_8', 'RFA_9', 'STATE', 'ZIP']. High-cardinality columns might benefit from a better encoding than ordinal encoding, e.g. Skrub's TableVectorizer for strings.
+  warnings.warn(
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  kdd98                        tabicl     r2 ROW      0.354  (14.22s)
