@@ -3,3 +3,5 @@ S1 null 200 {'C_le': 0, 'C_ge': 0, 'P_le': 0, 'P_ge': 0, 'row_le': 189, 'row_ge'
 S1 alt 100 {'C_le': 26, 'C_ge': 0, 'P_le': 26, 'P_ge': 0, 'row_le': 497, 'row_ge': 0, 'bootC_pos': 495, 'bootP_pos': 495}
 S1 alt 200 {'C_le': 463, 'C_ge': 0, 'P_le': 463, 'P_ge': 0, 'row_le': 499, 'row_ge': 0, 'bootC_pos': 499, 'bootP_pos': 499}
 S2 reversal 100 {'C_le': 500, 'C_ge': 0, 'P_le': 0, 'P_ge': 0, 'row_le': 6, 'row_ge': 424, 'bootC_pos': 500, 'bootP_pos': 0}
+S2 reversal 200 {'C_le': 500, 'C_ge': 0, 'P_le': 0, 'P_ge': 1, 'row_le': 1, 'row_ge': 463, 'bootC_pos': 500, 'bootP_pos': 0}
+S2 nullC 100 {'C_le': 0, 'C_ge': 0, 'P_le': 38, 'P_ge': 0, 'row_le': 2000, 'row_ge': 0, 'bootC_pos': 91, 'bootP_pos': 1999}

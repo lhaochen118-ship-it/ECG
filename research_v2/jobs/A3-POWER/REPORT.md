@@ -21,3 +21,11 @@ Cases: grid/aGRAPA/ONS; delta {0,.1,.2} x sizes x ICC; 2,000 null / 500 alt reps
 Result: all three calibrated in every null cell (Wilson lower <= .05). G = 100, delta = .2: grid .075, aGRAPA .631
 (+55.6 pp), ONS .047; median N80 grid 212, aGRAPA 147 (-31%). Raw raw/s2.jsonl, tables A3_S2_TABLES.md,
 verdict_s2.json. **S2 verdict: PASS.** Next permitted: S3 (10,000 reps on 2 key null cells, 2,000 alt reps).
+
+## S3 (13-12)
+Cases: grid vs aGRAPA; null and delta = .2 at ICC .6 (harder than S2), sizes bal and 1to50; 10,000 null / 2,000 alt
+reps; G = 100, 200. Result: both calibrated (max false-rejection rate aGRAPA .016 at G = 200, Wilson upper .018;
+grid .002). Power at G = 100: grid .093, aGRAPA .416 (+32.4 pp); G = 200: grid .62, aGRAPA .81; median N80 grid 252,
+aGRAPA 196 (-22%). Raw raw/s3.jsonl, A3_S3_TABLES.md, verdict_s3.json. **S3 verdict: PASS** (gate: calibrated and
+>= 15 pp at G = 100). Note: aGRAPA's null rate rises with G (.006 -> .016) but stays far below .05.
+Track A status: A3 passes S1-S3. Prior art: aGRAPA (Waudby-Smith & Ramdas 2024) — benchmark result, not novelty.
