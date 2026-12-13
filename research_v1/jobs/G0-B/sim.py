@@ -167,6 +167,10 @@ def _fit(model_cls, X, y, groups, split, rng_seed, group_level=False, **kw):
             # V = groups until >= test_size of rows (keeps the S/V row ratio close to EGC's default)
             cum = np.cumsum([np.sum(groups == q) for q in ug])
             k = int(np.searchsorted(cum, test_size * n)) + 1
+            # 2026-12-13 harness fix (D10-C): never put every group in V. Before, a dominant group drawn last made S
+            # empty -> HuberLoss(NaN) -> 'delta must be positive' (D10-S N05_1to50, 114/2000). Units that ran before
+            # are unaffected (k < len(ug) for all of them).
+            k = min(k, len(ug) - 1)
             vg = set(ug[:k].tolist())
             isV = np.array([q in vg for q in groups])
         elif split == "time":
