@@ -12,3 +12,17 @@
   S2/S4: no arm promotes. E (row-level naive) produced no false labels here (effects far from 0) — not informative.
 - Verdict: **PASS** (semantic gap real; dual reference controls FS; FS power kept).
 - Compute: ~4 min, 1 core. Next permitted: A1 S2 (G 60/100/200, + 1:50, 2,000 null / 500 positive reps).
+
+## S2 (13-12)
+Cases: S1–S4 x G {60, 100, 200} x sizes {bal, 1to10, 1to50}; 2,000 reps (S1/S2), 500 (S3/S4) (sim_a1.py s2,
+4 workers, ~35 min). Raw raw/s2.jsonl, A1_S2_TABLES.md, verdict_s2.json.
+- S1 (X-null, overfit incumbent; candidate = anchor quality, +.29 vs incumbent): incumbent-only test (A) promotes
+  .72–1.00 and so "misreads" a SAFE_REPAIR as a gain .37–.57 of the time; the dual reference (B) gives 0 false
+  FEATURE_SIGNAL and 0 false SAFE_REPAIR in all 9 cells; anchor-only (C) and E also 0.
+- New S2 finding: the single-test convex reference D (0.5 x incumbent + 0.5 x anchor) also misreads: false "beats
+  anchor" .011–.022 at G = 100 and .41–.54 at G = 200 (power to beat the mixture grows with G while the gain over
+  the anchor is 0). A mixed reference is therefore not a substitute for two separate tests.
+- S2 (no gain): 0 promotions for every method. S3 (real feature signal, +.55 vs anchor): B FS power .80–.97 at
+  G = 60, 1.00 at G >= 100. S4 (harmful): 0 promotions.
+**S2 verdict: PASS** (B calibrated in all cells and FS power >= .8). Prior art: dual-reference testing is WSR
+dKelly / Choe–Ramdas style comparison — benchmark, not novelty. Never report a SAFE_REPAIR as FEATURE_SIGNAL.
