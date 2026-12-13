@@ -30,10 +30,10 @@ SMAVE, subagent-written, tests/test_sdr.py), report.py.
 | C3 (W2) | real temporal: D10 59% false alarms on electricity; route 2 calibrated but beats block on 1/4 tasks | FAIL → C4 pruned |
 | A5 (W2) | 4 new grouped OpenML dev sets; 0/80 false FS, incumbent-only promotes 40/80 xnull; effect on 1/4 tasks | INCONCLUSIVE → A6 not run |
 | B1 | 240 units local; only Huber helps (contam .71) | FAIL → B3/B4 pruned |
-| B2 | Kaggle CPU ecg-v2-b2 (e10) queued; also runs locally if queue persists | pending |
-| X1-D03R | side: ARD memory (gradient GP fit) dev, 24 units running locally | pending |
-| X2-TFM-RECENCY | side: TabPFN recency context, Kaggle RTX e11 queued (e13 push lacks datasets, will fail) | pending |
-| X3-DETECT-FLUSH | side: replay + detector flush, D11 streams, 150 units | running |
+| B2 | 240 units local; R0 MSE .46x best SDR baseline (SMAVE) under contamination | PASS (B3 still pruned: B1 FAIL) |
+| X1-D03R | side: M2 < B0 7/8, beats LGB in all 8 cells; runtime 3.26x > 3x | FAIL (runtime) |
+| X2-TFM-RECENCY | side: TabPFN recency context, Kaggle RTX e11 queued (monitor task bl2a5es99) | pending |
+| X3-DETECT-FLUSH | side: DF < replay only on T04 (non-recurring concept change) | FAIL |
 | W2/W3 | A5 INCONCLUSIVE, B pruned, C3 FAIL → no W3 job permitted | — |
 
 ## Proposed-direction mapping (research_v1 §7)
@@ -45,3 +45,5 @@ detector+flush → side track after V2.1 W1 (needs protocols with hypothesis + k
 - Commits/pushes go to the research branch only (README.md explains); package text says "no push without approval".
 - A/C S1 started before the D04 half of R0-REPRO finished (README.md).
 - A1 S0 design calibration of the positive control; B1 S0 fix of R4 (spectral norm 1 → cap 4) — both in protocols.
+- 13-12 ~10:05: deleted own QUEUED duplicate kernels ecg-v2-b1 (e08), ecg-v2-b2 (e10) — local runs finished first —
+  and ecg-v2-x2-recency (e13, account lacks the offline-asset datasets). CLAUDE.md allows cancelling queued ecg-* kernels.
