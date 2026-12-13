@@ -25,7 +25,7 @@
   `python ops/make_plan.py`. State bền ở `$SCRATCH/kqwork/` (sống qua restart container), bản ẩn danh
   `ops/state_anon.json`.
 - **Trạng thái 2026-12-12: dự án DỪNG (D-014), loop đã tắt — KHÔNG bật lại loop trừ khi chủ dự án yêu cầu; đọc `docs/HANDOFF.md`.**
-- **research_v1 (gói ECG_Research_Handoff_V1.1, 12–13/12): Wave 0 PASS, Wave 1 gần xong — đọc `research_v1/HANDOFF_RV1.md` rồi `research_v1/STATE_RV1.md`.** Kaggle research_v1 dùng `research_v1/ops/kpush.py` (không dùng loop cũ).
+- **research_v1 (gói ECG_Research_Handoff_V1.1, 12–13/12): Wave 0 PASS, Wave 1 xong, Wave 3 (D04-C, D10-C) CONFIRMED 13/12 — đọc `research_v1/HANDOFF_RV1.md` rồi `research_v1/STATE_RV1.md`.** Kaggle research_v1 dùng `research_v1/ops/kpush.py` (không dùng loop cũ).
 - Khi đang chạy: mỗi lượt việc đầu tiên kiểm loop sống bằng `ps -eo pid,etime,cmd | grep "[k]q.py loop"` (`pgrep -f` tự khớp
   chính lệnh chờ, ECG-OPS-07); chết → bật lại (QL-A57). Không `sleep`
   trong turn; chờ bằng tiến trình nền hoặc `send_later` (QL-A60).
