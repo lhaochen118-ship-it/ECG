@@ -30,7 +30,13 @@ Kaggle: RTX requires internet OFF (push with internet -> 400). Probes `ecg-probe
 TabPFN-3.5, LimiX-2: non-commercial; evaluation/benchmarking permitted; no distillation/training on outputs.
 Kumo: hosted API, needs key -> unavailable. LimiX-2: inference code not yet integrated.
 
-## Next (updated ~23:30 UTC 12-12)
-Wave 1 status: see WAVE1_SUMMARY.md (PASS: D04-S, D04-D, D10-S; FAIL: D02-S, D03-S, D05-S, D09-S; INCONCLUSIVE:
-D06-S, D11-S; not started D01, D07; blocked D08; D12 exploratory only). No jobs running.
-Next: owner review of Wave 3 choice (D04 with M1-ms; D10 after EGC Huber delta floor). Then D01/D07 screens (GPU).
+## Next (updated 13-12)
+Wave 1: see WAVE1_SUMMARY.md. Owner chose Wave 3 for D04 and D10 (13-12). Protocols locked 00a08e8 before any run.
+Running:
+- D04-C synthetic: Kaggle e09 AND e08 `ecg-d04c` (race; use first COMPLETE) -> pull /home/user/rv1_kaggle/d04c_<alias>/out/synth.jsonl
+  -> copy to jobs/D04-C/raw/synth.jsonl ; `python jobs/D04-C/analyse_d04c.py`.
+- D10-C: local `jobs/D10-C/sim_d10c.py full --workers 4` (log /home/user/rv1_kaggle/d10c_full.log, resumable) ->
+  jobs/D10-C/raw/full.jsonl ; `analyse_d10c.py`.
+- D04-C real (descriptive): local, starts after D10-C (log /home/user/rv1_kaggle/d04c_real.log) -> jobs/D04-C/raw/real.jsonl.
+Then: CONFIRMATION_REPORT.md (runbook §17 reports/), update HANDOFF_RV1.md §5/§7.
+Not started: D01, D07 (GPU); D08 blocked; D12 exploratory.

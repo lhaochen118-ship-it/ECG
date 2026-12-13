@@ -62,7 +62,7 @@ Bài học (đều đã thành cơ chế trong code):
    còn chạy. Không `sleep` trong turn (bị chặn) — dùng lệnh nền hoặc `send_later`.
 7. Kernel của dự án khác trên cùng tài khoản: không đụng (chỉ tiền tố `ecg-`).
 8. Kaggle rate limit khi poll dày → poll 10 phút/lần.
-9. Một kernel bị crash cả pool vì 1 unit ném lỗi (D10 v1: HuberLoss delta = 0) → mọi sim giờ bọc từng unit,
+9. Một kernel bị crash cả pool vì 1 unit ném lỗi (D10 v1: HuberLoss delta = NaN vì S rỗng — xem §5 D10-S) → mọi sim giờ bọc từng unit,
    ghi hàng `IMPLEMENTATION_FAILURE` kèm traceback, resume theo unit.
 
 Bài học cục bộ:
@@ -165,8 +165,7 @@ M1 = split theo đơn vị + e-process theo đơn vị. Mọi thiết kế claim
 δ=0 ở mức thống kê 0/2000 mọi G. Phản ví dụ: B0 row e-process N02 54 %, B2 cluster bootstrap 77 %, C1 row bootstrap
 85 %; B1 (split đơn vị + e-process hàng) vỡ theo ICC/mất cân bằng (0.053 ICC 0.6; 0.076 1:10; 0.133 1:50); ở mức thống
 kê row e-process 6.8–9.5 %, row bootstrap ≈ 20 %. Power thấp: δ=0.2 cần G=200 (0.85), δ=0.5 cần G ≥ 100; δ=0.1 không
-phát hiện tới G=200. N05_1to50: 114/2000 (5.7 %) IMPLEMENTATION_FAILURE vì **EGC HuberLoss delta = c·MAD(y_S) = 0** khi
-đơn vị nhỏ mất cân bằng → ca này "partially failed", PASS dựa trên 7 ca còn lại. N06 (phụ thuộc giữa đơn vị) không
+phát hiện tới G=200. N05_1to50: 114/2000 (5.7 %) IMPLEMENTATION_FAILURE (`HuberLoss delta must be positive`). **Đính chính 13/12: không phải lỗi EGC/MAD** (EGC đã có sàn MAD=0 bằng sd) mà là lỗi harness: split theo đơn vị đưa mọi đơn vị vào V khi đơn vị chiếm 72 % dòng bị bốc cuối (xác suất 1/20 ≈ 5.7 %) → y_S rỗng → median NaN. Đã sửa ở `jobs/G0-B/sim.py` (S không bao giờ rỗng); các rep từng lỗi chạy được, rep đã xong tái lập bit-identical → ca này "partially failed", PASS dựa trên 7 ca còn lại. N06 (phụ thuộc giữa đơn vị) không
 claim; M1 vẫn 0 lỗi tới ρ=0.9.
 
 ### D11-S — INCONCLUSIVE
@@ -193,14 +192,21 @@ rollback sâu (protocol mới).
    bỏ detector) — cả hai đều INCONCLUSIVE; có thể gộp thành một hướng "detector + flush" với protocol mới.
 7. **Kiểm định biên yếu**: D05 (độ dốc biên) và D06 (test loại shift biên) cùng thất bại vì kiểm định biên không tách
    được cấu trúc mục tiêu → hướng bất biến/shift cần kiểm định có điều kiện.
-8. Bug robustness cần sửa trong `ecl/`: HuberLoss δ floor khi MAD=0 (D10); projection D04 cần clip input (santander);
+8. Bug robustness cần sửa trong `ecl/`: (D10: hoá ra là lỗi harness split, đã sửa — không cần sửa `ecl/`); projection D04 cần clip input (santander);
    subsample EGC nên phân tầng cho lớp hiếm (G0-C creditcard). Mọi sửa `ecl/` phải qua `tests/test_equivalence.py`.
+
+## 6b. Wave 3 (13/12, chủ dự án chọn D04 + D10 — D-020)
+Protocol khoá 00a08e8: `jobs/D04-C/protocol.md` (4 cơ chế mới H01–H04, n 4,096/8,192, 10 seed, gate Bonferroni 8 ô,
+thực tế descriptive trên avocado/beijing/mip), `jobs/D10-C/protocol.md` (4 thiết kế tổng hợp mới C01–C04, 3 null bán
+tổng hợp từ cấu trúc nhóm thật của partition confirm, C05 = N05_1to50 chạy lại sau sửa harness, gate Wilson **upper** ≤ 0.05).
+Trạng thái chạy: `STATE_RV1.md`. Kết quả sẽ ở `jobs/D04-C/`, `jobs/D10-C/`, tổng hợp `CONFIRMATION_REPORT.md`.
+Bài học: trước khi viết nguyên nhân lỗi vào báo cáo, tái hiện unit lỗi (D10: tôi đã ghi nhầm "MAD = 0", thật ra S rỗng).
 
 ## 7. Hướng phát triển đề xuất (cần chủ dự án duyệt)
 1. **Wave 3 (xác nhận, chỉ partition confirm, 5–10 seed, protocol mới khoá trước):**
    - **D04** với M1-ms (5 restart) là phương pháp đăng ký; claim giới hạn cơ chế tổng hợp n ≥ 4,096, d ≤ 200 + kiểm
      tra task thật mới (không kỳ vọng lợi).
-   - **D10** sau khi sửa Huber δ floor trong EGC (thay đổi có kiểm tương đương bit cho các ca MAD>0), kèm báo power.
+   - **D10** (lỗi N05_1to50 là lỗi harness split, đã sửa 13/12), kèm báo power.
 2. **D10-D**: cải thiện power (variance-adaptive / predictable-mixture bets), dữ liệu nhóm thật.
 3. **Đăng ký mới (không phải Wave 3)**: D03-R — ARD geometry chỉ cho hồi quy, fit length-scale khả mở rộng (nhiều dòng
    subsample hơn / gradient-based), tích hợp vào KernelMemory của EGC; bộ chọn context theo recency cho TFM dưới shift

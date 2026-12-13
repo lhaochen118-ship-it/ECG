@@ -6,9 +6,11 @@ power: local. Tables: `D10_TABLES.md`; verdict: `verdict.json`.
    are clustered in units, where row-level procedures do not?
 2. **Verdict: PASS** (screen level). For all claimed designs M1 false-consolidation = 0/2000 (Wilson upper ≤ 0.002);
    statistic-level δ = 0 rejection 0/2000 at every G.
-3. **Caveat on N05_1to50.** 114/2000 units (5.7 %) were IMPLEMENTATION_FAILURE (`HuberLoss: delta must be positive`,
-   MAD(y_S) = 0 on tiny unbalanced units) → reported partially failed; the PASS rests on N01–N05_1to10 (7 cases,
-   full) and does not rely on N05_1to50. The failure is an EGC robustness bug (Huber δ = c·MAD with MAD = 0), not a
+3. **Caveat on N05_1to50.** 114/2000 units (5.7 %) were IMPLEMENTATION_FAILURE (`HuberLoss: delta must be positive`) → reported partially failed; the PASS rests on N01–N05_1to10 (7 cases,
+   full) and does not rely on N05_1to50. **Corrected 2026-12-13:** the cause is a test-harness bug, not EGC: the unit split (G0-B `_fit`, split
+   'group') put every unit in V when the dominant unit (72 % of rows) was drawn last (p = 1/20 ≈ the observed 5.7 %),
+   so y_S was empty → median NaN → Huber δ = NaN (EGC already floors MAD = 0 by sd). Fixed in G0-B/sim.py (S never
+   empty); failing reps now run, completed reps reproduce bit-identically; rerun as D10-C design C05. Not a
    type-I error; it needs a δ floor in EGC before any confirmation using extreme unit imbalance.
 4. **Counterexample confirmed.** Row-level B0 under N02 (unit-level spurious signal): false rate 0.54; B2 cluster
    bootstrap 0.77; C1 row bootstrap 0.85. B1 (unit split, row e-process) breaks with ICC/imbalance: 0.053 (ICC 0.6),
@@ -25,7 +27,7 @@ power: local. Tables: `D10_TABLES.md`; verdict: `verdict.json`.
 9. **Platform.** Null on Kaggle CPU (all methods same machine); power locally — comparisons within each phase are on
    one platform.
 10. **No claims** of novelty/SOTA; unit-level e-processes are known (theorem.md cites the standard argument).
-11. **Decision.** Advance D10-D: (a) EGC Huber δ floor (implementation fix, bit-equivalence otherwise), (b) power
+11. **Decision.** Advance D10-D: (a) harness split fix (done 2026-12-13, see point 3), (b) power
     improvement (e.g. variance-adaptive / predictable-mixture unit bets) with M1 as the floor, (c) real grouped tasks.
 12. **Artifacts.** `raw/null_s0of1.jsonl` (30,000 rows), `raw/power_s0of1.jsonl` (32,000), `raw/pip_freeze.txt`,
     `analyse_d10.py`.

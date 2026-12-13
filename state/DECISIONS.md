@@ -143,3 +143,13 @@ Thư mục raw của bản thắng đổi tên thành `results/raw/J3.3/J3.3e07-
   giữ mặc định β = 0.5. J2.2 (novelty_gate = false) cho chiều ngược lại (beta0 ngoại suy +22.7 %) ⇒ bằng chứng về β mâu thuẫn.
 - D-013: các giá trị 8.33 và 11.7 là của lần chạy CPU (california, concrete); trên RTX: california 16.53, concrete 9.05,
   wine 16.15, syn_mix 43.54 (> 10 ở 3/4). Kết luận G1d FAIL không đổi.
+
+## D-019 (2026-12-12, chủ dự án) — research_v1: triển khai gói ECG_Research_Handoff_V1.1
+Chủ dự án yêu cầu đọc và triển khai kế hoạch trong zip (Wave 0 → Wave 1 → Dxx-D → Wave 3) trong `research_v1/`, tự dựng
+môi trường/mạng, chạy tự động ~8 h, tiết kiệm token. Loop cũ (D-014) giữ tắt; Kaggle qua `research_v1/ops/kpush.py`.
+Kết quả và bài học: `research_v1/HANDOFF_RV1.md`.
+
+## D-020 (2026-12-13, chủ dự án) — research_v1 Wave 3: D04 và D10
+Chủ dự án chọn Wave 3 cho D04 (phương pháp đóng băng M1-ms, D04-D) và D10 (M1 unit-level e-process, D10-S).
+Protocol D04-C / D10-C khoá ở 00a08e8 trước mọi lần chạy; chỉ dùng cơ chế/thiết kế mới và partition confirm.
+Đính chính kèm theo: lỗi D10-S N05_1to50 là lỗi harness split (S rỗng), không phải lỗi EGC/MAD; sửa ở `research_v1/jobs/G0-B/sim.py`.
