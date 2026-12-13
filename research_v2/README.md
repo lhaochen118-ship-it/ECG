@@ -11,6 +11,6 @@ branch `claude/determined-noether-885alh`, and CLAUDE.md requires locking protoc
 results. So: commits go only to that branch, only under `research_v2/` (+ the bundle list in
 `research_v1/ops/kpush.py`), never touching `ecl/` defaults or historical `research_v1` results.
 
-Deviation (13-12 ~09:20 UTC): W1 Track A/C S1 started after the D10 half of R0-REPRO passed (4000/4000 units
+Deviation (13-12 ~08:35 UTC): W1 Track A/C S1 started after the D10 half of R0-REPRO passed (4000/4000 units
 bit-identical) and R0-PRIOR passed, while the D04 half was still queued on Kaggle RTX. Track B (which builds on D04)
 waits for the D04 half. Reason: the RTX queue can take hours; A/C do not use the D04 code.

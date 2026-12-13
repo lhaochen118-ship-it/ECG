@@ -19,4 +19,5 @@ def md_table(header, rows):
 
 
 def write_verdict(path, job, verdict, **kw):
-    json.dump(dict(job_id=job, verdict=verdict, **kw), open(path, "w"), indent=1, default=str)
+    json.dump(dict(job_id=job, verdict=verdict, **kw), open(path, "w"), indent=1,
+              default=lambda o: o.item() if hasattr(o, "item") else str(o))

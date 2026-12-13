@@ -1,0 +1,17 @@
+# A3-POWER — S1 report (13-12)
+
+- Hypothesis: a valid predictable betting strategy beats the D10 fixed-grid mixture in power/stopping time.
+- Protocol: protocol.md (locked in commit ad92d4d before the run). Code: sim_a3.py, research_v2/lib/eproc.py.
+- Cases run: 12 cells (delta {0,.2,.5} x sizes {bal, 1:50} x ICC {0,.6}), each evaluated at G = 50 and 100 (sequential
+  methods on a 400-group horizon), 300 null / 200 alternative reps, 6 methods. Skipped: CS width for betting methods
+  (only EB-CS gives an explicit CS — stated in protocol).
+- Raw: raw/s1.jsonl. Tables: A3_TABLES.md. Verdict: verdict.json.
+- Primary metric: all six methods calibrated in all 8 null cell x G combinations (Wilson lower <= .05).
+  Mean power at G = 100, delta = .2 (4 cells): grid .073, aGRAPA .655 (+58.2 pp), ONS .038, fixed/EB-CS/seqfix 0.
+  Median groups to 80% power: grid 209, aGRAPA 150 (-28%), ONS 234, EB-CS 315, fixed 365.
+- Gate verdict: **PASS** (screening only) — aGRAPA meets both criteria (>= 15 pp, >= 25% fewer groups).
+  Mechanism: the grid mixture pays log(20) for averaging 20 bets; aGRAPA plugs in mu/(var + mu^2) (capped .9) with
+  no mixture penalty. Prior art: aGRAPA is Waudby-Smith & Ramdas (2024) — benchmark value, not novelty.
+- Compute: < 1 min on 1 CPU core.
+- Next permitted: A3 S2 with <= 3 methods (aGRAPA, grid, ONS): 2,000 null / 500 alternative reps at G = 100, 200
+  (+ delta = .1 if power stays low). A5 still needs A1, A2, A4 to pass.

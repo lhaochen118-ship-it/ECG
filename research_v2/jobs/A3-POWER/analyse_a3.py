@@ -19,7 +19,7 @@ for m in M:
     if m == "grid": continue
     gain = pw[m] - pw["grid"]; red = (1 - n80[m] / n80["grid"]) if m in n80 else None
     ok = calib[m] and (gain >= .15 or (red is not None and red >= .25))
-    res[m] = dict(calibrated=calib[m], power_gain_pp=round(100 * gain, 1), n80_reduction=None if red is None else round(red, 3), passes=ok)
+    res[m] = dict(calibrated=bool(calib[m]), power_gain_pp=round(100 * float(gain), 1), n80_reduction=None if red is None else round(float(red), 3), passes=bool(ok))
 verdict = "PASS" if any(v["passes"] for v in res.values()) else "FAIL"
 md = ["# A3-POWER S1 tables", "", "## Null (delta = 0): false rejections (Wilson 95% CI)", md_table(["cell", "method", "G=50", "G=100"], t1),
       "", "## Alternatives", md_table(["cell", "method", "power G=50", "power G=100", "N80", "median stop"], t2), "",

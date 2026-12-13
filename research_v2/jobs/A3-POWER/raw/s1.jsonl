@@ -1,0 +1,72 @@
+{"delta": 0, "sizes": "bal", "icc": 0, "method": "grid", "R": 300, "rej50": 0, "rej100": 0, "n80": null, "median_stop": 401.0, "secs": 0.061}
+{"delta": 0, "sizes": "bal", "icc": 0, "method": "fixed", "R": 300, "rej50": 0, "rej100": 0, "n80": null, "median_stop": 401.0, "secs": 0.002}
+{"delta": 0, "sizes": "bal", "icc": 0, "method": "agrapa", "R": 300, "rej50": 0, "rej100": 0, "n80": null, "median_stop": 401.0, "secs": 0.005}
+{"delta": 0, "sizes": "bal", "icc": 0, "method": "ons", "R": 300, "rej50": 0, "rej100": 0, "n80": null, "median_stop": 401.0, "secs": 0.006}
+{"delta": 0, "sizes": "bal", "icc": 0, "method": "ebcs", "R": 300, "rej50": 0, "rej100": 0, "n80": null, "median_stop": 401.0, "secs": 0.007, "ebcs_lower100_mean": -0.12058725934153512}
+{"delta": 0, "sizes": "bal", "icc": 0, "method": "seqfix", "R": 300, "rej50": 0, "rej100": 0, "n80": null, "median_stop": null, "secs": 0.0}
+{"delta": 0, "sizes": "bal", "icc": 0.6, "method": "grid", "R": 300, "rej50": 0, "rej100": 0, "n80": null, "median_stop": 401.0, "secs": 0.048}
+{"delta": 0, "sizes": "bal", "icc": 0.6, "method": "fixed", "R": 300, "rej50": 0, "rej100": 0, "n80": null, "median_stop": 401.0, "secs": 0.002}
+{"delta": 0, "sizes": "bal", "icc": 0.6, "method": "agrapa", "R": 300, "rej50": 0, "rej100": 0, "n80": null, "median_stop": 401.0, "secs": 0.004}
+{"delta": 0, "sizes": "bal", "icc": 0.6, "method": "ons", "R": 300, "rej50": 0, "rej100": 0, "n80": null, "median_stop": 401.0, "secs": 0.007}
+{"delta": 0, "sizes": "bal", "icc": 0.6, "method": "ebcs", "R": 300, "rej50": 0, "rej100": 0, "n80": null, "median_stop": 401.0, "secs": 0.007, "ebcs_lower100_mean": -0.12749671667183368}
+{"delta": 0, "sizes": "bal", "icc": 0.6, "method": "seqfix", "R": 300, "rej50": 0, "rej100": 0, "n80": null, "median_stop": null, "secs": 0.0}
+{"delta": 0, "sizes": "1to50", "icc": 0, "method": "grid", "R": 300, "rej50": 0, "rej100": 0, "n80": null, "median_stop": 401.0, "secs": 0.049}
+{"delta": 0, "sizes": "1to50", "icc": 0, "method": "fixed", "R": 300, "rej50": 0, "rej100": 0, "n80": null, "median_stop": 401.0, "secs": 0.002}
+{"delta": 0, "sizes": "1to50", "icc": 0, "method": "agrapa", "R": 300, "rej50": 0, "rej100": 0, "n80": null, "median_stop": 401.0, "secs": 0.006}
+{"delta": 0, "sizes": "1to50", "icc": 0, "method": "ons", "R": 300, "rej50": 0, "rej100": 0, "n80": null, "median_stop": 401.0, "secs": 0.011}
+{"delta": 0, "sizes": "1to50", "icc": 0, "method": "ebcs", "R": 300, "rej50": 0, "rej100": 0, "n80": null, "median_stop": 401.0, "secs": 0.009, "ebcs_lower100_mean": -0.12091590228271633}
+{"delta": 0, "sizes": "1to50", "icc": 0, "method": "seqfix", "R": 300, "rej50": 0, "rej100": 0, "n80": null, "median_stop": null, "secs": 0.001}
+{"delta": 0, "sizes": "1to50", "icc": 0.6, "method": "grid", "R": 300, "rej50": 0, "rej100": 0, "n80": null, "median_stop": 401.0, "secs": 0.061}
+{"delta": 0, "sizes": "1to50", "icc": 0.6, "method": "fixed", "R": 300, "rej50": 0, "rej100": 0, "n80": null, "median_stop": 401.0, "secs": 0.002}
+{"delta": 0, "sizes": "1to50", "icc": 0.6, "method": "agrapa", "R": 300, "rej50": 0, "rej100": 0, "n80": null, "median_stop": 401.0, "secs": 0.005}
+{"delta": 0, "sizes": "1to50", "icc": 0.6, "method": "ons", "R": 300, "rej50": 0, "rej100": 0, "n80": null, "median_stop": 401.0, "secs": 0.006}
+{"delta": 0, "sizes": "1to50", "icc": 0.6, "method": "ebcs", "R": 300, "rej50": 0, "rej100": 0, "n80": null, "median_stop": 401.0, "secs": 0.01, "ebcs_lower100_mean": -0.12651301047531158}
+{"delta": 0, "sizes": "1to50", "icc": 0.6, "method": "seqfix", "R": 300, "rej50": 0, "rej100": 0, "n80": null, "median_stop": null, "secs": 0.0}
+{"delta": 0.2, "sizes": "bal", "icc": 0, "method": "grid", "R": 200, "rej50": 0, "rej100": 3, "n80": 140.0, "median_stop": 129.0, "secs": 0.04}
+{"delta": 0.2, "sizes": "bal", "icc": 0, "method": "fixed", "R": 200, "rej50": 0, "rej100": 0, "n80": 320.0, "median_stop": 307.0, "secs": 0.001}
+{"delta": 0.2, "sizes": "bal", "icc": 0, "method": "agrapa", "R": 200, "rej50": 1, "rej100": 200, "n80": 82.0, "median_stop": 73.0, "secs": 0.003}
+{"delta": 0.2, "sizes": "bal", "icc": 0, "method": "ons", "R": 200, "rej50": 0, "rej100": 4, "n80": 142.0, "median_stop": 130.0, "secs": 0.006}
+{"delta": 0.2, "sizes": "bal", "icc": 0, "method": "ebcs", "R": 200, "rej50": 0, "rej100": 0, "n80": 259.20000000000005, "median_stop": 245.0, "secs": 0.005, "ebcs_lower100_mean": -0.06985565133990436}
+{"delta": 0.2, "sizes": "bal", "icc": 0, "method": "seqfix", "R": 200, "rej50": 0, "rej100": 0, "n80": null, "median_stop": null, "secs": 0.0}
+{"delta": 0.2, "sizes": "bal", "icc": 0.6, "method": "grid", "R": 200, "rej50": 0, "rej100": 20, "n80": 256.40000000000003, "median_stop": 174.0, "secs": 0.034}
+{"delta": 0.2, "sizes": "bal", "icc": 0.6, "method": "fixed", "R": 200, "rej50": 0, "rej100": 0, "n80": null, "median_stop": 318.5, "secs": 0.001}
+{"delta": 0.2, "sizes": "bal", "icc": 0.6, "method": "agrapa", "R": 200, "rej50": 20, "rej100": 93, "n80": 194.20000000000002, "median_stop": 111.0, "secs": 0.003}
+{"delta": 0.2, "sizes": "bal", "icc": 0.6, "method": "ons", "R": 200, "rej50": 0, "rej100": 9, "n80": 282.0, "median_stop": 201.0, "secs": 0.006}
+{"delta": 0.2, "sizes": "bal", "icc": 0.6, "method": "ebcs", "R": 200, "rej50": 0, "rej100": 0, "n80": 355.4000000000001, "median_stop": 278.5, "secs": 0.005, "ebcs_lower100_mean": -0.0778018272693684}
+{"delta": 0.2, "sizes": "bal", "icc": 0.6, "method": "seqfix", "R": 200, "rej50": 0, "rej100": 0, "n80": null, "median_stop": null, "secs": 0.0}
+{"delta": 0.2, "sizes": "1to50", "icc": 0, "method": "grid", "R": 200, "rej50": 0, "rej100": 19, "n80": 169.60000000000005, "median_stop": 139.0, "secs": 0.032}
+{"delta": 0.2, "sizes": "1to50", "icc": 0, "method": "fixed", "R": 200, "rej50": 0, "rej100": 0, "n80": 344.0, "median_stop": 305.0, "secs": 0.001}
+{"delta": 0.2, "sizes": "1to50", "icc": 0, "method": "agrapa", "R": 200, "rej50": 13, "rej100": 153, "n80": 106.20000000000002, "median_stop": 80.5, "secs": 0.003}
+{"delta": 0.2, "sizes": "1to50", "icc": 0, "method": "ons", "R": 200, "rej50": 0, "rej100": 8, "n80": 189.20000000000002, "median_stop": 155.0, "secs": 0.006}
+{"delta": 0.2, "sizes": "1to50", "icc": 0, "method": "ebcs", "R": 200, "rej50": 0, "rej100": 0, "n80": 284.20000000000005, "median_stop": 254.0, "secs": 0.005, "ebcs_lower100_mean": -0.07169561096014872}
+{"delta": 0.2, "sizes": "1to50", "icc": 0, "method": "seqfix", "R": 200, "rej50": 0, "rej100": 0, "n80": null, "median_stop": null, "secs": 0.0}
+{"delta": 0.2, "sizes": "1to50", "icc": 0.6, "method": "grid", "R": 200, "rej50": 0, "rej100": 16, "n80": 248.0, "median_stop": 186.5, "secs": 0.033}
+{"delta": 0.2, "sizes": "1to50", "icc": 0.6, "method": "fixed", "R": 200, "rej50": 0, "rej100": 0, "n80": 385.20000000000005, "median_stop": 327.5, "secs": 0.001}
+{"delta": 0.2, "sizes": "1to50", "icc": 0.6, "method": "agrapa", "R": 200, "rej50": 20, "rej100": 78, "n80": 211.60000000000014, "median_stop": 123.0, "secs": 0.003}
+{"delta": 0.2, "sizes": "1to50", "icc": 0.6, "method": "ons", "R": 200, "rej50": 0, "rej100": 9, "n80": 279.0, "median_stop": 200.0, "secs": 0.006}
+{"delta": 0.2, "sizes": "1to50", "icc": 0.6, "method": "ebcs", "R": 200, "rej50": 0, "rej100": 0, "n80": 345.6, "median_stop": 285.0, "secs": 0.005, "ebcs_lower100_mean": -0.07771936262628955}
+{"delta": 0.2, "sizes": "1to50", "icc": 0.6, "method": "seqfix", "R": 200, "rej50": 0, "rej100": 0, "n80": null, "median_stop": null, "secs": 0.0}
+{"delta": 0.5, "sizes": "bal", "icc": 0, "method": "grid", "R": 200, "rej50": 41, "rej100": 200, "n80": 56.0, "median_stop": 53.0, "secs": 0.033}
+{"delta": 0.5, "sizes": "bal", "icc": 0, "method": "fixed", "R": 200, "rej50": 0, "rej100": 0, "n80": 127.0, "median_stop": 122.0, "secs": 0.001}
+{"delta": 0.5, "sizes": "bal", "icc": 0, "method": "agrapa", "R": 200, "rej50": 200, "rej100": 200, "n80": 33.0, "median_stop": 30.0, "secs": 0.003}
+{"delta": 0.5, "sizes": "bal", "icc": 0, "method": "ons", "R": 200, "rej50": 69, "rej100": 200, "n80": 55.0, "median_stop": 52.0, "secs": 0.006}
+{"delta": 0.5, "sizes": "bal", "icc": 0, "method": "ebcs", "R": 200, "rej50": 0, "rej100": 150, "n80": 101.0, "median_stop": 97.0, "secs": 0.005, "ebcs_lower100_mean": 0.0041856566673508415}
+{"delta": 0.5, "sizes": "bal", "icc": 0, "method": "seqfix", "R": 200, "rej50": 0, "rej100": 0, "n80": null, "median_stop": null, "secs": 0.0}
+{"delta": 0.5, "sizes": "bal", "icc": 0.6, "method": "grid", "R": 200, "rej50": 48, "rej100": 199, "n80": 72.0, "median_stop": 60.0, "secs": 0.037}
+{"delta": 0.5, "sizes": "bal", "icc": 0.6, "method": "fixed", "R": 200, "rej50": 0, "rej100": 17, "n80": 142.0, "median_stop": 126.5, "secs": 0.001}
+{"delta": 0.5, "sizes": "bal", "icc": 0.6, "method": "agrapa", "R": 200, "rej50": 169, "rej100": 200, "n80": 46.20000000000002, "median_stop": 34.0, "secs": 0.003}
+{"delta": 0.5, "sizes": "bal", "icc": 0.6, "method": "ons", "R": 200, "rej50": 31, "rej100": 196, "n80": 80.0, "median_stop": 64.0, "secs": 0.006}
+{"delta": 0.5, "sizes": "bal", "icc": 0.6, "method": "ebcs", "R": 200, "rej50": 0, "rej100": 88, "n80": 118.20000000000002, "median_stop": 103.5, "secs": 0.005, "ebcs_lower100_mean": -0.002536035072239358}
+{"delta": 0.5, "sizes": "bal", "icc": 0.6, "method": "seqfix", "R": 200, "rej50": 0, "rej100": 0, "n80": null, "median_stop": null, "secs": 0.001}
+{"delta": 0.5, "sizes": "1to50", "icc": 0, "method": "grid", "R": 200, "rej50": 55, "rej100": 200, "n80": 61.0, "median_stop": 54.5, "secs": 0.033}
+{"delta": 0.5, "sizes": "1to50", "icc": 0, "method": "fixed", "R": 200, "rej50": 0, "rej100": 0, "n80": 134.0, "median_stop": 123.5, "secs": 0.001}
+{"delta": 0.5, "sizes": "1to50", "icc": 0, "method": "agrapa", "R": 200, "rej50": 197, "rej100": 200, "n80": 38.0, "median_stop": 32.0, "secs": 0.003}
+{"delta": 0.5, "sizes": "1to50", "icc": 0, "method": "ons", "R": 200, "rej50": 56, "rej100": 200, "n80": 63.0, "median_stop": 55.0, "secs": 0.006}
+{"delta": 0.5, "sizes": "1to50", "icc": 0, "method": "ebcs", "R": 200, "rej50": 0, "rej100": 122, "n80": 109.0, "median_stop": 97.0, "secs": 0.005, "ebcs_lower100_mean": 0.002204633300725599}
+{"delta": 0.5, "sizes": "1to50", "icc": 0, "method": "seqfix", "R": 200, "rej50": 0, "rej100": 0, "n80": null, "median_stop": null, "secs": 0.0}
+{"delta": 0.5, "sizes": "1to50", "icc": 0.6, "method": "grid", "R": 200, "rej50": 59, "rej100": 194, "n80": 72.0, "median_stop": 58.5, "secs": 0.033}
+{"delta": 0.5, "sizes": "1to50", "icc": 0.6, "method": "fixed", "R": 200, "rej50": 0, "rej100": 16, "n80": 144.0, "median_stop": 127.0, "secs": 0.002}
+{"delta": 0.5, "sizes": "1to50", "icc": 0.6, "method": "agrapa", "R": 200, "rej50": 173, "rej100": 199, "n80": 45.0, "median_stop": 35.0, "secs": 0.003}
+{"delta": 0.5, "sizes": "1to50", "icc": 0.6, "method": "ons", "R": 200, "rej50": 45, "rej100": 190, "n80": 78.0, "median_stop": 62.0, "secs": 0.006}
+{"delta": 0.5, "sizes": "1to50", "icc": 0.6, "method": "ebcs", "R": 200, "rej50": 0, "rej100": 90, "n80": 118.20000000000002, "median_stop": 103.5, "secs": 0.005, "ebcs_lower100_mean": -0.002595460705875471}
+{"delta": 0.5, "sizes": "1to50", "icc": 0.6, "method": "seqfix", "R": 200, "rej50": 0, "rej100": 0, "n80": null, "median_stop": null, "secs": 0.0}

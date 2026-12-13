@@ -1,0 +1,8 @@
+{
+ "job_id": "C1-DEPENDENCE-SIM",
+ "verdict": "PASS",
+ "stage": "S1",
+ "d10_miscalibrated": [
+  "C2(0.95) G=100: 47/300"
+ ]
+}
