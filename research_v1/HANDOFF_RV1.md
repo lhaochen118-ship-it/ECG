@@ -16,6 +16,7 @@ của phiên chạy gói `ECG_Research_Handoff_V1.1` (runbook: `research_v1/agen
 - Tự dựng môi trường/mạng, không hỏi lại; chạy tự động ~8 h (từ ~15:50 UTC 12-12), tiết kiệm token nhưng không
   hy sinh độ chính xác. Nếu chạm giới hạn sử dụng 5 h thì tạm dừng và tự chạy tiếp khi reset (heartbeat `send_later`).
 - Mỗi tài khoản Kaggle chỉ chạy **1 job GPU** cùng lúc (chạy dày → vào hàng đợi).
+- 13-12: chủ dự án chọn Wave 3 cho D04 + D10 (D-020) và yêu cầu lưu mọi thông tin hữu ích lên repo, không sót.
 - Bất biến của gói: không dùng holdout lịch sử làm xác nhận mới; không tune trên test; screen 3 seed, xác nhận 5–10;
   đơn vị suy luận là dataset/group; screen ≤ 3 mức cho mỗi siêu tham số chính; 1 smoke trước mỗi full screen;
   giữ mọi kết quả âm/không kết luận; phân biệt lỗi cài đặt với kết quả âm; tách certified/refit/base; không
@@ -201,6 +202,34 @@ thực tế descriptive trên avocado/beijing/mip), `jobs/D10-C/protocol.md` (4 
 tổng hợp từ cấu trúc nhóm thật của partition confirm, C05 = N05_1to50 chạy lại sau sửa harness, gate Wilson **upper** ≤ 0.05).
 Trạng thái chạy: `STATE_RV1.md`. Kết quả sẽ ở `jobs/D04-C/`, `jobs/D10-C/`, tổng hợp `CONFIRMATION_REPORT.md`.
 Bài học: trước khi viết nguyên nhân lỗi vào báo cáo, tái hiện unit lỗi (D10: tôi đã ghi nhầm "MAD = 0", thật ra S rỗng).
+
+### Quan sát smoke Wave 3 (1 unit mỗi thiết kế — KHÔNG phải kết quả)
+- D10-C smoke (11 unit, cục bộ): mọi thiết kế chạy, 0 lỗi; C04_dup_imb: B0 row e-process đã hợp nhất (dấu hiệu phản ví
+  dụ trùng lặp lặp lại); Y_mip (target thật): M1 hợp nhất với true gain +4.1 trên đơn vị mới → M1 có power trên dữ liệu
+  thật có tín hiệu mạnh. Chi phí: ~0.4–2.4 s/unit, medicare ~10 s (nạp pool 163k dòng, cache theo worker).
+- Kích thước fresh thực tế: medicare ≥ 4,000 dòng; avocado ≈ 1,020 (54 region, 20 dùng cho S/V); mip ≈ 490 (218 instance).
+- D04-C smoke H04 (single-index, input tương quan, n=4,096, seed 0): M1-ms MSE 0.0971 (capture 0.986), MLP-OPG 0.0975
+  (0.984), SIR 0.1002 (0.973), RFM 0.1076, MLP 0.114, LightGBM 0.203, oracle 0.0931. → Ở r = 1 các estimator cổ điển
+  rất gần M1-ms; ô H04 có nguy cơ không qua gate Bonferroni. Đây là dự đoán trước kết quả, ghi lại để không bị đọc
+  ngược sau khi có số.
+- Thời gian smoke D04-C cục bộ: M1-ms 85 s/unit ở d=120, n=4,096 (5 restart); toàn bộ synth 640 unit chạy trên Kaggle
+  RTX (48 CPU), chạy đua e09 + e08 (cả hai RUNNING lúc 03:24 UTC 13-12).
+
+### Sai lệch đã biết so với runbook (ghi để không bị hiểu nhầm)
+- Cấu trúc thư mục: runbook §17 đề xuất `research_v1/results/{positive,negative,...}` và `research_v1/reports/`; thực tế
+  mỗi job tự chứa kết quả/báo cáo trong `jobs/<ID>/`, tổng hợp ở `WAVE0_REPORT.md`, `WAVE1_SUMMARY.md`
+  (≈ WAVE1_SCREENING_REPORT), `HANDOFF_RV1.md` (≈ DIRECTION_DECISIONS), sắp có `CONFIRMATION_REPORT.md`.
+- Schema hàng kết quả (runbook §17: job_id, commit_sha, code_hash, dataset_hash, split_hash, ci_low/high, peak_ram …):
+  chỉ G0-A/G0-C có đủ; các sim Wave 1/3 ghi trường tối thiểu (unit, seed, metric, thời gian, status). Provenance thay
+  thế: commit khoá protocol + `pip_freeze.txt` + manifest/split hash của G0-D. Muốn đầy đủ phải thêm bước hậu xử lý.
+- Plots: chưa sinh (chỉ bảng markdown).
+- D10-D (định lý/chứng minh đầy đủ, phản ví dụ, kiểm căn chỉnh) chưa chạy như job riêng: `D10-S/theorem.md` + phản ví dụ
+  của D10-S + C05 trong D10-C thay một phần.
+
+### Dòng thời gian (UTC)
+12-12 ~14:20 probe Kaggle xếp hàng >1 h · 16:56 G0-C vào hàng đợi e08 · 17:39 G0-C e10 v1 hỏng (manifest) · ~19:13
+G0-C e10 v2 chạy · ~21:15 Wave 0 PASS · 21:xx D06/D11 xong · ~22:05–22:31 D02/D04-D/D09 Kaggle xong · 23:30 D03 xong ·
+13-12 ~03:05 Wave 3 khoá (00a08e8) và khởi chạy.
 
 ## 7. Hướng phát triển đề xuất (cần chủ dự án duyệt)
 1. **Wave 3 (xác nhận, chỉ partition confirm, 5–10 seed, protocol mới khoá trước):**
