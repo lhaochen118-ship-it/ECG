@@ -34,12 +34,16 @@ def block(Z, b=5):
     return M[:, ::2]
 
 
-def main():
-    f = open(HERE / "raw/s1.jsonl", "w")
-    for ci, (des, par) in enumerate(DESIGNS):
-        for G in (50, 100):
+S2_DESIGNS = [("C2", .95), ("C3", 5), ("C1", .8)]
+
+
+def main(phase="s1"):
+    f = open(HERE / f"raw/{phase}.jsonl", "w"); s2 = phase == "s2"
+    for ci, (des, par) in enumerate(S2_DESIGNS if s2 else DESIGNS):
+        if s2: ci = 100 + ci
+        for G in ((100, 200) if s2 else (50, 100)):
             for delta in (0, .2):
-                R = 300 if delta == 0 else 200
+                R = (2000 if delta == 0 else 500) if s2 else (300 if delta == 0 else 200)
                 rng = np.random.default_rng(3_000_000 * (ci + 1) + G + int(delta * 10))
                 Z = np.clip(S * (delta + u_proc(des, par, R, G, rng) + rng.normal(0, np.sqrt(V), (R, G))), -1, 1)
                 for meth, X in (("D10", Z), ("block", block(Z))):
@@ -51,4 +55,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1] if len(sys.argv) > 1 else "s1")

@@ -1,2 +1,3 @@
 S1 30 bal {'mean_tg_inc': 0.2784271726813279, 'mean_tg_anc': -0.0001225042695669136, 'A_promote': 0, 'B_FS': 0, 'C_falseFS': 0}
 S1 30 1to10 {'mean_tg_inc': 0.27991711608710124, 'mean_tg_anc': -6.212677441074001e-05, 'A_promote': 3, 'B_FS': 0, 'C_falseFS': 0}
+S1 60 bal {'mean_tg_inc': 0.2845690120224134, 'mean_tg_anc': -5.998279911750358e-05, 'A_promote': 272, 'B_FS': 0, 'C_falseFS': 0}

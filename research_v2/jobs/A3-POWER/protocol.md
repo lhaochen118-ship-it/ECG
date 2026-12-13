@@ -24,3 +24,11 @@ INCONCLUSIVE if the best method's gain CI straddles the threshold by MC error on
 S2 (2000 null / 500 alt reps at G = 100, 200, <= 3 best methods) only after PASS.
 Not run: CS width for betting methods (only EB-CS produces an explicit CS; its final lower bound is reported).
 Artifacts: raw/s1.jsonl (one line per cell x method), analyse_a3.py, A3_TABLES.md, verdict.json, REPORT.md.
+
+## S2 (added 13-12 after S1 PASS; locked before the S2 run)
+Methods: grid (baseline), aGRAPA, ONS (<= 3). Cells: delta {0, .1, .2} (delta = .1 added because grid power at .2
+was low) x sizes {bal, 1:50} x ICC {0, .6}; power read at G = 100 and 200 on a 400-group horizon; 2,000 null reps,
+500 alternative reps; new seed stream (+777). `python sim_a3.py s2` -> raw/s2.jsonl; analyse_a3.py s2.
+Gate S2 (PASS): aGRAPA calibrated in all null cells x G (Wilson lower <= .05 at 2,000 reps) AND its mean power gain
+over grid at G = 100, delta = .2 is >= 15 pp (or median N80 reduction >= 25%). S3 (10,000 reps on 2 null cells)
+only after S2 PASS.
