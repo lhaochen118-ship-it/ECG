@@ -1,0 +1,24 @@
+{
+ "job_id": "A5-REAL-GROUPED",
+ "verdict": "INCONCLUSIVE",
+ "gate": {
+  "evaluable": [
+   "corporate_credit_rating",
+   "nba_shot_logs",
+   "parkinsons_telemonitoring",
+   "us_crime_state"
+  ],
+  "g1": true,
+  "xnull_FS_agrapa": "0/80",
+  "xnull_FS_grid": "0/80",
+  "g2": true,
+  "harm_flagged": [],
+  "g3": true,
+  "effect_tasks": [
+   "corporate_credit_rating"
+  ],
+  "g4": false,
+  "xnull_incumbent_only_promote": "40/80"
+ },
+ "failures": 0
+}
