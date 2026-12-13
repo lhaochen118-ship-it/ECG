@@ -1,7 +1,7 @@
 """krun — run one job on Kaggle under the owner's queue rules (2026-12-13), on top of research_v1/ops/kpush.py.
 
 Rules:
-  1. Accounts with L4 x4 (gpu_caps.json value starts with "shape:NvidiaL4") are tried first, on L4 x4; the job code
+  1. Accounts with L4 x4 (gpu_caps.json value "l4" = NvidiaL4 + gemma-4-developer-agent) are tried first, on L4 x4; the job code
      must use all 4 GPUs (research_v2/lib/multigpu.py) and the batch-size ladder (research_v2/lib/bsfallback.py).
      If a push stays QUEUED > 20 min: confirm it is still QUEUED, delete it, push again. After 3 such attempts on one
      account, move to the next account.
@@ -46,7 +46,7 @@ def caps():
 def plan(accounts):
     """L4 x4 accounts first (in the given order), then RTX accounts."""
     c = caps()
-    l4 = [a for a in accounts if str(c.get(a, "")).startswith("shape:NvidiaL4")]
+    l4 = [a for a in accounts if c.get(a) == "l4"]
     return [(a, c[a], L4_LIMIT_S) for a in l4] + [(a, "rtx", RTX_LIMIT_S) for a in accounts if a not in l4]
 
 

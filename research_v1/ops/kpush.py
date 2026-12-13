@@ -4,7 +4,7 @@ Rules: tokens only in $RV1_SECRETS (TSV alias, username, token, kinds; chmod 600
 logs carry aliases only; kernels are named ecg-<job>; never touch kernels without the ecg- prefix; one GPU job per
 account at a time (owner, 2026-12-12).
 
-  python research_v1/ops/kpush.py push   <alias> <job_slug> <entry.py> [--gpu rtx|t4|none] [--internet]
+  python research_v1/ops/kpush.py push   <alias> <job_slug> <entry.py> [--gpu rtx|l4|t4|none] [--internet]
                                           [--data f1,f2] [--args '...']
   python research_v1/ops/kpush.py status <alias> <job_slug>
   python research_v1/ops/kpush.py pull   <alias> <job_slug> <dest_dir>
@@ -29,6 +29,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 SECRETS = os.environ.get("RV1_SECRETS", "/tmp/claude-0/s/639747784060/scratchpad/secrets/accounts.tsv")
 BUNDLE_DIRS = ("ecl", "bench", "research_v1/lib", "research_v1/jobs", "research_v1/ops", "research_v2/lib", "research_v2/jobs", "research_v2/ops")
 SCRIPT_LIMIT = 950_000
+# Kaggle GPU grants (learned from the HMM-Develop dispatcher, 2026-12-13): the machine shape alone silently falls back.
+COMPETITION = {"rtx": ["generalist-gaming-agent"], "l4": ["gemma-4-developer-agent"]}
 _last = [0.0]
 
 
@@ -108,9 +110,11 @@ def push(a, job, entry, gpu="none", internet=False, data=(), args=(), pips=(), d
     meta = {"id": f"{owner}/{slug}", "title": slug, "code_file": "script.py", "language": "python",
             "kernel_type": "script", "is_private": True, "enable_gpu": gpu != "none", "enable_tpu": False,
             "enable_internet": bool(internet), "dataset_sources": list(datasets), "kernel_sources": [], "model_sources": [],
-            "competition_sources": ["generalist-gaming-agent"] if (gpu == "rtx" or gpu.endswith("+comp")) else []}
+            "competition_sources": COMPETITION.get(gpu, ["generalist-gaming-agent"] if gpu.endswith("+comp") else [])}
     if gpu == "rtx":
         meta["machine_shape"] = "NvidiaRtxPro6000"
+    elif gpu == "l4":  # L4 x4 (4 x 24 GB): needs the gemma-4-developer-agent grant (rules accepted on the account)
+        meta["machine_shape"] = "NvidiaL4"
     elif gpu == "t4":
         meta["machine_shape"] = "NvidiaTeslaT4"
     elif gpu.startswith("shape:"):  # explicit Kaggle machine shape (used by the L4x4 probe / research_v2/ops/krun.py)
