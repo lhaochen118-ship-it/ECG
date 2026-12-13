@@ -19,9 +19,15 @@ SMAVE, subagent-written, tests/test_sdr.py), report.py.
 ## Jobs (protocol locked by commit before each run)
 | job | status | verdict |
 |---|---|---|
-| R0-REPRO | D10 half: 4000/4000 bit-identical (local). D04 half: Kaggle RTX kernels ecg-r0-d04repro on e09 + e12 QUEUED; local cross-platform probe running | pending |
+| R0-REPRO | D10 half: 4000/4000 bit-identical (local). D04 half: Kaggle RTX kernels ecg-r0-d04repro on e09 + e12 QUEUED (since ~08:20); local probe 8/8 done, max rel risk diff .6% (descriptive) | pending |
 | R0-PRIOR | NOVELTY_MATRIX.md v2 (arXiv full texts) | PASS, novelty_low (no novelty claims for A/B/C mechanisms) |
-| A1–A4, C1, C2 | S1 running locally (scratchpad/run_ac.sh) | pending |
+| A1 | S1 PASS; S2 queued (scratchpad/run_a_s2.sh) | S1 PASS |
+| A2 | S1 PASS (tags participant_test_low_power, S5_failure_not_shown); S2 running | S1 PASS |
+| A3 | S1, S2, S3 PASS (aGRAPA vs grid +32..58 pp) | PASS (S3) |
+| A4 | S1 PASS (tag uninformative_nulls); S2 queued | S1 PASS |
+| C1 | S1, S2 PASS (D10 invalid under dependence) | PASS |
+| C2 | PASS (counterexample + routes 1–2) | PASS |
+| C3 (W2) | real temporal: D10 59% false alarms on electricity; route 2 calibrated but beats block on 1/4 tasks | FAIL → C4 pruned |
 | B1, B2 | code + protocols locked; waiting for D04 half of R0-REPRO | pending |
 | W2/W3 | gated | — |
 
