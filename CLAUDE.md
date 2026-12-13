@@ -12,8 +12,12 @@
   `git grep -nE 'KGAT_[A-Za-z0-9]{6}'` và grep tên tài khoản thật (danh sách ở scratchpad) phải rỗng.
 - **Không đụng kernel không phải của mình** (tiền tố `ecg-`); tài khoản dùng chung với dự án khác. Chỉ huỷ kernel
   `ecg-*` khi chắc chắn QUEUED.
-- **GPU = RTX PRO 6000** (ngoại lệ do chủ dự án 2026-12-12: e01/e02 dùng T4, kinds "CPU+T4" trong secrets) (`machine_shape: NvidiaRtxPro6000`, `competition_sources: ["generalist-gaming-agent"]`,
-  `enable_internet: false`, tài sản offline qua dataset). Không L4; T4 chỉ e01/e02.
+- **GPU (chủ dự án 2026-12-13, D-021, thay quy tắc cũ "không L4"):** acc có L4 x4 (`research_v2/ops/gpu_caps.json`) →
+  ưu tiên L4 x4, code phải dùng cả 4 GPU / 96 GB (`research_v2/lib/multigpu.py` + `bsfallback.py`), QUEUED > 20 phút →
+  huỷ, đẩy lại; 3 lần không chạy → acc khác. Acc không có L4 x4 → RTX PRO 6000 (`machine_shape: NvidiaRtxPro6000`,
+  `competition_sources: ["generalist-gaming-agent"]`), cùng quy tắc, giới hạn 40 phút. Trước khi đẩy: kiểm kỹ, không lỗi,
+  không chỗ chưa tối ưu (krun precheck). Dùng `python research_v2/ops/krun.py`. `enable_internet: false`, tài sản offline
+  qua dataset. T4 chỉ e01/e02.
 - **Invariant I1–I6 của plan** (S/V tách trước mọi thứ; bộ nhớ/proposal không đọc y_V; tham chiếu = memory-only;
   clip H, M; Bonferroni α/|C|; mặc định chỉ đổi qua J1.4/J1.6/J2.2 và ghi `state/DECISIONS.md`).
 - **Khoá giao thức bằng commit trước khi đọc kết quả**; kết quả âm báo như đã chạy; không chọn biến thể trên test.

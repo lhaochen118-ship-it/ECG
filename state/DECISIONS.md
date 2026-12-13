@@ -153,3 +153,10 @@ Kết quả và bài học: `research_v1/HANDOFF_RV1.md`.
 Chủ dự án chọn Wave 3 cho D04 (phương pháp đóng băng M1-ms, D04-D) và D10 (M1 unit-level e-process, D10-S).
 Protocol D04-C / D10-C khoá ở 00a08e8 trước mọi lần chạy; chỉ dùng cơ chế/thiết kế mới và partition confirm.
 Đính chính kèm theo: lỗi D10-S N05_1to50 là lỗi harness split (S rỗng), không phải lỗi EGC/MAD; sửa ở `research_v1/jobs/G0-B/sim.py`.
+
+## D-021 (2026-12-13, chủ dự án) — quy tắc GPU Kaggle mới (thay "không L4")
+1. Acc có L4 x4: ưu tiên L4 x4; code tận dụng tổng 96 GB VRAM / 4 GPU chạy song song; kiểm kỹ trước khi chạy (không lỗi,
+   không chỗ chưa tối ưu); QUEUED > 20 phút → huỷ, đẩy lại; 3 lần như vậy không được → đổi acc.
+2. Acc không có L4 x4: RTX PRO 6000, cùng quy tắc, giới hạn chờ 40 phút.
+Cài đặt: `research_v2/ops/krun.py` (đẩy/huỷ/đẩy lại/đổi acc, precheck), `research_v2/lib/multigpu.py` (1 tiến trình mỗi GPU,
+hàng đợi LPT động), `research_v2/ops/gpu_caps.json` (acc → shape, đo bằng kernel `research_v2/ops/probe_gpu.py`).

@@ -27,7 +27,7 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SECRETS = os.environ.get("RV1_SECRETS", "/tmp/claude-0/s/639747784060/scratchpad/secrets/accounts.tsv")
-BUNDLE_DIRS = ("ecl", "bench", "research_v1/lib", "research_v1/jobs", "research_v1/ops", "research_v2/lib", "research_v2/jobs")
+BUNDLE_DIRS = ("ecl", "bench", "research_v1/lib", "research_v1/jobs", "research_v1/ops", "research_v2/lib", "research_v2/jobs", "research_v2/ops")
 SCRIPT_LIMIT = 950_000
 _last = [0.0]
 
@@ -108,11 +108,13 @@ def push(a, job, entry, gpu="none", internet=False, data=(), args=(), pips=(), d
     meta = {"id": f"{owner}/{slug}", "title": slug, "code_file": "script.py", "language": "python",
             "kernel_type": "script", "is_private": True, "enable_gpu": gpu != "none", "enable_tpu": False,
             "enable_internet": bool(internet), "dataset_sources": list(datasets), "kernel_sources": [], "model_sources": [],
-            "competition_sources": ["generalist-gaming-agent"] if gpu == "rtx" else []}
+            "competition_sources": ["generalist-gaming-agent"] if (gpu == "rtx" or gpu.endswith("+comp")) else []}
     if gpu == "rtx":
         meta["machine_shape"] = "NvidiaRtxPro6000"
     elif gpu == "t4":
         meta["machine_shape"] = "NvidiaTeslaT4"
+    elif gpu.startswith("shape:"):  # explicit Kaggle machine shape (used by the L4x4 probe / research_v2/ops/krun.py)
+        meta["machine_shape"] = gpu[6:].replace("+comp", "")
     with tempfile.TemporaryDirectory() as d:
         open(os.path.join(d, "script.py"), "w").write(src)
         json.dump(meta, open(os.path.join(d, "kernel-metadata.json"), "w"), indent=1)
