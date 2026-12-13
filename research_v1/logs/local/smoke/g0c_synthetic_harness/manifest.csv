@@ -1,0 +1,4 @@
+slug,raw_path,target_col,task_type,positive_class,drop_cols,cat_cols,primary_metric,split_rule,group_col,time_col,regime
+syn_reg_iid,./syn.parquet,yr,regression,,yb,c,rmse,iid,,,smoke
+syn_bin_grp,./syn.parquet,yb,binary,pos,yr;t,c,logloss,group,grp,,smoke
+syn_reg_time,./syn.parquet,yr,regression,,yb;grp,c,rmse,temporal,,t,smoke
