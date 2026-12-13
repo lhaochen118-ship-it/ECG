@@ -1,0 +1,18 @@
+{
+  "package": "ECG Detailed Experiment Blueprint V2.1",
+  "status": "plan_only_no_new_experiments_run",
+  "pdf": "ECG_Detailed_Experiment_Blueprint_V2.1.pdf",
+  "files": [
+    "ECG_Detailed_Experiment_Blueprint_V2.1.pdf",
+    "AGENT_START_PROMPT_V2.1.txt",
+    "EXPERIMENT_REGISTRY_V2.1.json",
+    "MANIFEST.json"
+  ],
+  "jobs": 16,
+  "wave_counts": {
+    "W0": 2,
+    "W1": 8,
+    "W2": 3,
+    "W3": 3
+  }
+}

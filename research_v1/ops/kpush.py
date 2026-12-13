@@ -27,7 +27,7 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SECRETS = os.environ.get("RV1_SECRETS", "/tmp/claude-0/s/639747784060/scratchpad/secrets/accounts.tsv")
-BUNDLE_DIRS = ("ecl", "bench", "research_v1/lib", "research_v1/jobs", "research_v1/ops")
+BUNDLE_DIRS = ("ecl", "bench", "research_v1/lib", "research_v1/jobs", "research_v1/ops", "research_v2/lib", "research_v2/jobs")
 SCRIPT_LIMIT = 950_000
 _last = [0.0]
 
