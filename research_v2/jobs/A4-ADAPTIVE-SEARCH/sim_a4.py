@@ -10,8 +10,8 @@ G = 60
 
 
 def family(cell, K, C, XS, yS, rng):
-    lams = [1.0] if C == 1 else [100., 10., 1.]
-    epss = [.2] if C == 1 else [.05, .1, .2]
+    lams = {1: [1.0], 3: [100., 10., 1.], 5: [1000., 100., 10., 1., .1]}[C]
+    epss = {1: [.2], 3: [.05, .1, .2], 5: [.025, .05, .1, .15, .2]}[C]
     mu = yS.mean(); fams = []
     W = rng.normal(0, np.sqrt(.1), (K, GS.P))
     subs = [rng.choice(GS.P, 3, replace=False) for _ in range(K)]
@@ -54,12 +54,21 @@ def one(cell, K, C, seed):
     return out
 
 
+def _one(a): return one(*a)
+
+
 def main(phase):
-    reps = 20 if phase == "s0" else 300
-    cells = [(c, K, C) for c in ("N1", "N2", "POS") for K in (1, 5) for C in (1, 3)] + [("N3", 5, C) for C in (1, 3)]
-    f = open(HERE / f"raw/{phase}.jsonl", "w")
+    from multiprocessing import get_context
+    s2 = phase == "s2"
+    if s2:
+        cells = [(c, K, C) for c in ("N2", "N3", "POS") for K in (5, 20) for C in (3, 5)]
+    else:
+        cells = [(c, K, C) for c in ("N1", "N2", "POS") for K in (1, 5) for C in (1, 3)] + [("N3", 5, C) for C in (1, 3)]
+    f = open(HERE / f"raw/{phase}.jsonl", "w"); P = get_context("fork").Pool(4)
     for ci, (cell, K, C) in enumerate(cells):
-        outs = [one(cell, K, C, 5_000_000 * (ci + 1) + r + (10_000 if phase == "s0" else 0)) for r in range(reps)]
+        reps = (500 if cell == "POS" else 2000) if s2 else (20 if phase == "s0" else 300)
+        off = 10_000 if phase == "s0" else (700_000 if s2 else 0)
+        outs = P.map(_one, [(cell, K, C, 5_000_000 * (ci + 1) + r + off) for r in range(reps)], chunksize=20)
         row = dict(cell=cell, K=K, C=C, R=reps)
         for a in ("naive", "sonly", "bonf", "preq"):
             prom = np.array([o[a][0] for o in outs]); tg = np.array([o[a][1] for o in outs], float)

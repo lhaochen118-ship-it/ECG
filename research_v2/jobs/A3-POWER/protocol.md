@@ -32,3 +32,8 @@ was low) x sizes {bal, 1:50} x ICC {0, .6}; power read at G = 100 and 200 on a 4
 Gate S2 (PASS): aGRAPA calibrated in all null cells x G (Wilson lower <= .05 at 2,000 reps) AND its mean power gain
 over grid at G = 100, delta = .2 is >= 15 pp (or median N80 reduction >= 25%). S3 (10,000 reps on 2 null cells)
 only after S2 PASS.
+
+## S3 (added 13-12 after S2 PASS; locked before the S3 run)
+Methods grid and aGRAPA. 10,000 null reps in the two most heterogeneous null cells (bal/ICC .6 and 1:50/ICC .6) and
+2,000 alt reps (delta .2) in the same two size/ICC cells; horizon 400; power at G = 100, 200; seed offset 333.
+Gate S3: aGRAPA calibrated (Wilson lower <= .05 at 10,000 reps) and its power gain >= 15 pp at G = 100 replicates.

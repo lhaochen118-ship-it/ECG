@@ -33,3 +33,8 @@ positive control S3 had 0/20 FS detections at G = 60 (mean Z ~ .05), i.e. the ce
 SR 2-6/20; S1 unchanged). No S2/S4 or null cell was looked at for this choice. S0 checks: models are fitted only on
 S arrays (code: models(sc, XS, yS)); truth signs as expected (S1 gain vs incumbent > 0, vs anchor ~ -1e-4; S2 < 0;
 S3 > 0 both; S4 < 0 both).
+
+## S2 (added 13-12 after S1 PASS; locked before the S2 run)
+G in {60, 100, 200}; sizes bal, 1:10, 1:50 (m in {2, 100}); 2,000 reps for X-null S1/S2, 500 for S3/S4; truth on
+500 fresh groups (X-null scenarios: "no feature signal" also holds by design — reported as xnull fields);
+seed offset 900,000; 4 worker processes. Gate S2 = S1 gate with the positive-control power read at G = 100 balanced.

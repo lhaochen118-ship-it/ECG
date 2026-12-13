@@ -46,16 +46,17 @@ def cs_bounds(D, scale, alpha=.05):
     return lo, hi
 
 
-def main():
-    f = open(HERE / "raw/s1.jsonl", "w")
+def main(phase="s1"):
+    s2 = phase == "s2"
+    f = open(HERE / f"raw/{phase}.jsonl", "w")
     for ci, (design, cell) in enumerate(cells()):
         k, p, nmax = size_law(design); mu = mu_fn(design, cell, k, p)
         dC = float((p * mu).sum()); dP = float((p * k * mu).sum() / (p * k).sum())
         assert np.abs(mu).max() <= .45 + 1e-9, (design, cell, np.abs(mu).max())
         cap = 50 if design == "S5" else nmax
-        for G in (50, 100):
-            rng = np.random.default_rng(2_000_000 * (ci + 1) + G)
-            R = 300; res = {m: [] for m in ("C_le", "C_ge", "P_le", "P_ge", "row_le", "row_ge", "bootC_pos", "bootP_pos",
+        for G in ((100, 200) if s2 else (50, 100)):
+            rng = np.random.default_rng(2_000_000 * (ci + 1) + G + (555 if s2 else 0))
+            R = (2000 if cell.startswith("null") else 500) if s2 else 300; res = {m: [] for m in ("C_le", "C_ge", "P_le", "P_ge", "row_le", "row_ge", "bootC_pos", "bootP_pos",
                                              "clip_le", "clip_ge", "halt_le", "halt_ge", "trunc_le", "trunc_ge")}
             DC = np.empty((R, G)); DPs = np.empty((R, G)); Ns = np.empty((R, G), int); rows = []
             for r in range(R):
@@ -98,4 +99,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1] if len(sys.argv) > 1 else "s1")

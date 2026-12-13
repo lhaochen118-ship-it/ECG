@@ -10,7 +10,8 @@ ICC = .3
 
 def sizes(kind, G, rng):
     if kind == "bal": return np.full(G, 10)
-    m = np.r_[np.full(G // 2, 3), np.full(G - G // 2, 30)]; rng.shuffle(m); return m     # 1:10
+    lo, hi = (2, 100) if kind == "1to50" else (3, 30)                                  # 1:50 or 1:10
+    m = np.r_[np.full(G // 2, lo), np.full(G - G // 2, hi)]; rng.shuffle(m); return m
 
 
 def draw(G, kind, rng, beta=None, shift_sign=1.0):

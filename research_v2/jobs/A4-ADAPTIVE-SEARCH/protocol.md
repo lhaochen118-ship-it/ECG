@@ -24,3 +24,10 @@ Gate (PASS): (ii) and (iii) FWER calibrated (Wilson lower <= .05) in every null 
 calibrated in N1/N2/N3 (policy has true gain <= 0 there since every model does), no leakage (code review: (ii) uses
 S only; (iv) uses only groups < t). K = 20 / C = 5 only at S2 and only if K = 5 / C = 3 stays calibrated.
 If adaptive (iv) is not calibrated, the paper is restricted to the frozen S-only path.
+
+## S2 (added 13-12 after S1 PASS; locked before the S2 run)
+S1 nulls were uninformative (no arm, not even naive reuse, made a false promotion). S2: search-overfit N2 and
+duplicates N3 with K in {5, 20} x C in {3, 5} (C = 5: lambda {1000, 100, 10, 1, .1}, eps {.025, .05, .1, .15, .2}),
+2,000 reps; POS 500 reps; seed offset 700,000. Gate S2 = S1 gate. If the naive control again makes no false
+promotion, the cells are reported as uninformative for selection effects (no claim that adaptive search is safe
+in general).

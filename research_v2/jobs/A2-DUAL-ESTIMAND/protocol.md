@@ -29,3 +29,7 @@ P-ep false "Delta_P > 0" rate calibrated; S5 must show the failure of the naive 
 FAIL otherwise. S2 only after PASS.
 Theory deliverable: THEORY.md (bounded participant increment; what fails without N_max). This is a direct
 corollary of Ville's inequality for bounded increments — no novelty claim.
+
+## S2 (added 13-12 after S1 PASS; locked before the S2 run)
+G in {100, 200}; 2,000 reps for null cells, 500 for alt/reversal cells; seed offset 555. Gate S2 = S1 gate with
+the reversal read at G = 200.
