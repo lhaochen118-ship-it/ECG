@@ -251,8 +251,8 @@ G0-C e10 v2 chạy · ~21:15 Wave 0 PASS · 21:xx D06/D11 xong · ~22:05–22:31
    - Trạng thái 13/12: D04-C synthetic CONFIRMED (6/8); D10-C đang chạy. Bước tiếp sau D04-C: (a) đăng ký D04-C2 cho
      vùng trượt (input phi Gauss n=4,096 — tăng restart/n; single-index — không kỳ vọng lợi) chỉ khi chủ dự án muốn mở
      rộng claim; (b) không mở rộng sang dữ liệu thật trước khi có cơ chế chống phân kỳ (clip input) đăng ký riêng.
-   - Bản D04-C chạy trùng trên e08 (cùng code/seed): khi xong có thể dùng làm kiểm tra tái lập giữa hai kernel Kaggle
-     (không ảnh hưởng phán quyết; pull `kpush.py pull e08 d04c /home/user/rv1_kaggle/d04c_e08`).
+   - Bản D04-C chạy trùng trên e08 (cùng code/seed) đã xong 04:00 UTC: 640/640 unit **bit-identical** với e09 (risk và
+     capture) → learner D04 (torch CPU 1 thread) tái lập được giữa các kernel Kaggle (khác với EGC giữa cục bộ↔Kaggle).
 2. **D10-D**: cải thiện power (variance-adaptive / predictable-mixture bets), dữ liệu nhóm thật.
 3. **Đăng ký mới (không phải Wave 3)**: D03-R — ARD geometry chỉ cho hồi quy, fit length-scale khả mở rộng (nhiều dòng
    subsample hơn / gradient-based), tích hợp vào KernelMemory của EGC; bộ chọn context theo recency cho TFM dưới shift

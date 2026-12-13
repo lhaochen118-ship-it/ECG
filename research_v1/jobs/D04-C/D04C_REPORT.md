@@ -23,7 +23,9 @@ Protocol locked 00a08e8 before any run. Synthetic part: Kaggle e09 `ecg-d04c` (R
    divergence) remain outside the claim.
 8. **Multiplicity / selection.** One frozen method, one gate, Bonferroni over cells; no method selection after the
    start. The seeds and mechanisms are new.
-9. **Platform.** All synthetic arms ran in one kernel.
+9. **Platform / replication.** All synthetic arms ran in one kernel. The duplicate e08 run (same code and seeds, a
+   different Kaggle RTX kernel) finished later; all 640/640 units are bit-identical in risk and capture (max relative
+   difference 0). D04 learners (torch CPU, 1 thread) are reproducible across Kaggle kernels.
 10. **No SOTA/novelty claim.** The method family is known (learned linear projection + nonlinear head; relatives MAVE,
     OPG, RFM). The confirmed statement is narrow: on smooth multi-index mechanisms with n ≥ 4,096 and d ≤ 200, this
     implementation beats the tested baselines in risk and recovers B.
