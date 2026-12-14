@@ -32,6 +32,11 @@ def designs(level):
         add("S1-06", "r5|null_below-0.05", J, "core", ratio=5.0, target_gain=-0.05)
         add("S1-07", "r2|alt0.20", J, "core", ratio=2.0, target_gain=0.20)
         add("S1-07", "r1|alt0.10", J, "core", ratio=1.0, target_gain=0.10)
+        # amendment A1 (after screening, before full): low-noise paired gains D = m + .3 Rademacher, same bins
+        add("S1-05", "r2|alt0.10|lownoise", J, "core", ratio=2.0, target_gain=0.10, noise_scale=0.3)
+        add("S1-05", "r5|alt0.10|lownoise", J, "core", ratio=5.0, target_gain=0.10, noise_scale=0.3)
+        add("S1-06", "r2|null|lownoise", J, "core", ratio=2.0, target_gain=0.0, noise_scale=0.3)
+        add("S1-06", "r5|null|lownoise", J, "core", ratio=5.0, target_gain=0.0, noise_scale=0.3)
     for J in Js[:2]:
         add("S1-08", "r2|withinbin|null", J, "stress", ratio=2.0, target_gain=0.0, within_bin=True)
         add("S1-09", "r2|concept0.2|null", J, "stress", ratio=2.0, target_gain=0.0, concept_drop=0.2)

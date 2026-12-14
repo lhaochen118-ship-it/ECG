@@ -1,0 +1,15 @@
+{
+ "job": "E1-DIRECT",
+ "level": "smoke",
+ "verdict": {
+  "E1-01": "SCREEN",
+  "E1-02": "SCREEN",
+  "E1-03": "SCREEN",
+  "E1-04": "SCREEN",
+  "E1-05": "SCREEN",
+  "E1-08": "SCREEN",
+  "E1-09": "SCREEN",
+  "E1-10|drift=0.05": "SCREEN",
+  "E1-10|drift=0.1": "SCREEN"
+ }
+}

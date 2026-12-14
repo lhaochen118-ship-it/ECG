@@ -30,9 +30,11 @@ class ShiftDesign:
     target_gain: float
     within_bin: bool = False
     concept_drop: float = 0.0
+    noise_scale: float | None = None   # None: D two-point {-1,+1}; s: D = m + s*Rademacher (amendment A1, low-noise)
 
     @staticmethod
-    def make(J, ratio, target_gain, q_last=0.3, within_bin=False, concept_drop=0.0, p_last=None):
+    def make(J, ratio, target_gain, q_last=0.3, within_bin=False, concept_drop=0.0, p_last=None,
+             noise_scale=None):
         if ratio == 1.0 and p_last is None:
             p = np.full(J, 1.0 / J)
             q = p.copy()
@@ -49,7 +51,9 @@ class ShiftDesign:
         if abs(b) > 1 or abs(m_last_tgt) > 1:
             raise ValueError("infeasible design")
         m = np.r_[np.full(J - 1, b), m_last_src]
-        return ShiftDesign(p, q, m, float(target_gain), within_bin, concept_drop)
+        if noise_scale is not None and (np.max(np.abs(m)) + noise_scale > 1 + 1e-12 or within_bin):
+            raise ValueError("low-noise design needs |m| + s <= 1 (B_S = 1) and no within-bin variation")
+        return ShiftDesign(p, q, m, float(target_gain), within_bin, concept_drop, noise_scale)
 
     @property
     def w_true(self):
@@ -70,8 +74,10 @@ class ShiftDesign:
         return np.clip(mu, -1, 1)
 
 
-def _draw_D(rng, mu):
-    return np.where(rng.uniform(size=len(mu)) < (1 + mu) / 2, 1.0, -1.0)
+def _draw_D(rng, mu, noise_scale=None):
+    if noise_scale is None:
+        return np.where(rng.uniform(size=len(mu)) < (1 + mu) / 2, 1.0, -1.0)
+    return mu + noise_scale * np.where(rng.uniform(size=len(mu)) < 0.5, 1.0, -1.0)
 
 
 def replicate(des: ShiftDesign, rng, n_U, n_V, n_T, alpha=0.025, delta=0.025, gamma=0.0, keep_W=False,
@@ -86,7 +92,7 @@ def replicate(des: ShiftDesign, rng, n_U, n_V, n_T, alpha=0.025, delta=0.025, ga
     # 2) labelled source V
     vb = rng.choice(J, size=n_V, p=des.p)
     vu = rng.uniform(size=n_V)
-    D = _draw_D(rng, des.mean_D(vb, vu))
+    D = _draw_D(rng, des.mean_D(vb, vu), des.noise_scale)
     if mutate_V_labels:
         D = -D[::-1]
     # robust
@@ -123,6 +129,6 @@ def replicate(des: ShiftDesign, rng, n_U, n_V, n_T, alpha=0.025, delta=0.025, ga
         tu[last] = np.sqrt(rng.uniform(size=int(last.sum())))        # target within-bin density 2u
     else:
         tu = rng.uniform(size=n_T)
-    DT = _draw_D(rng, des.mean_D(tb, tu, target=True))
+    DT = _draw_D(rng, des.mean_D(tb, tu, target=True), des.noise_scale)
     out["target_test_gain"] = float(DT.mean())
     return out

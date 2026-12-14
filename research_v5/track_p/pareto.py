@@ -54,19 +54,19 @@ def first_cross(logE, thr):
 
 class BottleneckAllocator:
     """Adaptive bottleneck rule (spec §5.3, no-futility variant): among active groups, request the next label from
-    the group with the largest need_g = max(0, log(1/alpha) - logE_g) / max(ghat_g, g_floor). Ties -> lowest index.
+    the group with the largest need_g = max(0, log(1/alpha) - logE_g) / max(ghat_g, g_floor). Ties (relative 1e-9) -> lowest index.
     `choose` receives only the past state (logE_g, ghat_g at the current n_g) — nothing about future labels."""
 
     def __init__(self, alpha, g_floor):
         self.thr, self.g_floor = log_threshold(alpha), g_floor
 
     def choose(self, active, logE_now, ghat_now):
-        best, best_need = None, -1.0
-        for g in active:
-            need = max(0.0, self.thr - logE_now[g]) / max(ghat_now[g], self.g_floor)
-            if need > best_need:
-                best, best_need = g, need
-        return best
+        needs = [max(0.0, self.thr - logE_now[g]) / max(ghat_now[g], self.g_floor) for g in active]
+        top = max(needs)
+        # needs equal up to floating-point summation order (relative 1e-9) are ties -> lowest group index
+        for g, nd in zip(active, needs):
+            if nd >= top - 1e-9 * max(1.0, abs(top)):
+                return g
 
 
 def allocate(states, policy, alpha, m0, cap, budget, g_floor, log=None):

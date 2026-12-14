@@ -1,0 +1,19 @@
+{
+ "files": {
+  "research_v5/common/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "research_v5/common/analysis.py": "7a8380a4be6f69aace84548343658e4ee0fc2ef8d34ebec43a88252dfa219cef",
+  "research_v5/common/core.py": "bc4e9a40876d18cd8895074cbc8523bfb2a341f5fb8f8d0fd7d865e0b251565e",
+  "research_v5/common/eproc.py": "9d00cf32c6de4e85ca6b54f82ec5498d9bd0836feb45efd10d7664849f82a3c8",
+  "research_v5/common/lock.py": "848421e742cc4028cf9bfeeb019eb2c173363a7eec9356ee678a1cd287efe5ed",
+  "research_v5/common/splits.py": "83890b457efb23b7cff80c9100d9d1b06bb3fa82734f593c3d8eb3f2194a2145",
+  "research_v5/experiments/p_jobs.py": "7a3587784d2f9bafd951097bf4c531de60c45a655501c636b1e7123f0dc6d50c",
+  "research_v5/protocol/global_config.json": "bb9170cdf85ef37fb7d1647db4c0de568f0f981678d7e3a083266561a736d696",
+  "research_v5/results/P1-SIM/analysis.py": "2ae306d1dc4c1663afae0aa722b455acf8989d738158431cec212dfb02d1ce36",
+  "research_v5/results/P1-SIM/protocol.md": "1cafe9f4bbeb6c17a4dd46b60ac0bf86f2dd202b40032a2f1eed0cba616ca7ea",
+  "research_v5/track_p/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "research_v5/track_p/pareto.py": "798745fc7a6822612232f78738d718ba73e152efa6193f6a29c0abeed501ac3a",
+  "research_v5/track_p/streams.py": "3e99de104f0cd434bfb4aa2969fe1aa984775e622cfb5fb1fdc4c18759f66728"
+ },
+ "time": "2026-12-14T13:23:36Z",
+ "track": "P"
+}

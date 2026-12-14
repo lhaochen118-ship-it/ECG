@@ -93,7 +93,8 @@ def _truth(d):
         prev = None
     else:
         gm, glob, prev = d["mu"], float(np.dot(d["prev"], d["mu"])), d["prev"]
-    null = (glob <= P["gamma0"]) or any(m <= -P["eps"] for m in gm)
+    tol = 1e-12                               # boundary designs are nulls (floating-point sums of prevalences)
+    null = (glob <= P["gamma0"] + tol) or any(m <= -P["eps"] + tol for m in gm)
     return gm, glob, prev, bool(null)
 
 

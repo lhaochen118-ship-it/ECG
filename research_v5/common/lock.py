@@ -15,7 +15,7 @@ def _globs(track):
 
 
 def _files(job_dir, track):
-    job_dir = Path(job_dir)
+    job_dir = Path(job_dir).resolve()
     fs = [job_dir / "protocol.md", job_dir / "analysis.py", V5 / "protocol" / "global_config.json"]
     for g in _globs(track):
         fs += sorted(V5.glob(g))
@@ -23,7 +23,7 @@ def _files(job_dir, track):
 
 
 def lock(job_dir, track, allow_existing_raw=False):
-    job_dir = Path(job_dir)
+    job_dir = Path(job_dir).resolve()
     raw = job_dir / "raw" / "full"
     if not allow_existing_raw and raw.exists() and any(raw.rglob("*.jsonl")):
         raise RuntimeError("full raw results already exist: lock must precede them")
@@ -38,7 +38,7 @@ def lock(job_dir, track, allow_existing_raw=False):
 
 
 def verify(job_dir):
-    job_dir = Path(job_dir)
+    job_dir = Path(job_dir).resolve()
     p = job_dir / "LOCK.json"
     if not p.exists():
         return False, ["no LOCK.json"]
