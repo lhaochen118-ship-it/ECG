@@ -1,0 +1,26 @@
+{
+ "level": "smoke",
+ "n_rows": 1,
+ "n_failed": 0,
+ "failures": [],
+ "skipped": [],
+ "tables": {
+  "diamonds|n=500": {
+   "CRB_cert": 0.0,
+   "CRB_cert_rmse_ratio": 1.0,
+   "CRB_uncert": -0.1506035371383164,
+   "CRB_uncert_rmse_ratio": 1.0762200746325064,
+   "LGB_retrain_HS": -0.01188537424945981,
+   "LGB_retrain_HS_rmse_ratio": 1.0128576630994337,
+   "LGB_retrain_HSV": -0.010136401758553234,
+   "LGB_retrain_HSV_rmse_ratio": 1.0062157173294508,
+   "LGB_tuned_HS": -0.0062814231717836675,
+   "LGB_tuned_HS_rmse_ratio": 0.9995200796054625,
+   "n_seeds": 1,
+   "cert_rate": 0.0,
+   "median_t_CRB": 0.2704193592071533,
+   "median_t_HS": 0.7905411720275879,
+   "median_t_tune": 3.954636335372925
+  }
+ }
+}
