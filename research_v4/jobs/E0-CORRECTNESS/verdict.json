@@ -1,0 +1,3 @@
+{"job_id": "E0-CORRECTNESS", "verdict": "PASS", "tests": "7 passed", "ecl_equivalence": "5 passed",
+ "runtime_s": {"500": 1.3, "2000": 8.3, "5000": 10.2}, "ratio_to_lgb_full": [12, 33],
+ "amendment": "A4: E3 runtime gate vs LGB_tuned (Optuna 30 x 3-fold), not 3x LGB_full", "date": "2026-12-14"}

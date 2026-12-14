@@ -159,3 +159,5 @@ tables · verdict.json · REPORT.md ngắn · Kaggle logs · cập nhật `resea
 - A3: F3 thu hẹp: hiệu chỉnh *prespecified* đã là prior art (Choi, arXiv 2608.08174; label shift 2606.14028);
   đóng góp chỉ khi hiệu chỉnh được học online (predictable) mà vẫn anytime-valid.
 Chi tiết: `research_v4/jobs/V4-R0-PRIOR/NOVELTY_MATRIX_V4.md`.
+- A4 (sau E0, trước mọi run E): gate (4) của E3 đổi thành runtime CRB ≤ runtime LGB_tuned (Optuna 30 trial × 3-fold
+  CV); "≤ 3× LGB_full" không thể đạt vì CRB cần ≥ 16 lần fit base (E0 đo: 12–33× LGB_full).
