@@ -1,0 +1,19 @@
+[{"stream_name":"stdout","time":1.163043976,"data":"RV1_BOOT 2026-12-14T06:35:19Z\n"}
+,{"stream_name":"stdout","time":1.173585022,"data":"GPU: none\n"}
+,{"stream_name":"stderr","time":1.18581458,"data":"/kaggle/src/script.py:14: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":1.185842981,"data":"  tarfile.open(fileobj=io.BytesIO(base64.b64decode(BUNDLE)), mode=\"r:gz\").extractall(src)\n"}
+,{"stream_name":"stdout","time":11.682257133,"data":"pip openml rc 0 \n"}
+,{"stream_name":"stdout","time":17.53160422,"data":"DATA moneyball 41021 content_hash OK\n"}
+,{"stream_name":"stdout","time":18.098382773,"data":"DATA bike_sharing_dc 42712 content_hash OK\n"}
+,{"stream_name":"stdout","time":19.060649229,"data":"DATA diamonds 46923 content_hash OK\n"}
+,{"stream_name":"stdout","time":19.510346301,"data":"DATA wind_ireland 503 content_hash OK\n"}
+,{"stream_name":"stdout","time":1303.209334416,"data":"RUN_DONE d3_s1_0.jsonl new=124 failures=0\n"}
+,{"stream_name":"stdout","time":1304.223440831,"data":"ECG_EXIT 0\n"}
+,{"stream_name":"stdout","time":1304.249736193,"data":"RV1_EXIT 0\n"}
+,{"stream_name":"stderr","time":1307.048101491,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1307.048139761,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1307.396555924,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1307.396591723,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1308.360647713,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1309.790448059,"data":"[NbConvertApp] Writing 599202 bytes to __results__.html\n"}
+]

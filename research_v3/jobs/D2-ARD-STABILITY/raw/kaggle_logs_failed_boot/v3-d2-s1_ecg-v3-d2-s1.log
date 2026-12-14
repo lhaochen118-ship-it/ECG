@@ -1,0 +1,27 @@
+[{"stream_name":"stdout","time":1.383028584,"data":"RV1_BOOT 2026-12-14T06:12:43Z\n"}
+,{"stream_name":"stderr","time":1.405928528,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":1.40961985,"data":"  File \"/kaggle/src/script.py\", line 6, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":1.409654609,"data":"    r = subprocess.run([\"nvidia-smi\", \"--query-gpu=name,memory.total\", \"--format=csv,noheader\"], capture_output=True, text=True)\n"}
+,{"stream_name":"stderr","time":1.409662121,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 555, in run\n"}
+,{"stream_name":"stderr","time":1.409667831,"data":"    with Popen(*popenargs, **kwargs) as process:\n"}
+,{"stream_name":"stderr","time":1.409672718,"data":"         ~~~~~^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1.409676694,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 1040, in __init__\n"}
+,{"stream_name":"stderr","time":1.409681406,"data":"    self._execute_child(args, executable, preexec_fn, close_fds,\n"}
+,{"stream_name":"stderr","time":1.409685324,"data":"    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1.409689339,"data":"                        pass_fds, cwd, env,\n"}
+,{"stream_name":"stderr","time":1.409693164,"data":"                        ^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1.409699157,"data":"    ...\u003c5 lines\u003e...\n"}
+,{"stream_name":"stderr","time":1.409707882,"data":"                        gid, gids, uid, umask,\n"}
+,{"stream_name":"stderr","time":1.4097105939999999,"data":"                        ^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1.409713167,"data":"                        start_new_session, process_group)\n"}
+,{"stream_name":"stderr","time":1.409715759,"data":"                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":1.409719504,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 1992, in _execute_child\n"}
+,{"stream_name":"stderr","time":1.409723496,"data":"    raise child_exception_type(errno_num, err_msg, err_filename)\n"}
+,{"stream_name":"stderr","time":1.409727322,"data":"FileNotFoundError: [Errno 2] No such file or directory: 'nvidia-smi'\n"}
+,{"stream_name":"stderr","time":4.799320057,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4.7993998829999995,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":5.291628091,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":5.291664702,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":7.917808148,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":9.469971922,"data":"[NbConvertApp] Writing 575824 bytes to __results__.html\n"}
+]

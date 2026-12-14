@@ -1,0 +1,15 @@
+[{"stream_name":"stdout","time":1.075595628,"data":"RV1_BOOT 2026-12-14T06:16:11Z\n"}
+,{"stream_name":"stdout","time":1.086451178,"data":"GPU: none\n"}
+,{"stream_name":"stderr","time":1.098630433,"data":"/kaggle/src/script.py:14: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":1.098668082,"data":"  tarfile.open(fileobj=io.BytesIO(base64.b64decode(BUNDLE)), mode=\"r:gz\").extractall(src)\n"}
+,{"stream_name":"stdout","time":12.027153851,"data":"pip openml rc 0 \n"}
+,{"stream_name":"stdout","time":1290.429468831,"data":"RUN_DONE b2_1.jsonl new=100 failures=0\n"}
+,{"stream_name":"stdout","time":1291.650610302,"data":"ECG_EXIT 0\n"}
+,{"stream_name":"stdout","time":1291.677395559,"data":"RV1_EXIT 0\n"}
+,{"stream_name":"stderr","time":1294.502613709,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1294.502674007,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1294.837707631,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1294.837741157,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1295.844402149,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1297.206877343,"data":"[NbConvertApp] Writing 581415 bytes to __results__.html\n"}
+]
