@@ -1,0 +1,92 @@
+{
+ "job": "S2-REAL",
+ "level": "screening",
+ "n_rows": 12,
+ "n_failed": 0,
+ "pairs": {
+  "bike_year": {
+   "n": 3,
+   "plausibility": "natural temporal pair (covariate shift assumed, doubtful)",
+   "decisions": {
+    "NOT_CERTIFIED": 3
+   },
+   "robust_cert_rate": 0.0,
+   "unweighted_cert_rate": 0.0,
+   "plugin_cert_rate": 0.0,
+   "oracle_cert_rate": null,
+   "coverage": [],
+   "median_w_max": 1.306417703894208,
+   "median_target_gain_rel": -0.00801073165641812,
+   "median_source_V_gain_rel": 0.015789832817220115,
+   "false_cert_T": 0,
+   "unweighted_false_cert_T": 0,
+   "median_runtime_s": 1.2141215801239014
+  },
+  "california_income": {
+   "n": 3,
+   "plausibility": "selection_on_X (assumption holds by construction)",
+   "decisions": {
+    "NOT_CERTIFIED": 3
+   },
+   "robust_cert_rate": 0.0,
+   "unweighted_cert_rate": 0.0,
+   "plugin_cert_rate": 0.0,
+   "oracle_cert_rate": 0.0,
+   "coverage": [
+    true,
+    true,
+    true
+   ],
+   "median_w_max": 5.895083248400698,
+   "median_target_gain_rel": 0.02038609686563425,
+   "median_source_V_gain_rel": 0.016668344133874902,
+   "false_cert_T": 0,
+   "unweighted_false_cert_T": 0,
+   "median_runtime_s": 1.0418100357055664
+  },
+  "diamonds_carat": {
+   "n": 3,
+   "plausibility": "selection_on_X (assumption holds by construction)",
+   "decisions": {
+    "NOT_CERTIFIED": 3
+   },
+   "robust_cert_rate": 0.0,
+   "unweighted_cert_rate": 0.0,
+   "plugin_cert_rate": 0.0,
+   "oracle_cert_rate": 0.0,
+   "coverage": [
+    true,
+    true,
+    true
+   ],
+   "median_w_max": 4.981225511462772,
+   "median_target_gain_rel": 0.003400555381208375,
+   "median_source_V_gain_rel": -0.005882503417137919,
+   "false_cert_T": 0,
+   "unweighted_false_cert_T": 0,
+   "median_runtime_s": 1.664353847503662
+  },
+  "wind_decade": {
+   "n": 3,
+   "plausibility": "natural temporal pair (covariate shift assumed, doubtful)",
+   "decisions": {
+    "NOT_CERTIFIED": 3
+   },
+   "robust_cert_rate": 0.0,
+   "unweighted_cert_rate": 0.0,
+   "plugin_cert_rate": 0.0,
+   "oracle_cert_rate": null,
+   "coverage": [],
+   "median_w_max": 1.5298437643169562,
+   "median_target_gain_rel": 0.01696267402375207,
+   "median_source_V_gain_rel": -0.004375910385593589,
+   "false_cert_T": 0,
+   "unweighted_false_cert_T": 0,
+   "median_runtime_s": 0.6733188629150391
+  }
+ },
+ "hold_units": 6,
+ "hold_false_cert_T": 0,
+ "hold_false_cert_cp_upper": 0.39303776899708265,
+ "hold_coverage": "6/6"
+}

@@ -1,0 +1,89 @@
+{
+ "job": "P2-REAL",
+ "level": "screening",
+ "n_rows": 25,
+ "n_failed": 0,
+ "tasks": {
+  "bike_sharing_dc": {
+   "n": 5,
+   "decisions": {
+    "ABSTAIN_INSUFFICIENT_EVIDENCE": 5
+   },
+   "accept_rate": 0.0,
+   "median_T_global_gain_rel": 0.5648284895383895,
+   "median_T_worst_group_gain_norm": -0.016415439201839382,
+   "false_safe_T": 0,
+   "median_labels_global": 113.0,
+   "median_labels_group": null,
+   "abstain_groups": {
+    "spring": 5,
+    "winter": 5
+   },
+   "median_runtime_s": 5.030857086181641
+  },
+  "california_housing": {
+   "n": 5,
+   "decisions": {
+    "ABSTAIN_INSUFFICIENT_EVIDENCE": 5
+   },
+   "accept_rate": 0.0,
+   "median_T_global_gain_rel": 0.006445790183766946,
+   "median_T_worst_group_gain_norm": 1.0165105601033921e-05,
+   "false_safe_T": 0,
+   "median_labels_global": 1548.0,
+   "median_labels_group": 529.0,
+   "abstain_groups": {},
+   "median_runtime_s": 4.465349435806274
+  },
+  "diamonds": {
+   "n": 5,
+   "decisions": {
+    "ABSTAIN_INSUFFICIENT_EVIDENCE": 5
+   },
+   "accept_rate": 0.0,
+   "median_T_global_gain_rel": 0.00442200496917762,
+   "median_T_worst_group_gain_norm": -0.0018910101858278059,
+   "false_safe_T": 0,
+   "median_labels_global": 4045.0,
+   "median_labels_group": 1056.0,
+   "abstain_groups": {},
+   "median_runtime_s": 5.4580535888671875
+  },
+  "employee_salaries": {
+   "n": 5,
+   "decisions": {
+    "ABSTAIN_INSUFFICIENT_EVIDENCE": 5
+   },
+   "accept_rate": 0.0,
+   "median_T_global_gain_rel": 0.0028697622135381187,
+   "median_T_worst_group_gain_norm": -0.0010723699515975365,
+   "false_safe_T": 0,
+   "median_labels_global": 692.0,
+   "median_labels_group": 100.0,
+   "abstain_groups": {},
+   "median_runtime_s": 3.1176981925964355
+  },
+  "house_prices_ames": {
+   "n": 5,
+   "decisions": {
+    "ABSTAIN_INSUFFICIENT_EVIDENCE": 5
+   },
+   "accept_rate": 0.0,
+   "median_T_global_gain_rel": 0.046864798794756544,
+   "median_T_worst_group_gain_norm": -0.02945074372181351,
+   "false_safe_T": 0,
+   "median_labels_global": 109.0,
+   "median_labels_group": null,
+   "abstain_groups": {
+    "C (all)": 5,
+    "FV": 5,
+    "RH": 5,
+    "RM": 5
+   },
+   "median_runtime_s": 1.292583703994751
+  }
+ },
+ "n_accept": 0,
+ "false_safe_T": 0,
+ "false_safe_cp_upper": null
+}
