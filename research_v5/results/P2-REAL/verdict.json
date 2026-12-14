@@ -1,0 +1,8 @@
+{
+ "job": "P2-REAL",
+ "level": "full",
+ "verdict": "REPORTED",
+ "safety_flag": false,
+ "failures": 0,
+ "note": "registry P2-01: report abstention and label cost; no pass/fail gate"
+}

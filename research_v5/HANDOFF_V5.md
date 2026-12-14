@@ -216,7 +216,14 @@ Kết quả **screening** (100 rep mỗi ô; full đang chạy):
   - Unweighted và plug-in cũng không chứng nhận: gain quá nhỏ so với δM.
   - Riêng bike_year: gain trên V nguồn +1.6% nhưng target −.8%. Đây là ví dụ thật về patch tốt ở nguồn mà hại ở
     đích (concept drift theo năm), và cả robust lẫn unweighted đều **không** chứng nhận nó.
-- Kết quả full của P2/S2/E3: xem STATUS_V5.md khi chạy xong.
+- **Full (10 seed):**
+  - P2: **50/50 ABSTAIN**, false-safe 0. Gain T global trung vị: bike +56%, employee +1.2%, house +1.2%, california
+    +.6%, diamonds +.4%.
+  - S2: robust **0/40** chứng nhận, coverage 20/20 trên các cặp giả định đúng.
+    - Unweighted chứng nhận 1/10 ở bike_year và 1/10 ở diamonds_carat; cả hai không gây hại trên T.
+    - Gain target trung vị: wind −1.4%, bike −.3%, diamonds +.7%, california +1.2%.
+  - Kết luận: an toàn nhưng **không có power trên dữ liệu thật**. Đây là điều §5.2 dự đoán.
+- Kết quả E3: xem STATUS_V5.md khi chạy xong.
 
 ### 2.7 W4 (E4-01, P3-01, S3-01) — **KHÔNG chạy**
 
