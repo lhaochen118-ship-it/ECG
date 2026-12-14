@@ -1,0 +1,16 @@
+{
+ "files": {
+  "research_v5/common/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "research_v5/common/analysis.py": "7a8380a4be6f69aace84548343658e4ee0fc2ef8d34ebec43a88252dfa219cef",
+  "research_v5/common/core.py": "bc4e9a40876d18cd8895074cbc8523bfb2a341f5fb8f8d0fd7d865e0b251565e",
+  "research_v5/common/eproc.py": "9d00cf32c6de4e85ca6b54f82ec5498d9bd0836feb45efd10d7664849f82a3c8",
+  "research_v5/common/lock.py": "848421e742cc4028cf9bfeeb019eb2c173363a7eec9356ee678a1cd287efe5ed",
+  "research_v5/common/splits.py": "83890b457efb23b7cff80c9100d9d1b06bb3fa82734f593c3d8eb3f2194a2145",
+  "research_v5/experiments/p2_real.py": "ad8e3ebb938e0e24e04bd9f2d3c07711d8e69759ba0dfe0ab38148cd81a18bf7",
+  "research_v5/protocol/global_config.json": "bb9170cdf85ef37fb7d1647db4c0de568f0f981678d7e3a083266561a736d696",
+  "research_v5/results/P2-REAL/analysis.py": "217650a4c1a0486d389ca7edf13d98354b31d1acb2498804548f118be3b32675",
+  "research_v5/results/P2-REAL/protocol.md": "65aeaa908e90514a6e181d82ae932d909c6e7d482e03b0f5472e89d66a0165eb"
+ },
+ "time": "2026-12-14T14:38:34Z",
+ "track": "P2"
+}

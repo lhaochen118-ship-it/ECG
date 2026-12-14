@@ -1,0 +1,25 @@
+{
+ "job": "P2-REAL",
+ "level": "smoke",
+ "n_rows": 1,
+ "n_failed": 0,
+ "tasks": {
+  "diamonds": {
+   "n": 1,
+   "decisions": {
+    "ABSTAIN_INSUFFICIENT_EVIDENCE": 1
+   },
+   "accept_rate": 0.0,
+   "median_T_global_gain_rel": 0.009609857761074182,
+   "median_T_worst_group_gain_norm": -0.0031910621111418927,
+   "false_safe_T": 0,
+   "median_labels_global": 4045.0,
+   "median_labels_group": 1566.0,
+   "abstain_groups": {},
+   "median_runtime_s": 6.164013385772705
+  }
+ },
+ "n_accept": 0,
+ "false_safe_T": 0,
+ "false_safe_cp_upper": null
+}

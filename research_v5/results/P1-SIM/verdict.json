@@ -1,0 +1,17 @@
+{
+ "job": "P1-SIM",
+ "level": "full",
+ "verdict": {
+  "P1-02": "PASS",
+  "P1-03": "PASS",
+  "P1-04": "PASS",
+  "P1-05": "PASS",
+  "P1-06": "PASS",
+  "P1-07": "PASS",
+  "P1-01": "PASS",
+  "P1-08": "PASS",
+  "P1-09": "PASS",
+  "P1-10": "REPORTED",
+  "P1 gate": "PASS"
+ }
+}

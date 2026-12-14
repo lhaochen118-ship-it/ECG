@@ -6,6 +6,9 @@ import json
 import os
 import sys
 import time
+import warnings
+
+warnings.filterwarnings("ignore", category=UserWarning)
 
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(_v, "1")
@@ -30,6 +33,15 @@ def main(job, level, workers=4):
     elif job == "E2-CONTROLS":
         from research_v5.experiments.e_jobs import crb_unit, e2_units
         n = run_units(crb_unit, e2_units(level), w, workers, key=("test_id", "design_id", "replicate_id"))
+    elif job == "E3-REAL":
+        from research_v5.experiments.e3_real import unit, units
+        n = run_units(unit, units(level), w, workers, key=("test_id", "design_id", "replicate_id"))
+    elif job == "P2-REAL":
+        from research_v5.experiments.p2_real import unit, units
+        n = run_units(unit, units(level), w, workers, key=("test_id", "design_id", "replicate_id"))
+    elif job == "S2-REAL":
+        from research_v5.experiments.s2_real import unit, units
+        n = run_units(unit, units(level), w, workers, key=("test_id", "design_id", "replicate_id"))
     elif job == "P1-SIM":
         from research_v5.experiments.p_jobs import p_task, p_tasks
         n = run_chunks(p_task, p_tasks(level), w, workers)
