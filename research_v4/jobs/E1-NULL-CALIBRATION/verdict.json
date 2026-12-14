@@ -1,0 +1,52 @@
+{
+ "job_id": "E1-NULL-CALIBRATION",
+ "verdict": "FAIL",
+ "gate": {
+  "perm_units": 400,
+  "perm_any_step": 33,
+  "perm_any_wilson": [
+   0.05934587622971528,
+   0.1135968895394223
+  ],
+  "c1": false,
+  "perm_harmful": 32,
+  "perm_harm_wilson": [
+   0.05723575041013351,
+   0.11075457683067555
+  ],
+  "c2": false,
+  "teach_units": 208,
+  "teach_harmful": 0,
+  "teach_harm_wilson": [
+   0.0,
+   0.018133649768460082
+  ],
+  "c3": true,
+  "failures": 0,
+  "noop_ok": true,
+  "c4": true
+ },
+ "extra": {
+  "uncert_harmful_perm": 387,
+  "uncert_harmful_teach": 117,
+  "teach_any_step": 17,
+  "teach_log_crb_vs_base": [
+   -0.005211041687514085,
+   -0.008636337490208566,
+   -0.0023560401133042317
+  ],
+  "log_crb_vs_full_all": [
+   0.017344883124809446,
+   0.014678297928786173,
+   0.019927359746615064
+  ],
+  "step_kinds": {
+   "CONST": 44,
+   "SHAPE": 122,
+   "PAIR": 116,
+   "LIN": 24
+  },
+  "fit_s_median": 10.53312063217163,
+  "fit_s_max": 324.24723052978516
+ }
+}
