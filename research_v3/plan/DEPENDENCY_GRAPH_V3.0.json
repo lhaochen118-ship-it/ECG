@@ -1,0 +1,244 @@
+{
+  "version": "3.0",
+  "wave_counts": {
+    "W0": 2,
+    "W1": 5,
+    "W2": 5,
+    "W3": 3
+  },
+  "nodes": [
+    {
+      "id": "R0-REPO-AUDIT",
+      "wave": "W0",
+      "track": "COMMON",
+      "depends_on": []
+    },
+    {
+      "id": "R0-PRIOR-UPDATE",
+      "wave": "W0",
+      "track": "COMMON",
+      "depends_on": []
+    },
+    {
+      "id": "D1-ARD-REPRO",
+      "wave": "W1",
+      "track": "D",
+      "depends_on": [
+        "R0-REPO-AUDIT",
+        "R0-PRIOR-UPDATE"
+      ]
+    },
+    {
+      "id": "D2-ARD-STABILITY",
+      "wave": "W1",
+      "track": "D",
+      "depends_on": [
+        "R0-REPO-AUDIT",
+        "R0-PRIOR-UPDATE"
+      ]
+    },
+    {
+      "id": "A1-PARTICIPANT-CS",
+      "wave": "W1",
+      "track": "A",
+      "depends_on": [
+        "R0-REPO-AUDIT",
+        "R0-PRIOR-UPDATE"
+      ]
+    },
+    {
+      "id": "B1-RESPONSE-CONTAM",
+      "wave": "W1",
+      "track": "B",
+      "depends_on": [
+        "R0-REPO-AUDIT",
+        "R0-PRIOR-UPDATE"
+      ]
+    },
+    {
+      "id": "B2-M1-MECHANISM",
+      "wave": "W1",
+      "track": "B",
+      "depends_on": [
+        "R0-REPO-AUDIT",
+        "R0-PRIOR-UPDATE"
+      ]
+    },
+    {
+      "id": "D3-ARD-EGC-INTEGRATION",
+      "wave": "W2",
+      "track": "D",
+      "depends_on": [
+        "D1-ARD-REPRO",
+        "D2-ARD-STABILITY"
+      ]
+    },
+    {
+      "id": "D4-ARD-FRESH-DEV",
+      "wave": "W2",
+      "track": "D",
+      "depends_on": [
+        "D1-ARD-REPRO",
+        "D2-ARD-STABILITY"
+      ]
+    },
+    {
+      "id": "D5-ARD-SCALABILITY",
+      "wave": "W2",
+      "track": "D",
+      "depends_on": [
+        "D1-ARD-REPRO",
+        "D2-ARD-STABILITY"
+      ]
+    },
+    {
+      "id": "A2-GROUPED-REAL",
+      "wave": "W2",
+      "track": "A",
+      "depends_on": [
+        "A1-PARTICIPANT-CS"
+      ]
+    },
+    {
+      "id": "B3-SEMISYNTH-REAL",
+      "wave": "W2",
+      "track": "B",
+      "depends_on": [
+        "B1-RESPONSE-CONTAM",
+        "B2-M1-MECHANISM"
+      ]
+    },
+    {
+      "id": "D6-ARD-CONFIRM",
+      "wave": "W3",
+      "track": "D",
+      "depends_on": [
+        "D3-ARD-EGC-INTEGRATION",
+        "D4-ARD-FRESH-DEV",
+        "D5-ARD-SCALABILITY"
+      ]
+    },
+    {
+      "id": "A3-GROUPED-CONFIRM",
+      "wave": "W3",
+      "track": "A",
+      "depends_on": [
+        "A2-GROUPED-REAL"
+      ]
+    },
+    {
+      "id": "B4-ROBUST-CONFIRM",
+      "wave": "W3",
+      "track": "B",
+      "depends_on": [
+        "B3-SEMISYNTH-REAL"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "R0-REPO-AUDIT",
+      "to": "D1-ARD-REPRO"
+    },
+    {
+      "from": "R0-PRIOR-UPDATE",
+      "to": "D1-ARD-REPRO"
+    },
+    {
+      "from": "R0-REPO-AUDIT",
+      "to": "D2-ARD-STABILITY"
+    },
+    {
+      "from": "R0-PRIOR-UPDATE",
+      "to": "D2-ARD-STABILITY"
+    },
+    {
+      "from": "R0-REPO-AUDIT",
+      "to": "A1-PARTICIPANT-CS"
+    },
+    {
+      "from": "R0-PRIOR-UPDATE",
+      "to": "A1-PARTICIPANT-CS"
+    },
+    {
+      "from": "R0-REPO-AUDIT",
+      "to": "B1-RESPONSE-CONTAM"
+    },
+    {
+      "from": "R0-PRIOR-UPDATE",
+      "to": "B1-RESPONSE-CONTAM"
+    },
+    {
+      "from": "R0-REPO-AUDIT",
+      "to": "B2-M1-MECHANISM"
+    },
+    {
+      "from": "R0-PRIOR-UPDATE",
+      "to": "B2-M1-MECHANISM"
+    },
+    {
+      "from": "D1-ARD-REPRO",
+      "to": "D3-ARD-EGC-INTEGRATION"
+    },
+    {
+      "from": "D2-ARD-STABILITY",
+      "to": "D3-ARD-EGC-INTEGRATION"
+    },
+    {
+      "from": "D1-ARD-REPRO",
+      "to": "D4-ARD-FRESH-DEV"
+    },
+    {
+      "from": "D2-ARD-STABILITY",
+      "to": "D4-ARD-FRESH-DEV"
+    },
+    {
+      "from": "D1-ARD-REPRO",
+      "to": "D5-ARD-SCALABILITY"
+    },
+    {
+      "from": "D2-ARD-STABILITY",
+      "to": "D5-ARD-SCALABILITY"
+    },
+    {
+      "from": "A1-PARTICIPANT-CS",
+      "to": "A2-GROUPED-REAL"
+    },
+    {
+      "from": "B1-RESPONSE-CONTAM",
+      "to": "B3-SEMISYNTH-REAL"
+    },
+    {
+      "from": "B2-M1-MECHANISM",
+      "to": "B3-SEMISYNTH-REAL"
+    },
+    {
+      "from": "D3-ARD-EGC-INTEGRATION",
+      "to": "D6-ARD-CONFIRM"
+    },
+    {
+      "from": "D4-ARD-FRESH-DEV",
+      "to": "D6-ARD-CONFIRM"
+    },
+    {
+      "from": "D5-ARD-SCALABILITY",
+      "to": "D6-ARD-CONFIRM"
+    },
+    {
+      "from": "A2-GROUPED-REAL",
+      "to": "A3-GROUPED-CONFIRM"
+    },
+    {
+      "from": "B3-SEMISYNTH-REAL",
+      "to": "B4-ROBUST-CONFIRM"
+    }
+  ],
+  "no_same_wave_dependencies": true,
+  "no_cross_track_dependencies": true,
+  "archived_tracks": [
+    "C",
+    "X2",
+    "X3",
+    "X3b"
+  ]
+}

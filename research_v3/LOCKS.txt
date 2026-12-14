@@ -1,0 +1,47 @@
+2026-12-14T06:11:09Z
+7d839ad4133e4abae77d4237a7533b075593fc944fb7817c28ff5fd75fecfc79  research_v3/jobs/D1-ARD-REPRO/protocol.md
+394cb90f8cae69d0b032e81a9f5e9d246b483fa148c2a0d9298a4110ef2509b4  research_v3/jobs/D2-ARD-STABILITY/protocol.md
+b83f0d781c6e12a492072bea4780f0d5fa8c010f68446b5f82b3f9df1b98a397  research_v3/jobs/D-ARD/sim_d.py
+0241c3005cffa6abf2377bfde1167caa7a869d71b84720a2cbef012cbf3c7061  research_v3/lib/common.py
+2026-12-14T06:14:32Z
+eac0a37ec63c9c5dd4702ac97a0b08b07a02dccab26b40b417fc0cf61457cc7d  research_v3/jobs/B1-RESPONSE-CONTAM/protocol.md
+5c57095146f15ecafb329dfc3e65d17864e9faacaf4ad4f45a002663964aff91  research_v3/jobs/B2-M1-MECHANISM/protocol.md
+09b75030de8a6c27939b83d255e2d147974f95877379b09d1f6e403ba46d495e  research_v3/jobs/B-CONTAM/bdata3.py
+c37627cd96fee396fe16aacd0dd763983a8c2c596c0831a0ab40bf02f2169351  research_v3/jobs/B-CONTAM/mimx.py
+be102a4bc8a296aa968a2d662c8d8151130cafcf250216aef3e954e9c8137c68  research_v3/jobs/B-CONTAM/sim_b3.py
+023cde40e6992b34af51c43867aa5fa97252e0489aee02a822c9602a963b9de0  research_v3/tests/test_b.py
+2026-12-14T06:20:31Z
+6fd8edfc60358a3bc715ad737f8c952498d3e510d8dad52dba977a5c79a18a7f  research_v3/jobs/A1-PARTICIPANT-CS/protocol.md
+88ec24d3bbfe355f7daf1b83f0ab47b2f4be6806dd561cf60525074b923a15b2  research_v3/jobs/A1-PARTICIPANT-CS/THEORY.md
+475b1ebcfc3001f07cc0061cd6554f60f65cf8ee7870fd05283c632bd3a01f0e  research_v3/jobs/A1-PARTICIPANT-CS/sim_a1.py
+0aa395fd71bdbbfe946f9f198d2213619ed11769655fa5b5289b4984da0c0748  research_v3/tests/test_a1.py
+2026-12-14T06:35:01Z
+b030a68a67d4f049a6a1e1bda62d0cde19b7741df4a35bed982654e5f41d0b32  research_v3/jobs/D3-ARD-EGC-INTEGRATION/protocol.md
+3885298a2910448a8042016e0c4f2177ca5240e07fb7f91211c21a6c71d7b0c6  research_v3/jobs/D-ARD/egc_ard.py
+bc36db1c872595cd85c172485311bbbd3b342df0caa17e07126c68ecd3d2b282  research_v3/jobs/D-ARD/sim_d3.py
+1360a4dfd660de7bda0ee196b8dcea74926587841094e802d718a3345ced7d24  research_v3/tests/test_d3.py
+2026-12-14T06:56:26Z
+7fcc69fdb551b49659629bab43e1b9275e78f9d05ebbd204a42b0d53bc7bcb37  research_v3/jobs/D4-ARD-FRESH-DEV/protocol.md
+83493d389b0a99f467bf9f1aabbe02078bb95cc908c66300426887d2271edd8e  research_v3/jobs/D-ARD/sim_d4.py
+2026-12-14T06:58:14Z
+69b5bd84ebf428f93fbdcf23e6e1e81a9ad231db6fbce67079e5c394ebb0e901  research_v3/jobs/B3-SEMISYNTH-REAL/protocol.md
+3669e06ebaa09fc915238fb5b67c8a234856a7a3062cc5e0e49d42838ee0d2bb  research_v3/jobs/B-CONTAM/sim_b3r.py
+2026-12-14T07:00:48Z
+D4 infra fix (no protocol change): data verification by file sha256; employee_salaries parquet shipped
+c973d7ce1fec49e2a869fa55f882acc2c99dcfea347061cfc7a483ce99f00366  research_v3/ops/restore_data.py
+2bab5a647d26bab6ceb158d7755da2fa3581e1ada8746bbcf2ded1bfbb71f519  research_v3/ops/kentry.py
+2026-12-14T07:12:59Z
+D3b protocol + analysis locked before run (owner-approved null re-definition)
+421bd48c41d52eb51a3d7e3891f3d119a2b1322fbb430f84ad0b76f534c73b37  research_v3/jobs/D3b-ARD-EGC-INTEGRATION/protocol.md
+d647d3eeedce13f7f008c862f708c7c17bd1c1b5444104f1e7c98bd0a1b432a6  research_v3/jobs/D3b-ARD-EGC-INTEGRATION/analyse_d3b.py
+b1a8ea11681b538da2f7c102fe3d18e37748f9862d127a57e9bb44c26e4df081  research_v3/jobs/D-ARD/sim_d3.py
+3885298a2910448a8042016e0c4f2177ca5240e07fb7f91211c21a6c71d7b0c6  research_v3/jobs/D-ARD/egc_ard.py
+2026-12-14T07:13:05Z
+D3b analysis re-lock (syntax fix in reported B0 keys only; before run)
+9ba7037e76d4634f691a428ce2318b42cd08a37bc6e7c2e3634fe0f6cd5d36fe  research_v3/jobs/D3b-ARD-EGC-INTEGRATION/analyse_d3b.py
+2026-12-14T07:15:32Z
+B3 analysis locked before results
+0c6f32f1a91935ede38777c32c5a13d62c5dc08ed04960e1e26ef0d558f55eef  research_v3/jobs/B3-SEMISYNTH-REAL/analyse_b3.py
+2026-12-14T07:35:46Z
+D4 analysis = mechanical encoding of locked gate, written after pull, before computing any gate quantity
+aa671ac95ce2276133e1c92fd6c3e76c2706490196e1ba22c661bcb51f237d93  research_v3/jobs/D4-ARD-FRESH-DEV/analyse_d4.py

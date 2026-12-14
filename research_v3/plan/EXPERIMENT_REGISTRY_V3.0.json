@@ -1,0 +1,175 @@
+{
+  "version": "3.0",
+  "project": "ECG / EGC",
+  "status": "plan_only",
+  "date": "2026-12-14",
+  "repository": "https://github.com/lhaochen118-ship-it/ECG",
+  "branch": "claude/determined-noether-885alh",
+  "audited_head": "81e58fa25afe404449d16703731689fa3911e628",
+  "wave_counts": {
+    "W0": 2,
+    "W1": 5,
+    "W2": 5,
+    "W3": 3
+  },
+  "progressive_stages": {
+    "S0": "correctness and leakage checks",
+    "S1": "300 null / 200-300 alt reps, 3-5 seeds",
+    "S2": "2000 null / 500 alt reps, 5-10 seeds",
+    "S3": "10000 critical null reps / 2000 alternatives",
+    "S4": "2-4 untouched confirmation tasks"
+  },
+  "jobs": [
+    {
+      "job_id": "R0-REPO-AUDIT",
+      "wave": "W0",
+      "track": "COMMON",
+      "depends_on": [],
+      "purpose": "Audit current repo state, V2.1 results, raw artifacts, hashes and operating restrictions."
+    },
+    {
+      "job_id": "R0-PRIOR-UPDATE",
+      "wave": "W0",
+      "track": "COMMON",
+      "depends_on": [],
+      "purpose": "Update prior-art/novelty matrix for ARD memory, robust M1-ms and participant-average CS."
+    },
+    {
+      "job_id": "D1-ARD-REPRO",
+      "wave": "W1",
+      "track": "D",
+      "depends_on": [
+        "R0-REPO-AUDIT",
+        "R0-PRIOR-UPDATE"
+      ],
+      "purpose": "Reproduce X1b 24 screen units."
+    },
+    {
+      "job_id": "D2-ARD-STABILITY",
+      "wave": "W1",
+      "track": "D",
+      "depends_on": [
+        "R0-REPO-AUDIT",
+        "R0-PRIOR-UPDATE"
+      ],
+      "purpose": "Test ARD budget and seed stability vs B0/M1/LGB."
+    },
+    {
+      "job_id": "A1-PARTICIPANT-CS",
+      "wave": "W1",
+      "track": "A",
+      "depends_on": [
+        "R0-REPO-AUDIT",
+        "R0-PRIOR-UPDATE"
+      ],
+      "purpose": "Test power-efficient participant-average confidence sequences."
+    },
+    {
+      "job_id": "B1-RESPONSE-CONTAM",
+      "wave": "W1",
+      "track": "B",
+      "depends_on": [
+        "R0-REPO-AUDIT",
+        "R0-PRIOR-UPDATE"
+      ],
+      "purpose": "Separate Y-only, X-only and joint contamination."
+    },
+    {
+      "job_id": "B2-M1-MECHANISM",
+      "wave": "W1",
+      "track": "B",
+      "depends_on": [
+        "R0-REPO-AUDIT",
+        "R0-PRIOR-UPDATE"
+      ],
+      "purpose": "Ablate restarts, rank selection, early stopping and loss."
+    },
+    {
+      "job_id": "D3-ARD-EGC-INTEGRATION",
+      "wave": "W2",
+      "track": "D",
+      "depends_on": [
+        "D1-ARD-REPRO",
+        "D2-ARD-STABILITY"
+      ],
+      "purpose": "Test residual complementarity of EGC with ARD memory."
+    },
+    {
+      "job_id": "D4-ARD-FRESH-DEV",
+      "wave": "W2",
+      "track": "D",
+      "depends_on": [
+        "D1-ARD-REPRO",
+        "D2-ARD-STABILITY"
+      ],
+      "purpose": "Evaluate frozen ARD on untouched regression tasks."
+    },
+    {
+      "job_id": "D5-ARD-SCALABILITY",
+      "wave": "W2",
+      "track": "D",
+      "depends_on": [
+        "D1-ARD-REPRO",
+        "D2-ARD-STABILITY"
+      ],
+      "purpose": "Test Nyström/RFF scaling and approximation error."
+    },
+    {
+      "job_id": "A2-GROUPED-REAL",
+      "wave": "W2",
+      "track": "A",
+      "depends_on": [
+        "A1-PARTICIPANT-CS"
+      ],
+      "purpose": "Validate participant-average method on fresh grouped data."
+    },
+    {
+      "job_id": "B3-SEMISYNTH-REAL",
+      "wave": "W2",
+      "track": "B",
+      "depends_on": [
+        "B1-RESPONSE-CONTAM",
+        "B2-M1-MECHANISM"
+      ],
+      "purpose": "Test robustness on real covariates with controlled training-only contamination."
+    },
+    {
+      "job_id": "D6-ARD-CONFIRM",
+      "wave": "W3",
+      "track": "D",
+      "depends_on": [
+        "D3-ARD-EGC-INTEGRATION",
+        "D4-ARD-FRESH-DEV",
+        "D5-ARD-SCALABILITY"
+      ],
+      "purpose": "Fresh confirmation on 2-4 untouched tasks."
+    },
+    {
+      "job_id": "A3-GROUPED-CONFIRM",
+      "wave": "W3",
+      "track": "A",
+      "depends_on": [
+        "A2-GROUPED-REAL"
+      ],
+      "purpose": "Fresh grouped confirmation."
+    },
+    {
+      "job_id": "B4-ROBUST-CONFIRM",
+      "wave": "W3",
+      "track": "B",
+      "depends_on": [
+        "B3-SEMISYNTH-REAL"
+      ],
+      "purpose": "Fresh robustness confirmation."
+    }
+  ],
+  "rules": [
+    "Tracks D/A/B are independent.",
+    "Dependencies point only to earlier waves.",
+    "Failed gates prune only descendants in the same track.",
+    "Track C, X2, X3 and X3b are archived.",
+    "Use Wilson 95% upper bound <=0.05 for calibration.",
+    "No confirmation data tuning.",
+    "No repository mutation, commit, push, branch switch, old loop restart or production default change without owner approval."
+  ]
+}

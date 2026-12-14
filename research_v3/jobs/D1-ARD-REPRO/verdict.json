@@ -1,0 +1,25 @@
+{
+ "job_id": "D1-ARD-REPRO",
+ "verdict": "PASS",
+ "gate": {
+  "units": 24,
+  "failures": 0,
+  "max_rel_dev": 0.0,
+  "exact": "96/96",
+  "M2_lt_B0": 8,
+  "M2_lt_M1": 3,
+  "M2_lt_LGB": 6,
+  "runtime_ratio_pooled": 0.9726171787597953,
+  "runtime_ratio_M2_M1": 0.6554551204800108,
+  "median_unit_ratio": {
+   "500": 12.649137780751467,
+   "5000": 0.9027689728144266
+  },
+  "mean_log_rmse_M2_B0": [
+   -0.14241248911514756,
+   -0.17705720577686682,
+   -0.106704226125927
+  ],
+  "rss_peak_mb": 1622.63671875
+ }
+}
