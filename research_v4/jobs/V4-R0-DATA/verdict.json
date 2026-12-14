@@ -1,0 +1,5 @@
+{"job_id": "V4-R0-DATA", "verdict": "PASS", "date": "2026-12-14",
+ "confirm_regression": ["mercedes_benz", "allstate_claims", "superconductivity", "physiochemical_protein"],
+ "confirm_regression_backup": ["grid_stability", "cpu_activity"],
+ "f4_dev": ["mammography", "give_me_some_credit", "airline_satisfaction", "higgs"],
+ "f4_confirm": ["internet_ads", "kddcup09_appetency"]}

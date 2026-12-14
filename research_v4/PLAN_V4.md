@@ -151,3 +151,13 @@ tables · verdict.json · REPORT.md ngắn · Kaggle logs · cập nhật `resea
 | Giữ 40% cho V làm F yếu hơn LGB_full | Gate (3) E3; F1 cross-fit |
 | OOF residual của cây quá lạc quan (cây ghi nhớ) | OOF K-fold bắt buộc; test leakage E0 |
 | Novelty thấp (gần early-stopping/validation boosting) | W0 prior art; claim tập trung vào bảo đảm α + audit (F2) + online (F3) |
+
+## 9. Amendments sau V4-R0-PRIOR (2026-12-14, trước mọi run)
+- A1: E3 thêm arm **SCST** (ScoreStop, arXiv 2606.02740: score test tiệm cận trên hướng residual kế tiếp, dừng theo
+  ngưỡng cố định) — so chứng nhận tiệm cận vs anytime-valid.
+- A2: F2 thêm baseline **RPT** (residual prediction test, Shah & Bühlmann 2018; Janková et al. 2020) cùng α.
+- A3: F3 thu hẹp: hiệu chỉnh *prespecified* đã là prior art (Choi, arXiv 2608.08174; label shift 2606.14028);
+  đóng góp chỉ khi hiệu chỉnh được học online (predictable) mà vẫn anytime-valid.
+Chi tiết: `research_v4/jobs/V4-R0-PRIOR/NOVELTY_MATRIX_V4.md`.
+- A4 (sau E0, trước mọi run E): gate (4) của E3 đổi thành runtime CRB ≤ runtime LGB_tuned (Optuna 30 trial × 3-fold
+  CV); "≤ 3× LGB_full" không thể đạt vì CRB cần ≥ 16 lần fit base (E0 đo: 12–33× LGB_full).

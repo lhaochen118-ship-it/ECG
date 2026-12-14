@@ -1,0 +1,4 @@
+{"job_id": "V4-R0-PRIOR", "verdict": "PASS", "novelty": "low-moderate",
+ "candidates": ["E: anytime-valid certified residual on black-box base (vs ScoreStop asymptotic)", "F2: certified model audit with e-BH (vs residual prediction tests)"],
+ "amendments": ["A1 ScoreStop baseline in E3", "A2 RPT baseline in F2", "A3 F3 narrowed to online-learned corrections"],
+ "date": "2026-12-14"}
