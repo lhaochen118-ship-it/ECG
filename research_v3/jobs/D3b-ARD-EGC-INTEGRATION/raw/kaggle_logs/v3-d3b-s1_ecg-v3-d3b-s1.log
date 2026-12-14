@@ -1,0 +1,19 @@
+[{"stream_name":"stdout","time":1.17582667,"data":"RV1_BOOT 2026-12-14T07:13:37Z\n"}
+,{"stream_name":"stdout","time":1.186086377,"data":"GPU: none\n"}
+,{"stream_name":"stderr","time":1.197648256,"data":"/kaggle/src/script.py:14: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":1.19768438,"data":"  tarfile.open(fileobj=io.BytesIO(base64.b64decode(BUNDLE)), mode=\"r:gz\").extractall(src)\n"}
+,{"stream_name":"stdout","time":12.450327089,"data":"pip openml rc 0 \n"}
+,{"stream_name":"stdout","time":20.18892047,"data":"DATA moneyball 41021 content_hash OK\n"}
+,{"stream_name":"stdout","time":22.198462066,"data":"DATA bike_sharing_dc 42712 content_hash OK\n"}
+,{"stream_name":"stdout","time":24.589968708,"data":"DATA diamonds 46923 content_hash OK\n"}
+,{"stream_name":"stdout","time":26.726702665,"data":"DATA wind_ireland 503 content_hash OK\n"}
+,{"stream_name":"stdout","time":1498.248630082,"data":"RUN_DONE d3_s1_76000000_1.jsonl new=124 failures=0\n"}
+,{"stream_name":"stdout","time":1499.099805198,"data":"ECG_EXIT 0\n"}
+,{"stream_name":"stdout","time":1499.122421263,"data":"RV1_EXIT 0\n"}
+,{"stream_name":"stderr","time":1502.163323016,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1502.16337722,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1502.518753914,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1502.518792665,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1503.531504337,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1505.008679632,"data":"[NbConvertApp] Writing 603787 bytes to __results__.html\n"}
+]

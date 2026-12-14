@@ -1,0 +1,17 @@
+[{"stream_name":"stdout","time":1.046855394,"data":"RV1_BOOT 2026-12-14T06:56:43Z\n"}
+,{"stream_name":"stdout","time":1.055400933,"data":"GPU: none\n"}
+,{"stream_name":"stderr","time":1.06446928,"data":"/kaggle/src/script.py:14: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":1.064496164,"data":"  tarfile.open(fileobj=io.BytesIO(base64.b64decode(BUNDLE)), mode=\"r:gz\").extractall(src)\n"}
+,{"stream_name":"stdout","time":10.203206618,"data":"pip openml rc 0 \n"}
+,{"stream_name":"stdout","time":17.034151503,"data":"DATA house_prices_ames 42563 content_hash OK\n"}
+,{"stream_name":"stdout","time":19.587133401,"data":"DATA employee_salaries 42125 content_hash MISMATCH\n"}
+,{"stream_name":"stdout","time":22.680550552,"data":"DATA qsar_tid_11 46953 content_hash OK\n"}
+,{"stream_name":"stdout","time":23.01918169,"data":"ECG_JOB_FAILED data restore/verify\n"}
+,{"stream_name":"stdout","time":23.040524726,"data":"RV1_EXIT 4\n"}
+,{"stream_name":"stderr","time":25.585124119,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":25.585161751,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":25.895320859999998,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":25.895346481,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":26.966996381,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":28.149865191,"data":"[NbConvertApp] Writing 600078 bytes to __results__.html\n"}
+]

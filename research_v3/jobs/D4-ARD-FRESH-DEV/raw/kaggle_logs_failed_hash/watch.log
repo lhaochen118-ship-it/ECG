@@ -1,0 +1,9 @@
+{"alias": "e14", "kernel": "ecg-v3-d4-s0", "gpu": "none", "internet": true, "pushed": true} | Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/e14/ecg-v3-d4-s0
+06:56:39 PUSH v3-d4-s0 e14 ok=True try=1
+{"alias": "e14", "kernel": "ecg-v3-d4-s1", "gpu": "none", "internet": true, "pushed": true} | Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/e14/ecg-v3-d4-s1
+06:56:43 PUSH v3-d4-s1 e14 ok=True try=1
+06:57:45 v3-d4-s0 e14 ERROR
+06:58:55 PULLED v3-d4-s0 ERROR -> /tmp/claude-0/s/019755782285/scratchpad/kout/d4/v3-d4-s0 wall=135s
+06:58:57 v3-d4-s1 e14 ERROR
+07:00:07 PULLED v3-d4-s1 ERROR -> /tmp/claude-0/s/019755782285/scratchpad/kout/d4/v3-d4-s1 wall=203s
+07:00:07 ALL_TERMINAL v3-d4-s0=ERROR v3-d4-s1=ERROR

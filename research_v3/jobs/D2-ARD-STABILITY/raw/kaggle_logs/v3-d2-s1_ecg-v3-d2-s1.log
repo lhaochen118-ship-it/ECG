@@ -1,0 +1,19 @@
+[{"stream_name":"stdout","time":1.1529790819999999,"data":"RV1_BOOT 2026-12-14T06:14:25Z\n"}
+,{"stream_name":"stdout","time":1.165037813,"data":"GPU: none\n"}
+,{"stream_name":"stderr","time":1.177775781,"data":"/kaggle/src/script.py:14: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":1.177815885,"data":"  tarfile.open(fileobj=io.BytesIO(base64.b64decode(BUNDLE)), mode=\"r:gz\").extractall(src)\n"}
+,{"stream_name":"stdout","time":12.311940961,"data":"pip openml rc 0 \n"}
+,{"stream_name":"stdout","time":23.225433642,"data":"DATA moneyball 41021 content_hash OK\n"}
+,{"stream_name":"stdout","time":28.015783114,"data":"DATA bike_sharing_dc 42712 content_hash OK\n"}
+,{"stream_name":"stdout","time":32.917770044,"data":"DATA diamonds 46923 content_hash OK\n"}
+,{"stream_name":"stdout","time":37.18815948,"data":"DATA wind_ireland 503 content_hash OK\n"}
+,{"stream_name":"stdout","time":815.950173558,"data":"RUN_DONE d2_1.jsonl new=30 failures=0\n"}
+,{"stream_name":"stdout","time":816.91118357,"data":"ECG_EXIT 0\n"}
+,{"stream_name":"stdout","time":816.939658516,"data":"RV1_EXIT 0\n"}
+,{"stream_name":"stderr","time":819.861439306,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":819.861483225,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":820.226106626,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":820.226142572,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":821.246349065,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":822.764815327,"data":"[NbConvertApp] Writing 581457 bytes to __results__.html\n"}
+]
