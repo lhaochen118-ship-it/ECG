@@ -1,0 +1,26 @@
+{
+  "package": "ECG CSRA Test Execution Specification V5.1",
+  "status": "specification_and_reference_helper_only_not_executed",
+  "repository": "https://github.com/lhaochen118-ship-it/ECG",
+  "baseline_audit_head": "0371a26aacfc3e07dcc798f6905126359b767fcf",
+  "test_case_count": 75,
+  "track_counts": {
+    "COMMON": 4,
+    "E": 35,
+    "P": 17,
+    "S": 19
+  },
+  "files": [
+    "ECG_CSRA_Test_Execution_V5.1.pdf",
+    "TEST_EXECUTION_SPEC_V5.1.md",
+    "PSEUDOCODE_AND_CODE_GUIDE_V5.1.md",
+    "REPO_CODE_MAP_V5.1.md",
+    "AGENT_TEST_EXECUTION_PROMPT_V5.1.txt",
+    "TEST_CASE_REGISTRY_V5.1.json",
+    "TEST_DEPENDENCY_GRAPH_V5.1.json",
+    "ratio_set_reference.py",
+    "test_ratio_set_reference.py",
+    "MANIFEST.json"
+  ],
+  "pdf_pages": 21
+}

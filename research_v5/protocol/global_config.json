@@ -1,0 +1,29 @@
+{
+  "version": "5.1",
+  "registered": "2026-12-14, before any V5 result",
+  "master_seed": 51000000,
+  "spec_package": "research_v5/spec (ECG_CSRA_Test_Execution_V5.1, sha256 in protocol/locks/W0_PROTOCOL_SHA256.txt)",
+  "deviation_notes": [
+    "config stored as JSON instead of YAML (no semantic change)",
+    "FrozenBaseCRB is a standalone re-implementation of ECL path/certification logic in research_v5/track_e (imports only ecl.candidates, ecl.evalue, ecl.losses, ecl.core.geometric_checkpoints), as the guide allows"
+  ],
+  "track_E": {
+    "alpha": 0.05, "gamma": 0.0, "loss": "Huber, delta = 1.345 * 1.4826 * MAD(y_S) (HuberLoss.from_targets on S only)",
+    "folds": 3, "max_steps": 32, "families": {"additive": ["CONST", "LIN", "SHAPE", "PAIR"]},
+    "n_top_pair_features": 6, "h_quantile": 0.995, "m_quantile": 0.995,
+    "checkpoints": "geometric (1,2,4,...,T) on the S-selected path; level alpha/|checkpoints| each (Bonferroni)",
+    "selection": "lowest V Huber loss among simultaneously certified checkpoints; none -> F",
+    "lambda_grid": "ecl.evalue.DEFAULT_GRID (20 values, 0.005..0.9)",
+    "split_update": {"S": 0.6, "V": 0.4},
+    "base_model": "LightGBM regressor trained on H only (2000 trees, lr .05, 31 leaves, early stopping on an inner 15% split of H, 1 thread, deterministic); serialized + hashed, never refit",
+    "E1_direct_gate": "one-sided 95% CP upper false-crossing <= .06",
+    "E1_direct_n": 1000,
+    "E2_gate_n_update": 2000
+  },
+  "track_P": {"alpha": 0.05, "B_P": 1.0, "gamma_0": 0.05, "epsilon_g": 0.02, "m0": 20, "g_floor": 0.001,
+              "policies": ["uniform", "adaptive_bottleneck"],
+              "gate_false_safe": "CP upper <= alpha + .01", "gate_power": ">= .80 at registered budget",
+              "gate_labels": "adaptive saves >= 20% median labels vs uniform, power loss <= 5 pp"},
+  "track_S": {"alpha": 0.025, "delta_ratio": 0.025, "gamma": 0.0, "B_S": 1.0,
+              "gate_coverage": "CP lower >= 1 - delta - .01", "gate_false_cert": "CP upper <= alpha + delta + .01"}
+}

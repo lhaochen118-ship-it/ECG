@@ -1,0 +1,1245 @@
+{
+  "version": "5.1",
+  "project": "ECG / EGC — CSRA",
+  "status": "execution_specification_only_not_run",
+  "repository": "https://github.com/lhaochen118-ship-it/ECG",
+  "baseline_audit_head": "0371a26aacfc3e07dcc798f6905126359b767fcf",
+  "test_case_count": 75,
+  "track_counts": {
+    "COMMON": 4,
+    "E": 35,
+    "P": 17,
+    "S": 19
+  },
+  "tests": [
+    {
+      "test_id": "C0-01",
+      "track": "COMMON",
+      "phase": "W0",
+      "title": "Repo guard",
+      "smoke": "1 audit",
+      "screening": "each wave",
+      "full": "before every wave",
+      "pass_condition": "ops/kq.py OFF; no protected paths changed",
+      "depends_on": [],
+      "notes": "No repo mutation"
+    },
+    {
+      "test_id": "C0-02",
+      "track": "COMMON",
+      "phase": "W0",
+      "title": "Protocol lock",
+      "smoke": "1 toy job",
+      "screening": "each job",
+      "full": "every job",
+      "pass_condition": "protocol/config/code SHA recorded before result inspection",
+      "depends_on": [],
+      "notes": "Hash complete protocol"
+    },
+    {
+      "test_id": "C0-03",
+      "track": "COMMON",
+      "phase": "W0",
+      "title": "Split isolation",
+      "smoke": "100 rows",
+      "screening": "100 splits",
+      "full": "every real task",
+      "pass_condition": "H/S/V/T disjoint by row and group IDs",
+      "depends_on": [],
+      "notes": "Group/time-aware split"
+    },
+    {
+      "test_id": "C0-04",
+      "track": "COMMON",
+      "phase": "W0",
+      "title": "Reproducibility",
+      "smoke": "3 units x2",
+      "screening": "100 units",
+      "full": "every registered config",
+      "pass_condition": "same seed reproduces hashes/path/predictions",
+      "depends_on": [],
+      "notes": "No global RNG"
+    },
+    {
+      "test_id": "E0-01",
+      "track": "E",
+      "phase": "W1",
+      "title": "Frozen base immutability",
+      "smoke": "1 base / 1 seed",
+      "screening": "20 seeds",
+      "full": "20 seeds",
+      "pass_condition": "F hash and predictions unchanged",
+      "depends_on": [
+        "C0-01",
+        "C0-02",
+        "C0-03"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "E0-02",
+      "track": "E",
+      "phase": "W1",
+      "title": "H/S/V/T split isolation",
+      "smoke": "100 synthetic IDs",
+      "screening": "100 splits",
+      "full": "100 split seeds",
+      "pass_condition": "No overlap; group/time units preserved",
+      "depends_on": [
+        "C0-01",
+        "C0-02",
+        "C0-03"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "E0-03",
+      "track": "E",
+      "phase": "W1",
+      "title": "Zero-patch identity",
+      "smoke": "empty path",
+      "screening": "10 seeds",
+      "full": "100 seeds",
+      "pass_condition": "Bit-identical to F.predict",
+      "depends_on": [
+        "C0-01",
+        "C0-02",
+        "C0-03"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "E0-04",
+      "track": "E",
+      "phase": "W1",
+      "title": "V-label mutation invariance",
+      "smoke": "1 case / permute yV",
+      "screening": "50 seeds",
+      "full": "50 seeds",
+      "pass_condition": "Only certificate / selected certified checkpoint can change",
+      "depends_on": [
+        "C0-01",
+        "C0-02",
+        "C0-03"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "E0-05",
+      "track": "E",
+      "phase": "W1",
+      "title": "Full residual learner cross-fit",
+      "smoke": "K=3 / one block",
+      "screening": "20 seeds",
+      "full": "100 seeds",
+      "pass_condition": "Each OOF row excluded from every fit that predicts it",
+      "depends_on": [
+        "C0-01",
+        "C0-02",
+        "C0-03"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "E0-06",
+      "track": "E",
+      "phase": "W1",
+      "title": "Fold leakage sentinel",
+      "smoke": "poison one fold",
+      "screening": "20 seeds",
+      "full": "100 seeds",
+      "pass_condition": "Poisoned heldout labels cannot change fold-k fit/prediction",
+      "depends_on": [
+        "C0-01",
+        "C0-02",
+        "C0-03"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "E0-07",
+      "track": "E",
+      "phase": "W1",
+      "title": "Certificate/predictor equality",
+      "smoke": "100 X rows",
+      "screening": "1k X rows",
+      "full": "10k X rows",
+      "pass_condition": "Same operations and clipping produce same predictions",
+      "depends_on": [
+        "C0-01",
+        "C0-02",
+        "C0-03"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "E0-08",
+      "track": "E",
+      "phase": "W1",
+      "title": "Huber lower-bound contract",
+      "smoke": "10k pairs",
+      "screening": "100k pairs",
+      "full": "1m pairs",
+      "pass_condition": "D >= -delta_H*M - tolerance",
+      "depends_on": [
+        "C0-01",
+        "C0-02",
+        "C0-03"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "E0-09",
+      "track": "E",
+      "phase": "W1",
+      "title": "Z normalization contract",
+      "smoke": "boundary values",
+      "screening": "all loss margins",
+      "full": "10k values",
+      "pass_condition": "All Z >= -1 and denominator >0",
+      "depends_on": [
+        "C0-01",
+        "C0-02",
+        "C0-03"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "E0-10",
+      "track": "E",
+      "phase": "W1",
+      "title": "E-process direct-product equivalence",
+      "smoke": "100 vectors",
+      "screening": "1k vectors",
+      "full": "10k vectors",
+      "pass_condition": "Matches direct product to numerical tolerance",
+      "depends_on": [
+        "C0-01",
+        "C0-02",
+        "C0-03"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "E0-11",
+      "track": "E",
+      "phase": "W1",
+      "title": "Checkpoint multiplicity",
+      "smoke": "1/2/4/8 cps",
+      "screening": "500 paths",
+      "full": "5k paths",
+      "pass_condition": "Per-checkpoint levels sum <= alpha",
+      "depends_on": [
+        "C0-01",
+        "C0-02",
+        "C0-03"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "E0-12",
+      "track": "E",
+      "phase": "W1",
+      "title": "No-cert fallback",
+      "smoke": "null signal",
+      "screening": "100 seeds",
+      "full": "500 seeds",
+      "pass_condition": "Returns F with no correction",
+      "depends_on": [
+        "C0-01",
+        "C0-02",
+        "C0-03"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "E0-13",
+      "track": "E",
+      "phase": "W1",
+      "title": "Adversarial inputs",
+      "smoke": "constant/NaN/extreme",
+      "screening": "20 seeds/type",
+      "full": "100 seeds/type",
+      "pass_condition": "Finite deterministic result or explicit fail-closed",
+      "depends_on": [
+        "C0-01",
+        "C0-02",
+        "C0-03"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "E0-14",
+      "track": "E",
+      "phase": "W1",
+      "title": "Refit is not certified",
+      "smoke": "1 refit attempt",
+      "screening": "1 integration",
+      "full": "regression suite",
+      "pass_condition": "Refit output explicitly certified=False",
+      "depends_on": [
+        "C0-01",
+        "C0-02",
+        "C0-03"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "E1-01",
+      "track": "E",
+      "phase": "W2",
+      "title": "Rademacher boundary null",
+      "smoke": "100 reps",
+      "screening": "1,000 reps",
+      "full": "5,000 reps",
+      "pass_condition": "one-sided 95% upper false-crossing bound <= .06",
+      "depends_on": [
+        "E0-01",
+        "E0-05",
+        "E0-08",
+        "E0-11"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "E1-02",
+      "track": "E",
+      "phase": "W2",
+      "title": "Skewed two-point null",
+      "smoke": "100 reps",
+      "screening": "1,000 reps",
+      "full": "5,000 reps",
+      "pass_condition": "one-sided 95% upper false-crossing bound <= .06",
+      "depends_on": [
+        "E0-01",
+        "E0-05",
+        "E0-08",
+        "E0-11"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "E1-03",
+      "track": "E",
+      "phase": "W2",
+      "title": "Gaussian low-variance null",
+      "smoke": "100 reps",
+      "screening": "1,000 reps",
+      "full": "5,000 reps",
+      "pass_condition": "one-sided 95% upper false-crossing bound <= .06",
+      "depends_on": [
+        "E0-01",
+        "E0-05",
+        "E0-08",
+        "E0-11"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "E1-04",
+      "track": "E",
+      "phase": "W2",
+      "title": "Heavy upper-tail null",
+      "smoke": "100 reps",
+      "screening": "1,000 reps",
+      "full": "5,000 reps",
+      "pass_condition": "one-sided 95% upper false-crossing bound <= .06",
+      "depends_on": [
+        "E0-01",
+        "E0-05",
+        "E0-08",
+        "E0-11"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "E1-05",
+      "track": "E",
+      "phase": "W2",
+      "title": "Heteroscedastic symmetric null",
+      "smoke": "100 reps",
+      "screening": "1,000 reps",
+      "full": "5,000 reps",
+      "pass_condition": "one-sided 95% upper false-crossing bound <= .06",
+      "depends_on": [
+        "E0-01",
+        "E0-05",
+        "E0-08",
+        "E0-11"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "E1-06",
+      "track": "E",
+      "phase": "W2",
+      "title": "Permutation end-to-end null",
+      "smoke": "20 full CRB reps",
+      "screening": "100 full CRB reps",
+      "full": "500–1,000 reps",
+      "pass_condition": "no unexplained any-step inflation",
+      "depends_on": [
+        "E0-01",
+        "E0-05",
+        "E0-08",
+        "E0-11"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "E1-07",
+      "track": "E",
+      "phase": "W2",
+      "title": "Oracle-base end-to-end null",
+      "smoke": "20 oracle CRB reps",
+      "screening": "100 oracle CRB reps",
+      "full": "500–1,000 reps",
+      "pass_condition": "oracle null behaves as theorem predicts",
+      "depends_on": [
+        "E0-01",
+        "E0-05",
+        "E0-08",
+        "E0-11"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "E1-08",
+      "track": "E",
+      "phase": "W2",
+      "title": "Anytime optional-stopping null",
+      "smoke": "100 paths",
+      "screening": "1,000 paths",
+      "full": "5,000 paths",
+      "pass_condition": "any-prefix crossing <= registered alpha within MC slack",
+      "depends_on": [
+        "E0-01",
+        "E0-05",
+        "E0-08",
+        "E0-11"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "E1-09",
+      "track": "E",
+      "phase": "W2",
+      "title": "Multiple-checkpoint any-step null",
+      "smoke": "100 paths",
+      "screening": "1,000 paths",
+      "full": "5,000 paths",
+      "pass_condition": "checkpoint alpha allocation controls any-step false certificate",
+      "depends_on": [
+        "E0-01",
+        "E0-05",
+        "E0-08",
+        "E0-11"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "E1-10",
+      "track": "E",
+      "phase": "W2",
+      "title": "Positive-drift power control",
+      "smoke": "100 reps",
+      "screening": "1,000 reps",
+      "full": "5,000 reps",
+      "pass_condition": "power and median stopping sample reported; no threshold tuning on full data",
+      "depends_on": [
+        "E0-01",
+        "E0-05",
+        "E0-08",
+        "E0-11"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "E2-01",
+      "track": "E",
+      "phase": "W2",
+      "title": "Constant residual shift",
+      "smoke": "50 reps",
+      "screening": "100 reps per n",
+      "full": "100 reps; n={500,2k,5k}",
+      "pass_condition": "positive median certified Huber gain; CONST expected",
+      "depends_on": [
+        "E0-01",
+        "E0-05",
+        "E0-07"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "E2-02",
+      "track": "E",
+      "phase": "W2",
+      "title": "Linear residual",
+      "smoke": "50 reps",
+      "screening": "100 reps per n",
+      "full": "100 reps; n={500,2k,5k}",
+      "pass_condition": "positive median gain; LIN expected",
+      "depends_on": [
+        "E0-01",
+        "E0-05",
+        "E0-07"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "E2-03",
+      "track": "E",
+      "phase": "W2",
+      "title": "Smooth univariate residual",
+      "smoke": "50 reps",
+      "screening": "100 reps per n",
+      "full": "100 reps; n={500,2k,5k}",
+      "pass_condition": "positive median gain; SHAPE expected",
+      "depends_on": [
+        "E0-01",
+        "E0-05",
+        "E0-07"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "E2-04",
+      "track": "E",
+      "phase": "W2",
+      "title": "Pair interaction residual",
+      "smoke": "50 reps",
+      "screening": "100 reps per n",
+      "full": "100 reps; n={500,2k,5k}",
+      "pass_condition": "positive median gain; PAIR expected",
+      "depends_on": [
+        "E0-01",
+        "E0-05",
+        "E0-07"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "E2-05",
+      "track": "E",
+      "phase": "W2",
+      "title": "Binary group offset",
+      "smoke": "50 reps",
+      "screening": "100 reps per n",
+      "full": "100 reps; n={500,2k,5k}",
+      "pass_condition": "evaluate as separate GROUP/SHAPE extension",
+      "depends_on": [
+        "E0-01",
+        "E0-05",
+        "E0-07"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "E2-06",
+      "track": "E",
+      "phase": "W2",
+      "title": "Out-of-library three-way interaction",
+      "smoke": "50 reps",
+      "screening": "100 reps per n",
+      "full": "100 reps; n={500,2k,5k}",
+      "pass_condition": "report abstention / no unsupported family claim",
+      "depends_on": [
+        "E0-01",
+        "E0-05",
+        "E0-07"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "E2-07",
+      "track": "E",
+      "phase": "W2",
+      "title": "No residual negative control",
+      "smoke": "50 reps",
+      "screening": "100 reps per n",
+      "full": "100 reps; n={500,2k,5k}",
+      "pass_condition": "false harmful certificate controlled; usually no patch",
+      "depends_on": [
+        "E0-01",
+        "E0-05",
+        "E0-07"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "E2-08",
+      "track": "E",
+      "phase": "W2",
+      "title": "Support extrapolation stress",
+      "smoke": "50 reps",
+      "screening": "100 reps per n",
+      "full": "100 reps; n={500,2k,5k}",
+      "pass_condition": "report separately; no general OOD guarantee",
+      "depends_on": [
+        "E0-01",
+        "E0-05",
+        "E0-07"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "E2-09",
+      "track": "E",
+      "phase": "W2",
+      "title": "Low-SNR / small-update abstention",
+      "smoke": "50 reps",
+      "screening": "100 reps per n",
+      "full": "100 reps; n={500,2k,5k}",
+      "pass_condition": "abstain when evidence is insufficient; do not force a patch",
+      "depends_on": [
+        "E0-01",
+        "E0-05",
+        "E0-07"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "E3-01",
+      "track": "E",
+      "phase": "W3",
+      "title": "Eight-task real development screen",
+      "smoke": "1 task, 1 seed, n_update=500",
+      "screening": "8 tasks x 5 seeds x n={500,2k,5k}",
+      "full": "8 tasks x 5 seeds x n={500,2k,5k,full}",
+      "pass_condition": ">=6/8 tasks positive median Huber gain; no task worsens >5%; compare retrain at matched labels",
+      "depends_on": [
+        "E1-01",
+        "E1-06",
+        "E2-01",
+        "E2-04"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "E4-01",
+      "track": "E",
+      "phase": "W4",
+      "title": "Fresh untouched confirmation",
+      "smoke": "dry-run protocol only",
+      "screening": "1–2 untouched tasks as pipeline check; not confirm",
+      "full": "8 minimum, target 12–20 tasks; 10 splits/task",
+      "pass_condition": "task-level 95% CI mean Huber gain >0; >=70% tasks positive; no task median degradation >5%",
+      "depends_on": [
+        "E3-01"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "P0-01",
+      "track": "P",
+      "phase": "W1",
+      "title": "IUT boolean logic",
+      "smoke": "exhaust 2–4 groups",
+      "screening": "property tests 1k",
+      "full": "property tests 10k",
+      "pass_condition": "accept iff global and all groups cross",
+      "depends_on": [
+        "C0-01",
+        "C0-02"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "P0-02",
+      "track": "P",
+      "phase": "W1",
+      "title": "Negative group margin transform",
+      "smoke": "D=-B and margin=-eps",
+      "screening": "10k random values",
+      "full": "100k random values",
+      "pass_condition": "B>epsilon and Z>=-1",
+      "depends_on": [
+        "C0-01",
+        "C0-02"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "P0-03",
+      "track": "P",
+      "phase": "W1",
+      "title": "Independent global stream",
+      "smoke": "K=2, 20 rows",
+      "screening": "1k sims",
+      "full": "5k sims",
+      "pass_condition": "global sample is iid population stream",
+      "depends_on": [
+        "C0-01",
+        "C0-02"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "P0-04",
+      "track": "P",
+      "phase": "W1",
+      "title": "Group-conditional streams",
+      "smoke": "K=2, 20/group",
+      "screening": "1k sims",
+      "full": "5k sims",
+      "pass_condition": "each group stream iid conditional on group",
+      "depends_on": [
+        "C0-01",
+        "C0-02"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "P0-05",
+      "track": "P",
+      "phase": "W1",
+      "title": "Predictable allocation",
+      "smoke": "log one decision",
+      "screening": "10k decisions",
+      "full": "100k decisions",
+      "pass_condition": "choice uses only past data",
+      "depends_on": [
+        "C0-01",
+        "C0-02"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "P1-01",
+      "track": "P",
+      "phase": "W2",
+      "title": "All groups safely improve",
+      "smoke": "100 reps",
+      "screening": "500 reps",
+      "full": "2,000 reps/design",
+      "pass_condition": "power >=80% at registered budget under moderate safe alternative",
+      "depends_on": [
+        "P0-01",
+        "P0-02",
+        "P0-03",
+        "P0-04",
+        "P0-05"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "P1-02",
+      "track": "P",
+      "phase": "W2",
+      "title": "One group violates non-inferiority",
+      "smoke": "100 reps",
+      "screening": "500 reps",
+      "full": "2,000 reps/design",
+      "pass_condition": "unsafe patch not accepted above alpha+MC slack",
+      "depends_on": [
+        "P0-01",
+        "P0-02",
+        "P0-03",
+        "P0-04",
+        "P0-05"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "P1-03",
+      "track": "P",
+      "phase": "W2",
+      "title": "Rare group harmed",
+      "smoke": "100 reps",
+      "screening": "500 reps",
+      "full": "2,000 reps/design",
+      "pass_condition": "rare group violation blocks acceptance or causes abstention",
+      "depends_on": [
+        "P0-01",
+        "P0-02",
+        "P0-03",
+        "P0-04",
+        "P0-05"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "P1-04",
+      "track": "P",
+      "phase": "W2",
+      "title": "Global no-improvement null",
+      "smoke": "100 reps",
+      "screening": "500 reps",
+      "full": "2,000 reps/design",
+      "pass_condition": "global e-process controls false acceptance",
+      "depends_on": [
+        "P0-01",
+        "P0-02",
+        "P0-03",
+        "P0-04",
+        "P0-05"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "P1-05",
+      "track": "P",
+      "phase": "W2",
+      "title": "Global neutral / no minimum gain",
+      "smoke": "100 reps",
+      "screening": "500 reps",
+      "full": "2,000 reps/design",
+      "pass_condition": "global condition blocks even if groups pass",
+      "depends_on": [
+        "P0-01",
+        "P0-02",
+        "P0-03",
+        "P0-04",
+        "P0-05"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "P1-06",
+      "track": "P",
+      "phase": "W2",
+      "title": "Group exactly at margin boundary",
+      "smoke": "100 reps",
+      "screening": "500 reps",
+      "full": "2,000 reps/design",
+      "pass_condition": "boundary false-safe rate controlled",
+      "depends_on": [
+        "P0-01",
+        "P0-02",
+        "P0-03",
+        "P0-04",
+        "P0-05"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "P1-07",
+      "track": "P",
+      "phase": "W2",
+      "title": "Heterogeneous group variance",
+      "smoke": "100 reps",
+      "screening": "500 reps",
+      "full": "2,000 reps/design",
+      "pass_condition": "calibration retained under unequal variance",
+      "depends_on": [
+        "P0-01",
+        "P0-02",
+        "P0-03",
+        "P0-04",
+        "P0-05"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "P1-08",
+      "track": "P",
+      "phase": "W2",
+      "title": "Adaptive vs uniform allocation",
+      "smoke": "100 reps",
+      "screening": "500 reps",
+      "full": "2,000 reps/design",
+      "pass_condition": "save >=20% median labels vs uniform; power loss <=5pp",
+      "depends_on": [
+        "P0-01",
+        "P0-02",
+        "P0-03",
+        "P0-04",
+        "P0-05"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "P1-09",
+      "track": "P",
+      "phase": "W2",
+      "title": "Minimum pilot / no group starvation",
+      "smoke": "100 reps",
+      "screening": "500 reps",
+      "full": "2,000 reps/design",
+      "pass_condition": "all groups receive m0 pilot before adaptive allocation",
+      "depends_on": [
+        "P0-01",
+        "P0-02",
+        "P0-03",
+        "P0-04",
+        "P0-05"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "P1-10",
+      "track": "P",
+      "phase": "W2",
+      "title": "Overlapping-group stress",
+      "smoke": "100 reps",
+      "screening": "500 reps",
+      "full": "2,000 reps/design",
+      "pass_condition": "stress only unless separate overlap-sampling proof exists",
+      "depends_on": [
+        "P0-01",
+        "P0-02",
+        "P0-03",
+        "P0-04",
+        "P0-05"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "P2-01",
+      "track": "P",
+      "phase": "W3",
+      "title": "Grouped real development",
+      "smoke": "1 task, 2 groups, 1 seed",
+      "screening": "4 tasks, 5 seeds",
+      "full": "4–6 tasks; all registered groups",
+      "pass_condition": "global improvement and every group margin pass; report abstention/label cost",
+      "depends_on": [
+        "P1-01",
+        "P1-02",
+        "P1-03",
+        "P1-08"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "P3-01",
+      "track": "P",
+      "phase": "W4",
+      "title": "Fresh grouped confirmation",
+      "smoke": "dry-run only",
+      "screening": "1–2 untouched pairs pipeline check",
+      "full": "6 untouched grouped tasks/domains",
+      "pass_condition": "one-shot locked confirmation; no post-hoc group changes",
+      "depends_on": [
+        "P2-01"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "S0-01",
+      "track": "S",
+      "phase": "W1",
+      "title": "CP interval edge cases",
+      "smoke": "k=0,k=n,middle",
+      "screening": "property tests 1k",
+      "full": "property tests 10k",
+      "pass_condition": "CP intervals correct",
+      "depends_on": [
+        "C0-01",
+        "C0-02"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "S0-02",
+      "track": "S",
+      "phase": "W1",
+      "title": "Simultaneous ratio coverage",
+      "smoke": "100 reps",
+      "screening": "1k reps",
+      "full": "5k reps",
+      "pass_condition": "coverage lower CI >=1-delta-.01",
+      "depends_on": [
+        "C0-01",
+        "C0-02"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "S0-03",
+      "track": "S",
+      "phase": "W1",
+      "title": "Pointwise lower envelope",
+      "smoke": "100 D values",
+      "screening": "10k values",
+      "full": "100k values",
+      "pass_condition": "D_lower <= w_true*D if covered",
+      "depends_on": [
+        "C0-01",
+        "C0-02"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "S0-04",
+      "track": "S",
+      "phase": "W1",
+      "title": "Robust Z lower bound",
+      "smoke": "D=-B and w=Wmax",
+      "screening": "100k values",
+      "full": "1m values",
+      "pass_condition": "Z>=-1",
+      "depends_on": [
+        "C0-01",
+        "C0-02"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "S0-05",
+      "track": "S",
+      "phase": "W1",
+      "title": "U/V independence",
+      "smoke": "mutate yV",
+      "screening": "100 seeds",
+      "full": "1k seeds",
+      "pass_condition": "W and W hash unchanged",
+      "depends_on": [
+        "C0-01",
+        "C0-02"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "S0-06",
+      "track": "S",
+      "phase": "W1",
+      "title": "Support violation",
+      "smoke": "20 cases",
+      "screening": "100 cases",
+      "full": "1k cases",
+      "pass_condition": "ABSTAIN_UNBOUNDED_RATIO",
+      "depends_on": [
+        "C0-01",
+        "C0-02"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "S0-07",
+      "track": "S",
+      "phase": "W1",
+      "title": "Alpha-delta accounting",
+      "smoke": "alpha+delta boundary",
+      "screening": "property tests",
+      "full": "property tests",
+      "pass_condition": "reject invalid total error budget",
+      "depends_on": [
+        "C0-01",
+        "C0-02"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "S1-01",
+      "track": "S",
+      "phase": "W2",
+      "title": "No covariate shift",
+      "smoke": "100 reps, J=2",
+      "screening": "500 reps, J=2/4",
+      "full": "5,000 reps/design",
+      "pass_condition": "coverage and false-certificate gates pass",
+      "depends_on": [
+        "S0-01",
+        "S0-02",
+        "S0-03",
+        "S0-04",
+        "S0-06"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "S1-02",
+      "track": "S",
+      "phase": "W2",
+      "title": "Moderate exact piecewise shift",
+      "smoke": "100 reps, J=2",
+      "screening": "500 reps, J=2/4",
+      "full": "5,000 reps/design",
+      "pass_condition": "coverage and alpha+delta false-certificate gate pass",
+      "depends_on": [
+        "S0-01",
+        "S0-02",
+        "S0-03",
+        "S0-04",
+        "S0-06"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "S1-03",
+      "track": "S",
+      "phase": "W2",
+      "title": "Strong bounded shift",
+      "smoke": "100 reps, J=2",
+      "screening": "500 reps, J=2/4",
+      "full": "5,000 reps/design",
+      "pass_condition": "finite Wmax; power measured",
+      "depends_on": [
+        "S0-01",
+        "S0-02",
+        "S0-03",
+        "S0-04",
+        "S0-06"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "S1-04",
+      "track": "S",
+      "phase": "W2",
+      "title": "Near support boundary",
+      "smoke": "100 reps, J=2",
+      "screening": "500 reps, J=2/4",
+      "full": "5,000 reps/design",
+      "pass_condition": "abstain or low-power reported; no clipping",
+      "depends_on": [
+        "S0-01",
+        "S0-02",
+        "S0-03",
+        "S0-04",
+        "S0-06"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "S1-05",
+      "track": "S",
+      "phase": "W2",
+      "title": "Target-risk positive alternative",
+      "smoke": "100 reps, J=2",
+      "screening": "500 reps, J=2/4",
+      "full": "5,000 reps/design",
+      "pass_condition": "positive target-risk gain detected at registered power",
+      "depends_on": [
+        "S0-01",
+        "S0-02",
+        "S0-03",
+        "S0-04",
+        "S0-06"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "S1-06",
+      "track": "S",
+      "phase": "W2",
+      "title": "Target-risk null",
+      "smoke": "100 reps, J=2",
+      "screening": "500 reps, J=2/4",
+      "full": "5,000 reps/design",
+      "pass_condition": "false-cert upper <= alpha+delta+.01",
+      "depends_on": [
+        "S0-01",
+        "S0-02",
+        "S0-03",
+        "S0-04",
+        "S0-06"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "S1-07",
+      "track": "S",
+      "phase": "W2",
+      "title": "Unweighted vs plugin vs oracle vs robust",
+      "smoke": "100 reps, J=2",
+      "screening": "500 reps, J=2/4",
+      "full": "5,000 reps/design",
+      "pass_condition": "compare at equal error and label budget",
+      "depends_on": [
+        "S0-01",
+        "S0-02",
+        "S0-03",
+        "S0-04",
+        "S0-06"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "S1-08",
+      "track": "S",
+      "phase": "W2",
+      "title": "Within-bin ratio variation stress",
+      "smoke": "100 reps, J=2",
+      "screening": "500 reps, J=2/4",
+      "full": "1,000 stress reps",
+      "pass_condition": "outside theorem; report boundary, no general claim",
+      "depends_on": [
+        "S0-01",
+        "S0-02",
+        "S0-03",
+        "S0-04",
+        "S0-06"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "S1-09",
+      "track": "S",
+      "phase": "W2",
+      "title": "Concept-shift stress",
+      "smoke": "100 reps, J=2",
+      "screening": "500 reps, J=2/4",
+      "full": "1,000 stress reps",
+      "pass_condition": "outside theorem; no covariate-shift claim",
+      "depends_on": [
+        "S0-01",
+        "S0-02",
+        "S0-03",
+        "S0-04",
+        "S0-06"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "S1-10",
+      "track": "S",
+      "phase": "W2",
+      "title": "Empty / rare source bins",
+      "smoke": "100 reps, J=2",
+      "screening": "500 reps, J=2/4",
+      "full": "1,000 stress reps",
+      "pass_condition": "ABSTAIN when pL=0 / Wmax non-finite",
+      "depends_on": [
+        "S0-01",
+        "S0-02",
+        "S0-03",
+        "S0-04",
+        "S0-06"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "S2-01",
+      "track": "S",
+      "phase": "W3",
+      "title": "Four real source-target pairs",
+      "smoke": "1 pair, pipeline only",
+      "screening": "4 pairs, 3 seeds",
+      "full": "4 pairs; target labels sealed until scoring",
+      "pass_condition": "coverage diagnostics, finite Wmax, target risk scored only after certificate",
+      "depends_on": [
+        "S1-01",
+        "S1-02",
+        "S1-05",
+        "S1-06"
+      ],
+      "notes": null
+    },
+    {
+      "test_id": "S3-01",
+      "track": "S",
+      "phase": "W4",
+      "title": "Fresh source-target confirmation",
+      "smoke": "dry-run only",
+      "screening": "1–2 untouched pairs pipeline check",
+      "full": "6 untouched pairs",
+      "pass_condition": "one-shot locked confirmation; target labels never used for tuning",
+      "depends_on": [
+        "S2-01"
+      ],
+      "notes": null
+    }
+  ],
+  "global_rules": [
+    "Smoke validates code contracts only; it is not scientific evidence.",
+    "Every Monte Carlo replicate generates fresh independent datasets.",
+    "Use one-sided exact Clopper-Pearson intervals for false-certificate and coverage rates.",
+    "New code only under research_v5/; do not modify ecl/, ecl/_reference/, ops/kq.py or production defaults.",
+    "FrozenBaseCRB must initialize from F(X), not f0_.",
+    "Track P global and subgroup streams must not be mixed under adaptive oversampling.",
+    "Track S must abstain if source-bin lower confidence probability is zero.",
+    "All protocol hashes are locked before result inspection."
+  ]
+}
