@@ -8,7 +8,7 @@
 | D3-ARD-EGC-INTEGRATION | FAIL | perm any-step 2/104 (upper .067); both events helped |
 | D3b-ARD-EGC-INTEGRATION | PASS | fresh seeds, harmful-null 0/104; G gain −.089 log vs memory; worse than LGB (+.049) |
 | D4-ARD-FRESH-DEV | FAIL | 3/8 cells; qsar harmed 1.08; worse than LGB (+.073) |
-| D5-ARD-SCALABILITY | not opened | needs owner decision (D4 failed; D6 blocked) |
+| D5-ARD-SCALABILITY | skipped | owner decision 2026-12-14 (D4 failed; D6 blocked) |
 | D6-ARD-CONFIRM | pruned | depends on D4 PASS |
 | A1-PARTICIPANT-CS | FAIL | valid but no power gain; envelope overstates E[U²] 9–32× |
 | A2, A3 | pruned | A1 failed |
@@ -24,3 +24,4 @@ Paper-claim ledger (supported, with scope):
   Huber-loss boosting on real data (B3).
 - Negative: ARD memory gain does not transfer to fresh tasks (D4); participant-average CS with known envelope gives
   no power over EB-CS at G ≤ 100 (A1).
+V3 closed after W2 (owner, 2026-12-14): D5 skipped; no further V3 jobs.
