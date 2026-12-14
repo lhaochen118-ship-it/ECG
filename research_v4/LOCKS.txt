@@ -1,0 +1,7 @@
+2026-12-14T12:03:21Z
+E1 + E2 protocols, runner, analysis and CRB locked before run
+9271ad2ecffc87ee6745caeca9b4fbb7521d7e19260ccd72af3bfb692250f321  research_v4/jobs/E1-NULL-CALIBRATION/protocol.md
+aaa9af4b97d24447ba7aed1b7ca49b62c4154db30d935cd1bfb414cd4771e67e  research_v4/jobs/E2-POSITIVE-CONTROLS/protocol.md
+5d20ec5db69d1d2c78814d0d78be8ecf811fb9b5ec0b7e8b2f1c8da947bc3c3c  research_v4/jobs/E-CRB/sim_e.py
+d33fa478512108a49daf54616a1ac79de24d09ad0ad22d7ad53471b55248b4cb  research_v4/jobs/E-CRB/analyse_e.py
+e182f5923dc7a6ad6b1564f018b9e80666093703cb788026bbac913664308b60  research_v4/lib/crb.py
