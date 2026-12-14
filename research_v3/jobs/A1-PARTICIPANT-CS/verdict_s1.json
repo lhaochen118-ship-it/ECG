@@ -1,0 +1,196 @@
+{
+ "job_id": "A1-PARTICIPANT-CS",
+ "stage": "S1",
+ "verdict": "FAIL",
+ "s2_shortlist": [],
+ "screen": {
+  "EBCS": {
+   "valid_all_nulls": true,
+   "coverage_ok": true,
+   "gains": [
+    {
+     "cell": "balanced/alt",
+     "dpow": -0.59,
+     "dwidth": 1.1337419894120928,
+     "ok": false
+    },
+    {
+     "cell": "lognormal/alt",
+     "dpow": 0.0,
+     "dwidth": 0.04374918862780741,
+     "ok": false
+    },
+    {
+     "cell": "lognormal/equal",
+     "dpow": 0.0,
+     "dwidth": 0.042963885429639026,
+     "ok": false
+    },
+    {
+     "cell": "reversal/alt",
+     "dpow": -0.95,
+     "dwidth": 3.1955521472392645,
+     "ok": false
+    },
+    {
+     "cell": "reversal/equal",
+     "dpow": -0.92,
+     "dwidth": 3.226151106588654,
+     "ok": false
+    },
+    {
+     "cell": "zipf/alt",
+     "dpow": 0.0,
+     "dwidth": 0.03594897564746824,
+     "ok": false
+    },
+    {
+     "cell": "zipf/equal",
+     "dpow": 0.0,
+     "dwidth": 0.038679172157197295,
+     "ok": false
+    }
+   ],
+   "any_gain": false,
+   "mean_dpow": -0.3514285714285714
+  },
+  "CATONI_U": {
+   "valid_all_nulls": true,
+   "coverage_ok": true,
+   "gains": [
+    {
+     "cell": "balanced/alt",
+     "dpow": -0.705,
+     "dwidth": 9.825856784619672,
+     "ok": false
+    },
+    {
+     "cell": "lognormal/alt",
+     "dpow": 0.0,
+     "dwidth": 0.04374918862780741,
+     "ok": false
+    },
+    {
+     "cell": "lognormal/equal",
+     "dpow": 0.0,
+     "dwidth": 0.042963885429639026,
+     "ok": false
+    },
+    {
+     "cell": "reversal/alt",
+     "dpow": -0.95,
+     "dwidth": 9.276073619631905,
+     "ok": false
+    },
+    {
+     "cell": "reversal/equal",
+     "dpow": -0.92,
+     "dwidth": 9.226405494785045,
+     "ok": false
+    },
+    {
+     "cell": "zipf/alt",
+     "dpow": 0.0,
+     "dwidth": 0.03594897564746824,
+     "ok": false
+    },
+    {
+     "cell": "zipf/equal",
+     "dpow": 0.0,
+     "dwidth": 0.038679172157197295,
+     "ok": false
+    }
+   ],
+   "any_gain": false,
+   "mean_dpow": -0.3678571428571428
+  },
+  "RATIO_JOINT": {
+   "valid_all_nulls": true,
+   "coverage_ok": true,
+   "gains": [
+    {
+     "cell": "balanced/alt",
+     "dpow": -0.705,
+     "dwidth": 10.137057412458363,
+     "ok": false
+    },
+    {
+     "cell": "lognormal/alt",
+     "dpow": 0.0,
+     "dwidth": 0.03855640659483295,
+     "ok": false
+    },
+    {
+     "cell": "lognormal/equal",
+     "dpow": 0.0,
+     "dwidth": 0.037775010377749885,
+     "ok": false
+    },
+    {
+     "cell": "reversal/alt",
+     "dpow": -0.95,
+     "dwidth": 9.224948875255624,
+     "ok": false
+    },
+    {
+     "cell": "reversal/equal",
+     "dpow": -0.92,
+     "dwidth": 9.175527855507504,
+     "ok": false
+    },
+    {
+     "cell": "zipf/alt",
+     "dpow": 0.0,
+     "dwidth": 0.030795000644246784,
+     "ok": false
+    },
+    {
+     "cell": "zipf/equal",
+     "dpow": 0.0,
+     "dwidth": 0.033511614086763064,
+     "ok": false
+    }
+   ],
+   "any_gain": false,
+   "mean_dpow": -0.3678571428571428
+  }
+ },
+ "negative_control": {
+  "alt": {
+   "PEP_grid": "0/200",
+   "PEP_agrapa": "0/200",
+   "EBCS": "0/200",
+   "CATONI_U": "0/200",
+   "RATIO_JOINT": "0/200",
+   "CLUSTER_agrapa": "181/200"
+  },
+  "equal": {
+   "PEP_grid": "0/200",
+   "PEP_agrapa": "0/200",
+   "EBCS": "0/200",
+   "CATONI_U": "0/200",
+   "RATIO_JOINT": "0/200",
+   "CLUSTER_agrapa": "90/200"
+  },
+  "nullP": {
+   "PEP_grid": "0/300",
+   "PEP_agrapa": "0/300",
+   "EBCS": "0/300",
+   "CATONI_U": "0/300",
+   "RATIO_JOINT": "0/300",
+   "CLUSTER_agrapa": "159/300"
+  },
+  "reversal": {
+   "PEP_grid": "0/300",
+   "PEP_agrapa": "0/300",
+   "EBCS": "0/300",
+   "CATONI_U": "0/300",
+   "RATIO_JOINT": "0/300",
+   "CLUSTER_agrapa": "65/300"
+  }
+ },
+ "pruned": [
+  "A2-GROUPED-REAL",
+  "A3-GROUPED-CONFIRM"
+ ]
+}

@@ -1,0 +1,106 @@
+{
+ "G0_B": "PASS",
+ "claimed": [
+  {
+   "design": "B01",
+   "method": "row_eproc",
+   "reps": 2000,
+   "rate": 0.0,
+   "wilson_lo": 1.0842021724855044e-19,
+   "wilson_hi": 0.001917047281252934,
+   "verdict": "PASS"
+  },
+  {
+   "design": "B01",
+   "method": "group_eproc",
+   "reps": 2000,
+   "rate": 0.0,
+   "wilson_lo": 1.0842021724855044e-19,
+   "wilson_hi": 0.001917047281252934,
+   "verdict": "PASS"
+  },
+  {
+   "design": "B02",
+   "method": "group_eproc",
+   "reps": 2000,
+   "rate": 0.0,
+   "wilson_lo": 1.0842021724855044e-19,
+   "wilson_hi": 0.001917047281252934,
+   "verdict": "PASS"
+  },
+  {
+   "design": "B03",
+   "method": "group_eproc",
+   "reps": 2000,
+   "rate": 0.0,
+   "wilson_lo": 1.0842021724855044e-19,
+   "wilson_hi": 0.001917047281252934,
+   "verdict": "PASS"
+  },
+  {
+   "design": "B04",
+   "method": "group_eproc",
+   "reps": 2000,
+   "rate": 0.0,
+   "wilson_lo": 1.0842021724855044e-19,
+   "wilson_hi": 0.001917047281252934,
+   "verdict": "PASS"
+  },
+  {
+   "design": "B05",
+   "method": "group_eproc",
+   "reps": 2000,
+   "rate": 0.0,
+   "wilson_lo": 1.0842021724855044e-19,
+   "wilson_hi": 0.001917047281252934,
+   "verdict": "PASS"
+  },
+  {
+   "design": "B07_K1",
+   "method": "row_eproc",
+   "reps": 2000,
+   "rate": 0.0005,
+   "wilson_lo": 8.826773070546787e-05,
+   "wilson_hi": 0.0028268625032662133,
+   "verdict": "PASS"
+  },
+  {
+   "design": "B07_K10",
+   "method": "row_eproc",
+   "reps": 2000,
+   "rate": 0.0,
+   "wilson_lo": 1.0842021724855044e-19,
+   "wilson_hi": 0.001917047281252934,
+   "verdict": "PASS"
+  },
+  {
+   "design": "B07_K100",
+   "method": "row_eproc",
+   "reps": 2000,
+   "rate": 0.0,
+   "wilson_lo": 1.0842021724855044e-19,
+   "wilson_hi": 0.001917047281252934,
+   "verdict": "PASS"
+  },
+  {
+   "design": "B07_K50",
+   "method": "row_eproc",
+   "reps": 2000,
+   "rate": 0.0,
+   "wilson_lo": 1.0842021724855044e-19,
+   "wilson_hi": 0.001917047281252934,
+   "verdict": "PASS"
+  },
+  {
+   "design": "B08",
+   "method": "group_eproc",
+   "reps": 2000,
+   "rate": 0.0,
+   "wilson_lo": 1.0842021724855044e-19,
+   "wilson_hi": 0.001917047281252934,
+   "verdict": "PASS"
+  }
+ ],
+ "n_null_rows": 22000,
+ "n_power_rows": 3000
+}

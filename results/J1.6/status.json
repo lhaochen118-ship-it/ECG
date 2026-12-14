@@ -1,0 +1,38 @@
+{
+ "gate": null,
+ "result": "MIXED",
+ "decision": "beta=0.5",
+ "table": {
+  "0.0": {
+   "rmse_in_support": 0.6183774381117096,
+   "rmse_extrapolation_0.25": 0.7420053434837814,
+   "rmse_extrapolation_0.5": 1.0085007334302047,
+   "n_certified_steps": 16.8
+  },
+  "0.5": {
+   "rmse_in_support": 0.6110045599489361,
+   "rmse_extrapolation_0.25": 0.7729184404161318,
+   "rmse_extrapolation_0.5": 1.035245980093234,
+   "n_certified_steps": 25.6
+  },
+  "1.0": {
+   "rmse_in_support": 0.6151855452013317,
+   "rmse_extrapolation_0.25": 0.7844903140888685,
+   "rmse_extrapolation_0.5": 1.0452635559965426,
+   "n_certified_steps": 25.6
+  }
+ },
+ "rule": "beta=0.5 not worse than beta=0 in support and better out of support",
+ "provenance": {
+  "sources": [
+   "results/raw/J1.6/local"
+  ],
+  "n_rows": 15,
+  "code_sha": [
+   "6a16345-wip"
+  ],
+  "defaults_hash_now": "b883d7921697",
+  "defaults_hash_rows": [],
+  "merged_utc": "2026-12-11T16:02:12Z"
+ }
+}

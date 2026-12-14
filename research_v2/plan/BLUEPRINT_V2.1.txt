@@ -1,0 +1,603 @@
+                                                 ECG / EGC
+     DETAILED EXPERIMENT BLUEPRINT V2.1
+                         Progressive screening • Exact test cases • Scale-up gates • Agent runbook
+
+
+
+
+    Three independent research tracks: A — DREGA; B — Robust Multi-Index; C — Dependence-Aware
+    Certification.
+
+
+
+
+                                      Repository: lhaochen118-ship-it/ECG
+          Resume branch: claude/determined-noether-885alh (verify latest remote HEAD before execution)
+                  Previously audited commit: 20a19881bab30b8be8dd1ee34b828eeaa3fcde0d
+                                           Date: 13 December 2026
+
+
+
+   This is an execution specification, not a report of newly completed experiments. No new experiments were
+                    launched and no repository files were changed while preparing this plan.
+
+
+
+
+ECG / EGC • Detailed Experiment Blueprint V2.1                                                           Page 1
+ 0. Quyết định điều hành
+ Tài liệu này cụ thể hóa Research Plan V2.0 thành các protocol chạy được. Giữ nguyên ba track nghiên cứu độc lập: A — DREGA;
+ B — Robust Multi-Index; C — Dependence-Aware Certification.
+
+ Nguyên tắc ngân sách: không chạy full-scale ngay. Mỗi giả thuyết phải đi qua smoke test, mechanism validation, scale-up và
+ fresh confirmation. Job chỉ được tăng quy mô khi đạt gate định trước; thất bại chỉ loại các job hậu duệ trong cùng track.
+
+ Không có kế hoạch nào bảo đảm 90% accept NeurIPS. Mục tiêu là tối đa hóa xác suất tạo ra đóng góp mới bằng cách loại
+ nhanh giả thuyết sai, kiểm soát prior art, và dành ngân sách lớn cho các cơ chế có bằng chứng.
+
+  • Không thay đổi production default hoặc lịch sử kết quả trong repo. Làm trên worktree/branch nghiên cứu riêng.
+
+  • Không tune ngưỡng trên confirmation data. Không dùng cùng một group để train candidate và chấm candidate.
+
+  • Không gọi một kết quả screening là confirmation; giữ lại mọi negative, inconclusive và failed run.
+
+  • GPU không cần cho Track A/C ở giai đoạn đầu. Track B chỉ cần GPU khi so sánh neural baselines hoặc scale-up.
+
+
+
+ 1. Bối cảnh và trạng thái cần kế thừa
+ Điểm bắt đầu của kế hoạch trước là ECG repository, nhánh nghiên cứu claude/determined-noether-885alh, commit được audit
+ 20a19881bab30b8be8dd1ee34b828eeaa3fcde0d. Agent phải kiểm tra remote HEAD mới nhất trước khi chạy; nếu nhánh đã
+ tiến lên, ghi commit mới và review diff thay vì checkout mù commit cũ.
+
+ D10 là nền tảng thực nghiệm tốt nhất: unit-level e-process có calibration trên các null độc lập theo điều kiện đã nêu, nhưng
+ power còn thấp; kết quả R_mip cho thấy cải thiện so với incumbent không đồng nghĩa với bằng chứng feature signal.
+
+ D04 cho tín hiệu trên một số synthetic multi-index regimes nhưng chưa có lợi thế real-data, có vấn đề heavy-tail/divergence và
+ phải đối đầu strong SDR/neural baselines. Không được mô tả D04 là thắng trên real data.
+
+ Vì vậy A giải quyết semantic/statistical gap của D10; B xử lý thất bại robustness/generalization của D04; C kiểm tra ranh giới
+ independence của D10.
+
+
+
+ 2. Quy tắc triển khai theo tầng
+  Tầng                         Quy mô mặc định                                            Mục tiêu và điều kiện
+
+  S0 — Correctness             Unit tests; 20–50 toy cases; 1–2 seeds                     Kiểm tra công thức, filtration, leakage, hash, deterministic
+                                                                                          reproduction. Không dùng để kết luận hiệu năng.
+
+  S1 — Cheap screen            300 replications/cell; 3 seeds cho learner                 Loại cơ chế sai, lỗi số học, divergence, leakage. Đây chỉ là
+                                                                                          screening.
+
+  S2 — Medium validation       2,000 null reps/cell; 500 alternative reps/cell; 5 seeds   Đánh giá calibration, power, robustness, baseline gap. Chỉ
+                               cho learner                                                scale nếu gate đạt.
+
+  S3 — Large validation        10,000 replications cho 2–4 null cells quan trọng; 2,000   Đo calibration/power ổn định, kiểm tra sensitivity, compute
+                               alternative reps; 5–10 seeds                               scaling.
+
+  S4 — Fresh confirmation      2–4 datasets/tasks chưa dùng để phát triển; protocol       Xác nhận độc lập. Không được thay threshold, estimator
+                               khóa trước                                                 hoặc betting strategy sau khi mở test.
+
+
+
+
+ 3. W0 — Điều kiện chung trước khi chạy ba hướng
+  • R0-REPRO: checkout đúng research branch; ghi git status, HEAD, diff, environment, package versions, dataset versions, file
+    hashes. Re-run D10-C corrected C05, C04_dup_imb và D04-C H01–H04; đối chiếu raw JSONL, số completed units, summary và
+    tolerance.
+
+  • R0-PRIOR: đọc full paper và supplement của betting confidence sequences, anytime-valid model comparison,
+    clustered-outcome inference, SMAVE/SDR, neural multi-index và robust multi-index. Tạo novelty matrix theo từng claim:
+    identical / special case / direct corollary / genuinely new.
+
+  • Nếu W0 reproduction fail: dừng W1 cho tới khi xác định lỗi. Nếu prior-art audit cho thấy claim dự kiến là direct corollary, vẫn có
+    thể chạy để cải thiện engineering nhưng không được định vị đó là novelty NeurIPS.
+
+  • Mỗi job phải tạo protocol.md trước khi chạy, ghi rõ hypothesis, primary metric, null/alternative, seeds, splits, stopping rule,
+    thresholds và artifact paths.
+
+
+
+
+ECG / EGC • Detailed Experiment Blueprint V2.1                                                                                                       Page 2
+ 4. Track A — DREGA: Dual-Reference, Dual-Estimand
+ Evidence-Gated Adaptation
+ Câu hỏi: làm thế nào để chỉ promote một model update khi nó vừa cải thiện so với incumbent, vừa có bằng chứng predictive
+ signal vượt một no-feature anchor; đồng thời không nhầm cluster-average với participant-average risk khi cluster size
+ informative?
+
+ Hai nhãn phải tách biệt: SAFE_REPAIR = candidate tốt hơn incumbent; FEATURE_SIGNAL = candidate tốt hơn no-feature
+ anchor. Candidate chỉ được gắn FEATURE_SIGNAL khi vượt được anchor theo protocol đã khóa. Một sửa lỗi cho incumbent
+ overfit không tự động chứng minh feature mechanism.
+
+ Dữ liệu phát triển S được dùng train/freeze candidate, incumbent và no-feature anchor. Validation V gồm independent groups.
+ Nếu prequential, prediction phải được tạo trước khi reveal group hiện tại; chỉ sau khi score mới được update.
+
+  Thành phần                          Định nghĩa / yêu cầu
+
+  Incumbent                           Model hiện đang được dùng; chỉ train trên development split.
+
+  No-feature anchor                   Intercept-only hoặc baseline được predeclare và không sử dụng candidate features; fit trên development split.
+
+  Candidate                           Model update được fit/tune chỉ trên development split hoặc predict prequentially.
+
+  SAFE_REPAIR                         Candidate có gain dương so với incumbent theo estimand và threshold đã đăng ký.
+
+  FEATURE_SIGNAL                      Candidate có gain dương so với no-feature anchor; không suy diễn từ SAFE_REPAIR.
+
+  Estimands                           Cluster-average và participant-average được báo cáo riêng; không tráo trọng số.
+
+
+
+
+ 4.1 A1-DUAL-REFERENCE — Test reference overfit và phân biệt
+ signal
+ Mục tiêu: xác định D10 incumbent-only certificate có thể hợp lệ về mặt relative improvement nhưng vẫn tạo diễn giải sai nếu
+ gọi đó là feature discovery; kiểm tra dual-reference có sửa được semantic gap mà không làm mất power hữu ích.
+
+  Scenario                      Dữ liệu sinh                                                  Kỳ vọng
+
+  A1-S1: X-null + incumbent     Y độc lập với X; incumbent được cố ý fit noise/overfit trên   Có thể có SAFE_REPAIR; không được gắn FEATURE_SIGNAL.
+  overfit                       development; candidate không có signal thật.
+
+  A1-S2: X-null + incumbent     Y độc lập với X; incumbent đã calibrated; candidate chỉ       Không promote; cả hai nhãn phải được kiểm soát.
+  ổn định                       học noise.
+
+  A1-S3: genuine feature        Một phần X dự báo Y; candidate dùng đúng signal;              Có power để phát hiện FEATURE_SIGNAL.
+  signal                        no-feature anchor không thể khai thác X.
+
+  A1-S4: spurious / shifted     Signal chỉ tồn tại trong development hoặc đổi dấu ở           Không được promote nhầm; báo cáo sensitivity/shift.
+  signal                        validation group.
+
+
+
+
+ 4.1 A1-DUAL-REFERENCE — arms, quy mô và gate
+  Arm                                 Mục đích
+
+  A: incumbent-only                   Baseline D10 hiện tại.
+
+  B: dual-reference                   Kiểm tra candidate với incumbent và no-feature anchor.
+
+  C: null-anchor-only                 Đo riêng khả năng phát hiện feature signal.
+
+  D: shrinkage / conservative dual    Kiểm tra giảm variance khi reference yếu; chỉ dùng cấu hình predeclared.
+
+  E: row-level naive                  Negative control để thấy sai lệch khi bỏ qua clustering.
+
+
+  • S0: 20 toy cases cho từng scenario; xác minh model/reference không được fit trên validation group đang chấm.
+
+  • S1: G ∈ {30, 60}; cluster-size balanced và 1:10; 300 replications/scenario; 3 seeds cho stochastic learner.
+
+  • S2: G ∈ {60, 100, 200}; thêm 1:50 imbalance; 2,000 replications cho null S1/S2 và 500 cho positive control S3. S4 dùng 500
+    reps để kiểm tra shift.
+
+  • S3 chỉ chạy nếu S2 đạt: 10,000 reps cho 2 null cells quan trọng nhất; 2,000 positive-control reps; thêm một cấu hình model
+    misspecification.
+
+  • Metrics: false SAFE_REPAIR, false FEATURE_SIGNAL, power từng nhãn, e-value path, stopping group, risk difference và
+    confidence interval.
+
+  • Gate: trên X-null, không được gọi FEATURE_SIGNAL nếu no-feature test không reject; positive control phải giữ power có ý nghĩa.
+    Báo cáo SAFE_REPAIR và FEATURE_SIGNAL riêng. Nếu dual-reference chỉ làm giảm power mà không cải thiện semantic error,
+    dừng nhánh này.
+
+
+
+
+ECG / EGC • Detailed Experiment Blueprint V2.1                                                                                                        Page 3
+ 4.2 A2-DUAL-ESTIMAND — Cluster-average vs
+ participant-average
+ Với d_gi = loss(reference) − loss(candidate), d_gi ∈ [−L, L] khi row loss thuộc [0,L].
+
+ Cluster-average gain: Δ_C = E[(1/N_g) Σ_i d_gi]. Participant-average gain: Δ_P = E[Σ_i d_gi] / E[N_g]. Hai đại lượng khác nhau
+ khi N_g informative.
+
+ Ví dụ reversal bắt buộc: một nửa groups có N=5 và gain +0.40; nửa còn lại N=100 và gain −0.05. Khi đó Δ_C=+0.175 nhưng
+ Δ_P≈−0.0286. Test phải nhận ra hai dấu khác nhau.
+
+  Test cell                      Cluster-size design                                        Điều cần kiểm tra
+
+  A2-S1                          Balanced N=10                                              Hai estimand gần trùng nhau.
+
+  A2-S2                          Two-point N=5/100, informative gain                        Reversal chính xác như ví dụ.
+
+  A2-S3                          Truncated lognormal                                        Informative cluster size mức vừa.
+
+  A2-S4                          Truncated Zipf / 1:50                                      Đuôi dài nhưng có N_max đã biết.
+
+  A2-S5                          N_max sai hoặc không biết                                  Phải từ chối exact bounded-size guarantee hoặc dùng
+                                                                                            theorem/tail assumption khác.
+
+
+  • S0: kiểm tra công thức bằng dữ liệu synthetic nhỏ và đối chiếu truth tính trực tiếp.
+
+  • S1: G ∈ {50,100}; 300 reps/cell; so sánh cluster-e-process, participant-ratio process, row-level naive test và cluster bootstrap
+    (bootstrap chỉ là diagnostic, không thay thế anytime guarantee).
+
+  • S2: G ∈ {100,200}; 2,000 null reps và 500 alternative reps cho balanced, two-point reversal, truncated lognormal và truncated
+    Zipf. Kiểm tra coverage, type-I, power, confidence-sequence width và sign recovery.
+
+  • S3: chỉ scale N_max ∈ {20,50,100} và G=200 nếu S2 qua; thêm sensitivity khi cap gần như bị chạm thường xuyên.
+
+  • Toán học bắt buộc: chứng minh bounded increment cho participant estimand khi N_g≤N_max; nêu rõ điều gì hỏng nếu N_g
+    không bị chặn và không có tail/moment assumption. Không được gọi một plug-in ratio là exact nếu chưa chứng minh.
+
+  • Gate: nhận diện đúng reversal; không nhầm estimand; coverage/type-I phù hợp với theorem và không phụ thuộc row
+    independence. Nếu cần N_max nhưng dữ liệu thực không có cap đáng tin cậy, giới hạn claim rõ ràng.
+
+
+
+ 4.3 A3-POWER — Cải thiện power mà không phá validity
+ D10's weakness hiện tại là power/stopping time. Mục tiêu không phải tìm lambda tốt nhất bằng cách tune trên validation, mà
+ so sánh các betting strategy có giả định và filtration hợp lệ.
+
+  Method                               Vai trò trong so sánh
+
+  D10 fixed-grid mixture               Incumbent method / baseline.
+
+  Fixed lambda                         Baseline đơn giản, phải chọn trước.
+
+  aGRAPA / predictable betting         Strong betting baseline; kiểm tra đúng điều kiện boundedness.
+
+  ONS                                  Online betting/optimization baseline; xác minh assumptions.
+
+  Empirical-Bernstein confidence       Variance-adaptive confidence-sequence baseline.
+  sequence
+
+  Sequentialized fixed-sample test     Baseline anytime-valid từ conditional expectation nếu điều kiện cho phép.
+
+
+  • S1: G ∈ {50,100}; effect δ ∈ {0,0.2,0.5}; size balanced và 1:50; ICC ∈ {0,0.6}. Chỉ 300 null reps và 200 alternative reps/cell
+    để loại method lỗi hoặc dominated.
+
+  • S2: giữ tối đa 3 method tốt nhất; 2,000 null reps và 500 alternative reps ở G=100 và G=200; thêm δ=0.1 nếu power còn thấp.
+
+  • S3: 10,000 reps ở 2 null cells quan trọng; 2,000 reps cho 2 alternative cells; kiểm tra sensitivity với group heterogeneity.
+
+  • Metrics: type-I/false promotion, power, expected/median stopping group, confidence-sequence width, compute per group,
+    sensitivity to imbalance.
+
+  • Gate: mọi method phải giữ calibration theo assumptions; mục tiêu cải thiện ≥15 percentage points power tại G=100, δ=0.2
+    hoặc giảm ≥25% số groups để đạt 80% power. Nếu không method nào đạt, giữ D10 và báo cáo negative result; không tune
+    dày.
+
+
+
+ 4.4 A4-ADAPTIVE-SEARCH — Candidate search và checkpoint
+ multiplicity
+ Mục tiêu: xác định có thể tìm nhiều candidate/checkpoint thích nghi mà vẫn kiểm soát family-wise false promotion hay không.
+ Không được dùng cùng validation labels để chọn candidate rồi báo cáo như thể candidate đã được pre-specified.
+
+
+
+
+ECG / EGC • Detailed Experiment Blueprint V2.1                                                                                                    Page 4
+  Dimension                     Screen                                                        Scale-up nếu pass
+
+  Candidate count K             1, 5                                                          20
+
+  Checkpoints C                 1, 3                                                          5
+
+  Candidate path                S-only frozen; prequential                                    Thêm candidate generation theo past independent groups
+
+  Nulls                         No signal; overfit search; duplicate candidates               Heterogeneous groups; informative sizes; checkpoint
+                                                                                              peeking
+
+
+  • Arms: (i) naive validation reuse — negative control; (ii) fixed candidate path chosen on S; (iii) alpha/K allocation; (iv)
+    prequential candidate selection with predict-before-reveal.
+
+  • S1: 300 reps/null cell; K=1/5, C=1/3. Đo FWER, false promotion và power.
+
+  • S2: 2,000 reps cho null search-overfit và duplicate-candidate cells; 500 positive-control reps. Chỉ thêm K=20/C=5 nếu K=5/C=3
+    còn calibrated.
+
+  • Phân biệt rõ prequential policy risk và frozen final-model risk. Không claim certificate cho final refitted model nếu theorem chỉ
+    cover online sequence.
+
+  • Gate: FWER ≤ nominal target theo protocol, không validation leakage. Nếu adaptive candidate generation không chứng minh
+    được, giới hạn paper ở frozen S-only candidate path.
+
+
+
+ 4.5 A5-REAL-GROUPED và A6-FRESH-CONFIRM
+  • A5 development: dùng medicare_charges, avocado_sales, mip2016_runtime chỉ làm diagnostic/development vì đã xuất hiện
+    trong vòng trước; không gọi chúng là fresh confirmation.
+
+  • Tìm ít nhất 3 grouped datasets mới cho development; ưu tiên ≥50 independent groups, tối thiểu 30; có group ID, license rõ,
+    target/feature hợp lệ và không leakage giữa split.
+
+  • Với mỗi dataset: split theo group, không split theo row; cùng group split cho mọi arm; báo cluster-average, participant-average,
+    worst-group, overall risk, group-size/risk association và SAFE_REPAIR/FEATURE_SIGNAL riêng.
+
+  • Baselines: incumbent, no-feature anchor, dual-reference candidate, LightGBM và TabPFN/TabICL nếu protocol và license cho
+    phép. Match tuning budget.
+
+  • A5 gate: ít nhất 3 real tasks đánh giá được; không false FEATURE_SIGNAL; không có subgroup harm có ý nghĩa; có practical
+    effect đã predeclare.
+
+  • A6 fresh confirmation: chọn 2–4 tasks/domains chưa dùng debug/tune; khóa code, thresholds, candidate family, betting
+    strategy, estimand, dataset/split hashes trước khi mở test; 5–10 seeds nếu stochastic.
+
+  • Nếu không tìm được đủ independent groups hoặc data provenance yếu, kết luận inconclusive thay vì hạ chuẩn.
+
+
+
+ 5. Track B — Robust Multi-Index successor to D04
+ Câu hỏi: có thể biến D04/M1-ms thành một learner ổn định trên heavy-tailed, non-Gaussian, correlated nuisance và có lợi thế
+ so với strong SDR/neural baselines trên real tasks hay không?
+
+ Không bắt đầu bằng n=8,192 hoặc d=500. Dùng tiny profile trước vì bản M1-ms từng có runtime lớn và diverge trên một số
+ real tasks. Tách prediction performance khỏi subspace/mechanism recovery.
+
+  Variant                       Một thay đổi duy nhất ở vòng đầu                              Failure target
+
+  B-R0                          M1-ms nguyên bản                                              Reference.
+
+  B-R1                          Median/MAD scaling + clipping                                 Outlier/covariate heavy-tail.
+
+  B-R2                          Huber/Catoni target loss; bounded gradient                    Extreme target values / unstable gradients.
+
+  B-R3                          Robust covariance whitening                                   Correlated nuisance / anisotropy.
+
+  B-R4                          Stiefel/Grassmann retraction + spectral norm control          Projection scale/conditioning instability.
+
+
+
+
+ 5.1 B1-ROBUST-SMOKE — Tiny screening
+  Factor               S1 screen                              S2 medium                       S3 large
+
+  Sample size n        512, 1,024                             2,048, 4,096                    8,192
+
+  Dimension d          20, 50                                 50, 200                         200, 500
+
+  True rank k          2                                      2, 5                            2, 5
+
+  Seeds                3                                      5                               5–10
+
+  Input regimes        Gaussian; t(3); 1% contamination;      t(3/5); 1%/5%                   Chỉ 2–3 regimes khó nhất đã pass
+                       correlated nuisance                    contamination; skewed;
+                                                              elliptical; correlated blocks
+
+
+
+
+ECG / EGC • Detailed Experiment Blueprint V2.1                                                                                                      Page 5
+  • Mỗi variant chỉ thay một mechanism ở vòng đầu; không thử tổ hợp R1+R2+R3+R4 ngay vì không biết thành phần nào tạo tác
+    dụng.
+
+  • S1: 4 regime × n/d nhỏ; 3 seeds; time cap và numerical checks. Dừng ngay nếu NaN/divergence lặp lại hoặc runtime vượt
+    budget đã khóa.
+
+  • S2: chỉ giữ tối đa 2 variants tốt nhất; mở rộng t(5), 5% contamination, d=200 và n=4,096; 5 seeds.
+
+  • S3: chỉ chạy variant thắng S2; n=8,192, d=200/500; 5–10 seeds; thêm sensitivity với correlation strength và clipping threshold
+    ở 3 mức thưa, không sweep dày.
+
+  • Metrics: prediction risk (RMSE/MAE/Huber), principal-angle/subspace capture trên synthetic có ground-truth B, divergence/NaN
+    rate, calibration, fit time, peak RAM/VRAM.
+
+  • Gate: ít nhất một variant loại divergence và cải thiện ≥10% heavy-tail risk trên ít nhất 2 stress regimes, trong khi Gaussian
+    inlier degradation ≤5%. Nếu không, dừng B1.
+
+
+
+ 5.2 B2-STRONG-SDR-BASELINES — Đối đầu baseline
+  • S1 baseline subset: MAVE/RMAVE, SMAVE, MLP-OPG và LightGBM; chạy trên synthetic cells nhỏ nhất mà assumptions của
+    baseline hợp lệ.
+
+  • Chỉ khi D04 variant còn triển vọng mới thêm RFM, ordinary MLP, neural multi-index baseline ICLR 2026 và spectral/Hermite
+    methods NeurIPS 2025 ở Gaussian regimes phù hợp.
+
+  • Dùng cùng data split, same feature preprocessing policy, cùng hyperparameter/tuning budget và compute budget; công bố cả
+    best validation và locked test result.
+
+  • Đo prediction risk và subspace recovery riêng. Prediction tốt không chứng minh latent mechanism đã được recover.
+
+  • S2: n=2,048/4,096; d=50/200; 3–5 seeds; chỉ 2 robust variants tối đa.
+
+  • Gate: M1 successor phải có advantage đo được trong ít nhất một nontrivial regime sau compute matching; nếu chỉ ngang
+    baseline, đóng góp có thể là benchmark/diagnostic chứ chưa phải thuật toán mới.
+
+
+
+ 5.3 B3-REAL-ROBUST và B4-FRESH-CONFIRM
+  • Development diagnostics đã dùng: avocado_sales, beijing_pm25, mip2016_runtime, santander_value. Dùng để
+    debug/robustness analysis, không gọi là fresh test.
+
+  • Tìm tối thiểu 3 real regression tasks mới có provenance/license rõ, feature/target đủ chất lượng và split ổn định. Tránh data
+    leakage theo entity/time.
+
+  • B3: so sánh robust D04, MAVE/RMAVE, SMAVE, MLP-OPG, RFM, LightGBM và ordinary MLP. Cùng splits, 3 seeds; báo
+    tail-sensitive MAE/Huber và RMSE riêng.
+
+  • Gate: ít nhất 2 real tasks non-inferior với strongest applicable baseline; ít nhất 1 task cải thiện ≥5% với uncertainty hỗ trợ;
+    không còn divergence nặng.
+
+  • B4 fresh confirm: 2–4 task/dataset chưa dùng development; freeze variant, preprocessing, hyperparameters, metrics và split
+    hashes; 5–10 seeds nếu cần.
+
+  • Nếu M1-ms/robust variant mất nhiều thời gian hơn baseline hàng chục lần mà không có practical gain, phải tính cost-adjusted
+    utility và không gọi là efficient.
+
+
+
+ 6. Track C — Dependence-Aware Certification
+ Câu hỏi: D10 có thể mở rộng từ independent groups sang between-group dependence mà vẫn có guarantee minh bạch hay
+ không?
+
+ Không được đánh đồng arbitrary dependence within a group (đã nằm trong unit-level design) với dependence between groups
+ (chưa được theorem hiện tại bao phủ). Việc một simulation có false positive bằng 0 không chứng minh validity dưới
+ dependence.
+
+
+
+
+ECG / EGC • Detailed Experiment Blueprint V2.1                                                                                        Page 6
+ 6.1 C1-DEPENDENCE-SIM — Tìm ranh giới D10
+  Design                       Cách sinh                                              Mục tiêu
+
+  C0 iid groups                Independent group-level innovations                    Sanity check; phải tái tạo D10 calibration.
+
+  C1 AR(1)                     Group residual correlation ρ ∈ {0.2,0.5,0.8}           Đo sensitivity với serial dependence.
+
+  C2 Markov regime             Regime switching; persistence thấp/vừa/cao             Test cluster-level nonstationarity.
+
+  C3 common shock              Adjacent groups share latent shock                     Test cross-group shared noise.
+
+  C4 spatial graph             Graph with fixed degree; neighbour-correlated errors   Test local dependence.
+
+
+  • S1: G=50/100; 300 reps/design; ρ=0.2/0.5; compare unchanged D10 with conservative block baseline.
+
+  • S2: G=100/200; 2,000 reps cho 2–3 dependence regimes có dấu hiệu miscalibration; thêm ρ=0.8 hoặc regime persistence cao.
+
+  • Metrics: false promotion/type-I, power, detection delay, e-value trajectory, effective sample size và sensitivity với block/gap.
+
+  • Gate: phải tìm được ít nhất một practically relevant dependence regime nơi naive D10 mất calibration; nếu không, không có lý
+    do đủ mạnh để xây correction phức tạp.
+
+
+
+ 6.2 C2-MIXING-THEORY — Hai đường lý thuyết cần thử
+ Đường 1 — beta-mixing/block coupling: chia blocks, đặt gaps, suy ra coupling error tổng cộng từ mixing envelope. Phải chứng
+ minh hằng số, điều kiện summability, filtration và cách phân bổ alpha. Thinning/blocking đơn thuần không làm dependent
+ blocks trở thành independent.
+
+ Đường 2 — predictable conditional-drift correction: nếu có predictable envelope ε_t sao cho E[Z_t | F_{t−1}] ≤ ε_t và Z_t≥−1,
+ λ_t∈[0,1], có thể nghiên cứu factor (1+λ_t Z_t)/(1+λ_t ε_t). Agent phải chứng minh đúng điều kiện, positivity và
+ supermartingale property cho filtration đang dùng.
+
+ Nếu không biết mixing envelope hoặc conditional-drift bound, không được lấy estimate từ cùng validation sequence rồi gọi
+ guarantee là exact. Có thể phải kết luận impossibility hoặc chỉ đưa ra asymptotic/empirical method.
+
+  • S0: viết theorem statement và counterexample trước khi code correction; liệt kê filtration, stopping time, boundedness, mixing
+    coefficient, predictability và constants.
+
+  • S1: kiểm tra proof bằng algebra/symbolic checks và toy counterexamples; so sánh theorem với implementation từng dòng.
+
+  • S2: chỉ sau proof review mới chạy 2,000 null reps ở 2–3 regimes và 500 alternatives.
+
+  • Gate: không có theorem hoàn chỉnh thì không được gọi là exact finite-sample. Nếu chỉ có asymptotic result, phải gắn nhãn
+    asymptotic và đánh giá đúng coverage/asymptotic calibration.
+
+
+
+ 6.3 C3-TEMPORAL-REAL và C4-FRESH-CONFIRM
+  • C3 development: electricity_nsw và wind_ireland chỉ dùng nếu đúng dataset/time split trong repo; thêm ít nhất 2 temporal
+    tasks mới có time ordering và provenance rõ.
+
+  • Chia chronological train/development/test; tuyệt đối không random-shuffle time series. Ước lượng dependence diagnostics trên
+    development; không tune gap/block trên confirmation.
+
+  • So sánh D10 unchanged, block/gap correction có coupling penalty, conditional-drift correction, conservative batch/block
+    baseline và prequential baselines.
+
+  • Metrics: false alarms, detection delay, cumulative prequential loss, coverage/calibration theo time block, runtime và fraction of
+    data discarded by gaps.
+
+  • C3 gate: correction phải khôi phục calibration trong regimes mà assumptions được thỏa, đồng thời cải thiện power hoặc
+    stopping time so với conservative block baseline.
+
+  • C4: 2–4 fresh time series/domains; freeze mixing/drift assumptions, block length, correction, thresholds và code hash; không
+    confirmation nếu assumptions không thể biện minh.
+
+
+
+
+ECG / EGC • Detailed Experiment Blueprint V2.1                                                                                      Page 7
+ 7. Wave schedule, dependency và quyền scale-up
+  Wave                    Jobs                                    Có thể chạy song song?         Điều kiện
+
+  W0                      R0-REPRO; R0-PRIOR                      Có                             Phải hoàn tất trước mọi W1.
+
+  W1-A                    A1; A2; A3; A4                          Có                             Bốn job độc lập sau W0; CPU-first.
+
+  W1-B                    B1; B2                                  Có                             B1/B2 độc lập; không chạy scale-up trước gate.
+
+  W1-C                    C1; C2                                  Có                             C1 simulation và C2 theory độc lập; CPU-first.
+
+  W2                      A5; B3; C3                              Ba track có thể song song      Mỗi job chỉ chạy khi toàn bộ W1 trong track đó PASS.
+
+  W3                      A6; B4; C4                              Ba track có thể song song      Chỉ chạy confirmation của track đã PASS W2.
+
+
+  • A1–A4 fail chỉ prune A5/A6. B1/B2 fail chỉ prune B3/B4. C1/C2 fail chỉ prune C3/C4.
+
+  • Một track PASS không tự động kéo theo track khác PASS. Không có cross-track dependency.
+
+  • Không tạo thêm job hoặc dense sweep nếu chưa ghi rõ hypothesis, expected information gain và kill criterion.
+
+  • Nếu một job W1 fail sớm, không cần chờ các job độc lập khác để tiếp tục những track còn đủ điều kiện.
+
+
+
+ 8. Điều kiện dừng sớm và quyền tăng quy mô
+  Tình huống                               Hành động
+
+  Lỗi correctness / leakage / invalid      STOP ngay; không scale; sửa protocol/code và rerun S0.
+  filtration
+
+  S1 không có hiệu ứng ở positive          STOP cơ chế hoặc sửa hypothesis; không tăng n/G để tìm significance.
+  control
+
+  Null calibration fail                    STOP method; không được dùng power làm lý do tiếp tục.
+
+  Variant dominated về risk và             DROP variant; không tune dày.
+  runtime
+
+  S1 có signal nhưng S2 không              Classify inconclusive/failed; không chuyển fresh confirmation.
+  replicate
+
+  S2 qua gate                              Chỉ scale phần cần thiết để kiểm tra robustness/compute; khóa protocol.
+
+  Prior art là direct corollary            Có thể giữ engineering result, nhưng không claim novelty theorem.
+
+  Confirmation fail                        Giữ negative result; không sửa ngưỡng rồi gọi lần chạy mới là confirmation.
+
+
+
+
+ 9. Thống kê, báo cáo và artifact bắt buộc
+  • Simulation: báo rejection count / total, point estimate và binomial confidence interval; không chỉ báo tỷ lệ. S1 300 reps chỉ
+    screening; S2 2,000 reps là validation; S3 10,000 reps dành cho các null cells trọng yếu.
+
+  • Learner: báo mean, median, standard deviation, confidence interval theo seed; paired comparison trên cùng splits; runtime,
+    peak RAM/VRAM và divergence count.
+
+  • Mọi metric primary phải predeclare. Metrics secondary không được dùng để cứu một primary metric thất bại.
+
+  • Mỗi job lưu protocol.md, raw JSONL, analysis script, tables/plots, verdict.json, environment lock, code hash,
+    dataset/license/hash, split hash, seed list, model/checkpoint hash và failed/aborted units.
+
+  • Verdict chỉ có PASS / FAIL / INCONCLUSIVE / BLOCKED. Không dùng 'promising' thay cho gate result; có thể thêm tag promising
+    nhưng vẫn giữ verdict chính.
+
+
+
+ 10. Agent execution prompt — quy tắc bắt buộc
+ Hãy đọc toàn bộ tài liệu này và Research Plan V2.0. Kiểm tra latest remote branch/commit trước khi chạy. Tạo protocol.md cho
+ từng job trước khi thực thi. Chạy S0 rồi S1; không chạy S2/S3 nếu gate không đạt.
+
+ Giữ nguyên ba track A/B/C độc lập. W0 gồm reproduction và prior-art audit. W1 gồm A1–A4, B1–B2, C1–C2. W2/W3 chỉ chạy
+ theo dependency graph. Không tạo dependency cùng wave hoặc dependency chéo giữa track.
+
+ Bắt đầu bằng CPU. Chỉ đề xuất GPU khi có benchmark cụ thể cho thấy learner/baseline cần GPU. Không xin thêm Kaggle
+ accounts trước khi có measured wall-time và concurrency từ S1.
+
+ Không tuyên bố theorem mới nếu proof chỉ là direct application của standard e-process/Ville inequality. Không gọi
+ SAFE_REPAIR là FEATURE_SIGNAL. Không gộp cluster-average với participant-average. Không tuyên bố exact validity dưới
+ dependence nếu thiếu envelope/proof.
+
+ Báo cáo ngay sau mỗi job: hypothesis, protocol, exact cases run, cases skipped, raw result path, primary metric, gate verdict,
+ compute consumed, next permitted jobs. Không đợi toàn bộ wave mới báo cáo.
+
+
+
+ECG / EGC • Detailed Experiment Blueprint V2.1                                                                                                          Page 8
+ECG / EGC • Detailed Experiment Blueprint V2.1   Page 9
+

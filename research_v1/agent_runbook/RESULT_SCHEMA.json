@@ -1,0 +1,40 @@
+{
+  "required_fields": [
+    "job_id",
+    "direction_id",
+    "test_case_id",
+    "hypothesis_id",
+    "status",
+    "commit_sha",
+    "code_hash",
+    "environment_hash",
+    "model_name",
+    "checkpoint_hash",
+    "license_id",
+    "dataset_id",
+    "dataset_hash",
+    "split_hash",
+    "grouping_rule",
+    "seed",
+    "primary_metric",
+    "primary_value",
+    "baseline_value",
+    "effect",
+    "ci_low",
+    "ci_high",
+    "runtime_fit_s",
+    "runtime_predict_s",
+    "peak_ram_mb",
+    "peak_vram_mb",
+    "artifact_uri",
+    "notes"
+  ],
+  "status_values": [
+    "PASS",
+    "FAIL",
+    "INCONCLUSIVE",
+    "IMPLEMENTATION_FAILURE",
+    "EXPLORATORY"
+  ],
+  "interpretation_rule": "One result row per dataset x method x test_case x seed; aggregate seeds within dataset before dataset-level inference."
+}

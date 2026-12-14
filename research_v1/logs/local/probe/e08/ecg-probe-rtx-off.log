@@ -1,0 +1,13 @@
+[{"stream_name":"stdout","time":1.524103789,"data":"RV1_BOOT 2026-12-12T15:40:30Z\n"}
+,{"stream_name":"stdout","time":1.541433238,"data":"GPU: NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB\n"}
+,{"stream_name":"stderr","time":1.557384876,"data":"/kaggle/src/script.py:11: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":1.557402846,"data":"  tarfile.open(fileobj=io.BytesIO(base64.b64decode(BUNDLE)), mode=\"r:gz\").extractall(src)\n"}
+,{"stream_name":"stdout","time":81.094338247,"data":"RV1_PROBE {\"cpus\": 48, \"python\": \"3.13.16\", \"mem_gb\": 176.9, \"torch\": \"2.11.0+cu130\", \"cuda\": true, \"gpu\": \"NVIDIA RTX PRO 6000 Blackwell Server Edition\", \"pypi\": \"URLError(gaierror(-3, 'Temporary failure in name resolution'))\", \"hf\": \"URLError(gaierror(-3, 'Temporary failure in name resolution'))\"}\n"}
+,{"stream_name":"stdout","time":86.742056523,"data":"RV1_EXIT 0\n"}
+,{"stream_name":"stderr","time":88.561001397,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":88.561022868,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":88.994100661,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":88.994126571,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":89.586881881,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":90.823803569,"data":"[NbConvertApp] Writing 348290 bytes to __results__.html\n"}
+]

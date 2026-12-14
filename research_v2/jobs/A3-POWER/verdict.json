@@ -1,0 +1,60 @@
+{
+ "job_id": "A3-POWER",
+ "verdict": "PASS",
+ "stage": "S1",
+ "calibrated": {
+  "grid": true,
+  "fixed": true,
+  "agrapa": true,
+  "ons": true,
+  "ebcs": true,
+  "seqfix": true
+ },
+ "power_g100_d02": {
+  "grid": 0.07250000000000001,
+  "fixed": 0.0,
+  "agrapa": 0.655,
+  "ons": 0.037500000000000006,
+  "ebcs": 0.0,
+  "seqfix": 0.0
+ },
+ "n80_median": {
+  "grid": 208.8,
+  "fixed": 364.6,
+  "agrapa": 150.20000000000002,
+  "ons": 234.10000000000002,
+  "ebcs": 314.90000000000003
+ },
+ "per_method": {
+  "fixed": {
+   "calibrated": true,
+   "power_gain_pp": -7.3,
+   "n80_reduction": -0.746,
+   "passes": false
+  },
+  "agrapa": {
+   "calibrated": true,
+   "power_gain_pp": 58.2,
+   "n80_reduction": 0.281,
+   "passes": true
+  },
+  "ons": {
+   "calibrated": true,
+   "power_gain_pp": -3.5,
+   "n80_reduction": -0.121,
+   "passes": false
+  },
+  "ebcs": {
+   "calibrated": true,
+   "power_gain_pp": -7.3,
+   "n80_reduction": -0.508,
+   "passes": false
+  },
+  "seqfix": {
+   "calibrated": true,
+   "power_gain_pp": -7.3,
+   "n80_reduction": null,
+   "passes": false
+  }
+ }
+}

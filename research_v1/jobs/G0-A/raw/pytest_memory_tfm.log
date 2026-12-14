@@ -1,0 +1,7 @@
+...                                                                      [100%]
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_memory_tfm.py::test_batched_equals_stock[120-4-3-0]
+PASSED tests/test_memory_tfm.py::test_batched_equals_stock[300-7-2-1]
+PASSED tests/test_memory_tfm.py::test_constant_label_column
+3 passed in 8.29s

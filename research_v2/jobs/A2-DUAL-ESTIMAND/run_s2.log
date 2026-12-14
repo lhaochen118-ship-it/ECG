@@ -1,0 +1,29 @@
+S1 null 100 {'C_le': 0, 'C_ge': 0, 'P_le': 0, 'P_ge': 0, 'row_le': 179, 'row_ge': 194, 'bootC_pos': 97, 'bootP_pos': 97}
+S1 null 200 {'C_le': 0, 'C_ge': 0, 'P_le': 0, 'P_ge': 0, 'row_le': 189, 'row_ge': 180, 'bootC_pos': 109, 'bootP_pos': 109}
+S1 alt 100 {'C_le': 26, 'C_ge': 0, 'P_le': 26, 'P_ge': 0, 'row_le': 497, 'row_ge': 0, 'bootC_pos': 495, 'bootP_pos': 495}
+S1 alt 200 {'C_le': 463, 'C_ge': 0, 'P_le': 463, 'P_ge': 0, 'row_le': 499, 'row_ge': 0, 'bootC_pos': 499, 'bootP_pos': 499}
+S2 reversal 100 {'C_le': 500, 'C_ge': 0, 'P_le': 0, 'P_ge': 0, 'row_le': 6, 'row_ge': 424, 'bootC_pos': 500, 'bootP_pos': 0}
+S2 reversal 200 {'C_le': 500, 'C_ge': 0, 'P_le': 0, 'P_ge': 1, 'row_le': 1, 'row_ge': 463, 'bootC_pos': 500, 'bootP_pos': 0}
+S2 nullC 100 {'C_le': 0, 'C_ge': 0, 'P_le': 38, 'P_ge': 0, 'row_le': 2000, 'row_ge': 0, 'bootC_pos': 91, 'bootP_pos': 1999}
+S2 nullC 200 {'C_le': 1, 'C_ge': 0, 'P_le': 1947, 'P_ge': 0, 'row_le': 2000, 'row_ge': 0, 'bootC_pos': 113, 'bootP_pos': 2000}
+S2 nullP 100 {'C_le': 1728, 'C_ge': 0, 'P_le': 0, 'P_ge': 0, 'row_le': 533, 'row_ge': 612, 'bootC_pos': 2000, 'bootP_pos': 107}
+S2 nullP 200 {'C_le': 2000, 'C_ge': 0, 'P_le': 0, 'P_ge': 0, 'row_le': 454, 'row_ge': 471, 'bootC_pos': 2000, 'bootP_pos': 107}
+S2 alt 100 {'C_le': 36, 'C_ge': 0, 'P_le': 0, 'P_ge': 0, 'row_le': 498, 'row_ge': 0, 'bootC_pos': 491, 'bootP_pos': 463}
+S2 alt 200 {'C_le': 457, 'C_ge': 0, 'P_le': 51, 'P_ge': 0, 'row_le': 500, 'row_ge': 0, 'bootC_pos': 499, 'bootP_pos': 498}
+S3 nullC 100 {'C_le': 0, 'C_ge': 0, 'P_le': 0, 'P_ge': 0, 'row_le': 1999, 'row_ge': 0, 'bootC_pos': 107, 'bootP_pos': 1995}
+S3 nullC 200 {'C_le': 0, 'C_ge': 0, 'P_le': 0, 'P_ge': 0, 'row_le': 2000, 'row_ge': 0, 'bootC_pos': 115, 'bootP_pos': 2000}
+S3 nullP 100 {'C_le': 1886, 'C_ge': 0, 'P_le': 0, 'P_ge': 0, 'row_le': 596, 'row_ge': 554, 'bootC_pos': 2000, 'bootP_pos': 266}
+S3 nullP 200 {'C_le': 2000, 'C_ge': 0, 'P_le': 0, 'P_ge': 0, 'row_le': 612, 'row_ge': 542, 'bootC_pos': 2000, 'bootP_pos': 229}
+S3 alt 100 {'C_le': 37, 'C_ge': 0, 'P_le': 0, 'P_ge': 0, 'row_le': 493, 'row_ge': 0, 'bootC_pos': 491, 'bootP_pos': 425}
+S3 alt 200 {'C_le': 455, 'C_ge': 0, 'P_le': 0, 'P_ge': 0, 'row_le': 499, 'row_ge': 0, 'bootC_pos': 499, 'bootP_pos': 493}
+S4 nullC 100 {'C_le': 0, 'C_ge': 0, 'P_le': 0, 'P_ge': 0, 'row_le': 2000, 'row_ge': 0, 'bootC_pos': 121, 'bootP_pos': 2000}
+S4 nullC 200 {'C_le': 0, 'C_ge': 1, 'P_le': 0, 'P_ge': 0, 'row_le': 2000, 'row_ge': 0, 'bootC_pos': 84, 'bootP_pos': 2000}
+S4 nullP 100 {'C_le': 1999, 'C_ge': 0, 'P_le': 0, 'P_ge': 0, 'row_le': 542, 'row_ge': 486, 'bootC_pos': 2000, 'bootP_pos': 193}
+S4 nullP 200 {'C_le': 2000, 'C_ge': 0, 'P_le': 0, 'P_ge': 0, 'row_le': 560, 'row_ge': 494, 'bootC_pos': 2000, 'bootP_pos': 181}
+S4 alt 100 {'C_le': 33, 'C_ge': 0, 'P_le': 0, 'P_ge': 0, 'row_le': 475, 'row_ge': 0, 'bootC_pos': 484, 'bootP_pos': 401}
+S4 alt 200 {'C_le': 440, 'C_ge': 0, 'P_le': 0, 'P_ge': 0, 'row_le': 499, 'row_ge': 0, 'bootC_pos': 500, 'bootP_pos': 480}
+S5 reversal 100 {'C_le': 500, 'C_ge': 0, 'P_le': 0, 'P_ge': 0, 'row_le': 7, 'row_ge': 433, 'bootC_pos': 500, 'bootP_pos': 0, 'clip_le': 0, 'clip_ge': 1, 'halt_le': 0, 'halt_ge': 0, 'trunc_le': 0, 'trunc_ge': 0}
+S5 reversal 200 {'C_le': 500, 'C_ge': 0, 'P_le': 0, 'P_ge': 1, 'row_le': 0, 'row_ge': 473, 'bootC_pos': 500, 'bootP_pos': 0, 'clip_le': 0, 'clip_ge': 81, 'halt_le': 0, 'halt_ge': 0, 'trunc_le': 0, 'trunc_ge': 0}
+S5 nullP 100 {'C_le': 1742, 'C_ge': 0, 'P_le': 0, 'P_ge': 0, 'row_le': 585, 'row_ge': 572, 'bootC_pos': 2000, 'bootP_pos': 137, 'clip_le': 0, 'clip_ge': 0, 'halt_le': 0, 'halt_ge': 0, 'trunc_le': 0, 'trunc_ge': 0}
+S5 nullP 200 {'C_le': 2000, 'C_ge': 0, 'P_le': 0, 'P_ge': 0, 'row_le': 447, 'row_ge': 431, 'bootC_pos': 2000, 'bootP_pos': 100, 'clip_le': 0, 'clip_ge': 1, 'halt_le': 0, 'halt_ge': 0, 'trunc_le': 0, 'trunc_ge': 0}
+PASS [] ['reversal G=200: C-ep pos 500/500; P-ep pos 0/500, P-ep neg 1/500; CS_P neg 0/500', 'S5 reversal G=100 (true dP -0.0286; 0.50 groups > cap): P pos 0/500, clip pos 0/500, halt pos 0/500, trunc pos 0/500', 'S5 reversal G=200 (true dP -0.0286; 0.50 groups > cap): P pos 0/500, clip pos 0/500, halt pos 0/500, trunc pos 0/500', 'S5 nullP G=100 (true dP -0.0000; 0.50 groups > cap): P pos 0/2000, clip pos 0/2000, halt pos 0/2000, trunc pos 0/2000', 'S5 nullP G=200 (true dP -0.0000; 0.50 groups > cap): P pos 0/2000, clip pos 0/2000, halt pos 0/2000, trunc pos 0/2000', 'S5: wrong-cap methods did NOT show miscalibration at S1']

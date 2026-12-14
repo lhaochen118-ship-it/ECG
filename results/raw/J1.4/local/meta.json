@@ -1,0 +1,56 @@
+{
+ "job": "J1.4",
+ "shard": 0,
+ "n_shards": 1,
+ "units": 5,
+ "done_now": 5,
+ "done_before": 0,
+ "failed": 0,
+ "remaining": [],
+ "wall_s": 50.4,
+ "rss_gb": [
+  0.12,
+  0.9
+ ],
+ "workers_final": 4,
+ "code_sha": "6a16345-wip",
+ "git": null,
+ "host": {
+  "cpu": 4,
+  "python": "3.13.18",
+  "machine": "x86_64"
+ },
+ "versions": {
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "sklearn": "1.10.0",
+  "torch": "2.15.0+cpu"
+ },
+ "unit_walls": [
+  {
+   "uid": "seed2",
+   "wall_s": 27.836,
+   "est_s": 30.0
+  },
+  {
+   "uid": "seed3",
+   "wall_s": 27.869,
+   "est_s": 30.0
+  },
+  {
+   "uid": "seed1",
+   "wall_s": 29.643,
+   "est_s": 30.0
+  },
+  {
+   "uid": "seed0",
+   "wall_s": 29.829,
+   "est_s": 30.0
+  },
+  {
+   "uid": "seed4",
+   "wall_s": 21.323,
+   "est_s": 30.0
+  }
+ ]
+}

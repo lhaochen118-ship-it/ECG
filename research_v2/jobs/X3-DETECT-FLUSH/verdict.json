@@ -1,0 +1,9 @@
+{
+ "job_id": "X3-DETECT-FLUSH",
+ "verdict": "FAIL",
+ "gate": {
+  "DF_beats_B3_drift": 1,
+  "DF_beats_always": 4,
+  "T05_ratio": 1.0063549776492013
+ }
+}

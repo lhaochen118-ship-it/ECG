@@ -1,0 +1,101 @@
+{
+ "gate": null,
+ "result": "FAIL",
+ "complete": true,
+ "egc_precision": {
+  "1000": 0.3983333333333334,
+  "5000": 0.29222268959111064
+ },
+ "result_feature_level": "INFO",
+ "egc_precision_features": {
+  "1000": 0.8872222222222224,
+  "5000": 0.8160663897506003
+ },
+ "table": {
+  "EGC-n1000": {
+   "runs": 10,
+   "runs_with_blocks": 10,
+   "precision_components": 0.3983333333333334,
+   "precision_pooled": 0.38372093023255816,
+   "precision_steps": 0.6238324175824176,
+   "precision_features": 0.8872222222222224,
+   "recall_components": 0.52,
+   "recall_strict": 0.52,
+   "mean_unique_blocks": 8.6,
+   "stability_jaccard": 0.18444017737496
+  },
+  "EGC-n5000": {
+   "runs": 10,
+   "runs_with_blocks": 10,
+   "precision_components": 0.29222268959111064,
+   "precision_pooled": 0.29533678756476683,
+   "precision_steps": 0.35161290322580646,
+   "precision_features": 0.8160663897506003,
+   "recall_components": 0.6399999999999999,
+   "recall_strict": 0.6399999999999999,
+   "mean_unique_blocks": 19.3,
+   "stability_jaccard": 0.1795471498913465
+  },
+  "EGC-path-n1000": {
+   "runs": 10,
+   "runs_with_blocks": 10,
+   "precision_components": 0.32513993316624895,
+   "precision_pooled": 0.30952380952380953,
+   "precision_steps": 0.5867063492063492,
+   "precision_features": 0.6960401002506266,
+   "recall_components": 0.66,
+   "recall_strict": 0.64,
+   "mean_unique_blocks": 16.8,
+   "stability_jaccard": 0.12936544482211126
+  },
+  "EGC-path-n5000": {
+   "runs": 10,
+   "runs_with_blocks": 10,
+   "precision_components": 0.28161662898505,
+   "precision_pooled": 0.2815533980582524,
+   "precision_steps": 0.3366935483870968,
+   "precision_features": 0.7827330564172669,
+   "recall_components": 0.6399999999999999,
+   "recall_strict": 0.6399999999999999,
+   "mean_unique_blocks": 20.6,
+   "stability_jaccard": 0.1708737308863821
+  },
+  "ECL-v1-n1000": {
+   "runs": 10,
+   "runs_with_blocks": 10,
+   "precision_components": 0.4658333333333333,
+   "precision_pooled": 0.4482758620689655,
+   "precision_steps": 0.5892857142857143,
+   "precision_features": 0.9133333333333334,
+   "recall_components": 0.5,
+   "recall_strict": 0.5,
+   "mean_unique_blocks": 5.8,
+   "stability_jaccard": 0.17810646143979475
+  },
+  "ECL-v1-n5000": {
+   "runs": 10,
+   "runs_with_blocks": 10,
+   "precision_components": 0.4244858844858845,
+   "precision_pooled": 0.41007194244604317,
+   "precision_steps": 0.4429166666666666,
+   "precision_features": 0.81505439005439,
+   "recall_components": 0.7,
+   "recall_strict": 0.7,
+   "mean_unique_blocks": 13.9,
+   "stability_jaccard": 0.22690199525806568
+  }
+ },
+ "rule": "EGC precision_components (mean over seeds, unique certified non-CONST blocks matched to a single true SYN-MIX component) >= 0.9 at n=1000 and n=5000 -> PASS; < 0.7 at any n -> FAIL; otherwise INFO (between the registry's success and failure thresholds)",
+ "provenance": {
+  "sources": [
+   "results/raw/J2.7/J2.7-s0of1"
+  ],
+  "n_rows": 60,
+  "code_sha": [
+   "29727cfa8d-dirty"
+  ],
+  "defaults_hash_now": "f3ea541fbf42",
+  "defaults_hash_rows": [],
+  "merged_utc": "2026-12-11T16:28:06Z"
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "verdict": "CONFIRMED",
+ "null": {
+  "C01_t3": true,
+  "C02_zipf": true,
+  "C03_rslope": true,
+  "C04_dup_imb": true,
+  "R_medicare": true,
+  "R_avocado": true,
+  "R_mip": true
+ },
+ "c05": true,
+ "failures": {
+  "C01_t3": 0,
+  "C02_zipf": 0,
+  "C03_rslope": 0,
+  "C04_dup_imb": 0,
+  "R_medicare": 0,
+  "R_avocado": 0,
+  "R_mip": 0,
+  "C05_N05_1to50": 0,
+  "Y_medicare": 0,
+  "Y_avocado": 0,
+  "Y_mip": 0
+ }
+}

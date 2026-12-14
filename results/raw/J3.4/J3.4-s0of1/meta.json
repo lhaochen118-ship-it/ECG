@@ -1,0 +1,481 @@
+{
+ "job": "J3.4",
+ "shard": 0,
+ "n_shards": 1,
+ "units": 90,
+ "done_now": 90,
+ "done_before": 0,
+ "failed": 0,
+ "remaining": [],
+ "wall_s": 531.8,
+ "rss_gb": [
+  0.179,
+  10.753
+ ],
+ "workers_final": 6,
+ "code_sha": "bf536c2f07",
+ "git": null,
+ "host": {
+  "cpu": 48,
+  "python": "3.13.16",
+  "machine": "x86_64"
+ },
+ "versions": {
+  "numpy": "2.1.3",
+  "scipy": "1.16.3",
+  "sklearn": "1.6.1",
+  "torch": "2.11.0+cu130"
+ },
+ "unit_walls": [
+  {
+   "uid": "holdout-NATICUSdroid-n2000-s2",
+   "wall_s": 157.023,
+   "est_s": 386.4
+  },
+  {
+   "uid": "holdout-NATICUSdroid-n2000-s1",
+   "wall_s": 158.871,
+   "est_s": 386.4
+  },
+  {
+   "uid": "dev-taiwanese_bankruptcy_prediction-n2000-s2",
+   "wall_s": 161.848,
+   "est_s": 405.6
+  },
+  {
+   "uid": "holdout-NATICUSdroid-n2000-s0",
+   "wall_s": 162.207,
+   "est_s": 386.4
+  },
+  {
+   "uid": "dev-taiwanese_bankruptcy_prediction-n2000-s0",
+   "wall_s": 162.736,
+   "est_s": 405.6
+  },
+  {
+   "uid": "dev-taiwanese_bankruptcy_prediction-n2000-s1",
+   "wall_s": 163.322,
+   "est_s": 405.6
+  },
+  {
+   "uid": "dev-hazelnut-spread-contaminant-detection-n1920-s2",
+   "wall_s": 53.896,
+   "est_s": 244.3
+  },
+  {
+   "uid": "dev-hazelnut-spread-contaminant-detection-n1920-s0",
+   "wall_s": 56.859,
+   "est_s": 244.3
+  },
+  {
+   "uid": "dev-hazelnut-spread-contaminant-detection-n1920-s1",
+   "wall_s": 57.192,
+   "est_s": 244.3
+  },
+  {
+   "uid": "holdout-in_vehicle_coupon_recommendation-n2000-s2",
+   "wall_s": 30.621,
+   "est_s": 237.6
+  },
+  {
+   "uid": "holdout-polish_companies_bankruptcy-n2000-s1",
+   "wall_s": 95.049,
+   "est_s": 333.6
+  },
+  {
+   "uid": "holdout-in_vehicle_coupon_recommendation-n2000-s0",
+   "wall_s": 40.187,
+   "est_s": 237.6
+  },
+  {
+   "uid": "holdout-in_vehicle_coupon_recommendation-n2000-s1",
+   "wall_s": 42.243,
+   "est_s": 237.6
+  },
+  {
+   "uid": "holdout-polish_companies_bankruptcy-n2000-s2",
+   "wall_s": 99.492,
+   "est_s": 333.6
+  },
+  {
+   "uid": "holdout-polish_companies_bankruptcy-n2000-s0",
+   "wall_s": 104.746,
+   "est_s": 333.6
+  },
+  {
+   "uid": "holdout-credit_card_clients_default-n2000-s1",
+   "wall_s": 30.45,
+   "est_s": 235.2
+  },
+  {
+   "uid": "holdout-credit_card_clients_default-n2000-s0",
+   "wall_s": 31.525,
+   "est_s": 235.2
+  },
+  {
+   "uid": "dev-heloc-n2000-s2",
+   "wall_s": 36.539,
+   "est_s": 235.2
+  },
+  {
+   "uid": "dev-heloc-n2000-s0",
+   "wall_s": 44.77,
+   "est_s": 235.2
+  },
+  {
+   "uid": "dev-heloc-n2000-s1",
+   "wall_s": 42.242,
+   "est_s": 235.2
+  },
+  {
+   "uid": "holdout-credit_card_clients_default-n2000-s2",
+   "wall_s": 38.801,
+   "est_s": 235.2
+  },
+  {
+   "uid": "dev-jm1-n2000-s0",
+   "wall_s": 18.465,
+   "est_s": 230.4
+  },
+  {
+   "uid": "dev-jm1-n2000-s1",
+   "wall_s": 23.777,
+   "est_s": 230.4
+  },
+  {
+   "uid": "dev-jm1-n2000-s2",
+   "wall_s": 23.487,
+   "est_s": 230.4
+  },
+  {
+   "uid": "dev-churn-n2000-s1",
+   "wall_s": 38.168,
+   "est_s": 225.6
+  },
+  {
+   "uid": "dev-churn-n2000-s0",
+   "wall_s": 42.98,
+   "est_s": 225.6
+  },
+  {
+   "uid": "dev-churn-n2000-s2",
+   "wall_s": 38.049,
+   "est_s": 225.6
+  },
+  {
+   "uid": "holdout-Marketing_Campaign-n1792-s0",
+   "wall_s": 41.925,
+   "est_s": 221.3
+  },
+  {
+   "uid": "holdout-Marketing_Campaign-n1792-s1",
+   "wall_s": 46.903,
+   "est_s": 221.3
+  },
+  {
+   "uid": "holdout-Marketing_Campaign-n1792-s2",
+   "wall_s": 46.093,
+   "est_s": 221.3
+  },
+  {
+   "uid": "holdout-online_shoppers_intention-n2000-s1",
+   "wall_s": 28.086,
+   "est_s": 220.8
+  },
+  {
+   "uid": "holdout-online_shoppers_intention-n2000-s0",
+   "wall_s": 36.924,
+   "est_s": 220.8
+  },
+  {
+   "uid": "holdout-online_shoppers_intention-n2000-s2",
+   "wall_s": 34.273,
+   "est_s": 220.8
+  },
+  {
+   "uid": "dev-miami_housing-n2000-s0",
+   "wall_s": 22.966,
+   "est_s": 216.0
+  },
+  {
+   "uid": "dev-miami_housing-n2000-s2",
+   "wall_s": 22.565,
+   "est_s": 216.0
+  },
+  {
+   "uid": "dev-miami_housing-n2000-s1",
+   "wall_s": 23.759,
+   "est_s": 216.0
+  },
+  {
+   "uid": "dev-seismic-bumps-n2000-s0",
+   "wall_s": 25.409,
+   "est_s": 216.0
+  },
+  {
+   "uid": "holdout-bank-marketing-n2000-s0",
+   "wall_s": 18.472,
+   "est_s": 211.2
+  },
+  {
+   "uid": "dev-seismic-bumps-n2000-s1",
+   "wall_s": 24.128,
+   "est_s": 216.0
+  },
+  {
+   "uid": "dev-seismic-bumps-n2000-s2",
+   "wall_s": 31.133,
+   "est_s": 216.0
+  },
+  {
+   "uid": "holdout-bank-marketing-n2000-s1",
+   "wall_s": 22.459,
+   "est_s": 211.2
+  },
+  {
+   "uid": "holdout-bank-marketing-n2000-s2",
+   "wall_s": 22.113,
+   "est_s": 211.2
+  },
+  {
+   "uid": "dev-wine_quality-n2000-s1",
+   "wall_s": 18.02,
+   "est_s": 208.8
+  },
+  {
+   "uid": "dev-wine_quality-n2000-s2",
+   "wall_s": 17.441,
+   "est_s": 208.8
+  },
+  {
+   "uid": "dev-wine_quality-n2000-s0",
+   "wall_s": 21.66,
+   "est_s": 208.8
+  },
+  {
+   "uid": "holdout-HR_Analytics_Job_Change_of_Data_Scientists-n2000-s0",
+   "wall_s": 18.097,
+   "est_s": 208.8
+  },
+  {
+   "uid": "holdout-HR_Analytics_Job_Change_of_Data_Scientists-n2000-s1",
+   "wall_s": 14.192,
+   "est_s": 208.8
+  },
+  {
+   "uid": "holdout-HR_Analytics_Job_Change_of_Data_Scientists-n2000-s2",
+   "wall_s": 24.722,
+   "est_s": 208.8
+  },
+  {
+   "uid": "dev-Amazon_employee_access-n2000-s0",
+   "wall_s": 19.15,
+   "est_s": 201.6
+  },
+  {
+   "uid": "holdout-E-CommereShippingData-n2000-s0",
+   "wall_s": 29.898,
+   "est_s": 204.0
+  },
+  {
+   "uid": "holdout-E-CommereShippingData-n2000-s2",
+   "wall_s": 32.057,
+   "est_s": 204.0
+  },
+  {
+   "uid": "dev-Amazon_employee_access-n2000-s1",
+   "wall_s": 23.806,
+   "est_s": 201.6
+  },
+  {
+   "uid": "holdout-E-CommereShippingData-n2000-s1",
+   "wall_s": 34.64,
+   "est_s": 204.0
+  },
+  {
+   "uid": "dev-Amazon_employee_access-n2000-s2",
+   "wall_s": 21.032,
+   "est_s": 201.6
+  },
+  {
+   "uid": "dev-Food_Delivery_Time-n2000-s0",
+   "wall_s": 13.931,
+   "est_s": 201.6
+  },
+  {
+   "uid": "dev-Food_Delivery_Time-n2000-s1",
+   "wall_s": 14.18,
+   "est_s": 201.6
+  },
+  {
+   "uid": "dev-Food_Delivery_Time-n2000-s2",
+   "wall_s": 15.689,
+   "est_s": 201.6
+  },
+  {
+   "uid": "dev-houses-n2000-s1",
+   "wall_s": 14.14,
+   "est_s": 199.2
+  },
+  {
+   "uid": "dev-houses-n2000-s0",
+   "wall_s": 17.463,
+   "est_s": 199.2
+  },
+  {
+   "uid": "dev-houses-n2000-s2",
+   "wall_s": 14.112,
+   "est_s": 199.2
+  },
+  {
+   "uid": "dev-Is-this-a-good-customer-n1378-s0",
+   "wall_s": 14.092,
+   "est_s": 164.2
+  },
+  {
+   "uid": "dev-Is-this-a-good-customer-n1378-s1",
+   "wall_s": 16.561,
+   "est_s": 164.2
+  },
+  {
+   "uid": "dev-Is-this-a-good-customer-n1378-s2",
+   "wall_s": 13.91,
+   "est_s": 164.2
+  },
+  {
+   "uid": "dev-Another-Dataset-on-used-Fiat-500-n1230-s0",
+   "wall_s": 7.437,
+   "est_s": 144.1
+  },
+  {
+   "uid": "dev-Another-Dataset-on-used-Fiat-500-n1230-s1",
+   "wall_s": 8.783,
+   "est_s": 144.1
+  },
+  {
+   "uid": "dev-Another-Dataset-on-used-Fiat-500-n1230-s2",
+   "wall_s": 8.096,
+   "est_s": 144.1
+  },
+  {
+   "uid": "dev-Fitness_Club-n1200-s0",
+   "wall_s": 10.897,
+   "est_s": 140.6
+  },
+  {
+   "uid": "dev-Fitness_Club-n1200-s1",
+   "wall_s": 7.644,
+   "est_s": 140.6
+  },
+  {
+   "uid": "dev-Fitness_Club-n1200-s2",
+   "wall_s": 6.807,
+   "est_s": 140.6
+  },
+  {
+   "uid": "dev-airfoil_self_noise-n1202-s0",
+   "wall_s": 7.976,
+   "est_s": 139.3
+  },
+  {
+   "uid": "dev-qsar-biodeg-n843-s0",
+   "wall_s": 34.404,
+   "est_s": 152.1
+  },
+  {
+   "uid": "dev-qsar-biodeg-n843-s1",
+   "wall_s": 33.244,
+   "est_s": 152.1
+  },
+  {
+   "uid": "dev-airfoil_self_noise-n1202-s1",
+   "wall_s": 9.763,
+   "est_s": 139.3
+  },
+  {
+   "uid": "dev-airfoil_self_noise-n1202-s2",
+   "wall_s": 8.777,
+   "est_s": 139.3
+  },
+  {
+   "uid": "dev-healthcare_insurance_expenses-n1070-s0",
+   "wall_s": 6.181,
+   "est_s": 131.9
+  },
+  {
+   "uid": "dev-healthcare_insurance_expenses-n1070-s1",
+   "wall_s": 6.747,
+   "est_s": 131.9
+  },
+  {
+   "uid": "dev-qsar-biodeg-n843-s2",
+   "wall_s": 33.705,
+   "est_s": 152.1
+  },
+  {
+   "uid": "dev-healthcare_insurance_expenses-n1070-s2",
+   "wall_s": 6.567,
+   "est_s": 131.9
+  },
+  {
+   "uid": "dev-QSAR_fish_toxicity-n726-s1",
+   "wall_s": 4.713,
+   "est_s": 108.8
+  },
+  {
+   "uid": "dev-QSAR_fish_toxicity-n726-s0",
+   "wall_s": 5.107,
+   "est_s": 108.8
+  },
+  {
+   "uid": "dev-QSAR_fish_toxicity-n726-s2",
+   "wall_s": 4.215,
+   "est_s": 108.8
+  },
+  {
+   "uid": "holdout-credit-g-n800-s0",
+   "wall_s": 15.897,
+   "est_s": 127.2
+  },
+  {
+   "uid": "holdout-credit-g-n800-s1",
+   "wall_s": 15.666,
+   "est_s": 127.2
+  },
+  {
+   "uid": "dev-diabetes-n614-s2",
+   "wall_s": 6.552,
+   "est_s": 102.7
+  },
+  {
+   "uid": "dev-diabetes-n614-s1",
+   "wall_s": 6.952,
+   "est_s": 102.7
+  },
+  {
+   "uid": "dev-diabetes-n614-s0",
+   "wall_s": 8.494,
+   "est_s": 102.7
+  },
+  {
+   "uid": "dev-blood-transfusion-service-center-n598-s1",
+   "wall_s": 4.293,
+   "est_s": 98.8
+  },
+  {
+   "uid": "holdout-credit-g-n800-s2",
+   "wall_s": 16.987,
+   "est_s": 127.2
+  },
+  {
+   "uid": "dev-blood-transfusion-service-center-n598-s0",
+   "wall_s": 4.462,
+   "est_s": 98.8
+  },
+  {
+   "uid": "dev-blood-transfusion-service-center-n598-s2",
+   "wall_s": 4.687,
+   "est_s": 98.8
+  }
+ ]
+}

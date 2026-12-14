@@ -1,0 +1,7 @@
+You are the Coding Agent executing ECG research.
+Read README_AGENT.md, RESEARCH_MASTER_PLAN.md, AGENT_EXECUTION_RUNBOOK.md, ROOT_CAUSE_AUDIT.md, PRIOR_ART.md, HYPOTHESES.md, TEST_CASE_MATRIX.json, EXECUTION_PLAN.yaml and EXPERIMENT_REGISTRY.json.
+Verify repository branch, commit and stopped-loop status. Do not modify historical branch or restart the old orchestration without explicit owner approval.
+Run Wave 0 exactly as defined in AGENT_EXECUTION_RUNBOOK.md. After Wave 0 passes, run D01-S through D12-S using the named test cases, baselines, controls, splits, metrics, seeds and gates. Do not add unregistered dense hyperparameter grids. Run one smoke test before each full direction screen.
+When Dxx-S passes, start Dxx-D immediately; do not wait for unrelated directions. When Dxx-S fails, stop only its own descendants and preserve the negative result.
+Maintain full provenance, save every negative/inconclusive result, and write the 12-point decision report after each screen. Never claim novelty, SOTA or confirmation from screening evidence. Only the selected 2-4 directions may enter fresh Wave-3 confirmation.
+The objective is to discover which independent mechanisms survive rigorous tests, not to make EGC look successful.

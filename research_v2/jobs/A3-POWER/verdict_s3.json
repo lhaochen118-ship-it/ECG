@@ -1,0 +1,25 @@
+{
+ "job_id": "A3-POWER",
+ "verdict": "PASS",
+ "stage": "S3",
+ "calibrated": {
+  "grid": true,
+  "agrapa": true
+ },
+ "power_g100_d02": {
+  "grid": 0.093,
+  "agrapa": 0.4165
+ },
+ "n80_median": {
+  "grid": 251.60000000000002,
+  "agrapa": 195.60000000000002
+ },
+ "per_method": {
+  "agrapa": {
+   "calibrated": true,
+   "power_gain_pp": 32.4,
+   "n80_reduction": 0.223,
+   "passes": true
+  }
+ }
+}

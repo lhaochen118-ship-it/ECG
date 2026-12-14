@@ -1,0 +1,141 @@
+{
+ "job": "J3.2",
+ "shard": 2,
+ "n_shards": 3,
+ "units": 22,
+ "done_now": 22,
+ "done_before": 0,
+ "failed": 0,
+ "remaining": [],
+ "wall_s": 2545.7,
+ "rss_gb": [
+  0.179,
+  5.062
+ ],
+ "workers_final": 1,
+ "code_sha": "eb82d42cd4",
+ "git": null,
+ "host": {
+  "cpu": 4,
+  "python": "3.13.18",
+  "machine": "x86_64"
+ },
+ "versions": {
+  "numpy": "2.1.3",
+  "scipy": "1.16.3",
+  "sklearn": "1.6.1",
+  "torch": "2.11.0+cpu"
+ },
+ "unit_walls": [
+  {
+   "uid": "holdout-in_vehicle_coupon_recommendation-n10000-s2-k",
+   "wall_s": 719.906,
+   "est_s": 501.0
+  },
+  {
+   "uid": "holdout-credit_card_clients_default-n10000-s2-k",
+   "wall_s": 519.8,
+   "est_s": 497.0
+  },
+  {
+   "uid": "holdout-bank-marketing-n10000-s2-k",
+   "wall_s": 415.148,
+   "est_s": 457.0
+  },
+  {
+   "uid": "holdout-HR_Analytics_Job_Change_of_Data_Scientists-n10000-s2-k",
+   "wall_s": 443.928,
+   "est_s": 453.0
+  },
+  {
+   "uid": "holdout-NATICUSdroid-n2000-s2-k",
+   "wall_s": 94.595,
+   "est_s": 14.6
+  },
+  {
+   "uid": "holdout-polish_companies_bankruptcy-n2000-s2-k",
+   "wall_s": 82.82,
+   "est_s": 13.5
+  },
+  {
+   "uid": "holdout-credit_card_clients_default-n2000-s2-k",
+   "wall_s": 22.724,
+   "est_s": 11.4
+  },
+  {
+   "uid": "holdout-in_vehicle_coupon_recommendation-n2000-s2-k",
+   "wall_s": 22.421,
+   "est_s": 11.4
+  },
+  {
+   "uid": "holdout-online_shoppers_intention-n2000-s2-k",
+   "wall_s": 31.442,
+   "est_s": 11.1
+  },
+  {
+   "uid": "holdout-bank-marketing-n2000-s2-k",
+   "wall_s": 17.95,
+   "est_s": 10.9
+  },
+  {
+   "uid": "holdout-HR_Analytics_Job_Change_of_Data_Scientists-n2000-s2-k",
+   "wall_s": 9.841,
+   "est_s": 10.8
+  },
+  {
+   "uid": "holdout-E-CommereShippingData-n2000-s2-k",
+   "wall_s": 28.62,
+   "est_s": 10.7
+  },
+  {
+   "uid": "holdout-Marketing_Campaign-n500-s2-k",
+   "wall_s": 14.178,
+   "est_s": 5.2
+  },
+  {
+   "uid": "holdout-NATICUSdroid-n500-s2-k",
+   "wall_s": 35.039,
+   "est_s": 5.2
+  },
+  {
+   "uid": "holdout-credit_card_clients_default-n500-s2-k",
+   "wall_s": 5.176,
+   "est_s": 5.2
+  },
+  {
+   "uid": "holdout-in_vehicle_coupon_recommendation-n500-s2-k",
+   "wall_s": 5.981,
+   "est_s": 5.2
+  },
+  {
+   "uid": "holdout-polish_companies_bankruptcy-n500-s2-k",
+   "wall_s": 31.331,
+   "est_s": 5.2
+  },
+  {
+   "uid": "holdout-E-CommereShippingData-n500-s2-k",
+   "wall_s": 5.27,
+   "est_s": 5.1
+  },
+  {
+   "uid": "holdout-HR_Analytics_Job_Change_of_Data_Scientists-n500-s2-k",
+   "wall_s": 3.47,
+   "est_s": 5.1
+  },
+  {
+   "uid": "holdout-bank-marketing-n500-s2-k",
+   "wall_s": 5.906,
+   "est_s": 5.1
+  },
+  {
+   "uid": "holdout-credit-g-n500-s2-k",
+   "wall_s": 12.969,
+   "est_s": 5.1
+  },
+  {
+   "uid": "holdout-online_shoppers_intention-n500-s2-k",
+   "wall_s": 9.424,
+   "est_s": 5.1
+  }
+ ]
+}

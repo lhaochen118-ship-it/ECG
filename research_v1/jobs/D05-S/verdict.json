@@ -1,0 +1,9 @@
+{
+ "verdict": "FAIL",
+ "datasets": {
+  "synthetic T01/T02": false,
+  "T04a": false,
+  "T04b": false,
+  "T05": false
+ }
+}

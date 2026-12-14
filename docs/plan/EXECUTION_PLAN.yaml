@@ -1,0 +1,154 @@
+algorithm: EGC (Evidence-Gated Consolidation) v2.0 — engine chứng nhận ECL
+execution_rules:
+- Một job được khởi chạy ngay khi mọi dependency đã DONE và gate tương ứng PASS (không chờ hết đợt).
+- Job không có quan hệ phụ thuộc chạy song song; tối đa số worker = số lõi CPU khả dụng.
+- Mỗi job ghi results/<job_id>/status.json với {state, gate_result, git_commit, seed_list, wall_time}.
+- 'Gate FAIL: hủy mọi job hạ nguồn chưa chạy, ghi lý do, thực hiện fail_action.'
+- Không thêm cấu hình ngoài 'config' của job; mở rộng phải thêm job mới vào registry kèm giả thuyết.
+- 'Lưới tham số thưa: ≤ 3 mức mỗi yếu tố, OFAT từ mặc định.'
+defaults_egc:
+  alpha: 0.05
+  gamma: 0.0
+  protocol: path
+  mode: baseline
+  reference_system: memory-only (f0 + F)
+  val_frac: 0.4
+  n_folds: 3
+  max_steps: 32
+  families:
+    additive:
+    - CONST
+    - LIN
+    - SHAPE
+    - PAIR
+  beta: 0.5
+  memory:
+    type: kernel_ridge_rbf
+    gamma: 1/median sq. distance (500-pt subsample of S)
+    lambda: closed-form LOO over (1e-3, 1e-2, 1e-1, 1, 10)
+    novelty_gate: true
+    familiarity_threshold: 5% quantile of in-context kernel density
+  memory_full_plan:
+  - tabpfn-2.5
+  - tabicl-v2
+  loss_regression: huber(delta=1.345*MAD(y_S))
+  bet_grid: geomspace(0.005, 0.9, 20)
+  h_quantile: 0.995
+  m_quantile: 0.995
+  n_top_pair_features: 6
+  refit: replay G on S∪V, re-condition memory (not certified)
+defaults_ecl_v1: xem code/ecl/core.py (không đổi so với V1)
+waves:
+- wave: 1
+  name: Đợt 1 — Fundamental Validation & Screening
+  jobs:
+  - J1.1
+  - J1.2
+  - J1.3
+  - J1.4
+  - J1.5
+  - J1.6
+  - J1.7
+- wave: 2
+  name: Đợt 2 — Method Development & Large-scale Validation
+  jobs:
+  - J2.0
+  - J2.1
+  - J2.2
+  - J2.3
+  - J2.4
+  - J2.5
+  - J2.6
+  - J2.7
+  - J2.8
+- wave: 3
+  name: Đợt 3 — Scientific Confirmation & Publication-level Evaluation
+  jobs:
+  - J3.1
+  - J3.2
+  - J3.3
+  - J3.4
+  - J3.5
+  - J3.6
+  - J3.7
+lanes:
+- level: 0
+  jobs:
+  - J1.1
+- level: 1
+  jobs:
+  - J1.2
+- level: 2
+  jobs:
+  - J1.3
+  - J1.4
+  - J1.5
+  - J1.6
+- level: 3
+  jobs:
+  - J1.7
+  - J2.0
+  - J2.2
+  - J2.3
+  - J2.4
+  - J2.6
+  - J2.7
+- level: 4
+  jobs:
+  - J2.1
+  - J2.8
+  - J3.1
+  - J3.5
+  - J3.6
+- level: 5
+  jobs:
+  - J2.5
+  - J3.2
+- level: 6
+  jobs:
+  - J3.3
+  - J3.4
+- level: 7
+  jobs:
+  - J3.7
+gates:
+- id: G0
+  after:
+  - J1.1
+  rule: Mọi rate null ≤ α+3SE
+  fail_action: Dừng tất cả; sửa evalue.py
+- id: G1a
+  after:
+  - J1.2
+  rule: False-consolidation ≤ α+3SE ở mọi cấu hình (null và redund)
+  fail_action: Dừng Đợt 2; sửa rò rỉ S/V hoặc H0 hệ kép; chạy lại J1.1–J1.2
+- id: G1b
+  after:
+  - J1.3
+  rule: Số bước chứng nhận giảm đơn điệu theo σ và EGC ≤ EGC-path ở σ=4
+  fail_action: Bỏ khung Go-CLS khỏi tuyên bố khoa học (J3.6 hủy); giữ EGC như phương pháp kỹ thuật
+- id: G1c
+  after:
+  - J1.5
+  rule: EGC ≥ memory-only 6/6 và không tệ hơn HGB > 10% trên ≥ 4/6
+  fail_action: 'Nếu vi phạm H04: dừng, sửa. Nếu chỉ thua HGB: vẫn chạy J2.0 (TFM thay kernel) nhưng ưu tiên D20/D21'
+- id: G1d
+  after:
+  - J2.0
+  rule: EGC-TFM tái lập TFM khi G=hằng (≤ 1e-4), chi phí ≤ 10× TFM
+  fail_action: Dùng bộ nhớ kernel trong J2.1; thu hẹp tuyên bố
+- id: G2
+  after:
+  - J2.1
+  rule: H12 support
+  fail_action: Thu hẹp tuyên bố thực tiễn; J2.5 không chạy; J3.2 chỉ xác nhận tuyên bố hẹp
+- id: G3
+  after:
+  - J3.1
+  - J3.2
+  - J3.3
+  - J3.7
+  rule: Tái lập 100%, không vi phạm α, kết quả lặp lại trên tập giữ lại
+  fail_action: Không công bố
+compute_budget_estimate: ≈ 85 CPU-giờ + ≈ 65 GPU-giờ (Đợt 1 ≈ 14 CPU-h; Đợt 2 ≈ 30 CPU-h + 43 GPU-h; Đợt 3 ≈ 21
+  CPU-h + 20 GPU-h)

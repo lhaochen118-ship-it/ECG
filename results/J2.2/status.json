@@ -1,0 +1,118 @@
+{
+ "gate": null,
+ "result": "SUPPORT",
+ "complete": true,
+ "variants_beating_default": [],
+ "table": {
+  "no_gate": {
+   "mean_rel_diff": -0.05260895446105439,
+   "ci": [
+    -0.11139963776895433,
+    -0.0055568748977487025
+   ],
+   "per_dataset": {
+    "abalone": 0.004543655309837358,
+    "wine_quality": 0.008853783027521564,
+    "syn_mix": -0.030565881234872066,
+    "california_housing": 0.0,
+    "airfoil": -0.11804754740880292,
+    "concrete": -0.03284650047947938,
+    "energy_efficiency": -0.2002001904415853
+   },
+   "syn_mix_extrapolation_rel_diff": -0.05153606673588188,
+   "holm_p": 0.46875,
+   "beats_default": false
+  },
+  "naive_oof": {
+   "mean_rel_diff": 0.03373904913685596,
+   "ci": [
+    -0.01354226050033544,
+    0.10504963652448332
+   ],
+   "per_dataset": {
+    "abalone": 0.0,
+    "wine_quality": 0.0,
+    "syn_mix": 0.22627671246626369,
+    "california_housing": 0.05651731827259221,
+    "airfoil": -0.048175136721483915,
+    "concrete": 0.0015544499406197436,
+    "energy_efficiency": 0.0
+   },
+   "syn_mix_extrapolation_rel_diff": 0.47624552080175625,
+   "holm_p": 0.75,
+   "beats_default": false
+  },
+  "beta0": {
+   "mean_rel_diff": 0.014158476939894468,
+   "ci": [
+    -0.00817565182805737,
+    0.04915370878330103
+   ],
+   "per_dataset": {
+    "abalone": 0.0,
+    "wine_quality": 0.0,
+    "syn_mix": -0.0021432541166469163,
+    "california_housing": 0.012624871167725113,
+    "airfoil": -0.02328481132137557,
+    "concrete": 0.11191253284955864,
+    "energy_efficiency": 0.0
+   },
+   "syn_mix_extrapolation_rel_diff": 0.22667885779238403,
+   "holm_p": 0.875,
+   "beats_default": false
+  },
+  "no_novelty": {
+   "mean_rel_diff": 0.03671810867294452,
+   "ci": [
+    0.012934658799338734,
+    0.06806355950277407
+   ],
+   "per_dataset": {
+    "abalone": 0.010322621235570595,
+    "wine_quality": 0.007057479576079088,
+    "syn_mix": 0.002602767860883833,
+    "california_housing": 0.02358995311178787,
+    "airfoil": 0.06323776575906437,
+    "concrete": 0.11617177245263059,
+    "energy_efficiency": 0.03404440071459532
+   },
+   "syn_mix_extrapolation_rel_diff": 0.010263285497147426,
+   "holm_p": 0.078125,
+   "beats_default": false
+  },
+  "no_refit": {
+   "mean_rel_diff": 0.10652867523988395,
+   "ci": [
+    0.040167222430525694,
+    0.18202174759854017
+   ],
+   "per_dataset": {
+    "abalone": 0.002939768065316928,
+    "wine_quality": 0.03094577305136899,
+    "syn_mix": 0.20832295670459633,
+    "california_housing": 0.03015506898002207,
+    "airfoil": 0.06263182248650952,
+    "concrete": 0.1261844946174706,
+    "energy_efficiency": 0.2845208427739032
+   },
+   "syn_mix_extrapolation_rel_diff": 0.2588783431811039,
+   "holm_p": 0.078125,
+   "beats_default": false
+  }
+ },
+ "rule": "no variant beats the default significantly (cluster-bootstrap CI over datasets < 0 and Holm p<0.05)",
+ "on_fail": "a simpler variant wins consistently -> change the default (log in DECISIONS, I6)",
+ "provenance": {
+  "sources": [
+   "results/raw/J2.2/J2.2-s0of2",
+   "results/raw/J2.2/J2.2-s1of2"
+  ],
+  "n_rows": 126,
+  "code_sha": [
+   "db66fa2626-dirty"
+  ],
+  "defaults_hash_now": "f3ea541fbf42",
+  "defaults_hash_rows": [],
+  "merged_utc": "2026-12-11T17:04:45Z"
+ }
+}

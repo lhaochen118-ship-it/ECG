@@ -1,0 +1,20 @@
+{
+ "verdict": "PASS",
+ "gate_a": {
+  "G01": true,
+  "G05": true,
+  "G06": true,
+  "G07": true
+ },
+ "gate_b": {
+  "M1": false,
+  "M1-ms": true
+ },
+ "fail_rule": {
+  "G01": [],
+  "G05": [],
+  "G06": [],
+  "G07": []
+ },
+ "failures": 0
+}

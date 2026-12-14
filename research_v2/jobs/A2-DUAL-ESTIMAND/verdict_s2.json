@@ -1,0 +1,15 @@
+{
+ "job_id": "A2-DUAL-ESTIMAND",
+ "verdict": "PASS",
+ "stage": "S2",
+ "failures": [],
+ "notes": [
+  "reversal G=200: C-ep pos 500/500; P-ep pos 0/500, P-ep neg 1/500; CS_P neg 0/500",
+  "S5 reversal G=100 (true dP -0.0286; 0.50 groups > cap): P pos 0/500, clip pos 0/500, halt pos 0/500, trunc pos 0/500",
+  "S5 reversal G=200 (true dP -0.0286; 0.50 groups > cap): P pos 0/500, clip pos 0/500, halt pos 0/500, trunc pos 0/500",
+  "S5 nullP G=100 (true dP -0.0000; 0.50 groups > cap): P pos 0/2000, clip pos 0/2000, halt pos 0/2000, trunc pos 0/2000",
+  "S5 nullP G=200 (true dP -0.0000; 0.50 groups > cap): P pos 0/2000, clip pos 0/2000, halt pos 0/2000, trunc pos 0/2000",
+  "S5: wrong-cap methods did NOT show miscalibration at S1"
+ ],
+ "s5_failure_shown": false
+}

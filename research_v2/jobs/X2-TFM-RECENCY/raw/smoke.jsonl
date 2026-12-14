@@ -1,0 +1,2 @@
+{"task_id": "wind_ireland", "rep": 2, "k": 5259, "arm": "B0", "n_pool": 5259, "loss": 2.9997795946353167, "infer_s": 122.68994903564453, "query_bs": 657.0, "ctx_mean_age": 2629.0, "status": "ROW", "unit": ["wind_ireland", 2, 0, "B0"], "wall_s": 122.9946620464325}
+{"task_id": "wind_ireland", "rep": 2, "k": 1000, "arm": "R1", "n_pool": 5259, "loss": 2.912441574195356, "infer_s": 0.272747278213501, "query_bs": 657.0, "ctx_mean_age": 499.5, "status": "ROW", "unit": ["wind_ireland", 2, 1000, "R1"], "wall_s": 0.2728543281555176}

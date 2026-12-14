@@ -1,0 +1,121 @@
+{
+ "gate": null,
+ "result": "FAIL",
+ "complete": true,
+ "datasets": {
+  "mix": {
+   "table": {
+    "300": {
+     "rmse_egc": 1.507129602581114,
+     "rmse_egc_S": 1.6298271266312476,
+     "rmse_memory": 1.5067450768628154,
+     "rmse_ecl": 2.0472792532194233,
+     "gain_vs_memory": -0.0003845257182987005,
+     "gain_vs_memory_rel": -0.00025655945677103377,
+     "n_certified_steps": 0.0,
+     "rmse_ex_egc": 1.6223574509567704,
+     "rmse_ex_memory": 1.6412553632429323,
+     "rmse_ex_ecl": 2.6711109324609126
+    },
+    "1000": {
+     "rmse_egc": 0.7419898327160536,
+     "rmse_egc_S": 0.8798540515441005,
+     "rmse_memory": 1.2652789731175744,
+     "rmse_ecl": 0.815849250057021,
+     "gain_vs_memory": 0.5232891404015209,
+     "gain_vs_memory_rel": 0.41326374960967077,
+     "n_certified_steps": 15.2,
+     "rmse_ex_egc": 1.1124968460913829,
+     "rmse_ex_memory": 1.4523210653501566,
+     "rmse_ex_ecl": 1.180273957451556
+    },
+    "5000": {
+     "rmse_egc": 0.4906527726767699,
+     "rmse_egc_S": 0.7415431487199398,
+     "rmse_memory": 0.9192540653387127,
+     "rmse_ecl": 0.5354200012764039,
+     "gain_vs_memory": 0.4286012926619427,
+     "gain_vs_memory_rel": 0.46617399138946974,
+     "n_certified_steps": 32.0,
+     "rmse_ex_egc": 0.961788604388331,
+     "rmse_ex_memory": 1.2730080996523543,
+     "rmse_ex_ecl": 1.105537879808268
+    }
+   },
+   "gain_interior_max": true,
+   "argmax_gain_n": 1000,
+   "log_log_slope": {
+    "egc": -0.39113867847046424,
+    "egc_S": -0.2704294475724431,
+    "memory": -0.1768872192865336,
+    "ecl": -0.46498485616909013
+   },
+   "slope_diff_egc_minus_memory": {
+    "mean": -0.21440672262870913,
+    "lo": -0.22458758435273274,
+    "hi": -0.20426154665138369,
+    "n_seeds": 5
+   },
+   "egc_steeper": true
+  },
+  "add": {
+   "table": {
+    "300": {
+     "rmse_egc": 0.4377996504121661,
+     "rmse_egc_S": 0.4866521791710303,
+     "rmse_memory": 0.5717139023399838,
+     "rmse_ecl": 0.3975874871569081,
+     "gain_vs_memory": 0.13391425192781772,
+     "gain_vs_memory_rel": 0.23321454626864452,
+     "n_certified_steps": 5.0
+    },
+    "1000": {
+     "rmse_egc": 0.2333279422517282,
+     "rmse_egc_S": 0.2881790229670466,
+     "rmse_memory": 0.5428454528481174,
+     "rmse_ecl": 0.23465263143599796,
+     "gain_vs_memory": 0.3095175105963891,
+     "gain_vs_memory_rel": 0.5700948933488543,
+     "n_certified_steps": 12.0
+    },
+    "5000": {
+     "rmse_egc": 0.14230788101807182,
+     "rmse_egc_S": 0.1822015482896561,
+     "rmse_memory": 0.5172804201586995,
+     "rmse_ecl": 0.15014478339531515,
+     "gain_vs_memory": 0.37497253914062767,
+     "gain_vs_memory_rel": 0.7249310442085798,
+     "n_certified_steps": 12.8
+    }
+   },
+   "gain_interior_max": false,
+   "argmax_gain_n": 5000,
+   "log_log_slope": {
+    "egc": -0.39439937078529835,
+    "egc_S": -0.3456858296161989,
+    "memory": -0.03525794656013487,
+    "ecl": -0.3423830597227013
+   },
+   "slope_diff_egc_minus_memory": {
+    "mean": -0.3499402048617055,
+    "lo": -0.42224895069490076,
+    "hi": -0.2800506205382104,
+    "n_seeds": 5
+   },
+   "egc_steeper": true
+  }
+ },
+ "rule": "gain_vs_memory (mean RMSE_memory - RMSE_EGC over seeds) has an interior maximum (n=1000) on SYN-MIX and on SYN-ADD, AND on SYN-ADD the EGC log-log slope of RMSE vs n is steeper than memory-only (95% bootstrap CI of per-seed slope difference EGC - memory entirely < 0)",
+ "provenance": {
+  "sources": [
+   "results/raw/J2.3/J2.3-s0of1"
+  ],
+  "n_rows": 30,
+  "code_sha": [
+   "29727cfa8d-dirty"
+  ],
+  "defaults_hash_now": "f3ea541fbf42",
+  "defaults_hash_rows": [],
+  "merged_utc": "2026-12-11T16:39:12Z"
+ }
+}

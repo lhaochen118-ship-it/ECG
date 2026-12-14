@@ -1,0 +1,9 @@
+{
+ "e08": "rtx",
+ "e09": "rtx",
+ "e10": "rtx",
+ "e11": "rtx",
+ "e12": "rtx",
+ "e13": "rtx",
+ "_note": "2026-12-13 L4 x4 = NvidiaL4 + competition gemma-4-developer-agent. e08/e09/e10: rules not accepted (push refused). e11/e13: pushed but got T4 x2 (no L4). e12: QUEUED > 20 min on 3 attempts. -> RTX for all; re-probe with kpush.py push <alias> v2-probe-l4g research_v2/ops/probe_gpu.py --gpu l4, set alias to \"l4\" only after 4 x L4 seen."
+}

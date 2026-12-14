@@ -1,0 +1,72 @@
+fetching benchmark suites ...
+[1/45] adult (did 1590)
+  adult: n=48842 d=14 binary metric=logloss miss=0.009 maxcard=41 minority=0.2393 tid=7592 3.0s
+[2/45] credit_approval (did 29)
+  credit_approval: n=690 d=15 binary metric=logloss miss=0.006 maxcard=14 minority=0.4449 tid=29 1.8s
+[3/45] house_prices_ames (did 42563)
+  house_prices_ames: n=1460 d=79 regression metric=rmse miss=0.060 maxcard=25 minority= tid=359951 2.8s
+[4/45] horse_colic (did 27)
+  horse_colic: n=368 d=21 binary metric=logloss miss=0.249 maxcard=6 minority=0.3696 tid=27 2.4s ABSENT_DROP=['hospital_number', 'lesion_1', 'lesion_2', 'lesion_3', 'cp_data']
+[5/45] sick_thyroid (did 38)
+  sick_thyroid: n=3772 d=28 binary metric=logloss miss=0.022 maxcard=5 minority=0.0612 tid=3021 2.8s
+[6/45] cylinder_bands (did 6332)
+  cylinder_bands: n=540 d=36 binary metric=logloss miss=0.051 maxcard=71 minority=0.4222 tid=14954 3.1s
+[7/45] dresses_sales (did 23381)
+  dresses_sales: n=500 d=12 binary metric=logloss miss=0.139 maxcard=24 minority=0.42 tid=125920 2.6s
+[8/45] bank_customer_churn (did 46911)
+  bank_customer_churn: n=10000 d=10 binary metric=logloss miss=0.000 maxcard=3 minority=0.2037 tid=363619 2.9s
+[9/45] pbcseq (did 802)
+  pbcseq: n=1945 d=15 binary metric=logloss miss=0.039 maxcard=2 minority=0.4997 tid=3667 2.3s
+[10/45] medicare_charges (did 42559)
+  medicare_charges: n=163065 d=5 regression metric=mae miss=0.000 maxcard=306 minority= tid=360101 3.7s
+[11/45] eucalyptus (did 990)
+  eucalyptus: n=736 d=15 binary metric=logloss miss=0.041 maxcard=27 minority=0.2908 tid=3853 2.3s
+[12/45] avocado_sales (did 43927)
+  avocado_sales: n=18249 d=12 regression metric=rmse miss=0.000 maxcard=2 minority= tid=362418 2.9s
+[13/45] moneyball (did 41021)
+  moneyball: n=1232 d=9 regression metric=rmse miss=0.146 maxcard=8 minority= tid=167210 2.3s
+[14/45] mip2016_runtime (did 41702)
+  mip2016_runtime: n=1090 d=144 regression metric=rmse miss=0.000 maxcard=5 minority= tid=189933 1.4s
+[15/45] electricity_nsw (did 151)
+  electricity_nsw: n=45312 d=7 binary metric=logloss miss=0.000 maxcard=7 minority=0.4245 tid=219 2.6s
+[16/45] online_news (did 4545)
+  online_news: n=39644 d=58 regression metric=mae miss=0.000 maxcard=0 minority= tid=360093 3.9s
+[17/45] bike_sharing_dc (did 42712)
+  bike_sharing_dc: n=17379 d=11 regression metric=rmse miss=0.000 maxcard=4 minority= tid=317615 2.3s
+[18/45] beijing_pm25 (did 42891)
+  beijing_pm25: n=43824 d=10 regression metric=rmse miss=0.000 maxcard=4 minority= tid= 1.0s
+[19/45] wind_ireland (did 503)
+  wind_ireland: n=6574 d=13 regression metric=rmse miss=0.000 maxcard=0 minority= tid=4831 2.6s
+[20/45] electricity_prices_icon (did 1168)
+  electricity_prices_icon: n=38014 d=15 regression metric=mae miss=0.001 maxcard=15 minority= tid=5345 2.5s
+[21/45] kickstarter_projects (did 42076)
+Traceback (most recent call last):
+  File "/home/user/venv-rv1/lib/python3.13/site-packages/pandas/core/indexes/base.py", line 3816, in get_loc
+    return self._engine.get_loc(casted_key)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "pandas/_libs/index.pyx", line 172, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/index.pyx", line 201, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7726, in pandas._libs.hashtable.PyObjectHashTable.get_item
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7734, in pandas._libs.hashtable.PyObjectHashTable.get_item
+KeyError: 'target_feature'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/user/ECG/research_v1/jobs/G0-D/select.py", line 754, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/ECG/research_v1/jobs/G0-D/select.py", line 733, in main
+    recs.append(profile(s, suites))
+                ~~~~~~~^^^^^^^^^^^
+  File "/home/user/ECG/research_v1/jobs/G0-D/select.py", line 539, in profile
+    tid, in_suites = pick_task(did, target, task_type, suites)
+                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/ECG/research_v1/jobs/G0-D/select.py", line 361, in pick_task
+    tl = tl[(tl["target_feature"] == target) & tl["task_type"].astype(str).str.contains(want)]
+             ~~^^^^^^^^^^^^^^^^^^
+  File "/home/user/venv-rv1/lib/python3.13/site-packages/pandas/core/frame.py", line 4330, in __getitem__
+    indexer = self.columns.get_loc(key)
+  File "/home/user/venv-rv1/lib/python3.13/site-packages/pandas/core/indexes/base.py", line 3823, in get_loc
+    raise KeyError(key) from err
+KeyError: 'target_feature'

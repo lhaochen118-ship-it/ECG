@@ -1,0 +1,1130 @@
+G0-C: 345 units (0 done) -> /kaggle/working/out/cpu
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  credit_approval              xgboost    r1 ROW      0.4342  (3.39s)
+  credit_approval              xgboost    r2 ROW      0.3356  (3.51s)
+  credit_approval              xgboost    r0 ROW      0.3301  (3.44s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  sick_thyroid                 xgboost    r0 ROW      0.0337  (3.76s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  horse_colic                  xgboost    r2 ROW      0.337  (4.31s)
+  sick_thyroid                 xgboost    r1 ROW      0.0265  (4.36s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  horse_colic                  xgboost    r1 ROW      0.3541  (5.86s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  horse_colic                  xgboost    r0 ROW      0.3562  (8.15s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  sick_thyroid                 xgboost    r2 ROW      0.0346  (9.05s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  credit_approval              catboost   r2 ROW      0.3179  (12.31s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  horse_colic                  memory     r1 ROW      0.3928  (15.52s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  horse_colic                  memory     r0 ROW      0.4557  (16.26s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  horse_colic                  memory     r2 ROW      0.3896  (17.06s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  credit_approval              lightgbm   r2 ROW      0.3352  (18.42s)
+  horse_colic                  lightgbm   r1 ROW      0.411  (18.51s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  horse_colic                  lightgbm   r2 ROW      0.3856  (18.64s)
+  credit_approval              lightgbm   r1 ROW      0.364  (18.77s)
+  credit_approval              lightgbm   r0 ROW      0.3272  (18.7s)
+  horse_colic                  lightgbm   r0 ROW      0.4628  (18.74s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  sick_thyroid                 lightgbm   r2 ROW      0.0389  (19.07s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  sick_thyroid                 lightgbm   r1 ROW      0.0297  (19.27s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  sick_thyroid                 lightgbm   r0 ROW      0.0354  (19.69s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  sick_thyroid                 catboost   r1 ROW      0.0241  (20.94s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  sick_thyroid                 catboost   r2 ROW      0.0317  (21.14s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  horse_colic                  catboost   r1 ROW      0.3544  (21.5s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  credit_approval              catboost   r1 ROW      0.3645  (23.52s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  credit_approval              catboost   r0 ROW      0.3164  (24.24s)
+  horse_colic                  catboost   r2 ROW      0.3426  (24.2s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  sick_thyroid                 catboost   r0 ROW      0.0326  (25.68s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  credit_approval              memory     r2 ROW      0.3466  (32.88s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  credit_approval              memory     r0 ROW      0.3427  (33.53s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bank_customer_churn          xgboost    r0 ROW      0.328  (16.55s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bank_customer_churn          xgboost    r1 ROW      0.345  (17.29s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  credit_approval              memory     r1 ROW      0.3428  (39.36s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bank_customer_churn          lightgbm   r0 ROW      0.3271  (23.96s)
+  bank_customer_churn          xgboost    r2 ROW      0.3338  (18.78s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bank_customer_churn          lightgbm   r1 ROW      0.346  (26.02s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bank_customer_churn          lightgbm   r2 ROW      0.3268  (25.84s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  horse_colic                  catboost   r0 ROW      0.3724  (49.3s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  pbcseq                       xgboost    r2 ROW      0.7058  (19.82s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  pbcseq                       lightgbm   r0 ROW      0.6449  (22.45s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  pbcseq                       xgboost    r0 ROW      0.6554  (21.61s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bank_customer_churn          catboost   r0 ROW      0.3177  (31.11s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  pbcseq                       lightgbm   r2 ROW      0.9406  (27.47s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bank_customer_churn          catboost   r2 ROW      0.3224  (32.98s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  pbcseq                       xgboost    r1 ROW      0.6782  (27.9s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  pbcseq                       lightgbm   r1 ROW      0.7485  (30.67s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bank_customer_churn          catboost   r1 ROW      0.3378  (49.83s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  eucalyptus                   xgboost    r0 ROW      0.3604  (32.17s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  eucalyptus                   lightgbm   r0 ROW      0.3429  (42.77s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  eucalyptus                   lightgbm   r2 ROW      0.6289  (40.09s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  eucalyptus                   xgboost    r1 ROW      0.562  (34.59s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  eucalyptus                   lightgbm   r1 ROW      0.5793  (43.37s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  eucalyptus                   xgboost    r2 ROW      0.7544  (38.38s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  eucalyptus                   catboost   r0 ROW      0.3391  (46.19s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  eucalyptus                   catboost   r2 ROW      0.5972  (40.13s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  eucalyptus                   catboost   r1 ROW      0.55  (46.41s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  pbcseq                       catboost   r0 ROW      0.7408  (91.44s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  pbcseq                       catboost   r1 ROW      0.6916  (111.75s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  pbcseq                       catboost   r2 ROW      0.8334  (124.44s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  moneyball                    lightgbm   r0 ROW      25.692  (41.6s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  eucalyptus                   memory     r1 ROW      0.5813  (85.13s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  moneyball                    xgboost    r2 ROW      25.9019  (30.28s)
+  moneyball                    xgboost    r1 ROW      27.0495  (31.04s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  moneyball                    xgboost    r0 ROW      26.667  (36.78s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  moneyball                    lightgbm   r1 ROW      27.2244  (44.81s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  eucalyptus                   memory     r2 ROW      0.6447  (94.73s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  moneyball                    lightgbm   r2 ROW      26.3554  (50.15s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  eucalyptus                   memory     r0 ROW      0.4657  (104.54s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  moneyball                    catboost   r1 ROW      25.9997  (36.94s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  moneyball                    catboost   r0 ROW      25.0858  (45.63s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  moneyball                    catboost   r2 ROW      24.2859  (46.83s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  electricity_nsw              lightgbm   r1 ROW      0.7339  (57.45s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  electricity_nsw              lightgbm   r0 ROW      0.8399  (58.55s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  electricity_nsw              lightgbm   r2 ROW      0.9113  (54.13s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  electricity_nsw              xgboost    r1 ROW      0.6914  (54.7s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  electricity_nsw              xgboost    r2 ROW      0.9943  (48.59s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  sick_thyroid                 memory     r0 ROW      0.1284  (259.55s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  electricity_nsw              xgboost    r0 ROW      0.8932  (62.62s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  pbcseq                       memory     r1 ROW      0.7436  (227.67s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  pbcseq                       memory     r0 ROW      0.6699  (243.82s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  sick_thyroid                 memory     r2 ROW      0.1123  (273.28s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  sick_thyroid                 memory     r1 ROW      0.0946  (279.45s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  pbcseq                       memory     r2 ROW      0.8493  (258.77s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  moneyball                    memory     r0 ROW      28.957  (134.01s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bank_customer_churn          memory     r2 ROW      0.3844  (287.74s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bank_customer_churn          memory     r0 ROW      0.3629  (295.36s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  moneyball                    memory     r1 ROW      27.3929  (142.94s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  moneyball                    memory     r2 ROW      24.599  (154.38s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bank_customer_churn          memory     r1 ROW      0.3844  (315.76s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  online_news                  lightgbm   r1 ROW      3496.6513  (48.59s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  online_news                  lightgbm   r0 ROW      3584.0972  (52.86s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  online_news                  lightgbm   r2 ROW      2939.6452  (55.0s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  electricity_nsw              catboost   r0 ROW      0.8168  (131.94s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  online_news                  xgboost    r2 ROW      3075.4945  (32.66s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  online_news                  xgboost    r0 ROW      3597.4195  (43.03s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  online_news                  xgboost    r1 ROW      3333.747  (38.33s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  online_news                  catboost   r0 ROW      3352.6611  (50.87s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  online_news                  catboost   r1 ROW      3217.7416  (44.53s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  electricity_nsw              catboost   r1 ROW      0.6311  (125.62s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  electricity_nsw              catboost   r2 ROW      0.9028  (135.18s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  online_news                  catboost   r2 ROW      2911.9004  (54.32s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bike_sharing_dc              lightgbm   r1 ROW      121.9238  (54.56s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bike_sharing_dc              lightgbm   r0 ROW      127.6168  (57.83s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bike_sharing_dc              xgboost    r0 ROW      124.3431  (43.23s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bike_sharing_dc              xgboost    r2 ROW      137.0005  (38.15s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bike_sharing_dc              xgboost    r1 ROW      122.2891  (49.55s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bike_sharing_dc              lightgbm   r2 ROW      135.7399  (72.44s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  eucalyptus                   egc        r1 ROW      0.6187  (379.82s)
+  eucalyptus                   egc_refit  r1 ROW      0.6056  (379.82s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  eucalyptus                   egc        r2 ROW      0.6412  (409.43s)
+  eucalyptus                   egc_refit  r2 ROW      0.6463  (409.43s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bike_sharing_dc              catboost   r0 ROW      127.2019  (107.02s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  moneyball                    egc        r1 ROW      33.5799  (360.3s)
+  moneyball                    egc_refit  r1 ROW      30.6186  (360.3s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  moneyball                    egc        r2 ROW      27.1684  (366.46s)
+  moneyball                    egc_refit  r2 ROW      26.9704  (366.46s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  moneyball                    egc        r0 ROW      33.6927  (371.28s)
+  moneyball                    egc_refit  r0 ROW      32.2841  (371.28s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bike_sharing_dc              catboost   r2 ROW      136.6477  (96.86s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bike_sharing_dc              catboost   r1 ROW      120.0077  (101.27s)
+  electricity_nsw              memory     r0 ROW      0.8388  (294.77s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  electricity_nsw              memory     r1 ROW      0.6417  (301.95s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  eucalyptus                   egc        r0 ROW      0.505  (498.94s)
+  eucalyptus                   egc_refit  r0 ROW      0.4917  (498.94s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  electricity_nsw              memory     r2 ROW      1.2465  (327.75s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  wind_ireland                 lightgbm   r0 ROW      3.0188  (55.05s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  wind_ireland                 xgboost    r0 ROW      3.0545  (37.33s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  wind_ireland                 lightgbm   r1 ROW      3.2311  (52.87s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  wind_ireland                 lightgbm   r2 ROW      3.1503  (49.59s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  wind_ireland                 xgboost    r1 ROW      3.2957  (43.16s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  wind_ireland                 xgboost    r2 ROW      3.2192  (40.03s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  wind_ireland                 catboost   r0 ROW      2.9378  (49.71s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  horse_colic                  egc        r1 ROW      0.4147  (647.7s)
+  horse_colic                  egc_refit  r1 ROW      0.4023  (647.7s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  credit_approval              egc        r1 ROW      0.3919  (651.0s)
+  credit_approval              egc_refit  r1 ROW      0.3784  (651.0s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  wind_ireland                 catboost   r1 ROW      3.2074  (57.9s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  online_news                  memory     r1 ROW      3025.8158  (283.66s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  credit_approval              egc        r2 ROW      0.3684  (665.48s)
+  credit_approval              egc_refit  r2 ROW      0.3613  (665.48s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  wind_ireland                 catboost   r2 ROW      3.1305  (59.28s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  credit_approval              egc        r0 ROW      0.3925  (669.15s)
+  credit_approval              egc_refit  r0 ROW      0.3806  (669.15s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  online_news                  memory     r0 ROW      3194.6114  (309.51s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  horse_colic                  egc        r2 ROW      0.4579  (682.79s)
+  horse_colic                  egc_refit  r2 ROW      0.4129  (682.79s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  horse_colic                  egc        r0 ROW      0.4462  (694.69s)
+  horse_colic                  egc_refit  r0 ROW      0.4254  (694.69s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  online_news                  memory     r2 ROW      2737.6507  (341.43s)
+  bioresponse                  memory     r0 NOT_RUN   1776 prepared features > EGC_MAX_D=300 (36.86s)
+  bioresponse                  memory     r1 NOT_RUN   1776 prepared features > EGC_MAX_D=300 (37.53s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bioresponse                  lightgbm   r0 ROW      0.4445  (98.46s)
+  bioresponse                  memory     r2 NOT_RUN   1776 prepared features > EGC_MAX_D=300 (36.87s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bioresponse                  lightgbm   r1 ROW      0.4607  (97.8s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bioresponse                  lightgbm   r2 ROW      0.4504  (91.37s)
+  bioresponse                  egc        r0 NOT_RUN   1776 prepared features > EGC_MAX_D=300 (33.3s)
+  bioresponse                  egc_refit  r0 NOT_RUN   1776 prepared features > EGC_MAX_D=300 (33.3s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bike_sharing_dc              memory     r1 ROW      172.0116  (289.98s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bike_sharing_dc              memory     r0 ROW      179.3704  (301.71s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bike_sharing_dc              memory     r2 ROW      192.6805  (297.63s)
+  bioresponse                  egc        r1 NOT_RUN   1776 prepared features > EGC_MAX_D=300 (36.1s)
+  bioresponse                  egc_refit  r1 NOT_RUN   1776 prepared features > EGC_MAX_D=300 (36.1s)
+  bioresponse                  egc        r2 NOT_RUN   1776 prepared features > EGC_MAX_D=300 (36.31s)
+  bioresponse                  egc_refit  r2 NOT_RUN   1776 prepared features > EGC_MAX_D=300 (36.31s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bioresponse                  xgboost    r0 ROW      0.4233  (157.71s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bioresponse                  xgboost    r2 ROW      0.4548  (160.54s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  hiva_agnostic                lightgbm   r0 ROW      0.1741  (73.67s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bank_customer_churn          egc        r0 ROW      0.3614  (812.45s)
+  bank_customer_churn          egc_refit  r0 ROW      0.3551  (812.45s)
+  hiva_agnostic                memory     r0 NOT_RUN   memory baseline is binary/regression only (41.45s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bioresponse                  xgboost    r1 ROW      0.4486  (179.46s)
+  hiva_agnostic                lightgbm   r1 ROW      0.1727  (87.68s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  hiva_agnostic                lightgbm   r2 ROW      0.1745  (82.45s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  hiva_agnostic                xgboost    r0 ROW      0.1741  (91.67s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  hiva_agnostic                xgboost    r2 ROW      0.1742  (85.77s)
+  hiva_agnostic                memory     r1 NOT_RUN   memory baseline is binary/regression only (31.4s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  hiva_agnostic                xgboost    r1 ROW      0.1735  (89.97s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  wind_ireland                 memory     r0 ROW      3.1356  (262.3s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  wind_ireland                 memory     r2 ROW      3.2687  (245.29s)
+  hiva_agnostic                memory     r2 NOT_RUN   memory baseline is binary/regression only (29.43s)
+  hiva_agnostic                egc        r0 NOT_RUN   EGC is binary/regression only (34.61s)
+  hiva_agnostic                egc_refit  r0 NOT_RUN   EGC is binary/regression only (34.61s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bank_customer_churn          egc        r2 ROW      0.3537  (858.19s)
+  bank_customer_churn          egc_refit  r2 ROW      0.3418  (858.19s)
+  hiva_agnostic                egc        r2 NOT_RUN   EGC is binary/regression only (28.05s)
+  hiva_agnostic                egc_refit  r2 NOT_RUN   EGC is binary/regression only (28.05s)
+  hiva_agnostic                egc        r1 NOT_RUN   EGC is binary/regression only (32.41s)
+  hiva_agnostic                egc_refit  r1 NOT_RUN   EGC is binary/regression only (32.41s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  wind_ireland                 memory     r1 ROW      3.3032  (278.32s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bank_customer_churn          egc        r1 ROW      0.3558  (899.69s)
+  bank_customer_churn          egc_refit  r1 ROW      0.352  (899.69s)
+  ova_breast                   memory     r0 NOT_RUN   10935 prepared features > EGC_MAX_D=300 (58.93s)
+  ova_breast                   memory     r1 NOT_RUN   10935 prepared features > EGC_MAX_D=300 (55.36s)
+  ova_breast                   egc        r1 NOT_RUN   10935 prepared features > EGC_MAX_D=300 (50.92s)
+  ova_breast                   egc_refit  r1 NOT_RUN   10935 prepared features > EGC_MAX_D=300 (50.92s)
+  ova_breast                   egc        r0 NOT_RUN   10935 prepared features > EGC_MAX_D=300 (56.1s)
+  ova_breast                   egc_refit  r0 NOT_RUN   10935 prepared features > EGC_MAX_D=300 (56.1s)
+  ova_breast                   memory     r2 NOT_RUN   10935 prepared features > EGC_MAX_D=300 (58.94s)
+  ova_breast                   egc        r2 NOT_RUN   10935 prepared features > EGC_MAX_D=300 (52.72s)
+  ova_breast                   egc_refit  r2 NOT_RUN   10935 prepared features > EGC_MAX_D=300 (52.72s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  electricity_nsw              egc        r2 ROW      0.76  (716.43s)
+  electricity_nsw              egc_refit  r2 ROW      0.8154  (716.43s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  electricity_nsw              egc        r0 ROW      0.6269  (749.77s)
+  electricity_nsw              egc_refit  r0 ROW      0.6246  (749.77s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  santander_value              lightgbm   r0 ROW      4741398.091  (92.58s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  santander_value              lightgbm   r2 ROW      4765608.8056  (76.79s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  santander_value              lightgbm   r1 ROW      4768240.2431  (103.74s)
+  santander_value              memory     r0 NOT_RUN   4991 prepared features > EGC_MAX_D=300 (32.39s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  hiva_agnostic                catboost   r1 ROW      0.1747  (287.44s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  electricity_nsw              egc        r1 ROW      0.5666  (799.69s)
+  electricity_nsw              egc_refit  r1 ROW      0.5833  (799.69s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  hiva_agnostic                catboost   r2 ROW      0.1745  (293.02s)
+  santander_value              memory     r1 NOT_RUN   4991 prepared features > EGC_MAX_D=300 (36.67s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  hiva_agnostic                catboost   r0 ROW      0.1761  (310.04s)
+  santander_value              memory     r2 NOT_RUN   4991 prepared features > EGC_MAX_D=300 (39.88s)
+  santander_value              egc        r0 NOT_RUN   4991 prepared features > EGC_MAX_D=300 (39.3s)
+  santander_value              egc_refit  r0 NOT_RUN   4991 prepared features > EGC_MAX_D=300 (39.3s)
+  santander_value              egc        r2 NOT_RUN   4991 prepared features > EGC_MAX_D=300 (37.86s)
+  santander_value              egc_refit  r2 NOT_RUN   4991 prepared features > EGC_MAX_D=300 (37.86s)
+  santander_value              egc        r1 NOT_RUN   4991 prepared features > EGC_MAX_D=300 (37.36s)
+  santander_value              egc_refit  r1 NOT_RUN   4991 prepared features > EGC_MAX_D=300 (37.36s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  click_prediction             lightgbm   r1 ROW      0.426  (31.48s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bike_sharing_dc              egc        r0 ROW      144.1028  (627.36s)
+  bike_sharing_dc              egc_refit  r0 ROW      151.9842  (627.36s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  click_prediction             lightgbm   r0 ROW      0.426  (34.09s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bioresponse                  catboost   r0 ROW      0.4235  (449.19s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  click_prediction             lightgbm   r2 ROW      0.4205  (30.11s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  pbcseq                       egc        r1 ROW      0.7501  (1101.02s)
+  pbcseq                       egc_refit  r1 ROW      0.7006  (1101.02s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bioresponse                  catboost   r2 ROW      0.4508  (467.99s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bike_sharing_dc              egc        r1 ROW      129.9536  (654.57s)
+  bike_sharing_dc              egc_refit  r1 ROW      124.5286  (654.57s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  wind_ireland                 egc        r2 ROW      3.6993  (518.78s)
+  wind_ireland                 egc_refit  r2 ROW      3.5539  (518.78s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  click_prediction             catboost   r0 ROW      0.4211  (46.38s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  click_prediction             catboost   r2 ROW      0.4179  (44.74s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  click_prediction             catboost   r1 ROW      0.4213  (48.0s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  pbcseq                       egc        r0 ROW      0.6842  (1141.33s)
+  pbcseq                       egc_refit  r0 ROW      0.6895  (1141.33s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  santander_value              xgboost    r2 ROW      4941772.244  (233.48s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  satellite                    lightgbm   r0 ROW      0.0251  (27.29s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bike_sharing_dc              egc        r2 ROW      156.5567  (656.32s)
+  bike_sharing_dc              egc_refit  r2 ROW      144.6592  (656.32s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  wind_ireland                 egc        r0 ROW      3.4296  (567.19s)
+  wind_ireland                 egc_refit  r0 ROW      3.3984  (567.19s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  satellite                    xgboost    r1 ROW      0.0221  (16.87s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  bioresponse                  catboost   r1 ROW      0.4564  (529.68s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  satellite                    xgboost    r0 ROW      0.0249  (20.18s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  satellite                    lightgbm   r1 ROW      0.02  (23.34s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  satellite                    lightgbm   r2 ROW      0.0266  (24.84s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  pbcseq                       egc        r2 ROW      0.7883  (1172.4s)
+  pbcseq                       egc_refit  r2 ROW      0.776  (1172.4s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  wind_ireland                 egc        r1 ROW      3.6498  (586.13s)
+  wind_ireland                 egc_refit  r1 ROW      3.6677  (586.13s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  satellite                    xgboost    r2 ROW      0.0215  (17.62s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  santander_value              xgboost    r1 ROW      4900163.1402  (268.37s)
+  satellite                    catboost   r1 ROW      0.0222  (17.92s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  satellite                    catboost   r0 ROW      0.0241  (23.62s)
+  satellite                    catboost   r2 ROW      0.0242  (18.64s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  click_prediction             xgboost    r2 ROW      0.4473  (99.65s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  click_prediction             xgboost    r1 ROW      0.445  (106.94s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  click_prediction             xgboost    r0 ROW      0.4463  (115.77s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  kick                         lightgbm   r0 ROW      0.3203  (35.65s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  kick                         lightgbm   r1 ROW      0.3248  (37.77s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  kick                         xgboost    r1 ROW      0.3312  (34.16s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  kick                         xgboost    r0 ROW      0.3288  (38.3s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  kick                         lightgbm   r2 ROW      0.3151  (42.31s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  kick                         xgboost    r2 ROW      0.3289  (43.09s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  santander_value              xgboost    r0 ROW      4913613.6107  (330.04s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  click_prediction             memory     r0 ROW      0.4418  (187.74s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  click_prediction             memory     r2 ROW      0.4405  (211.48s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  creditcard_fraud             lightgbm   r0 ROW      0.0073  (56.17s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  click_prediction             memory     r1 ROW      0.4391  (221.78s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  kick                         catboost   r1 ROW      0.3007  (125.5s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  creditcard_fraud             lightgbm   r1 ROW      0.0073  (48.35s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  kick                         catboost   r0 ROW      0.3025  (150.45s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  creditcard_fraud             xgboost    r1 ROW      0.0035  (33.01s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  creditcard_fraud             xgboost    r0 ROW      0.0036  (39.29s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  creditcard_fraud             xgboost    r2 ROW      0.004  (31.31s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  creditcard_fraud             lightgbm   r2 ROW      0.0074  (53.73s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  satellite                    memory     r1 ROW      0.0271  (235.5s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  satellite                    memory     r0 ROW      0.0247  (244.86s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  satellite                    memory     r2 ROW      0.0234  (257.01s)
+  creditcard_fraud             egc        r1 IMPLEMENTATION_FAILURE  ValueError: EGCClassifier: class counts {0: 1999, 1: 1} too small for the stratified S/V split (val_frac=0.4) and 3-fold (27.28s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  kick                         catboost   r2 ROW      0.2987  (279.32s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  creditcard_fraud             catboost   r0 ROW      0.0046  (122.86s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  kick                         memory     r2 ROW      0.346  (253.29s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  creditcard_fraud             catboost   r1 ROW      0.0045  (131.04s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  kick                         memory     r1 ROW      0.3471  (270.78s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  creditcard_fraud             catboost   r2 ROW      0.0049  (130.6s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  kick                         memory     r0 ROW      0.3428  (288.04s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  aps_failure                  lightgbm   r0 ROW      0.0265  (70.02s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  online_news                  egc        r2 ROW      2598.2139  (1234.78s)
+  online_news                  egc_refit  r2 ROW      2602.3748  (1234.78s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  aps_failure                  lightgbm   r1 ROW      0.0277  (72.65s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  aps_failure                  lightgbm   r2 ROW      0.028  (69.11s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  online_news                  egc        r0 ROW      3221.6429  (1257.03s)
+  online_news                  egc_refit  r0 ROW      3131.1128  (1257.03s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  aps_failure                  xgboost    r0 ROW      0.0264  (77.77s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  sick_thyroid                 egc        r2 ROW      0.1097  (1633.31s)
+  sick_thyroid                 egc_refit  r2 ROW      0.1017  (1633.31s)
+  aps_failure                  memory     r1 NOT_RUN   339 prepared features > EGC_MAX_D=300 (17.1s)
+  aps_failure                  memory     r0 NOT_RUN   339 prepared features > EGC_MAX_D=300 (21.86s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  aps_failure                  xgboost    r2 ROW      0.0262  (76.23s)
+  aps_failure                  memory     r2 NOT_RUN   339 prepared features > EGC_MAX_D=300 (18.17s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  aps_failure                  xgboost    r1 ROW      0.0267  (91.92s)
+  aps_failure                  egc        r1 NOT_RUN   339 prepared features > EGC_MAX_D=300 (17.08s)
+  aps_failure                  egc_refit  r1 NOT_RUN   339 prepared features > EGC_MAX_D=300 (17.08s)
+  aps_failure                  egc        r0 NOT_RUN   339 prepared features > EGC_MAX_D=300 (19.97s)
+  aps_failure                  egc_refit  r0 NOT_RUN   339 prepared features > EGC_MAX_D=300 (19.97s)
+  aps_failure                  egc        r2 NOT_RUN   339 prepared features > EGC_MAX_D=300 (18.6s)
+  aps_failure                  egc_refit  r2 NOT_RUN   339 prepared features > EGC_MAX_D=300 (18.6s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  creditcard_fraud             memory     r1 ROW      0.0124  (241.58s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  sick_thyroid                 egc        r1 ROW      0.0793  (1674.42s)
+  sick_thyroid                 egc_refit  r1 ROW      0.0789  (1674.42s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  diamonds                     xgboost    r0 ROW      592.2473  (23.32s)
+  diamonds                     xgboost    r1 ROW      576.191  (22.74s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  creditcard_fraud             memory     r0 ROW      0.0109  (252.16s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  diamonds                     lightgbm   r0 ROW      617.5172  (27.96s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  diamonds                     lightgbm   r2 ROW      622.7396  (26.6s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  diamonds                     lightgbm   r1 ROW      604.2824  (28.07s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  creditcard_fraud             memory     r2 ROW      0.0074  (250.7s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  diamonds                     xgboost    r2 ROW      593.2137  (19.31s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  aps_failure                  catboost   r2 ROW      0.0252  (85.32s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  aps_failure                  catboost   r0 ROW      0.0237  (124.16s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  sick_thyroid                 egc        r0 ROW      0.1125  (1695.75s)
+  sick_thyroid                 egc_refit  r0 ROW      0.1078  (1695.75s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  diamonds                     catboost   r2 ROW      605.6175  (34.78s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  porto_seguro                 lightgbm   r0 ROW      0.1594  (41.45s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  porto_seguro                 lightgbm   r1 ROW      0.1564  (39.22s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  aps_failure                  catboost   r1 ROW      0.0265  (152.6s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  diamonds                     catboost   r0 ROW      591.071  (65.35s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  porto_seguro                 lightgbm   r2 ROW      0.1563  (41.56s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  porto_seguro                 xgboost    r0 ROW      0.1572  (37.06s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  online_news                  egc        r1 ROW      3035.9801  (1371.29s)
+  online_news                  egc_refit  r1 ROW      2884.6366  (1371.29s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  porto_seguro                 xgboost    r1 ROW      0.1564  (40.56s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  porto_seguro                 xgboost    r2 ROW      0.1564  (37.74s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  diamonds                     catboost   r1 ROW      575.547  (79.48s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  kdd98                        lightgbm   r0 ROW      0.3603  (78.64s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  porto_seguro                 catboost   r1 ROW      0.155  (95.89s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  kdd98                        lightgbm   r1 ROW      0.3599  (73.33s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  porto_seguro                 catboost   r0 ROW      0.1539  (125.23s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  ova_breast                   xgboost    r0 ROW      0.1389  (986.04s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  diamonds                     memory     r2 ROW      773.2383  (194.74s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  diamonds                     memory     r0 ROW      775.3994  (212.07s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  porto_seguro                 catboost   r2 ROW      0.1547  (153.35s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  ova_breast                   xgboost    r2 ROW      0.081  (1036.25s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  diamonds                     memory     r1 ROW      740.885  (233.31s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  kdd98                        lightgbm   r2 ROW      0.3598  (75.59s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  ova_breast                   xgboost    r1 ROW      0.1801  (1065.7s)
+  kdd98                        memory     r0 NOT_RUN   1701 prepared features > EGC_MAX_D=300 (37.75s)
+  kdd98                        memory     r1 NOT_RUN   1705 prepared features > EGC_MAX_D=300 (35.76s)
+  kdd98                        memory     r2 NOT_RUN   1713 prepared features > EGC_MAX_D=300 (32.16s)
+  kdd98                        egc        r0 NOT_RUN   1701 prepared features > EGC_MAX_D=300 (28.15s)
+  kdd98                        egc_refit  r0 NOT_RUN   1701 prepared features > EGC_MAX_D=300 (28.15s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  porto_seguro                 memory     r0 ROW      0.1582  (226.89s)
+  kdd98                        egc        r1 NOT_RUN   1705 prepared features > EGC_MAX_D=300 (29.34s)
+  kdd98                        egc_refit  r1 NOT_RUN   1705 prepared features > EGC_MAX_D=300 (29.34s)
+  kdd98                        egc        r2 NOT_RUN   1713 prepared features > EGC_MAX_D=300 (28.46s)
+  kdd98                        egc_refit  r2 NOT_RUN   1713 prepared features > EGC_MAX_D=300 (28.46s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  kdd98                        xgboost    r1 ROW      0.364  (137.33s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  porto_seguro                 memory     r1 ROW      0.1597  (247.2s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  porto_seguro                 memory     r2 ROW      0.1595  (248.96s)
+  kdd98                        xgboost    r0 ROW      0.3628  (145.29s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  kdd98                        xgboost    r2 ROW      0.3623  (140.39s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  click_prediction             egc        r0 ROW      0.4458  (898.94s)
+  click_prediction             egc_refit  r0 ROW      0.4441  (898.94s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  satellite                    egc        r0 ROW      0.0683  (930.81s)
+  satellite                    egc_refit  r0 ROW      0.0693  (930.81s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  ova_breast                   lightgbm   r0 ROW      0.1329  (1306.26s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  satellite                    egc        r2 ROW      0.0626  (953.56s)
+  satellite                    egc_refit  r2 ROW      0.0635  (953.56s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  satellite                    egc        r1 ROW      0.0657  (984.12s)
+  satellite                    egc_refit  r1 ROW      0.0659  (984.12s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  diamonds                     egc        r1 ROW      944.6153  (516.62s)
+  diamonds                     egc_refit  r1 ROW      863.1587  (516.62s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  santander_value              catboost   r0 ROW      4829424.9937  (1253.07s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  diamonds                     egc        r2 ROW      926.4315  (533.02s)
+  diamonds                     egc_refit  r2 ROW      865.7725  (533.02s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  click_prediction             egc        r2 ROW      0.4511  (1065.92s)
+  click_prediction             egc_refit  r2 ROW      0.4499  (1065.92s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  ova_breast                   lightgbm   r2 ROW      0.0708  (1375.58s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  creditcard_fraud             egc        r0 ROW      0.0126  (777.23s)
+  creditcard_fraud             egc_refit  r0 ROW      0.0126  (777.23s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  creditcard_fraud             egc        r2 ROW      0.0127  (760.95s)
+  creditcard_fraud             egc_refit  r2 ROW      0.0125  (760.95s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  diamonds                     egc        r0 ROW      904.4014  (567.5s)
+  diamonds                     egc_refit  r0 ROW      890.2829  (567.5s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  kdd98                        catboost   r0 ROW      0.3539  (387.69s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  kdd98                        catboost   r1 ROW      0.3531  (368.18s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  kdd98                        catboost   r2 ROW      0.3534  (359.69s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  santander_value              catboost   r1 ROW      4910657.515  (1359.09s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  ova_breast                   lightgbm   r1 ROW      0.2467  (1500.44s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  santander_value              catboost   r2 ROW      4912846.7765  (1462.41s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  click_prediction             egc        r1 ROW      0.4491  (1406.84s)
+  click_prediction             egc_refit  r1 ROW      0.4459  (1406.84s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  porto_seguro                 egc        r0 ROW      0.159  (1180.49s)
+  porto_seguro                 egc_refit  r0 ROW      0.1589  (1180.49s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  porto_seguro                 egc        r1 ROW      0.1597  (1198.51s)
+  porto_seguro                 egc_refit  r1 ROW      0.1598  (1198.51s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  kick                         egc        r1 ROW      0.3337  (1677.79s)
+  kick                         egc_refit  r1 ROW      0.3278  (1677.79s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  porto_seguro                 egc        r2 ROW      0.1592  (1211.89s)
+  porto_seguro                 egc_refit  r2 ROW      0.1594  (1211.89s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  kick                         egc        r0 ROW      0.3253  (1704.38s)
+  kick                         egc_refit  r0 ROW      0.3208  (1704.38s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  kick                         egc        r2 ROW      0.3275  (1698.5s)
+  kick                         egc_refit  r2 ROW      0.3231  (1698.5s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  ova_breast                   catboost   r0 ROW      0.1211  (2281.75s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  ova_breast                   catboost   r1 ROW      0.1545  (2329.57s)
+fatal: not a git repository (or any parent up to mount point /kaggle)
+Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+  ova_breast                   catboost   r2 ROW      0.0612  (2436.68s)

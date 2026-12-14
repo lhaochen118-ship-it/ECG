@@ -1,0 +1,1 @@
+{"git": "", "code_sha256": "9c3b27a5e7c031cb", "python": "3.13.18", "packages": {"numpy": "2.1.3", "scipy": "1.16.3", "sklearn": "1.6.1", "lightgbm": "4.6.0", "pandas": "2.3.3", "torch": "2.11.0+cpu"}, "machine": "x86_64", "cpus": 4, "host": "Batch"}

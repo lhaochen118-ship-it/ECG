@@ -1,0 +1,60 @@
+# Kết quả dương — V17 ("Beyond Robust Fisher", decision-aware allocation)
+
+Kế hoạch: `handoff/V17/`. Protocol: `experiments/qlab_docs/PROTOCOL_V17_W1.md`. Phân tích CPU: `experiments/analysis/v17/`.
+
+### V17-A0 — Proxy pooled xếp hạng phương án NGƯỢC với NLL thật đúng ở các ô tier thất bại (CPU, 0 GPU-h, thăm dò)
+- **Nguồn:** `experiments/analysis/v17/a0_proxy_vs_actual.py` → `a0_proxy_vs_actual.json`.
+  - Dữ liệu: `pred_fisher_E` (= J_f0(a), proxy Fisher pooled của chính lần chạy) và PPL thật của 17–25 phương án mỗi ô, chỉ lấy các lần chạy V16 base GPTQ + calib C4.
+- **Bằng chứng:**
+  - Spearman(J_f0, NLL C4) giữa các phương án trong một ô:
+    - Qwen3-4B W3 s0: −0,74; W2 s0: −0,40; W3 s1: −0,09.
+    - Các ô còn lại (Q17, Q25, L8, Q4B s2): +0,55 đến +0,90.
+  - Phương án argmin J_f0 (tức chính tier) có regret C4 so với phương án tốt nhất trong ô:
+    - Qwen3-4B W3 s0: 0,30 nats; W2 s0: 0,40 nats.
+    - Các ô khác: ≤ 0,007 nats.
+- **Thống kê Δ_dec = J_f0(a_seqnorm) / J_f0(a_tier)** (chỉ dùng dữ liệu calibration):
+  - Qwen3-4B s0: 2,85 (W3), 2,91 (W2). Qwen3-4B s1: 1,34 / 1,33. Qwen3-4B s2: 1,01 / 1,00.
+  - Mọi ô khác: 1,00–1,04.
+  - Δ_dec lớn ⇔ seqnorm cứu được tier. Quy luật lặp lại giữa W2 và W3 vì cùng tập chuỗi calib của seed.
+- **Ý nghĩa:**
+  - Δ_dec là phép chiếu của Cov(T,u) (Prop. 1) lên contrast của quyết định (Prop. 2).
+  - Đây là ứng viên cho "decision law" của Claim 1. Đã đăng ký làm H-E02.
+  - Mới có 14 ô, phần lớn là Qwen3-4B, nên chưa phải bằng chứng xác nhận.
+- **Giới hạn:** J_f0 dùng chính Fisher pooled của tập fit, nên chỉ là chẩn đoán. Phải kiểm định ngoài mẫu (E02, các ô V17 mới).
+
+### V17-A0b — Các lần chạy lại V16 cùng cấu hình khớp bit-exact (tiền đề của E01)
+- **Bằng chứng:** `gptq` và `tier_row_fisher_234` cho PPL giống hệt nhau giữa các job fe / agg / bs / zs / slim / conf cùng (model, cell, seed). J_f0 cũng giống hệt.
+- Khác biệt chỉ xuất hiện khi đổi cấu hình (base AWQ/rot, calib WikiText). Đó là khác biệt đúng, không phải nhiễu.
+- **Quy tắc:** khi gộp kết quả giữa các job, chỉ gộp các job cùng cấu hình base và calib (`a0_proxy_vs_actual.py` có bộ lọc). Đã từng gộp nhầm trong phân tích đầu tiên.
+
+### V17-A1 — E06 (CPU, Qwen3-0.6B-Base, RTN 3 bit trung bình, g128): proxy f·E thua các cách tính có số hạng chéo
+- **Nguồn:** `experiments/results/v17-e06-q06b-s{0,1,2}/estsem.json` (11/12/2026). Fit 64 chuỗi C4 × 128 token, eval 64 window C4.
+- **Số liệu (NLL eval, nats):** proxy 4,272 / 4,263 / 4,282; tokdiag 4,197 / 4,184 / 4,203; seqcoh 4,174 / 4,166 / 4,164; seqcoh_true 4,187 / 4,163 / 4,168; uniform3 4,857 (s0/s1/s2).
+- **Đọc:** cả 3 seed: seqcoh ≤ tokdiag < proxy, khoảng cách proxy − seqcoh ≈ 0,10 nats; nhãn thật hay nhãn lấy mẫu từ model cho cùng kết quả (Spearman lợi ích 2→3 giữa seqcoh và seqcoh_true 0,88). Spearman proxy với các cách tính khác chỉ 0,69–0,73.
+- **Giới hạn:** model nhỏ, RTN (không phải GPTQ), eval 64 window không có CI, cùng một tập eval cho 3 seed. Chưa phải bằng chứng xác nhận; cần Qwen3-1.7B / Llama-1B (đang chạy) và kiểm định theo cụm trước khi đưa vào W2.
+
+### V17-A2 — E03 (W1, 19 ô): bộ chọn β trên A không bao giờ thua tier trên B quá +0,001 nats; seqnorm cố định thua tới +0,19
+- **Nguồn:** `experiments/qlab_docs/RESULTS_V17.md` (E03), `results_v17.json`, 11/12/2026 10:45 UTC. Ô: Q4B W3/W2, Q17B W3, Q25 W3 s0 / W2, L8 W3/W2; Llama B = [128, 252) (QL-A66).
+- **Số liệu:** chọn − tier trên B lớn nhất +0,0006 (q25-w3 s0); nhỏ nhất −0,359 (q4b-w2 s0). Seqnorm − tier: L8 W2 s0 +0,192 [CI +0,150; +0,234] (tái lập V17-N1/V16), q25 W2 s0 +0,043, s1 +0,035, q4b W2 s2 +0,025; bộ chọn ở các ô đó lấy tier hoặc b25 và lấy lại hết.
+- **Đọc:** khớp dự đoán P1–P2 đã đăng ký (`PROTOCOL_V17_W1.md`): không β cố định nào đạt cả hai gate; chọn trên dữ liệu calibration tách riêng thì đạt. Ở W2 lỗi theo β không đơn điệu (L8 W2 s0: b25 +0,07, b50 +0,21, b75 +0,04, b100 +0,19) — đúng kiểu proxy finite-bit không trung thực, không phải hiệu ứng mượt của β.
+- **Giới hạn:** W1 chưa xong (q25 W3 s1/s2, L32 đang chạy); một tập B C4 duy nhất; chưa Holm toàn bộ; tập final (doc ≥ 2000) chưa chạm.
+
+### V17-A3 — E04 can thiệp xác nhận cơ chế "một vài chuỗi năng lượng lớn" (sơ bộ, 6/18 job c)
+- **Nguồn:** `experiments/qlab_docs/RESULTS_V17_W2.md`, `results_v17_w2.json` (11/12/2026 13:00 UTC). Mọi so sánh với tier của cùng job (tier trùng bit-exact với tier W1), B = C4-val [128,256), Holm trong job.
+- **Số liệu (B − tier, nats):** Q4B W3 s0 (Δ_dec 2,85): drop1 −0,083, drop4 −0,102 [−0,115; −0,093], droprand4 −0,0003 [−0,003; +0,002], dup1 +0,018 [+0,016; +0,020] (seqnorm W1: −0,104). Q4B W3 s1: drop1 −0,018, drop4 −0,015, droprand4 +0,002, dup1 +0,010. Q4B W2 s0: drop4 −0,321, droprand4 −0,009 (ns), dup1 +0,041.
+- **Đọc:** bỏ 1–4 chuỗi T lớn nhất lấy lại gần hết lợi ích của seqnorm; bỏ 4 chuỗi ngẫu nhiên không làm gì; nhân đôi chuỗi lớn nhất làm tệ đi. Đúng dấu dự báo của H-E04 (Prop 1). Cơ chế: lỗi pooled ở các ô này do vài chuỗi năng lượng lớn kéo hướng Fisher, không phải nhiễu đều.
+- **Ứng viên E10 sơ bộ:** cắt năng lượng (trimT90, clipT4med) đạt keep ở Q25 W3 s0 (+0,0014 / 0,0000, ns) và regain ở Q4B W3 s0/s1, W2 s0; Q4B W2 s2 hơi tệ (+0,010 / +0,012, ns). coordmed và trimmean10 thua rõ ở Q25 (+0,023 / +0,010). dirmed thua ở Q4B W2 s1/s2.
+- **Giới hạn:** mới 6 job (Q4B ×5, Q25 ×1); chưa có L8 và Q25 W2; chưa so với bộ chọn β trên A cùng ô. Kết luận E10 chờ đủ 18 job.
+
+### V17-A4 — E11: toàn bộ thất bại của seqnorm ở L8 W2 s0 (V17-N1) là phần finite-bit, không phải lỗi estimator
+- **Nguồn:** `experiments/qlab_docs/RESULTS_V17_W2.md` (E11), job `v17-e11-l8-w2g64-s0`, `v17-e11-l8-w3g128-s0` (11/12/2026 13:55 UTC). W(α) = W_fp + α(W_q − W_fp), cùng phương án và E; d(α) = NLL_seqnorm − NLL_tier trên B (252 window).
+- **Số liệu L8 W2 s0:** d(0,125) −0,0003; d(0,25) −0,0018; d(0,5) −0,0026; d(0,75) +0,0175; d(1) **+0,1923** (= V17-N1, tái lập bit-exact). Fit c1·α + c2·α² trên α ≤ 0,5 dự báo d(1) = −0,0045; **phần dư +0,197 [CI95 +0,151; +0,242]**. L8 W3 s0: phần dư −0,0058 [−0,0117; −0,0006].
+- **Đọc:** trong vùng nhiễu nhỏ (α ≤ 0,5) seqnorm đúng là tốt hơn tier như proxy bậc hai dự báo; chênh lệch +0,19 nats chỉ xuất hiện khi α → 1, tức do tương tác bậc cao giữa các hàng lượng tử 2 bit. Ở W3 phần dư nhỏ hơn ~34 lần. Khớp H-E11 (đăng ký trước): W2 vi phạm proxy mạnh hơn W3 và phần dư giải thích V17-N1.
+- **Hệ quả:** gate cho W3 cần một guard finite-bit (đo trực tiếp NLL ở α = 1 trên A, như bộ chọn V17-A2) thay vì cải tiến estimator; M3 / FAR (đo finite difference thật) được ưu tiên ở W2-bit. Chờ E11 Q4B (s0/s1, W2/W3) để kiểm tra trên họ thứ hai.
+- **Cập nhật V17-A4 (14:52 UTC, đủ 6 job E11, 2 họ):** |phần dư finite-bit| ở W2: L8 s0 **0,197**, Q4B s0 0,120, Q4B s1 **0,053**; ở W3: L8 s0 0,006, Q4B s0 0,025, Q4B s1 0,0006 (CI chứa 0). Đảo dấu kết luận (proxy bậc hai nói seqnorm tốt hơn, thật thì tệ hơn) xảy ra ở 2/3 ô W2 (L8 s0: dự báo −0,005 → thật +0,192; Q4B s1: dự báo −0,046 → thật +0,007) và 0/3 ô W3. **H-E11 xác nhận trên 2 họ:** W2 vi phạm proxy mạnh hơn W3 (trung vị |phần dư| 0,120 vs 0,006, ~20×), và phần dư giải thích các ô seqnorm thua. Ở W3 proxy bậc hai đủ dùng; ở W2 cần guard đo NLL thật (bộ chọn trên A / FAR).
+
+### V17-A5 — DARQ trên CPU (15 ô W3, 5 họ): xếp hạng ứng viên bằng UCB proxy trên tập fit độc lập giảm chi phí eval mà giữ phần lớn lợi ích; không thắng bộ chọn trên A
+- **Nguồn:** `experiments/analysis/v17/darq_cpu.py`, `darq_cpu.json` (11/12/2026 15:40 UTC). Ứng viên = β {.25,.5,.75,1} + MoM8, cùng E; điểm = max_β q95 bootstrap theo chuỗi của ΔJ_β(a)/J_β(tier) trên dump C4 độc lập (`c4_multi_s{1000+seed}`), không dùng NLL; tier luôn giữ làm phương án dự phòng.
+- **Số liệu (B − tier, trung bình 15 ô; tệ nhất; số lần eval mỗi ô; % lợi ích của oracle trên B):** DARQ-K1 −0,0080; +0,0040; 0; 66%. DARQ-K2 −0,0101; +0,0003; 2,3; 84%. DARQ-K3 −0,0111; +0,0003; 3,2; 92%. Bộ chọn trên A (V17-A2) −0,0117; +0,0006; 6; 97%. Oracle −0,0121.
+- **Đọc:** proxy UCB đủ tốt để lọc ứng viên ở W3 (K2: 84% lợi ích với ~40% số lần eval, không ô nào thua quá +0,0003). Gate PDF M1 ("phải thắng bộ chọn đơn giản") **không đạt**: bộ chọn trên A tốt hơn, chỉ đắt hơn ~2,6 lần eval. Chưa kiểm tra được ở W2 (W2-job không có dump) — đúng chỗ V17-A4 cho thấy proxy sai chiều, nên DARQ-K1 không được dùng ở W2.
+- **Hệ quả W3:** phương pháp đề xuất = bộ chọn trên A (eval NLL thật), có thể dùng DARQ-K2/K3 làm bộ lọc rẻ khi số ứng viên lớn (FAR, nhiều ngân sách).

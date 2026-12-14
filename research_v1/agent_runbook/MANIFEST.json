@@ -1,0 +1,33 @@
+{
+  "package": "ECG Research Handoff V1.1",
+  "created": "2026-12-12",
+  "repository": "https://github.com/lhaochen118-ship-it/ECG",
+  "branch": "claude/egc-stronger-memory",
+  "commit": "9e3a996933f4d11f1589a1728bf876bcf7daed33",
+  "status": "execution_specification_added_no_new_experiments_run",
+  "limitations": [
+    "The 46 binary NPZ assets were not all loaded and recomputed; manifests and preprocessing code were inspected.",
+    "Historical experiment results are summarized from repository state and handoff artifacts; this package does not rerun them.",
+    "No Kaggle loop was restarted and no repository files or branches were modified.",
+    "All proposed directions and jobs are hypotheses/plans, not completed results."
+  ],
+  "files": [
+    "AGENT_EXECUTION_RUNBOOK.md",
+    "AGENT_START_PROMPT.txt",
+    "DATASET_MANIFEST_TEMPLATE.csv",
+    "ECG_Agent_Execution_Runbook_V1.1.pdf",
+    "EXECUTION_PLAN.yaml",
+    "EXPERIMENT_DEPENDENCY_GRAPH.json",
+    "EXPERIMENT_REGISTRY.json",
+    "EXPERIMENT_REGISTRY_V1.1.json",
+    "HYPOTHESES.md",
+    "PRIOR_ART.md",
+    "README_AGENT.md",
+    "RESEARCH_DIRECTIONS.md",
+    "RESEARCH_MASTER_PLAN.md",
+    "RESULT_SCHEMA.json",
+    "ROOT_CAUSE_AUDIT.md",
+    "TEST_CASE_MATRIX.json",
+    "TOM_TAT_TIENg_VI.md"
+  ]
+}

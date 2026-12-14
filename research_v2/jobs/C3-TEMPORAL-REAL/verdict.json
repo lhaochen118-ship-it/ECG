@@ -1,0 +1,20 @@
+{
+ "job_id": "C3-TEMPORAL-REAL",
+ "verdict": "FAIL",
+ "stage": "W2-dev",
+ "per_method": {
+  "route1": {
+   "calibrated_all": true,
+   "tasks_better_than_block": 0,
+   "passes": false
+  },
+  "route2": {
+   "calibrated_all": true,
+   "tasks_better_than_block": 1,
+   "passes": false
+  }
+ },
+ "d10_miscalibrated": [
+  "electricity_nsw"
+ ]
+}

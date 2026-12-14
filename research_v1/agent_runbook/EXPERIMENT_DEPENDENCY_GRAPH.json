@@ -1,0 +1,541 @@
+{
+  "nodes": [
+    {
+      "id": "G0-A",
+      "wave": "W0",
+      "direction_id": "COMMON",
+      "type": "gate"
+    },
+    {
+      "id": "G0-B",
+      "wave": "W0",
+      "direction_id": "COMMON",
+      "type": "gate"
+    },
+    {
+      "id": "G0-C",
+      "wave": "W0",
+      "direction_id": "COMMON",
+      "type": "gate"
+    },
+    {
+      "id": "G0-D",
+      "wave": "W0",
+      "direction_id": "COMMON",
+      "type": "gate"
+    },
+    {
+      "id": "D01-S",
+      "wave": "W1",
+      "direction_id": "D01",
+      "type": "screen"
+    },
+    {
+      "id": "D01-D",
+      "wave": "W2",
+      "direction_id": "D01",
+      "type": "development"
+    },
+    {
+      "id": "D01-C",
+      "wave": "W3",
+      "direction_id": "D01",
+      "type": "confirmation"
+    },
+    {
+      "id": "D02-S",
+      "wave": "W1",
+      "direction_id": "D02",
+      "type": "screen"
+    },
+    {
+      "id": "D02-D",
+      "wave": "W2",
+      "direction_id": "D02",
+      "type": "development"
+    },
+    {
+      "id": "D02-C",
+      "wave": "W3",
+      "direction_id": "D02",
+      "type": "confirmation"
+    },
+    {
+      "id": "D03-S",
+      "wave": "W1",
+      "direction_id": "D03",
+      "type": "screen"
+    },
+    {
+      "id": "D03-D",
+      "wave": "W2",
+      "direction_id": "D03",
+      "type": "development"
+    },
+    {
+      "id": "D03-C",
+      "wave": "W3",
+      "direction_id": "D03",
+      "type": "confirmation"
+    },
+    {
+      "id": "D04-S",
+      "wave": "W1",
+      "direction_id": "D04",
+      "type": "screen"
+    },
+    {
+      "id": "D04-D",
+      "wave": "W2",
+      "direction_id": "D04",
+      "type": "development"
+    },
+    {
+      "id": "D04-C",
+      "wave": "W3",
+      "direction_id": "D04",
+      "type": "confirmation"
+    },
+    {
+      "id": "D05-S",
+      "wave": "W1",
+      "direction_id": "D05",
+      "type": "screen"
+    },
+    {
+      "id": "D05-D",
+      "wave": "W2",
+      "direction_id": "D05",
+      "type": "development"
+    },
+    {
+      "id": "D05-C",
+      "wave": "W3",
+      "direction_id": "D05",
+      "type": "confirmation"
+    },
+    {
+      "id": "D06-S",
+      "wave": "W1",
+      "direction_id": "D06",
+      "type": "screen"
+    },
+    {
+      "id": "D06-D",
+      "wave": "W2",
+      "direction_id": "D06",
+      "type": "development"
+    },
+    {
+      "id": "D06-C",
+      "wave": "W3",
+      "direction_id": "D06",
+      "type": "confirmation"
+    },
+    {
+      "id": "D07-S",
+      "wave": "W1",
+      "direction_id": "D07",
+      "type": "screen"
+    },
+    {
+      "id": "D07-D",
+      "wave": "W2",
+      "direction_id": "D07",
+      "type": "development"
+    },
+    {
+      "id": "D07-C",
+      "wave": "W3",
+      "direction_id": "D07",
+      "type": "confirmation"
+    },
+    {
+      "id": "D08-S",
+      "wave": "W1",
+      "direction_id": "D08",
+      "type": "screen"
+    },
+    {
+      "id": "D08-D",
+      "wave": "W2",
+      "direction_id": "D08",
+      "type": "development"
+    },
+    {
+      "id": "D08-C",
+      "wave": "W3",
+      "direction_id": "D08",
+      "type": "confirmation"
+    },
+    {
+      "id": "D09-S",
+      "wave": "W1",
+      "direction_id": "D09",
+      "type": "screen"
+    },
+    {
+      "id": "D09-D",
+      "wave": "W2",
+      "direction_id": "D09",
+      "type": "development"
+    },
+    {
+      "id": "D09-C",
+      "wave": "W3",
+      "direction_id": "D09",
+      "type": "confirmation"
+    },
+    {
+      "id": "D10-S",
+      "wave": "W1",
+      "direction_id": "D10",
+      "type": "screen"
+    },
+    {
+      "id": "D10-D",
+      "wave": "W2",
+      "direction_id": "D10",
+      "type": "development"
+    },
+    {
+      "id": "D10-C",
+      "wave": "W3",
+      "direction_id": "D10",
+      "type": "confirmation"
+    },
+    {
+      "id": "D11-S",
+      "wave": "W1",
+      "direction_id": "D11",
+      "type": "screen"
+    },
+    {
+      "id": "D11-D",
+      "wave": "W2",
+      "direction_id": "D11",
+      "type": "development"
+    },
+    {
+      "id": "D11-C",
+      "wave": "W3",
+      "direction_id": "D11",
+      "type": "confirmation"
+    },
+    {
+      "id": "D12-S",
+      "wave": "W1",
+      "direction_id": "D12",
+      "type": "screen"
+    },
+    {
+      "id": "D12-D",
+      "wave": "W2",
+      "direction_id": "D12",
+      "type": "development"
+    },
+    {
+      "id": "D12-C",
+      "wave": "W3",
+      "direction_id": "D12",
+      "type": "confirmation"
+    }
+  ],
+  "edges": [
+    {
+      "from": "G0-A",
+      "to": "D01-S"
+    },
+    {
+      "from": "G0-B",
+      "to": "D01-S"
+    },
+    {
+      "from": "G0-C",
+      "to": "D01-S"
+    },
+    {
+      "from": "G0-D",
+      "to": "D01-S"
+    },
+    {
+      "from": "D01-S",
+      "to": "D01-D"
+    },
+    {
+      "from": "D01-D",
+      "to": "D01-C"
+    },
+    {
+      "from": "G0-A",
+      "to": "D02-S"
+    },
+    {
+      "from": "G0-B",
+      "to": "D02-S"
+    },
+    {
+      "from": "G0-C",
+      "to": "D02-S"
+    },
+    {
+      "from": "G0-D",
+      "to": "D02-S"
+    },
+    {
+      "from": "D02-S",
+      "to": "D02-D"
+    },
+    {
+      "from": "D02-D",
+      "to": "D02-C"
+    },
+    {
+      "from": "G0-A",
+      "to": "D03-S"
+    },
+    {
+      "from": "G0-B",
+      "to": "D03-S"
+    },
+    {
+      "from": "G0-C",
+      "to": "D03-S"
+    },
+    {
+      "from": "G0-D",
+      "to": "D03-S"
+    },
+    {
+      "from": "D03-S",
+      "to": "D03-D"
+    },
+    {
+      "from": "D03-D",
+      "to": "D03-C"
+    },
+    {
+      "from": "G0-A",
+      "to": "D04-S"
+    },
+    {
+      "from": "G0-B",
+      "to": "D04-S"
+    },
+    {
+      "from": "G0-C",
+      "to": "D04-S"
+    },
+    {
+      "from": "G0-D",
+      "to": "D04-S"
+    },
+    {
+      "from": "D04-S",
+      "to": "D04-D"
+    },
+    {
+      "from": "D04-D",
+      "to": "D04-C"
+    },
+    {
+      "from": "G0-A",
+      "to": "D05-S"
+    },
+    {
+      "from": "G0-B",
+      "to": "D05-S"
+    },
+    {
+      "from": "G0-C",
+      "to": "D05-S"
+    },
+    {
+      "from": "G0-D",
+      "to": "D05-S"
+    },
+    {
+      "from": "D05-S",
+      "to": "D05-D"
+    },
+    {
+      "from": "D05-D",
+      "to": "D05-C"
+    },
+    {
+      "from": "G0-A",
+      "to": "D06-S"
+    },
+    {
+      "from": "G0-B",
+      "to": "D06-S"
+    },
+    {
+      "from": "G0-C",
+      "to": "D06-S"
+    },
+    {
+      "from": "G0-D",
+      "to": "D06-S"
+    },
+    {
+      "from": "D06-S",
+      "to": "D06-D"
+    },
+    {
+      "from": "D06-D",
+      "to": "D06-C"
+    },
+    {
+      "from": "G0-A",
+      "to": "D07-S"
+    },
+    {
+      "from": "G0-B",
+      "to": "D07-S"
+    },
+    {
+      "from": "G0-C",
+      "to": "D07-S"
+    },
+    {
+      "from": "G0-D",
+      "to": "D07-S"
+    },
+    {
+      "from": "D07-S",
+      "to": "D07-D"
+    },
+    {
+      "from": "D07-D",
+      "to": "D07-C"
+    },
+    {
+      "from": "G0-A",
+      "to": "D08-S"
+    },
+    {
+      "from": "G0-B",
+      "to": "D08-S"
+    },
+    {
+      "from": "G0-C",
+      "to": "D08-S"
+    },
+    {
+      "from": "G0-D",
+      "to": "D08-S"
+    },
+    {
+      "from": "D08-S",
+      "to": "D08-D"
+    },
+    {
+      "from": "D08-D",
+      "to": "D08-C"
+    },
+    {
+      "from": "G0-A",
+      "to": "D09-S"
+    },
+    {
+      "from": "G0-B",
+      "to": "D09-S"
+    },
+    {
+      "from": "G0-C",
+      "to": "D09-S"
+    },
+    {
+      "from": "G0-D",
+      "to": "D09-S"
+    },
+    {
+      "from": "D09-S",
+      "to": "D09-D"
+    },
+    {
+      "from": "D09-D",
+      "to": "D09-C"
+    },
+    {
+      "from": "G0-A",
+      "to": "D10-S"
+    },
+    {
+      "from": "G0-B",
+      "to": "D10-S"
+    },
+    {
+      "from": "G0-C",
+      "to": "D10-S"
+    },
+    {
+      "from": "G0-D",
+      "to": "D10-S"
+    },
+    {
+      "from": "D10-S",
+      "to": "D10-D"
+    },
+    {
+      "from": "D10-D",
+      "to": "D10-C"
+    },
+    {
+      "from": "G0-A",
+      "to": "D11-S"
+    },
+    {
+      "from": "G0-B",
+      "to": "D11-S"
+    },
+    {
+      "from": "G0-C",
+      "to": "D11-S"
+    },
+    {
+      "from": "G0-D",
+      "to": "D11-S"
+    },
+    {
+      "from": "D11-S",
+      "to": "D11-D"
+    },
+    {
+      "from": "D11-D",
+      "to": "D11-C"
+    },
+    {
+      "from": "G0-A",
+      "to": "D12-S"
+    },
+    {
+      "from": "G0-B",
+      "to": "D12-S"
+    },
+    {
+      "from": "G0-C",
+      "to": "D12-S"
+    },
+    {
+      "from": "G0-D",
+      "to": "D12-S"
+    },
+    {
+      "from": "D12-S",
+      "to": "D12-D"
+    },
+    {
+      "from": "D12-D",
+      "to": "D12-C"
+    }
+  ],
+  "rules": [
+    "G0 gates all W1 screens.",
+    "Each Dxx-S gates only Dxx-D.",
+    "Each Dxx-D gates only Dxx-C.",
+    "No Dxx job gates a different direction Dyy where x != y.",
+    "Only the selected 2-4 directions need execute W3 confirmation."
+  ]
+}

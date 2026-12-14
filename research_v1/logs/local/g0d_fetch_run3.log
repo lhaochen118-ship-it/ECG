@@ -1,0 +1,92 @@
+fetching benchmark suites ...
+[1/45] adult (did 1590)
+  adult: n=48842 d=14 binary metric=logloss miss=0.009 maxcard=41 minority=0.2393 tid=7592 1.6s
+[2/45] credit_approval (did 29)
+  credit_approval: n=690 d=15 binary metric=logloss miss=0.006 maxcard=14 minority=0.4449 tid=29 1.6s
+[3/45] house_prices_ames (did 42563)
+  house_prices_ames: n=1460 d=79 regression metric=rmse miss=0.060 maxcard=25 minority= tid=359951 1.6s
+[4/45] horse_colic (did 27)
+  horse_colic: n=368 d=21 binary metric=logloss miss=0.249 maxcard=6 minority=0.3696 tid=27 1.4s
+[5/45] sick_thyroid (did 38)
+  sick_thyroid: n=3772 d=28 binary metric=logloss miss=0.022 maxcard=5 minority=0.0612 tid=3021 1.4s
+[6/45] cylinder_bands (did 6332)
+  cylinder_bands: n=540 d=36 binary metric=logloss miss=0.051 maxcard=71 minority=0.4222 tid=14954 1.4s
+[7/45] dresses_sales (did 23381)
+  dresses_sales: n=500 d=12 binary metric=logloss miss=0.139 maxcard=24 minority=0.42 tid=125920 1.4s
+[8/45] bank_customer_churn (did 46911)
+  bank_customer_churn: n=10000 d=10 binary metric=logloss miss=0.000 maxcard=3 minority=0.2037 tid=363619 1.4s
+[9/45] pbcseq (did 802)
+  pbcseq: n=1945 d=15 binary metric=logloss miss=0.039 maxcard=2 minority=0.4997 tid=3667 1.5s
+[10/45] medicare_charges (did 42559)
+  medicare_charges: n=163065 d=5 regression metric=mae miss=0.000 maxcard=306 minority= tid=360101 2.0s
+[11/45] eucalyptus (did 990)
+  eucalyptus: n=736 d=15 binary metric=logloss miss=0.041 maxcard=27 minority=0.2908 tid=3853 1.9s
+[12/45] avocado_sales (did 43927)
+  avocado_sales: n=18249 d=12 regression metric=rmse miss=0.000 maxcard=2 minority= tid=362418 1.4s
+[13/45] moneyball (did 41021)
+  moneyball: n=1232 d=9 regression metric=rmse miss=0.146 maxcard=8 minority= tid=167210 1.5s
+[14/45] mip2016_runtime (did 41702)
+  mip2016_runtime: n=1090 d=144 regression metric=rmse miss=0.000 maxcard=5 minority= tid=189933 1.5s
+[15/45] electricity_nsw (did 151)
+  electricity_nsw: n=45312 d=7 binary metric=logloss miss=0.000 maxcard=7 minority=0.4245 tid=219 1.5s
+[16/45] online_news (did 4545)
+  online_news: n=39644 d=58 regression metric=mae miss=0.000 maxcard=0 minority= tid=360093 1.9s
+[17/45] bike_sharing_dc (did 42712)
+  bike_sharing_dc: n=17379 d=11 regression metric=rmse miss=0.000 maxcard=4 minority= tid=317615 1.5s
+[18/45] beijing_pm25 (did 42891)
+  beijing_pm25: n=43824 d=10 regression metric=rmse miss=0.000 maxcard=4 minority= tid= 1.0s
+[19/45] wind_ireland (did 503)
+  wind_ireland: n=6574 d=13 regression metric=rmse miss=0.000 maxcard=0 minority= tid=4831 1.5s
+[20/45] electricity_prices_icon (did 1168)
+  electricity_prices_icon: n=38014 d=15 regression metric=mae miss=0.001 maxcard=15 minority= tid=5345 1.7s
+[21/45] kickstarter_projects (did 42076)
+  kickstarter_projects: n=331675 d=6 binary metric=logloss miss=0.000 maxcard=159 minority=0.4039 tid= 2.6s
+[22/45] bioresponse (did 46912)
+  bioresponse: n=3751 d=1776 binary metric=logloss miss=0.000 maxcard=0 minority=0.4577 tid=363620 2.5s
+[23/45] hiva_agnostic (did 46933)
+  hiva_agnostic: n=3845 d=1617 multiclass metric=logloss miss=0.000 maxcard=2 minority=0.0109 tid=363677 2.9s
+[24/45] qsar_tid_11 (did 46953)
+  qsar_tid_11: n=5742 d=1024 regression metric=rmse miss=0.000 maxcard=0 minority= tid=363697 2.4s
+[25/45] arcene (did 41157)
+  arcene: n=100 d=10000 binary metric=logloss miss=0.000 maxcard=0 minority=0.44 tid=190412 5.2s
+[26/45] ova_breast (did 1128)
+  ova_breast: n=1545 d=10935 binary metric=logloss miss=0.000 maxcard=0 minority=0.2227 tid=3962 8.2s
+[27/45] santander_value (did 42572)
+  santander_value: n=4459 d=4991 regression metric=mae miss=0.000 maxcard=0 minority= tid=233214 5.3s
+[28/45] mercedes_benz (did 42570)
+  mercedes_benz: n=4209 d=376 regression metric=rmse miss=0.000 maxcard=47 minority= tid=233215 1.9s
+[29/45] internet_ads (did 40978)
+  internet_ads: n=3279 d=1558 binary metric=logloss miss=0.000 maxcard=2 minority=0.14 tid=167125 2.9s
+[30/45] click_prediction (did 1220)
+  click_prediction: n=39948 d=9 binary metric=logloss miss=0.000 maxcard=30114 minority=0.1684 tid=7295 1.8s
+[31/45] employee_salaries (did 42125)
+  employee_salaries: n=9228 d=8 regression metric=rmse miss=0.110 maxcard=694 minority= tid= 1.4s
+[32/45] mammography (did 310)
+  mammography: n=11183 d=6 binary metric=logloss miss=0.000 maxcard=0 minority=0.0232 tid=3483 1.9s
+[33/45] satellite (did 40900)
+  satellite: n=5100 d=36 binary metric=logloss miss=0.000 maxcard=0 minority=0.0147 tid=359975 1.5s
+[34/45] kick (did 41162)
+  kick: n=72983 d=32 binary metric=logloss miss=0.064 maxcard=1063 minority=0.123 tid=359991 1.8s
+[35/45] allstate_claims (did 42571)
+  allstate_claims: n=188318 d=130 regression metric=mae miss=0.000 maxcard=326 minority= tid=233212 3.0s
+[36/45] diabetes130us (did 46922)
+  diabetes130us: n=71518 d=47 binary metric=logloss miss=0.041 maxcard=758 minority=0.088 tid=363630 1.8s
+[37/45] creditcard_fraud (did 1597)
+  creditcard_fraud: n=284807 d=29 binary metric=logloss miss=0.000 maxcard=0 minority=0.0017 tid=7608 3.4s
+[38/45] aps_failure (did 46908)
+  aps_failure: n=76000 d=170 binary metric=logloss miss=0.083 maxcard=0 minority=0.0181 tid=363616 3.3s
+[39/45] give_me_some_credit (did 46929)
+  give_me_some_credit: n=150000 d=10 binary metric=logloss miss=0.022 maxcard=0 minority=0.0668 tid=363673 1.9s
+[40/45] airline_satisfaction (did 46920)
+  airline_satisfaction: n=129880 d=21 binary metric=logloss miss=0.000 maxcard=6 minority=0.4527 tid=363628 2.0s
+[41/45] diamonds (did 46923)
+  diamonds: n=53940 d=9 regression metric=rmse miss=0.000 maxcard=8 minority= tid=363631 1.4s
+[42/45] porto_seguro (did 42742)
+  porto_seguro: n=595212 d=57 binary metric=logloss miss=0.025 maxcard=104 minority=0.0364 tid=360113 5.1s
+[43/45] kdd98 (did 42343)
+  kdd98: n=82318 d=477 binary metric=logloss miss=0.061 maxcard=18543 minority=0.1177 tid=361329 4.3s
+[44/45] kddcup09_appetency (did 46939)
+  kddcup09_appetency: n=50000 d=212 binary metric=logloss miss=0.635 maxcard=15416 minority=0.0178 tid=363683 2.3s
+[45/45] higgs (did 23512)
+  higgs: n=98050 d=28 binary metric=logloss miss=0.000 maxcard=0 minority=0.4714 tid=52950 2.2s
+All regimes reach the minimum of 4 tasks. Regimes with k<8 (confirm partition thinner than 4): grouped (confirm=3), temporal (confirm=3).

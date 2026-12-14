@@ -1,0 +1,11 @@
+{
+ "job_id": "X1-D03R",
+ "verdict": "FAIL",
+ "gate": {
+  "cells": 8,
+  "M2_beats_B0": 7,
+  "mean_gap_closed": 3.760018545893815,
+  "runtime_ratio": 3.2646585480018926,
+  "M2_peak_mb": 1077.353928565979
+ }
+}

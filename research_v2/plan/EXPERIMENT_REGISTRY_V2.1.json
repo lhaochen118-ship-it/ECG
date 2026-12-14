@@ -1,0 +1,185 @@
+{
+  "version": "2.1",
+  "project": "ECG / EGC",
+  "status": "execution_plan_only",
+  "date": "2026-12-13",
+  "audited_branch": "claude/determined-noether-885alh",
+  "previously_audited_commit": "20a19881bab30b8be8dd1ee34b828eeaa3fcde0d",
+  "progressive_stages": {
+    "S0": "correctness and reproduction",
+    "S1": "300 replications per simulation cell; 3 learner seeds; screening only",
+    "S2": "2000 null replications, 500 alternative replications; 5 learner seeds",
+    "S3": "10000 replications for 2-4 critical null cells, 2000 alternatives; 5-10 learner seeds",
+    "S4": "2-4 fresh untouched datasets/tasks with frozen protocol"
+  },
+  "wave_counts": {
+    "W0": 2,
+    "W1": 8,
+    "W2": 3,
+    "W3": 3
+  },
+  "jobs": [
+    {
+      "job_id": "R0-REPRO",
+      "wave": "W0",
+      "track": "COMMON",
+      "depends_on": [],
+      "purpose": "Reproduce D04/D10 and verify branch, commit, environment and artifacts."
+    },
+    {
+      "job_id": "R0-PRIOR",
+      "wave": "W0",
+      "track": "COMMON",
+      "depends_on": [],
+      "purpose": "Full-paper novelty audit and claim-by-claim overlap matrix."
+    },
+    {
+      "job_id": "A1-DUAL-REFERENCE",
+      "wave": "W1",
+      "track": "A",
+      "depends_on": [
+        "R0-REPRO",
+        "R0-PRIOR"
+      ],
+      "purpose": "X-null overfit/stable incumbent, genuine signal, shifted signal; separate SAFE_REPAIR and FEATURE_SIGNAL."
+    },
+    {
+      "job_id": "A2-DUAL-ESTIMAND",
+      "wave": "W1",
+      "track": "A",
+      "depends_on": [
+        "R0-REPRO",
+        "R0-PRIOR"
+      ],
+      "purpose": "Balanced, two-point reversal, lognormal, Zipf; cluster vs participant estimands; prove N_max boundary."
+    },
+    {
+      "job_id": "A3-POWER",
+      "wave": "W1",
+      "track": "A",
+      "depends_on": [
+        "R0-REPRO",
+        "R0-PRIOR"
+      ],
+      "purpose": "Compare six valid betting/CS baselines for type-I, power and stopping time."
+    },
+    {
+      "job_id": "A4-ADAPTIVE-SEARCH",
+      "wave": "W1",
+      "track": "A",
+      "depends_on": [
+        "R0-REPRO",
+        "R0-PRIOR"
+      ],
+      "purpose": "K/checkpoint multiplicity, frozen S-only and prequential candidate paths; leakage negative control."
+    },
+    {
+      "job_id": "B1-ROBUST-SMOKE",
+      "wave": "W1",
+      "track": "B",
+      "depends_on": [
+        "R0-REPRO",
+        "R0-PRIOR"
+      ],
+      "purpose": "Four single-change robust M1 variants; tiny to medium heavy-tail/non-Gaussian screens."
+    },
+    {
+      "job_id": "B2-STRONG-SDR-BASELINES",
+      "wave": "W1",
+      "track": "B",
+      "depends_on": [
+        "R0-REPRO",
+        "R0-PRIOR"
+      ],
+      "purpose": "Compute-matched MAVE/RMAVE, SMAVE, MLP-OPG, LightGBM; expand only after screen."
+    },
+    {
+      "job_id": "C1-DEPENDENCE-SIM",
+      "wave": "W1",
+      "track": "C",
+      "depends_on": [
+        "R0-REPRO",
+        "R0-PRIOR"
+      ],
+      "purpose": "iid, AR1, Markov, common-shock and spatial dependence boundary simulations."
+    },
+    {
+      "job_id": "C2-MIXING-THEORY",
+      "wave": "W1",
+      "track": "C",
+      "depends_on": [
+        "R0-REPRO",
+        "R0-PRIOR"
+      ],
+      "purpose": "beta-mixing coupling or predictable conditional-drift theorem plus counterexamples."
+    },
+    {
+      "job_id": "A5-REAL-GROUPED",
+      "wave": "W2",
+      "track": "A",
+      "depends_on": [
+        "A1-DUAL-REFERENCE",
+        "A2-DUAL-ESTIMAND",
+        "A3-POWER",
+        "A4-ADAPTIVE-SEARCH"
+      ],
+      "purpose": "At least three new development grouped tasks; group splits and correct estimands."
+    },
+    {
+      "job_id": "B3-REAL-ROBUST",
+      "wave": "W2",
+      "track": "B",
+      "depends_on": [
+        "B1-ROBUST-SMOKE",
+        "B2-STRONG-SDR-BASELINES"
+      ],
+      "purpose": "Robust D04 vs strong baselines on at least three new real regression tasks."
+    },
+    {
+      "job_id": "C3-TEMPORAL-REAL",
+      "wave": "W2",
+      "track": "C",
+      "depends_on": [
+        "C1-DEPENDENCE-SIM",
+        "C2-MIXING-THEORY"
+      ],
+      "purpose": "Chronological temporal validation with dependence-aware correction."
+    },
+    {
+      "job_id": "A6-FRESH-CONFIRM",
+      "wave": "W3",
+      "track": "A",
+      "depends_on": [
+        "A5-REAL-GROUPED"
+      ],
+      "purpose": "2-4 untouched grouped tasks; locked protocol and fresh confirmation."
+    },
+    {
+      "job_id": "B4-FRESH-CONFIRM",
+      "wave": "W3",
+      "track": "B",
+      "depends_on": [
+        "B3-REAL-ROBUST"
+      ],
+      "purpose": "2-4 untouched real regression tasks; locked protocol."
+    },
+    {
+      "job_id": "C4-FRESH-CONFIRM",
+      "wave": "W3",
+      "track": "C",
+      "depends_on": [
+        "C3-TEMPORAL-REAL"
+      ],
+      "purpose": "2-4 untouched time series/domains; locked dependence assumptions."
+    }
+  ],
+  "rules": [
+    "Tracks A/B/C are independent; no cross-track dependencies.",
+    "Only jobs in strictly earlier waves may be dependencies.",
+    "A failed gate prunes only descendants in its own track.",
+    "No scale-up before the preceding stage gate passes.",
+    "No dense parameter sweeps; one mechanism change at a time in Track B.",
+    "No confirmation data may be used for tuning.",
+    "No repository mutation, commit, push, or production-default change without owner approval."
+  ]
+}

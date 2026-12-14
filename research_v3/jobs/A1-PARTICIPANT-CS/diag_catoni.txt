@@ -1,0 +1,3 @@
+Post-verdict diagnostic (alt cells, 100 reps, T = 3,000, seed 5):
+balanced : Catoni-U power .01 (median stop 2,839); E[U^2] 10.8 vs envelope 100; P-ep-aGRAPA power 1.0 (median stop 62); Catoni with oracle E[U^2]: 1.0
+lognormal: Catoni-U power 0.0; E[U^2] 19.5 vs envelope 623; P-ep-aGRAPA 1.0 (median stop 442); Catoni with oracle E[U^2]: 1.0

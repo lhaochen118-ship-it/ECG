@@ -1,0 +1,81 @@
+{
+ "job": "J2.2",
+ "shard": 1,
+ "n_shards": 2,
+ "units": 10,
+ "done_now": 10,
+ "done_before": 0,
+ "failed": 0,
+ "remaining": [],
+ "wall_s": 477.9,
+ "rss_gb": [
+  0.178,
+  1.587
+ ],
+ "workers_final": 4,
+ "code_sha": "db66fa2626-dirty",
+ "git": null,
+ "host": {
+  "cpu": 4,
+  "python": "3.13.18",
+  "machine": "x86_64"
+ },
+ "versions": {
+  "numpy": "2.1.3",
+  "scipy": "1.16.3",
+  "sklearn": "1.6.1",
+  "torch": "2.11.0+cpu"
+ },
+ "unit_walls": [
+  {
+   "uid": "abalone-split0",
+   "wall_s": 232.756,
+   "est_s": 58.8
+  },
+  {
+   "uid": "wine_quality-split0",
+   "wall_s": 368.678,
+   "est_s": 69.5
+  },
+  {
+   "uid": "wine_quality-split1",
+   "wall_s": 370.275,
+   "est_s": 69.5
+  },
+  {
+   "uid": "california_housing-split1",
+   "wall_s": 380.137,
+   "est_s": 71.1
+  },
+  {
+   "uid": "airfoil-split2",
+   "wall_s": 24.693,
+   "est_s": 24.4
+  },
+  {
+   "uid": "concrete-split1",
+   "wall_s": 26.805,
+   "est_s": 19.6
+  },
+  {
+   "uid": "energy_efficiency-split0",
+   "wall_s": 14.116,
+   "est_s": 17.2
+  },
+  {
+   "uid": "energy_efficiency-split2",
+   "wall_s": 12.495,
+   "est_s": 17.2
+  },
+  {
+   "uid": "abalone-split2",
+   "wall_s": 202.674,
+   "est_s": 58.8
+  },
+  {
+   "uid": "syn_mix-split2",
+   "wall_s": 103.235,
+   "est_s": 30.0
+  }
+ ]
+}

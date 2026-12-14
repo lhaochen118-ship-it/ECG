@@ -1,0 +1,28 @@
+..F                                                                      [100%]
+=================================== FAILURES ===================================
+__________________________ test_constant_label_column __________________________
+
+    def test_constant_label_column():
+        X, rng = _data(100, 3, 5)
+        Xq = rng.normal(size=(20, 3))
+        R = np.column_stack([np.full(100, 2.5), rng.normal(size=100)])
+        mem = TFMMemory(X, backend="tabicl", seed=0, n_estimators=2, device="cpu")
+        B = mem.predict_residual(Xq, R)
+        assert np.all(np.isfinite(B))
+        # Integration contract = equivalence with the stock estimator (measured 4e-7). The stock TabICL itself returns
+        # 2.4996-2.4998 for a constant 2.5 context (model behaviour, not integration): first draft's atol=1e-4 to the
+        # constant was an unverified expectation, corrected 2026-12-12 before G0-A-06 was recorded.
+        s = np.asarray(mem.stock_predict(Xq, R[:, 0]), float)
+        assert np.max(np.abs(B[:, 0] - s)) <= TOL * 2.5
+>       assert np.allclose(B[:, 0], 2.5, atol=1e-3)
+E       assert False
+E        +  where False = <function allclose at 0x7fce6d1a6db0>(array([2.49982126, 2.49962289, 2.4997468 , 2.50062749, 2.49885346,\n       2.49925535, 2.50354727, 2.49984639, 2.500164...89, 2.50019912, 2.49821755, 2.50056588, 2.49965748,\n       2.49854159, 2.50076537, 2.5004603 , 2.49965258, 2.50086174]), 2.5, atol=0.001)
+E        +    where <function allclose at 0x7fce6d1a6db0> = np.allclose
+
+tests/test_memory_tfm.py:51: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/test_memory_tfm.py::test_batched_equals_stock[120-4-3-0]
+PASSED tests/test_memory_tfm.py::test_batched_equals_stock[300-7-2-1]
+FAILED tests/test_memory_tfm.py::test_constant_label_column - assert False
+1 failed, 2 passed in 8.74s

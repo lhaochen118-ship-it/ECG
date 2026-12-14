@@ -1,0 +1,38 @@
+C0 None 50 0
+C0 None 50 0.2
+C0 None 100 0
+C0 None 100 0.2
+C1 0.2 50 0
+C1 0.2 50 0.2
+C1 0.2 100 0
+C1 0.2 100 0.2
+C1 0.5 50 0
+C1 0.5 50 0.2
+C1 0.5 100 0
+C1 0.5 100 0.2
+C2 0.5 50 0
+C2 0.5 50 0.2
+C2 0.5 100 0
+C2 0.5 100 0.2
+C2 0.8 50 0
+C2 0.8 50 0.2
+C2 0.8 100 0
+C2 0.8 100 0.2
+C2 0.95 50 0
+C2 0.95 50 0.2
+C2 0.95 100 0
+C2 0.95 100 0.2
+C3 5 50 0
+C3 5 50 0.2
+C3 5 100 0
+C3 5 100 0.2
+C4 None 50 0
+C4 None 50 0.2
+C4 None 100 0
+C4 None 100 0.2
+PASS ['C2(0.95) G=100: 47/300']
+{'check': 'sign_chain', 'p': 0.8, 'kind': 'null', 'R': 300, 'mean_Z': 0.0009, 'd10_rej': 93, 'route2_rej': 1, 'route2_mean_M_T': 0.1905886394645681, 'route1_rej': 0, 'route1_gap': 11, 'route1_blocks': 13}
+{'check': 'sign_chain', 'p': 0.8, 'kind': 'drift', 'R': 200, 'mean_Z': 0.10165, 'd10_rej': 92, 'route2_rej': 2, 'route2_mean_M_T': 0.23029177532959863, 'route1_rej': 0, 'route1_gap': 11, 'route1_blocks': 13}
+{'check': 'sign_chain', 'p': 0.95, 'kind': 'null', 'R': 300, 'mean_Z': 0.03216666666666667, 'd10_rej': 197, 'route2_rej': 1, 'route2_mean_M_T': 0.1528797022060487, 'route1_rej': 0, 'route1_gap': 42, 'route1_blocks': 5}
+{'check': 'sign_chain', 'p': 0.95, 'kind': 'drift', 'R': 200, 'mean_Z': 0.09905, 'd10_rej': 134, 'route2_rej': 4, 'route2_mean_M_T': 0.1658704699187953, 'route1_rej': 0, 'route1_gap': 42, 'route1_blocks': 5}
+PASS []

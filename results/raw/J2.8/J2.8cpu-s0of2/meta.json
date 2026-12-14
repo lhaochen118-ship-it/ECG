@@ -1,0 +1,36 @@
+{
+ "job": "J2.8",
+ "shard": 0,
+ "n_shards": 2,
+ "units": 1,
+ "done_now": 1,
+ "done_before": 0,
+ "failed": 0,
+ "remaining": [],
+ "wall_s": 1523.0,
+ "rss_gb": [
+  0.035,
+  18.735
+ ],
+ "workers_final": 1,
+ "code_sha": "88128bbcef",
+ "git": null,
+ "host": {
+  "cpu": 4,
+  "python": "3.13.18",
+  "machine": "x86_64"
+ },
+ "versions": {
+  "numpy": "2.1.3",
+  "scipy": "1.16.3",
+  "sklearn": "1.6.1",
+  "torch": "2.11.0+cpu"
+ },
+ "unit_walls": [
+  {
+   "uid": "egc_kernel-n20000",
+   "wall_s": 1522.26,
+   "est_s": 2600.0
+  }
+ ]
+}

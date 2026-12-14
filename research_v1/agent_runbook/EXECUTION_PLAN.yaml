@@ -1,0 +1,64 @@
+version: "1.1"
+project: "ECG"
+audited_branch: "claude/egc-stronger-memory"
+audited_commit: "9e3a996933f4d11f1589a1728bf876bcf7daed33"
+date: "2026-12-12"
+execution_status: "PLAN_ONLY"
+owner_approval_required_before_code_or_orchestration: true
+historical_loop_restart_allowed: false
+principles:
+  independent_directions: true
+  no_cross_direction_gates: true
+  max_primary_hyperparameter_levels_screening: 3
+  screening_seeds: 3
+  confirmation_seeds: "5-10 where stochasticity matters"
+  dataset_is_primary_inferential_unit: true
+  preserve_negative_results: true
+waves:
+  - id: "W0"
+    name: "Integrity and baseline refresh"
+    gates: ["G0-A", "G0-B", "G0-C", "G0-D"]
+    blocks_confirmatory_claims_if_failed: true
+  - id: "W1"
+    name: "Independent screening"
+    jobs: ["D01-S", "D02-S", "D03-S", "D04-S", "D05-S", "D06-S",
+           "D07-S", "D08-S", "D09-S", "D10-S", "D11-S", "D12-S"]
+    parallel_after: ["G0-A", "G0-B", "G0-C", "G0-D"]
+  - id: "W2"
+    name: "Direction-specific development"
+    jobs: ["D01-D", "D02-D", "D03-D", "D04-D", "D05-D", "D06-D",
+           "D07-D", "D08-D", "D09-D", "D10-D", "D11-D", "D12-D"]
+    condition: "Only the corresponding direction's screen passes"
+    parallelism: "Independent across directions"
+  - id: "W3"
+    name: "Fresh confirmation"
+    jobs: ["D01-C", "D02-C", "D03-C", "D04-C", "D05-C", "D06-C",
+           "D07-C", "D08-C", "D09-C", "D10-C", "D11-C", "D12-C"]
+    condition: "Only top 2-4 directions selected by preregistered scientific criteria"
+    requirement: "Fresh untouched datasets/domains; frozen code/config/checkpoints"
+common_gates:
+  G0-A: "Exact reproducibility, environment lock, code/model/data hashes, real TFM integration tests"
+  G0-B: "Correct inferential units, group-aware splits, duplicate handling, valid CI and multiplicity"
+  G0-C: "TabICLv2, TabPFN-3.5, Kumo, permitted LimiX evaluation, strong GBDT/MLP baselines"
+  G0-D: "Fresh dataset pool with IID, grouped, temporal, high-dimensional and mixed-type tasks"
+direction_gates:
+  D01: "Beat DiagScale or achieve registered non-inferiority/cost trade-off"
+  D02: "Beat attention retrieval and matched random controls without rare-class collapse"
+  D03: "Close >=25% memory-to-best-model error gap within <=3x runtime"
+  D04: "Predictive gain plus latent-subspace recovery on known mechanisms"
+  D05: ">=5% worst-environment improvement across multiple datasets"
+  D06: ">=5% prequential cumulative-loss reduction with registered coverage/false-alarm control"
+  D07: "Beat best fixed expert on fresh tasks without severe worst-group regression"
+  D08: "Improve equation recovery or stability over strong symbolic baselines"
+  D09: "Retain >=99% full-context performance at 25-30% context cost"
+  D10: "Type-I control under all dependence designs for which a guarantee is claimed"
+  D11: "Reduce cumulative risk/forgetting under at least two stream regimes"
+  D12: "Lower compute-adjusted regret on leave-domain-out tasks"
+stop_rules:
+  - "A direction fails only its own descendants."
+  - "No test-set tuning."
+  - "No change to success criteria after seeing confirmatory results."
+  - "No restart of historical orchestration without owner approval."
+
+agent_runbook: "AGENT_EXECUTION_RUNBOOK.md"
+test_case_matrix: "TEST_CASE_MATRIX.json"

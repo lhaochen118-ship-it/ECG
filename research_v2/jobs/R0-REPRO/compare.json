@@ -1,0 +1,51 @@
+{
+ "d10": {
+  "units_new": 4000,
+  "units_expected": 4000,
+  "mismatches": 0,
+  "first_mismatches": [],
+  "failures_new": 0,
+  "false_counts": {
+   "C05_N05_1to50:old": {
+    "B0_row_eproc": 0,
+    "B2_cluster_boot": 47,
+    "M1_unit_eproc": 0,
+    "B1_unitsplit_row_eproc": 283,
+    "rows": 2000
+   },
+   "C05_N05_1to50:new": {
+    "B0_row_eproc": 0,
+    "B2_cluster_boot": 47,
+    "M1_unit_eproc": 0,
+    "B1_unitsplit_row_eproc": 283,
+    "rows": 2000
+   },
+   "C04_dup_imb:old": {
+    "B0_row_eproc": 463,
+    "B2_cluster_boot": 711,
+    "M1_unit_eproc": 0,
+    "B1_unitsplit_row_eproc": 28,
+    "rows": 2000
+   },
+   "C04_dup_imb:new": {
+    "B0_row_eproc": 463,
+    "B2_cluster_boot": 711,
+    "M1_unit_eproc": 0,
+    "B1_unitsplit_row_eproc": 28,
+    "rows": 2000
+   }
+  }
+ },
+ "d04_kaggle": {
+  "units": 640,
+  "exact": 640,
+  "max_rel_diff_risk": 0.0,
+  "failures": 0
+ },
+ "d04_local_probe": {
+  "units": 8,
+  "exact": 0,
+  "max_rel_diff_risk": 0.006271759722494884,
+  "failures": 0
+ }
+}

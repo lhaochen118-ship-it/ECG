@@ -1,0 +1,56 @@
+ECG / EGC — DETAILED EXECUTION INSTRUCTIONS V2.1
+
+Read ECG_Detailed_Experiment_Blueprint_V2.1.pdf and Research Plan V2.0 in full.
+
+REPOSITORY
+- https://github.com/lhaochen118-ship-it/ECG
+- Resume branch: claude/determined-noether-885alh
+- Previously audited commit: 20a19881bab30b8be8dd1ee34b828eeaa3fcde0d
+- Verify latest remote HEAD, git status and diff before execution. If the branch advanced, record the new HEAD and inspect all diffs from the audited commit.
+- Do not modify production defaults, historical results, or push/commit without explicit approval.
+
+EXECUTION ORDER
+W0: R0-REPRO and R0-PRIOR.
+W1: A1, A2, A3, A4, B1, B2, C1, C2. These jobs are independent after W0.
+W2: A5 only after A1-A4 pass; B3 only after B1-B2 pass; C3 only after C1-C2 pass.
+W3: A6 only after A5 passes; B4 only after B3 passes; C4 only after C3 passes.
+No cross-track dependencies. A failed track does not block the others.
+
+PROGRESSIVE SCALE-UP
+S0 correctness: unit tests, toy cases, leakage/filtration/provenance checks.
+S1 cheap screen: normally 300 simulation replications per cell and 3 seeds for learners.
+S2 medium: 2,000 null replications per key cell, 500 alternative replications, 5 learner seeds.
+S3 large: 10,000 replications for 2-4 critical null cells, 2,000 alternatives, 5-10 learner seeds.
+S4 fresh confirmation: 2-4 untouched tasks/datasets with locked protocol.
+S1 is screening only, never confirmation. Do not run S2/S3 if the previous gate fails.
+
+TRACK A — DREGA
+A1: test X-null with overfit incumbent, X-null with stable incumbent, genuine feature signal, and spurious/shifted signal. Compare incumbent-only, dual-reference, null-anchor-only, conservative dual, and row-level negative control. Separate SAFE_REPAIR from FEATURE_SIGNAL.
+A2: test cluster-average vs participant-average under balanced, two-point reversal (N=5/100), truncated lognormal and truncated Zipf group sizes. Prove bounded participant increment under known N_max; state limits when N_max/tail envelope is unavailable.
+A3: compare D10 fixed-grid mixture, fixed lambda, aGRAPA, ONS, empirical-Bernstein CS and sequentialized fixed-sample tests. Measure type-I, power, stopping groups and CS width.
+A4: test K={1,5}, C={1,3}; expand to K=20/C=5 only if calibrated. Compare naive validation reuse (negative control), S-only frozen path, alpha/K and prequential selection. No validation leakage.
+A5: at least 3 new development grouped datasets, >=30 groups (prefer >=50), group split, verified license. Existing Medicare/Avocado/MIP tasks are diagnostics only.
+A6: 2-4 fresh untouched tasks; freeze all code, thresholds, estimands, candidate family, betting strategy and hashes before opening confirmation.
+
+TRACK B — ROBUST MULTI-INDEX
+B1: compare M1-ms with four one-change variants: median/MAD+clipping; Huber/Catoni loss; robust covariance whitening; Stiefel/Grassmann retraction+spectral control. Start n={512,1024}, d={20,50}, k={2}; Gaussian, t(3), 1% contamination, correlated nuisance; 3 seeds. Only top 2 advance.
+B2: compare with MAVE/RMAVE, SMAVE, MLP-OPG, LightGBM; add RFM, MLP, ICLR 2026 neural MIM and NeurIPS 2025 spectral/Hermite methods only where applicable. Compute-match and separate prediction from subspace recovery.
+B3: only top robust variant; n={2048,4096}, d={50,200}; then n=8192,d={200,500} only after gate. At least 3 new real regression tasks; existing avocado/Beijing/MIP/Santander are development diagnostics only.
+B4: 2-4 untouched real tasks, frozen protocol, 5-10 seeds where needed.
+
+TRACK C — DEPENDENCE-AWARE CERTIFICATION
+C1: simulate iid, AR(1) rho={0.2,0.5,0.8}, Markov regimes, common shocks and spatial graph dependence. Start G={50,100}, 300 reps; expand only regimes showing calibration failure.
+C2: derive either beta-mixing/block-coupling correction with explicit constants or predictable conditional-drift correction. If E[Z_t|F_{t-1}]<=epsilon_t and Z_t>=-1, investigate (1+lambda_t Z_t)/(1+lambda_t epsilon_t), but prove all conditions and filtration. Do not claim exact validity without known envelope and proof.
+C3: development temporal datasets (including existing electricity_nsw/wind_ireland only if provenance and split are verified) plus at least two new time series; chronological splits only.
+C4: 2-4 fresh time series/domains; freeze assumptions, block/gap, correction, thresholds and hashes.
+
+NON-NEGOTIABLE
+- No 90% acceptance guarantee.
+- No dense hyperparameter spam.
+- No GPU for A/C smoke tests; GPU only if B neural baseline/scale-up demonstrably needs it.
+- Every job creates protocol.md before run, raw JSONL, analysis, verdict.json and hashes.
+- Report PASS / FAIL / INCONCLUSIVE / BLOCKED. Preserve negative and aborted results.
+- No test-set tuning, no group leakage, no claiming final refit guarantee from prequential evidence.
+- No novelty claim if the theorem is merely a direct corollary of standard e-process/Ville arguments.
+- Do not call SAFE_REPAIR FEATURE_SIGNAL; report cluster-average and participant-average separately.
+- Report to the owner immediately after each job, with exact cases run/skipped, primary metric, verdict, artifacts and compute used.

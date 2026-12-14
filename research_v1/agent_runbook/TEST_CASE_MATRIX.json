@@ -1,0 +1,377 @@
+{
+  "version": "1.1",
+  "project": "ECG",
+  "status": "execution_specification_not_results",
+  "global_rules": {
+    "screening_seeds": 3,
+    "confirmation_seeds": "5-10 where stochasticity matters",
+    "max_primary_hyperparameter_levels": 3,
+    "smoke_test_before_full_screen": true,
+    "dataset_or_group_is_inferential_unit": true,
+    "no_cross_direction_dependencies": true,
+    "historical_holdout_sealed": true
+  },
+  "wave0": {
+    "G0-A": [
+      "clean_environment",
+      "full_unit_suite",
+      "reference_equivalence",
+      "determinism",
+      "numerical_edge_cases",
+      "real_tfm_integration",
+      "provenance"
+    ],
+    "G0-B": [
+      "iid_null",
+      "exact_duplicates",
+      "near_duplicates",
+      "cluster_random_intercept",
+      "repeated_entities",
+      "ar1_temporal",
+      "adaptive_1_10_50_100_candidates",
+      "group_imbalance_rare_class"
+    ],
+    "G0-C": [
+      "iid_small_medium",
+      "mixed_type",
+      "grouped",
+      "temporal",
+      "high_dimensional",
+      "runtime_memory"
+    ],
+    "G0-D": {
+      "minimum_tasks": 24,
+      "regimes": [
+        "iid_mixed_type",
+        "grouped_entity",
+        "temporal",
+        "high_dimensional",
+        "high_cardinality_rare_class",
+        "large_scale_missingness_heavy"
+      ],
+      "minimum_per_regime": 4
+    }
+  },
+  "directions": {
+    "D01": {
+      "name": "Model-native TFM adaptation",
+      "test_cases": [
+        "iid_low_data_n128_512_2048",
+        "mixed_type_missing",
+        "group_held_out",
+        "forward_temporal",
+        "shuffled_label_leakage_control"
+      ],
+      "methods": [
+        "frozen_tfm",
+        "published_diagscale",
+        "low_rank_qk_adapter",
+        "hierarchical_shrinkage_adapter",
+        "matched_random_adapter"
+      ],
+      "ablations": [
+        "q_only_k_only_qk",
+        "global_vs_per_layer",
+        "rank_1_4_8",
+        "regularization_on_off"
+      ],
+      "primary_metric": "predeclared_task_loss",
+      "gate": "beat DiagScale with dataset-level CI excluding zero OR within 1% at >=2x lower adaptation cost"
+    },
+    "D02": {
+      "name": "Query-conditioned context retrieval",
+      "test_cases": [
+        "balanced_iid",
+        "rare_class_1_5_20_percent",
+        "group_imbalance_1_to_10",
+        "duplicate_concentration",
+        "group_and_temporal_shift",
+        "context_budgets_128_512_2048"
+      ],
+      "methods": [
+        "full_context",
+        "matched_random",
+        "nearest_neighbor",
+        "attention_retrieval",
+        "relevance_diversity",
+        "relevance_diversity_label_group_coverage"
+      ],
+      "ablations": [
+        "no_diversity",
+        "no_label_group_coverage",
+        "random_relevance_control",
+        "query_independent_vs_conditioned"
+      ],
+      "primary_metric": "task_loss",
+      "gate": "beat attention and matched-random controls without rare-class or worst-group collapse"
+    },
+    "D03": {
+      "name": "Typed multi-scale memory geometry",
+      "test_cases": [
+        "anisotropic_two_relevant_features",
+        "mixed_numeric_nominal_ordinal",
+        "target_related_and_unrelated_missingness",
+        "high_cardinality_rare_levels",
+        "irrelevant_dimensions_d50_d200",
+        "real_mixed_n500_n5000"
+      ],
+      "methods": [
+        "isotropic_rbf",
+        "typed_gower_kernel",
+        "ard_numeric_categorical_missingness_multikernel",
+        "conditional_local_adaptive_kernel"
+      ],
+      "ablations": [
+        "numeric_vs_categorical_vs_missingness",
+        "global_vs_adaptive_bandwidth",
+        "exact_vs_nystrom"
+      ],
+      "primary_metric": "fraction_memory_to_best_baseline_gap_closed",
+      "gate": "close >=25% gap within <=3x runtime and registered memory budget"
+    },
+    "D04": {
+      "name": "Latent low-dimensional mechanism discovery",
+      "test_cases": [
+        "rotated_ridge_d100_rank2",
+        "pure_xor",
+        "multiplicative_pairs",
+        "sparse_three_way_interaction",
+        "nuisance_high_dimensional_d200",
+        "four_real_high_dimensional_tasks"
+      ],
+      "methods": [
+        "additive_egc",
+        "catboost_or_lightgbm",
+        "mlp",
+        "rfm_agop",
+        "sparse_multi_index_projection_pursuit"
+      ],
+      "ablations": [
+        "learned_vs_random_projection",
+        "rank_1_2_4",
+        "sparse_vs_dense_projection",
+        "linear_vs_nonlinear_head"
+      ],
+      "primary_metric": "held_out_predictive_risk",
+      "diagnostics": [
+        "principal_angle_subspace_error",
+        "sample_efficiency",
+        "seed_stability"
+      ],
+      "gate": "reproducible predictive gain in a predeclared high-dimensional regime AND subspace recovery beyond random control"
+    },
+    "D05": {
+      "name": "Cross-environment invariant mechanism learning",
+      "test_cases": [
+        "stable_causal_spurious_train",
+        "spurious_sign_reversal_heldout",
+        "no_invariant_predictor_counterexample",
+        "real_grouped_three_plus_environments",
+        "temporal_domain_shift"
+      ],
+      "methods": [
+        "erm",
+        "catboost_lightgbm",
+        "group_dro",
+        "irm_or_applicable_invariant_baseline",
+        "proposed_invariant_learner"
+      ],
+      "ablations": [
+        "remove_environment_labels",
+        "remove_invariance_penalty",
+        "one_vs_multiple_train_environments",
+        "average_vs_worst_environment"
+      ],
+      "primary_metric": "worst_environment_loss",
+      "gate": "at least 5% worst-environment improvement on multiple datasets and average-risk degradation <=2% unless preregistered otherwise"
+    },
+    "D06": {
+      "name": "Shift-aware online adaptation",
+      "test_cases": [
+        "no_shift_control",
+        "abrupt_covariate_shift",
+        "gradual_covariate_shift",
+        "label_shift",
+        "abrupt_concept_drift",
+        "gradual_concept_drift"
+      ],
+      "methods": [
+        "static",
+        "periodic_retrain",
+        "online_update",
+        "detector_plus_update",
+        "shift_type_aware_update_recalibration",
+        "oracle_change_point_diagnostic"
+      ],
+      "ablations": [
+        "detector_off",
+        "density_ratio_off",
+        "recalibration_off",
+        "abrupt_vs_gradual_detector"
+      ],
+      "primary_metric": "cumulative_prequential_loss",
+      "gate": ">=5% cumulative-loss reduction in a predeclared shift family with registered false-alarm and calibration control"
+    },
+    "D07": {
+      "name": "Specialist router",
+      "test_cases": [
+        "iid_small_medium",
+        "high_dimensional",
+        "group_held_out",
+        "temporal",
+        "expert_failure_injection",
+        "heldout_dataset_domain"
+      ],
+      "methods": [
+        "best_single_deployable_selector",
+        "uniform_average",
+        "oof_stacking",
+        "dataset_level_router",
+        "query_level_router",
+        "test_oracle_upper_bound_only"
+      ],
+      "ablations": [
+        "no_uncertainty_features",
+        "no_metadata",
+        "in_sample_leakage_negative_control",
+        "fallback_on_off"
+      ],
+      "primary_metric": "paired_loss_vs_best_fixed_expert",
+      "gate": "beat best fixed expert on fresh heldout tasks without material worst-group degradation"
+    },
+    "D08": {
+      "name": "Symbolic/programmatic discovery",
+      "test_cases": [
+        "linear_sparse_polynomial",
+        "multiplicative_interaction",
+        "trigonometric_compositional",
+        "rational_domain_constrained",
+        "sparse_higher_order",
+        "dimensionally_constrained",
+        "four_real_scientific_tasks"
+      ],
+      "methods": [
+        "pysr_or_strong_symbolic_baseline",
+        "sparse_regression_sindy_where_applicable",
+        "ai_feynman_where_applicable",
+        "proposed_constrained_search",
+        "catboost_mlp_prediction_reference"
+      ],
+      "ablations": [
+        "complexity_penalty_off",
+        "domain_constraints_off",
+        "matched_search_budget",
+        "seed_stability"
+      ],
+      "primary_metric": "exact_or_structural_equation_recovery",
+      "gate": "improve equation recovery or stability; prediction-only gain is insufficient"
+    },
+    "D09": {
+      "name": "Predictive memory compression",
+      "test_cases": [
+        "balanced_iid_x2",
+        "rare_class_high_cardinality_x2",
+        "grouped_entity_x2",
+        "temporal_shift_x2",
+        "context_budgets_10_25_50_percent"
+      ],
+      "methods": [
+        "full_context",
+        "random_subset",
+        "k_center",
+        "leverage_coreset",
+        "diversity_label_group_support_set"
+      ],
+      "ablations": [
+        "no_label_group_coverage",
+        "no_diversity",
+        "matched_random",
+        "selection_time_separate"
+      ],
+      "primary_metric": "relative_degradation_vs_full_context",
+      "gate": "<=1% relative degradation at 25-30% context cost on multiple datasets without rare-group collapse"
+    },
+    "D10": {
+      "name": "Cluster-aware anytime-valid certification",
+      "test_cases": [
+        "iid_rows",
+        "exact_duplicate_groups",
+        "random_intercept_icc_0_1_0_3_0_6",
+        "repeated_entities",
+        "group_size_imbalance_1_10_1_50",
+        "ar1_temporal_rho_0_3_0_6_0_9",
+        "adaptive_candidate_search_1_10_50_100",
+        "power_effects_0_1_0_2_0_5_groups_20_50_100_200"
+      ],
+      "methods": [
+        "row_split_current_eprocess",
+        "group_split_current_process",
+        "proved_group_level_eprocess",
+        "cluster_bootstrap",
+        "temporal_block_only_with_proof",
+        "row_bootstrap_negative_control"
+      ],
+      "ablations": [
+        "candidate_multiplicity",
+        "group_size",
+        "icc",
+        "effect_size"
+      ],
+      "primary_metric": "false_consolidation_type_i_error",
+      "replications_per_null_design": 2000,
+      "gate": "type-I control for every design covered by proof; power separately reported"
+    },
+    "D11": {
+      "name": "Reversible continual learning",
+      "test_cases": [
+        "class_incremental",
+        "covariate_drift",
+        "concept_drift",
+        "abrupt_and_gradual_change",
+        "no_drift_control"
+      ],
+      "methods": [
+        "static",
+        "periodic_retrain",
+        "online_update",
+        "replay",
+        "reversible_versioned_update_rollback"
+      ],
+      "ablations": [
+        "rollback_off",
+        "detector_off",
+        "replay_off",
+        "fixed_vs_evidence_threshold"
+      ],
+      "primary_metric": "cumulative_prequential_loss",
+      "gate": "reduce cumulative loss/forgetting in >=2 stream regimes with false rollback controlled"
+    },
+    "D12": {
+      "name": "Meta-learned algorithm selection",
+      "test_cases": [
+        "leave_one_dataset_out",
+        "leave_one_domain_out",
+        "compute_budget",
+        "metadata_vs_oof_behavior",
+        "dataset_identity_removed"
+      ],
+      "methods": [
+        "best_global_model",
+        "transparent_rules",
+        "metadata_meta_router",
+        "metadata_plus_oof_router",
+        "test_task_oracle_upper_bound_only"
+      ],
+      "ablations": [
+        "metadata_only",
+        "oof_only",
+        "combined",
+        "remove_dataset_id",
+        "compute_cost_on_off"
+      ],
+      "primary_metric": "regret_vs_best_available_model_on_unseen_task",
+      "minimum_meta_tasks": 40,
+      "gate": "lower regret than global/rule baselines on heldout domains without dataset identity or test-label leakage"
+    }
+  }
+}

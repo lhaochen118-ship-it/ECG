@@ -1,0 +1,4 @@
+{"job_id": "R0-REPO-AUDIT", "verdict": "PASS", "head": "81e58fa25afe404449d16703731689fa3911e628",
+ "tests": "31/31", "x1b_rederive": "byte-identical", "data_restore": "4/4 hash-identical",
+ "untouched_regression_confirm": ["house_prices_ames", "employee_salaries", "allstate_claims", "qsar_tid_11", "mercedes_benz"],
+ "excluded_used": ["electricity_prices_icon", "medicare_charges", "avocado_sales", "mip2016_runtime", "beijing_pm25"]}

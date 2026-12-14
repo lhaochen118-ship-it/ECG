@@ -1,0 +1,147 @@
+G0-C: 144 units (0 done) -> research_v1/jobs/G0-C/raw/smoke_local
+/home/user/venv-rv1/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  credit_approval              lightgbm   r0 ROW      0.3272  (1.9s)
+/home/user/venv-rv1/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  credit_approval              lightgbm   r1 ROW      0.364  (1.91s)
+/home/user/venv-rv1/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  credit_approval              lightgbm   r2 ROW      0.3352  (2.01s)
+  credit_approval              xgboost    r0 ROW      0.3301  (1.97s)
+  credit_approval              xgboost    r1 ROW      0.4342  (2.04s)
+  credit_approval              xgboost    r2 ROW      0.3356  (1.98s)
+  credit_approval              catboost   r0 IMPLEMENTATION_FAILURE  CatBoostError: Invalid type for cat_feature[non-default value idx=122,feature_idx=0]=nan : cat_features must be integer  (1.3s)
+  credit_approval              catboost   r1 IMPLEMENTATION_FAILURE  CatBoostError: Invalid type for cat_feature[non-default value idx=22,feature_idx=0]=nan : cat_features must be integer o (1.25s)
+  credit_approval              catboost   r2 IMPLEMENTATION_FAILURE  CatBoostError: Invalid type for cat_feature[non-default value idx=2,feature_idx=0]=nan : cat_features must be integer or (1.34s)
+  credit_approval              egc        r0 ROW      0.3925  (23.62s)
+  credit_approval              egc        r1 ROW      0.3919  (21.01s)
+  credit_approval              egc        r2 ROW      0.3684  (21.83s)
+  credit_approval              egc_refit  r0 ROW      0.3806  (28.21s)
+  credit_approval              egc_refit  r1 ROW      0.3784  (21.75s)
+  credit_approval              egc_refit  r2 ROW      0.3613  (23.48s)
+  credit_approval              memory     r0 ROW      0.3427  (4.25s)
+  credit_approval              memory     r1 ROW      0.3428  (6.42s)
+  credit_approval              memory     r2 ROW      0.3466  (6.65s)
+/home/user/venv-rv1/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/user/venv-rv1/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+/home/user/venv-rv1/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  credit_approval              realmlp    r0 ROW      0.3575  (8.12s)
+/home/user/venv-rv1/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/user/venv-rv1/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+/home/user/venv-rv1/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  credit_approval              realmlp    r1 ROW      0.3874  (7.37s)
+/home/user/venv-rv1/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/user/venv-rv1/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+/home/user/venv-rv1/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  credit_approval              realmlp    r2 ROW      0.3041  (7.22s)
+  credit_approval              tabicl     r0 ROW      0.2943  (19.3s)
+  credit_approval              tabicl     r1 ROW      0.3513  (18.69s)
+  credit_approval              tabicl     r2 ROW      0.2937  (19.04s)
+/home/user/venv-rv1/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  horse_colic                  lightgbm   r0 ROW      0.4628  (2.01s)
+/home/user/venv-rv1/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  horse_colic                  lightgbm   r1 ROW      0.411  (1.96s)
+/home/user/venv-rv1/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  horse_colic                  lightgbm   r2 ROW      0.3856  (1.81s)
+  horse_colic                  xgboost    r0 ROW      0.3562  (1.87s)
+  horse_colic                  xgboost    r1 ROW      0.3541  (1.94s)
+  horse_colic                  xgboost    r2 ROW      0.337  (1.87s)
+  horse_colic                  catboost   r0 ROW      0.3724  (6.1s)
+  horse_colic                  catboost   r1 ROW      0.3544  (3.1s)
+  horse_colic                  catboost   r2 ROW      0.3426  (4.39s)
+  horse_colic                  egc        r0 ROW      0.4462  (26.02s)
+  horse_colic                  egc        r1 ROW      0.4147  (27.79s)
+  horse_colic                  egc        r2 ROW      0.4579  (26.66s)
+  horse_colic                  egc_refit  r0 ROW      0.4254  (27.28s)
+  horse_colic                  egc_refit  r1 ROW      0.4023  (27.21s)
+  horse_colic                  egc_refit  r2 ROW      0.4129  (29.06s)
+  horse_colic                  memory     r0 ROW      0.4557  (2.18s)
+  horse_colic                  memory     r1 ROW      0.3928  (1.93s)
+  horse_colic                  memory     r2 ROW      0.3896  (1.98s)
+/home/user/venv-rv1/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/user/venv-rv1/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+/home/user/venv-rv1/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  horse_colic                  realmlp    r0 ROW      0.5423  (6.68s)
+/home/user/venv-rv1/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/user/venv-rv1/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+/home/user/venv-rv1/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  horse_colic                  realmlp    r1 ROW      0.5345  (6.57s)
+/home/user/venv-rv1/lib/python3.13/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/user/venv-rv1/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+/home/user/venv-rv1/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+  horse_colic                  realmlp    r2 ROW      0.6309  (6.65s)
+  horse_colic                  tabicl     r0 ROW      0.3561  (17.79s)
+  horse_colic                  tabicl     r1 ROW      0.3538  (17.54s)
+  horse_colic                  tabicl     r2 ROW      0.3404  (17.41s)
+/home/user/venv-rv1/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  sick_thyroid                 lightgbm   r0 ROW      0.0354  (2.11s)
+/home/user/venv-rv1/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  sick_thyroid                 lightgbm   r1 ROW      0.0297  (2.12s)
+/home/user/venv-rv1/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+  sick_thyroid                 lightgbm   r2 ROW      0.0389  (2.04s)
+  sick_thyroid                 xgboost    r0 ROW      0.0337  (2.01s)
+  sick_thyroid                 xgboost    r1 ROW      0.0265  (2.15s)
+  sick_thyroid                 xgboost    r2 ROW      0.0346  (2.11s)
+  sick_thyroid                 catboost   r0 ROW      0.0326  (4.6s)
+  sick_thyroid                 catboost   r1 ROW      0.0241  (3.43s)
+  sick_thyroid                 catboost   r2 ROW      0.0317  (3.58s)
+  sick_thyroid                 egc        r0 ROW      0.1081  (2182.84s)
+  sick_thyroid                 egc        r1 ROW      0.0759  (2193.25s)
+  sick_thyroid                 egc        r2 ROW      0.0946  (1876.48s)
+Process SpawnPoolWorker-61:
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+    ~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/multiprocessing/queues.py", line 397, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/usr/local/lib/python3.13/multiprocessing/connection.py", line 205, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/multiprocessing/connection.py", line 432, in _send_bytes
+    self._send(header + buf)
+    ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/multiprocessing/connection.py", line 389, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/multiprocessing/process.py", line 313, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/local/lib/python3.13/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/multiprocessing/queues.py", line 397, in put
+    self._writer.send_bytes(obj)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/usr/local/lib/python3.13/multiprocessing/connection.py", line 205, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/multiprocessing/connection.py", line 432, in _send_bytes
+    self._send(header + buf)
+    ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/multiprocessing/connection.py", line 389, in _send
+    n = write(self._handle, buf)
+BrokenPipeError: [Errno 32] Broken pipe
+/usr/local/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-clu1s6w8', '/mp-icln294i', '/mp-cc_zdz3v', '/mp-5d859por', '/mp-8po42tnw', '/mp-6s2y18hy'}
+  warnings.warn(

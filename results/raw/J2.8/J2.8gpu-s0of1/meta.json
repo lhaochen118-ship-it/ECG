@@ -1,0 +1,61 @@
+{
+ "job": "J2.8",
+ "shard": 0,
+ "n_shards": 1,
+ "units": 6,
+ "done_now": 6,
+ "done_before": 0,
+ "failed": 0,
+ "remaining": [],
+ "wall_s": 110.8,
+ "rss_gb": [
+  0.035,
+  4.05
+ ],
+ "workers_final": 1,
+ "code_sha": "c1a0f8a0c1",
+ "git": null,
+ "host": {
+  "cpu": 48,
+  "python": "3.13.16",
+  "machine": "x86_64"
+ },
+ "versions": {
+  "numpy": "2.1.3",
+  "scipy": "1.16.3",
+  "sklearn": "1.6.1",
+  "torch": "2.11.0+cu130"
+ },
+ "unit_walls": [
+  {
+   "uid": "egc_tfm-n20000",
+   "wall_s": 85.152,
+   "est_s": 900.0
+  },
+  {
+   "uid": "tfm_stock-n20000",
+   "wall_s": 3.22,
+   "est_s": 240.0
+  },
+  {
+   "uid": "egc_tfm-n5000",
+   "wall_s": 11.679,
+   "est_s": 180.0
+  },
+  {
+   "uid": "egc_tfm-n1000",
+   "wall_s": 5.447,
+   "est_s": 90.0
+  },
+  {
+   "uid": "tfm_stock-n5000",
+   "wall_s": 2.58,
+   "est_s": 60.0
+  },
+  {
+   "uid": "tfm_stock-n1000",
+   "wall_s": 2.458,
+   "est_s": 30.0
+  }
+ ]
+}

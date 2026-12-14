@@ -1,0 +1,53 @@
+ECG / EGC — AGENT START PROMPT V3.0
+
+Repository: https://github.com/lhaochen118-ship-it/ECG
+Active branch: claude/determined-noether-885alh
+Audited HEAD: 81e58fa25afe404449d16703731689fa3911e628
+Previous V2.1 audit: 20a19881bab30b8be8dd1ee34b828eeaa3fcde0d
+
+Read RESEARCH_PLAN_V3.0.md, EXPERIMENT_REGISTRY_V3.0.json, DEPENDENCY_GRAPH_V3.0.json and REPO_AUDIT_SUMMARY_V3.0.md.
+
+Before execution verify remote HEAD. If it changed, record SHA and inspect diff; do not checkout old commit blindly.
+
+Research decision:
+- D: ARD Memory & EGC Integration — primary; X1b is only a screen, not confirmation.
+- A: participant-average CS power — no invalid clipping; theorem and assumptions first.
+- B: M1-ms contamination — separate Y-only, X-only and joint contamination.
+- C, X2, X3/X3b archived.
+
+Waves:
+W0: R0-REPO-AUDIT, R0-PRIOR-UPDATE.
+W1 (independent): D1-ARD-REPRO, D2-ARD-STABILITY, A1-PARTICIPANT-CS, B1-RESPONSE-CONTAM, B2-M1-MECHANISM.
+W2: D3/D4/D5 only after D1+D2; A2 only after A1; B3 only after B1+B2.
+W3: D6 only after D3+D4+D5; A3 after A2; B4 after B3.
+15 jobs total; no same-wave or cross-track dependencies.
+
+Progressive scale-up:
+S0 correctness/leakage; S1 300 null reps and 200-300 alt reps; S2 2000 null/500 alt; S3 10000 critical null/2000 alt; S4 2-4 untouched tasks. Calibration requires Wilson 95% upper bound <=.05.
+
+D track:
+- Reproduce X1b on moneyball, bike_sharing_dc, diamonds, wind_ireland; n=500/5000; 3 splits; B0/M1/M2/LGB.
+- Compare M2 budgets 400/25, 800/50, 1200/75; no dense sweeps.
+- EGC(M2) vs M2 memory-only; enforce S/V separation and y_V non-use for fitting/selection.
+- Confirm only on tasks verified untouched by repo-wide usage audit.
+- Nyström/RFF only after gates; n=5k/20k/50k, m=256/512/1024.
+
+A track:
+- Test U_g(c)=S_g-cN_g for participant estimand; compare bounded-Nmax P-ep, empirical-Bernstein, Catoni and joint-ratio CS only with correct assumptions/proofs.
+- No clipping losses at anchor quantiles; A5b proved this changes estimand.
+- Test balanced, reversal N=(5, 100), lognormal, Zipf and tail cases.
+- Grouped real data only after A1 passes and licenses/dependence are checked.
+
+B track:
+- Old B1 changed X and Y simultaneously. New cases must separate Y-only, X-only, joint and t3.
+- Compare R0 M1-ms, R2 Huber, SMAVE, RMAVE, MLP-OPG, LGB.
+- Ablate restarts, rank selection, early stopping and loss one factor at a time.
+- Real-covariate contamination only after B1+B2 pass.
+
+Non-negotiable:
+- ARD, aGRAPA, Huber, known-envelope e-process and beta-mixing corrections are not novelty by themselves.
+- No 90% acceptance guarantee, no dense parameter spam, no test tuning, no group leakage.
+- No production default changes. All ecl changes require equivalence tests.
+- CLAUDE.md says old ops/kq.py loop is OFF; do not restart it.
+- Do not commit/push, switch branches or change defaults without explicit owner approval.
+- Report after each job with exact cases, failures, raw paths, effect+CI, verdict, compute and next permitted jobs.

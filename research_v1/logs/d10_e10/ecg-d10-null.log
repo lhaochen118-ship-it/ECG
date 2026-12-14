@@ -1,0 +1,45 @@
+[{"stream_name":"stdout","time":0.595338975,"data":"RV1_BOOT 2026-12-12T21:53:00Z\n"}
+,{"stream_name":"stdout","time":0.612499755,"data":"GPU: NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB\n"}
+,{"stream_name":"stderr","time":0.618394192,"data":"/kaggle/src/script.py:11: DeprecationWarning: Python 3.14 will, by default, filter extracted tar archives and reject files or modify their metadata. Use the filter argument to control this behavior.\n"}
+,{"stream_name":"stderr","time":0.618400012,"data":"  tarfile.open(fileobj=io.BytesIO(base64.b64decode(BUNDLE)), mode=\"r:gz\").extractall(src)\n"}
+,{"stream_name":"stdout","time":4.402606366,"data":"D10 null shard 0/1: 30000 units\n"}
+,{"stream_name":"stdout","time":18.611779995,"data":"  1000/30000 14s\n"}
+,{"stream_name":"stdout","time":31.342137645,"data":"  2000/30000 27s\n"}
+,{"stream_name":"stdout","time":44.795422016,"data":"  3000/30000 40s\n"}
+,{"stream_name":"stdout","time":57.907626861,"data":"  4000/30000 54s\n"}
+,{"stream_name":"stdout","time":71.08300324,"data":"  5000/30000 67s\n"}
+,{"stream_name":"stdout","time":84.202473315,"data":"  6000/30000 80s\n"}
+,{"stream_name":"stdout","time":97.120434159,"data":"  7000/30000 93s\n"}
+,{"stream_name":"stdout","time":110.081555141,"data":"  8000/30000 106s\n"}
+,{"stream_name":"stdout","time":123.194106736,"data":"  9000/30000 119s\n"}
+,{"stream_name":"stdout","time":136.359358725,"data":"  10000/30000 132s\n"}
+,{"stream_name":"stdout","time":149.393285149,"data":"  11000/30000 145s\n"}
+,{"stream_name":"stdout","time":162.710033096,"data":"  12000/30000 158s\n"}
+,{"stream_name":"stdout","time":175.855248053,"data":"  13000/30000 171s\n"}
+,{"stream_name":"stdout","time":189.084698394,"data":"  14000/30000 185s\n"}
+,{"stream_name":"stdout","time":202.535322365,"data":"  15000/30000 198s\n"}
+,{"stream_name":"stdout","time":215.62849041,"data":"  16000/30000 211s\n"}
+,{"stream_name":"stdout","time":228.341553616,"data":"  17000/30000 224s\n"}
+,{"stream_name":"stdout","time":241.324586665,"data":"  18000/30000 237s\n"}
+,{"stream_name":"stdout","time":254.365174837,"data":"  19000/30000 250s\n"}
+,{"stream_name":"stdout","time":267.242972961,"data":"  20000/30000 263s\n"}
+,{"stream_name":"stdout","time":280.324587075,"data":"  21000/30000 276s\n"}
+,{"stream_name":"stdout","time":293.184521408,"data":"  22000/30000 289s\n"}
+,{"stream_name":"stdout","time":305.832088771,"data":"  23000/30000 301s\n"}
+,{"stream_name":"stdout","time":319.010105209,"data":"  24000/30000 315s\n"}
+,{"stream_name":"stdout","time":331.778424028,"data":"  25000/30000 327s\n"}
+,{"stream_name":"stdout","time":344.61244415,"data":"  26000/30000 340s\n"}
+,{"stream_name":"stdout","time":357.530733683,"data":"  27000/30000 353s\n"}
+,{"stream_name":"stdout","time":370.693101982,"data":"  28000/30000 366s\n"}
+,{"stream_name":"stdout","time":383.591482311,"data":"  29000/30000 379s\n"}
+,{"stream_name":"stdout","time":396.734098243,"data":"  30000/30000 392s\n"}
+,{"stream_name":"stdout","time":396.822614713,"data":"done 30000 in 392s\n"}
+,{"stream_name":"stdout","time":396.986082954,"data":"RV1_D10_DONE 0\n"}
+,{"stream_name":"stdout","time":396.995418393,"data":"RV1_EXIT 0\n"}
+,{"stream_name":"stderr","time":398.123337715,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":398.123351165,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":398.307708035,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":398.307727905,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":398.859112872,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":399.394188742,"data":"[NbConvertApp] Writing 419529 bytes to __results__.html\n"}
+]

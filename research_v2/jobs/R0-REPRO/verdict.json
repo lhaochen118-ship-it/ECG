@@ -1,0 +1,27 @@
+{
+ "job_id": "R0-REPRO",
+ "verdict": "PASS",
+ "d10": {
+  "units": 4000,
+  "mismatches": 0,
+  "failures": 0
+ },
+ "d04_kaggle": {
+  "units": 640,
+  "exact": 640,
+  "max_rel_diff_risk": 0.0,
+  "failures": 0,
+  "kernel_wall_s": 1193,
+  "platform": "Kaggle RTX PRO 6000 (CPU torch), alias e09"
+ },
+ "d04_local_probe": {
+  "units": 8,
+  "exact": 0,
+  "max_rel_diff_risk": 0.00627,
+  "note": "cross-platform, descriptive"
+ },
+ "next_permitted": [
+  "B1-ROBUST-SMOKE S1",
+  "B2-STRONG-SDR-BASELINES S1"
+ ]
+}

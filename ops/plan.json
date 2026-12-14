@@ -1,0 +1,1075 @@
+[
+ {
+  "id": "J0.GPU-s0of1",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J0.GPU",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0
+  },
+  "gates": [],
+  "spec": false,
+  "prio": 0,
+  "est_h": 0.001,
+  "acc": "e01",
+  "nomerge": true,
+  "drop": true
+ },
+ {
+  "id": "J0.GPU-e02",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J0.GPU",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0
+  },
+  "gates": [],
+  "spec": false,
+  "prio": 0,
+  "est_h": 0.001,
+  "acc": "e02",
+  "nomerge": true
+ },
+ {
+  "id": "J0.GPU-e03",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J0.GPU",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0
+  },
+  "gates": [],
+  "spec": false,
+  "prio": 0,
+  "est_h": 0.001,
+  "acc": "e03",
+  "nomerge": true
+ },
+ {
+  "id": "J0.GPU-e04",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J0.GPU",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0
+  },
+  "gates": [],
+  "spec": false,
+  "prio": 0,
+  "est_h": 0.001,
+  "acc": "e04",
+  "nomerge": true,
+  "drop": true
+ },
+ {
+  "id": "J0.GPU-e05",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J0.GPU",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0
+  },
+  "gates": [],
+  "spec": false,
+  "prio": 0,
+  "est_h": 0.001,
+  "acc": "e05",
+  "nomerge": true,
+  "drop": true
+ },
+ {
+  "id": "J0.GPU-e06",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J0.GPU",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0
+  },
+  "gates": [],
+  "spec": false,
+  "prio": 0,
+  "est_h": 0.001,
+  "acc": "e06",
+  "nomerge": true,
+  "drop": true
+ },
+ {
+  "id": "J0.GPU-e07",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J0.GPU",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0
+  },
+  "gates": [],
+  "spec": false,
+  "prio": 0,
+  "est_h": 0.001,
+  "acc": "e07",
+  "nomerge": true,
+  "drop": true
+ },
+ {
+  "id": "J0.CPU-e02",
+  "kind": "cpu",
+  "cfg": {
+   "job": "J0.CPU",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0
+  },
+  "gates": [],
+  "spec": false,
+  "prio": 0,
+  "est_h": 0.001,
+  "acc": "e02",
+  "nomerge": true
+ },
+ {
+  "id": "J0.CPU-e03",
+  "kind": "cpu",
+  "cfg": {
+   "job": "J0.CPU",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0
+  },
+  "gates": [],
+  "spec": false,
+  "prio": 0,
+  "est_h": 0.001,
+  "acc": "e03",
+  "nomerge": true
+ },
+ {
+  "id": "J1.5-s0of2",
+  "kind": "cpu",
+  "cfg": {
+   "job": "J1.5",
+   "shard": 0,
+   "n_shards": 2,
+   "budget_h": 11.0
+  },
+  "gates": [
+   {
+    "job": "J1.2"
+   }
+  ],
+  "spec": false,
+  "prio": 1,
+  "est_h": 0.078,
+  "drop": true
+ },
+ {
+  "id": "J1.5-s1of2",
+  "kind": "cpu",
+  "cfg": {
+   "job": "J1.5",
+   "shard": 1,
+   "n_shards": 2,
+   "budget_h": 11.0
+  },
+  "gates": [
+   {
+    "job": "J1.2"
+   }
+  ],
+  "spec": false,
+  "prio": 1,
+  "est_h": 0.078,
+  "drop": true
+ },
+ {
+  "id": "J2.0cpu-s0of3",
+  "kind": "cpu",
+  "cfg": {
+   "job": "J2.0",
+   "shard": 0,
+   "n_shards": 3,
+   "budget_h": 11.0,
+   "job_cfg": {
+    "memories": [
+     "tabicl-v2"
+    ],
+    "device": "cpu",
+    "max_train": 3000
+   },
+   "workers": 1
+  },
+  "gates": [
+   {
+    "job": "J1.5"
+   }
+  ],
+  "spec": true,
+  "prio": 1,
+  "est_h": 0.017,
+  "pip": [
+   "tabicl==2.2.1"
+  ],
+  "nomerge": true
+ },
+ {
+  "id": "J2.0cpu-s1of3",
+  "kind": "cpu",
+  "cfg": {
+   "job": "J2.0",
+   "shard": 1,
+   "n_shards": 3,
+   "budget_h": 11.0,
+   "job_cfg": {
+    "memories": [
+     "tabicl-v2"
+    ],
+    "device": "cpu",
+    "max_train": 3000
+   },
+   "workers": 1
+  },
+  "gates": [
+   {
+    "job": "J1.5"
+   }
+  ],
+  "spec": true,
+  "prio": 1,
+  "est_h": 0.017,
+  "pip": [
+   "tabicl==2.2.1"
+  ],
+  "nomerge": true
+ },
+ {
+  "id": "J2.0cpu-s2of3",
+  "kind": "cpu",
+  "cfg": {
+   "job": "J2.0",
+   "shard": 2,
+   "n_shards": 3,
+   "budget_h": 11.0,
+   "job_cfg": {
+    "memories": [
+     "tabicl-v2"
+    ],
+    "device": "cpu",
+    "max_train": 3000
+   },
+   "workers": 1
+  },
+  "gates": [
+   {
+    "job": "J1.5"
+   }
+  ],
+  "spec": true,
+  "prio": 1,
+  "est_h": 0.017,
+  "pip": [
+   "tabicl==2.2.1"
+  ],
+  "nomerge": true
+ },
+ {
+  "id": "J2.0gpu-s0of1",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J2.0",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0,
+   "job_cfg": {
+    "device": "cuda"
+   },
+   "workers": 1
+  },
+  "gates": [
+   {
+    "job": "J1.5"
+   }
+  ],
+  "spec": false,
+  "prio": 0,
+  "est_h": 0.167,
+  "acc": "e03",
+  "datasets": [
+   "@ASSETS"
+  ],
+  "pip": [
+   "tabicl==2.2.1"
+  ]
+ },
+ {
+  "id": "J2.2-s0of2",
+  "kind": "cpu",
+  "cfg": {
+   "job": "J2.2",
+   "shard": 0,
+   "n_shards": 2,
+   "budget_h": 11.0
+  },
+  "gates": [
+   {
+    "job": "J1.5"
+   }
+  ],
+  "spec": true,
+  "prio": 2,
+  "est_h": 0.121
+ },
+ {
+  "id": "J2.2-s1of2",
+  "kind": "cpu",
+  "cfg": {
+   "job": "J2.2",
+   "shard": 1,
+   "n_shards": 2,
+   "budget_h": 11.0
+  },
+  "gates": [
+   {
+    "job": "J1.5"
+   }
+  ],
+  "spec": true,
+  "prio": 2,
+  "est_h": 0.121
+ },
+ {
+  "id": "J2.3-s0of1",
+  "kind": "cpu",
+  "cfg": {
+   "job": "J2.3",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0
+  },
+  "gates": [
+   {
+    "job": "J1.5"
+   }
+  ],
+  "spec": true,
+  "prio": 3,
+  "est_h": 0.364
+ },
+ {
+  "id": "J2.1-s0of2",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J2.1",
+   "shard": 0,
+   "n_shards": 2,
+   "budget_h": 11.0,
+   "job_cfg": {
+    "list": "dev",
+    "device": "cuda"
+   },
+   "workers": 6,
+   "threads": 8
+  },
+  "gates": [
+   {
+    "job": "J2.0"
+   }
+  ],
+  "spec": true,
+  "prio": 0,
+  "est_h": 1.417,
+  "deps": [
+   "J2.2-s0of2",
+   "J2.2-s1of2"
+  ],
+  "acc": "e03",
+  "datasets": [
+   "@ASSETS"
+  ],
+  "pip": [
+   "tabicl==2.2.1"
+  ]
+ },
+ {
+  "id": "J2.1-s1of2",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J2.1",
+   "shard": 1,
+   "n_shards": 2,
+   "budget_h": 11.0,
+   "job_cfg": {
+    "list": "dev",
+    "device": "cuda"
+   },
+   "workers": 6,
+   "threads": 8
+  },
+  "gates": [
+   {
+    "job": "J2.0"
+   }
+  ],
+  "spec": true,
+  "prio": 0,
+  "est_h": 1.417,
+  "deps": [
+   "J2.2-s0of2",
+   "J2.2-s1of2"
+  ],
+  "acc": "e03",
+  "datasets": [
+   "@ASSETS"
+  ],
+  "pip": [
+   "tabicl==2.2.1"
+  ]
+ },
+ {
+  "id": "J3.2-s0of2",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J3.2",
+   "shard": 0,
+   "n_shards": 2,
+   "budget_h": 11.0,
+   "job_cfg": {
+    "list": "holdout",
+    "device": "cuda"
+   },
+   "workers": 6,
+   "threads": 8
+  },
+  "gates": [
+   {
+    "job": "J2.0"
+   }
+  ],
+  "spec": true,
+  "prio": 1,
+  "est_h": 1.287,
+  "deps": [
+   "J2.2-s0of2",
+   "J2.2-s1of2"
+  ],
+  "acc": "e03",
+  "datasets": [
+   "@ASSETS"
+  ],
+  "pip": [
+   "tabicl==2.2.1"
+  ]
+ },
+ {
+  "id": "J3.2-s1of2",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J3.2",
+   "shard": 1,
+   "n_shards": 2,
+   "budget_h": 11.0,
+   "job_cfg": {
+    "list": "holdout",
+    "device": "cuda"
+   },
+   "workers": 6,
+   "threads": 8
+  },
+  "gates": [
+   {
+    "job": "J2.0"
+   }
+  ],
+  "spec": true,
+  "prio": 1,
+  "est_h": 1.287,
+  "deps": [
+   "J2.2-s0of2",
+   "J2.2-s1of2"
+  ],
+  "acc": "e03",
+  "datasets": [
+   "@ASSETS"
+  ],
+  "pip": [
+   "tabicl==2.2.1"
+  ]
+ },
+ {
+  "id": "J2.8cpu-s0of2",
+  "kind": "cpu",
+  "cfg": {
+   "job": "J2.8",
+   "shard": 0,
+   "n_shards": 2,
+   "budget_h": 11.0,
+   "job_cfg": {
+    "device": "cpu"
+   },
+   "workers": 1,
+   "threads": 4
+  },
+  "gates": [
+   {
+    "job": "J1.5"
+   }
+  ],
+  "spec": true,
+  "prio": 2,
+  "est_h": 0.624
+ },
+ {
+  "id": "J2.8cpu-s1of2",
+  "kind": "cpu",
+  "cfg": {
+   "job": "J2.8",
+   "shard": 1,
+   "n_shards": 2,
+   "budget_h": 11.0,
+   "job_cfg": {
+    "device": "cpu"
+   },
+   "workers": 1,
+   "threads": 4
+  },
+  "gates": [
+   {
+    "job": "J1.5"
+   }
+  ],
+  "spec": true,
+  "prio": 2,
+  "est_h": 0.624
+ },
+ {
+  "id": "J2.8gpu-s0of1",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J2.8",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0,
+   "job_cfg": {
+    "device": "cuda"
+   },
+   "workers": 1,
+   "threads": 8
+  },
+  "gates": [
+   {
+    "job": "J1.5"
+   }
+  ],
+  "spec": true,
+  "prio": 2,
+  "est_h": 0.417,
+  "acc": "e03",
+  "datasets": [
+   "@ASSETS"
+  ],
+  "pip": [
+   "tabicl==2.2.1"
+  ]
+ },
+ {
+  "id": "J2.1k-s0of3",
+  "kind": "cpu",
+  "cfg": {
+   "job": "J2.1",
+   "shard": 0,
+   "n_shards": 3,
+   "budget_h": 11.0,
+   "job_cfg": {
+    "list": "dev",
+    "arm": "kernel",
+    "device": "cpu"
+   },
+   "workers": 1,
+   "threads": 4
+  },
+  "gates": [
+   {
+    "job": "J2.0"
+   }
+  ],
+  "spec": true,
+  "prio": 1,
+  "est_h": 0.556,
+  "deps": [
+   "J2.2-s0of2",
+   "J2.2-s1of2"
+  ],
+  "datasets": [
+   "@ASSETS"
+  ]
+ },
+ {
+  "id": "J2.1k-s1of3",
+  "kind": "cpu",
+  "cfg": {
+   "job": "J2.1",
+   "shard": 1,
+   "n_shards": 3,
+   "budget_h": 11.0,
+   "job_cfg": {
+    "list": "dev",
+    "arm": "kernel",
+    "device": "cpu"
+   },
+   "workers": 1,
+   "threads": 4
+  },
+  "gates": [
+   {
+    "job": "J2.0"
+   }
+  ],
+  "spec": true,
+  "prio": 1,
+  "est_h": 0.556,
+  "deps": [
+   "J2.2-s0of2",
+   "J2.2-s1of2"
+  ],
+  "datasets": [
+   "@ASSETS"
+  ]
+ },
+ {
+  "id": "J2.1k-s2of3",
+  "kind": "cpu",
+  "cfg": {
+   "job": "J2.1",
+   "shard": 2,
+   "n_shards": 3,
+   "budget_h": 11.0,
+   "job_cfg": {
+    "list": "dev",
+    "arm": "kernel",
+    "device": "cpu"
+   },
+   "workers": 1,
+   "threads": 4
+  },
+  "gates": [
+   {
+    "job": "J2.0"
+   }
+  ],
+  "spec": true,
+  "prio": 1,
+  "est_h": 0.556,
+  "deps": [
+   "J2.2-s0of2",
+   "J2.2-s1of2"
+  ],
+  "datasets": [
+   "@ASSETS"
+  ]
+ },
+ {
+  "id": "J3.2k-s0of3",
+  "kind": "cpu",
+  "cfg": {
+   "job": "J3.2",
+   "shard": 0,
+   "n_shards": 3,
+   "budget_h": 11.0,
+   "job_cfg": {
+    "list": "holdout",
+    "arm": "kernel",
+    "device": "cpu"
+   },
+   "workers": 1,
+   "threads": 4
+  },
+  "gates": [
+   {
+    "job": "J2.0"
+   }
+  ],
+  "spec": true,
+  "prio": 1,
+  "est_h": 0.571,
+  "deps": [
+   "J2.2-s0of2",
+   "J2.2-s1of2"
+  ],
+  "datasets": [
+   "@ASSETS"
+  ]
+ },
+ {
+  "id": "J3.2k-s1of3",
+  "kind": "cpu",
+  "cfg": {
+   "job": "J3.2",
+   "shard": 1,
+   "n_shards": 3,
+   "budget_h": 11.0,
+   "job_cfg": {
+    "list": "holdout",
+    "arm": "kernel",
+    "device": "cpu"
+   },
+   "workers": 1,
+   "threads": 4
+  },
+  "gates": [
+   {
+    "job": "J2.0"
+   }
+  ],
+  "spec": true,
+  "prio": 1,
+  "est_h": 0.571,
+  "deps": [
+   "J2.2-s0of2",
+   "J2.2-s1of2"
+  ],
+  "datasets": [
+   "@ASSETS"
+  ]
+ },
+ {
+  "id": "J3.2k-s2of3",
+  "kind": "cpu",
+  "cfg": {
+   "job": "J3.2",
+   "shard": 2,
+   "n_shards": 3,
+   "budget_h": 11.0,
+   "job_cfg": {
+    "list": "holdout",
+    "arm": "kernel",
+    "device": "cpu"
+   },
+   "workers": 1,
+   "threads": 4
+  },
+  "gates": [
+   {
+    "job": "J2.0"
+   }
+  ],
+  "spec": true,
+  "prio": 1,
+  "est_h": 0.571,
+  "deps": [
+   "J2.2-s0of2",
+   "J2.2-s1of2"
+  ],
+  "datasets": [
+   "@ASSETS"
+  ]
+ },
+ {
+  "id": "J3.4-s0of1",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J3.4",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0,
+   "job_cfg": {
+    "device": "cuda"
+   },
+   "workers": 6,
+   "threads": 8
+  },
+  "gates": [],
+  "spec": false,
+  "prio": 0,
+  "est_h": 5.127,
+  "acc": "e03",
+  "datasets": [
+   "@ASSETS"
+  ],
+  "pip": [
+   "tabicl==2.2.1"
+  ]
+ },
+ {
+  "id": "J2.8x-s0of1",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J2.8x",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0,
+   "job_cfg": {
+    "threads": 16
+   },
+   "workers": 1,
+   "threads": 16
+  },
+  "gates": [],
+  "spec": false,
+  "prio": 0,
+  "est_h": 3.014,
+  "acc": "e03",
+  "datasets": [
+   "@ASSETS"
+  ],
+  "pip": [
+   "tabicl==2.2.1"
+  ]
+ },
+ {
+  "id": "J2.1c-s0of1",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J2.1c",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0,
+   "job_cfg": {
+    "device": "cuda"
+   },
+   "workers": 6,
+   "threads": 8
+  },
+  "gates": [],
+  "spec": false,
+  "prio": 0,
+  "est_h": 15.55,
+  "acc": "e03",
+  "datasets": [
+   "@ASSETS"
+  ],
+  "pip": [
+   "tabicl==2.2.1"
+  ]
+ },
+ {
+  "id": "J3.3-s0of1",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J3.3",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0,
+   "workers": 4,
+   "threads": 8
+  },
+  "gates": [],
+  "spec": false,
+  "prio": 1,
+  "est_h": 1.084,
+  "data": [],
+  "acc": null,
+  "datasets": [
+   "@ASSETS"
+  ],
+  "pip": [
+   "tabicl==2.2.1"
+  ],
+  "rtx_verified": true,
+  "drop": true
+ },
+ {
+  "id": "J3.3-s0of1-e02",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J3.3",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0,
+   "workers": 4,
+   "threads": 8
+  },
+  "gates": [],
+  "spec": false,
+  "prio": 1,
+  "est_h": 1.084,
+  "data": [],
+  "acc": "e02",
+  "datasets": [
+   "@ASSETS"
+  ],
+  "pip": [
+   "tabicl==2.2.1"
+  ],
+  "nomerge": true,
+  "drop": true
+ },
+ {
+  "id": "J3.3-s0of1-e04",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J3.3",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0,
+   "workers": 4,
+   "threads": 8
+  },
+  "gates": [],
+  "spec": false,
+  "prio": 1,
+  "est_h": 1.084,
+  "data": [],
+  "acc": "e04",
+  "datasets": [
+   "@ASSETS"
+  ],
+  "pip": [
+   "tabicl==2.2.1"
+  ],
+  "nomerge": true,
+  "drop": true
+ },
+ {
+  "id": "J3.3-s0of1-e05",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J3.3",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0,
+   "workers": 4,
+   "threads": 8
+  },
+  "gates": [],
+  "spec": false,
+  "prio": 1,
+  "est_h": 1.084,
+  "data": [],
+  "acc": "e05",
+  "datasets": [
+   "@ASSETS"
+  ],
+  "pip": [
+   "tabicl==2.2.1"
+  ],
+  "nomerge": true,
+  "drop": true
+ },
+ {
+  "id": "J3.3-s0of1-e06",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J3.3",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0,
+   "workers": 4,
+   "threads": 8
+  },
+  "gates": [],
+  "spec": false,
+  "prio": 1,
+  "est_h": 1.084,
+  "data": [],
+  "acc": "e06",
+  "datasets": [
+   "@ASSETS"
+  ],
+  "pip": [
+   "tabicl==2.2.1"
+  ],
+  "nomerge": true,
+  "drop": true
+ },
+ {
+  "id": "J3.3-s0of1-e07",
+  "kind": "gpu",
+  "cfg": {
+   "job": "J3.3",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0,
+   "workers": 4,
+   "threads": 8
+  },
+  "gates": [],
+  "spec": false,
+  "prio": 1,
+  "est_h": 1.084,
+  "data": [],
+  "acc": "e07",
+  "datasets": [
+   "@ASSETS"
+  ],
+  "pip": [
+   "tabicl==2.2.1"
+  ],
+  "nomerge": true
+ },
+ {
+  "id": "J2.7-s0of1",
+  "kind": "cpu",
+  "cfg": {
+   "job": "J2.7",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0
+  },
+  "gates": [
+   {
+    "job": "J1.2"
+   }
+  ],
+  "spec": false,
+  "prio": 3,
+  "est_h": 0.133
+ },
+ {
+  "id": "J3.1-s0of2",
+  "kind": "cpu",
+  "cfg": {
+   "job": "J3.1",
+   "shard": 0,
+   "n_shards": 2,
+   "budget_h": 11.0
+  },
+  "gates": [
+   {
+    "job": "J1.2"
+   }
+  ],
+  "spec": false,
+  "prio": 4,
+  "est_h": 0.583
+ },
+ {
+  "id": "J3.1-s1of2",
+  "kind": "cpu",
+  "cfg": {
+   "job": "J3.1",
+   "shard": 1,
+   "n_shards": 2,
+   "budget_h": 11.0
+  },
+  "gates": [
+   {
+    "job": "J1.2"
+   }
+  ],
+  "spec": false,
+  "prio": 4,
+  "est_h": 0.583
+ },
+ {
+  "id": "J3.5-s0of1",
+  "kind": "cpu",
+  "cfg": {
+   "job": "J3.5",
+   "shard": 0,
+   "n_shards": 1,
+   "budget_h": 11.0
+  },
+  "gates": [
+   {
+    "job": "J1.2"
+   }
+  ],
+  "spec": false,
+  "prio": 4,
+  "est_h": 0.292
+ }
+]

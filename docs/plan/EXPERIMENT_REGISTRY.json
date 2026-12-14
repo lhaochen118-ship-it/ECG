@@ -1,0 +1,870 @@
+{
+  "algorithm": "EGC (Evidence-Gated Consolidation) v2.0 — engine chứng nhận ECL",
+  "version": "2.0",
+  "sparse_design_rule": "Mỗi yếu tố ≤ 3 mức, thay đổi one-factor-at-a-time từ cấu hình mặc định; số seed tối thiểu đủ cho quyết định của job.",
+  "jobs": [
+    {
+      "id": "J1.1",
+      "wave": 1,
+      "name": "Tính hợp lệ của e-process (kế thừa V1)",
+      "goal": "Xác nhận Lemma 1 / Định lý 1 cho engine chứng nhận dùng chung; mọi job sau dựa vào nó.",
+      "hypotheses": [
+        "H01"
+      ],
+      "depends": [],
+      "method": "tests/test_evalue.py + 2 bộ sinh null bổ sung (Beta lệch, rời rạc 3 điểm).",
+      "datasets": "Z tổng hợp: 6 bộ sinh null E[Z]=0, 1 bộ sinh thay thế (mean 0.05, sd 0.3).",
+      "baselines": "Không.",
+      "config": {
+        "alpha": [
+          0.05
+        ],
+        "reps": 2000,
+        "horizon": 1000
+      },
+      "metrics": [
+        "anytime_rejection_rate",
+        "median_stopping_time"
+      ],
+      "compute": "< 5 phút CPU",
+      "outputs": [
+        "results/J1.1/rejection_rates.json"
+      ],
+      "success": "Mọi null: rate ≤ α + 3·SE; power ≥ 0.9.",
+      "failure": "Bất kỳ rate nào vượt ngưỡng.",
+      "gate": "G0.",
+      "triggers": [
+        "J1.2"
+      ]
+    },
+    {
+      "id": "J1.2",
+      "wave": 1,
+      "name": "FWER của cổng hợp nhất (joint gate)",
+      "goal": "Kiểm tra Định lý 6 (cổng trên hệ kép) đầu-cuối: không có 'hợp nhất sai' quá α, kể cả khi bộ nhớ đã giải thích hết tín hiệu.",
+      "hypotheses": [
+        "H02",
+        "H03"
+      ],
+      "depends": [
+        "J1.1"
+      ],
+      "method": "Chạy EGC; mỗi đoạn được chứng nhận được đánh giá bằng risk hệ kép trên N_pop = 20000 điểm độc lập.",
+      "datasets": "SYN-NULL (y ⟂ x); SYN-REDUND (f trơn 2 chiều, n lớn: bộ nhớ đủ tốt, khối hợp nhất dư thừa).",
+      "baselines": "Không.",
+      "config": {
+        "n": [
+          500,
+          2000
+        ],
+        "seeds_null": 200,
+        "seeds_redund": 100,
+        "alpha": 0.05
+      },
+      "metrics": [
+        "false_consolidation_rate",
+        "n_certified_steps"
+      ],
+      "compute": "≈ 6 CPU-giờ",
+      "outputs": [
+        "results/J1.2/fwer.csv"
+      ],
+      "success": "false_consolidation_rate ≤ α + 3·SE ở mọi cấu hình.",
+      "failure": "Vượt ngưỡng ở bất kỳ cấu hình nào.",
+      "gate": "G1a — FAIL → dừng Đợt 2; sửa rò rỉ S/V hoặc định nghĩa H0 của hệ kép.",
+      "triggers": [
+        "J1.3",
+        "J1.4",
+        "J1.5",
+        "J1.6"
+      ]
+    },
+    {
+      "id": "J1.3",
+      "wave": 1,
+      "name": "Quét khả năng dự đoán (Go-CLS)",
+      "goal": "Kiểm tra dự đoán lõi: cổng hợp nhất nhiều hơn khi thế giới dự đoán được, ít hơn khi nhiễu; hợp nhất toàn phần (không cổng) có hại ở SNR thấp.",
+      "hypotheses": [
+        "H05",
+        "H11",
+        "H22"
+      ],
+      "depends": [
+        "J1.2"
+      ],
+      "method": "SYN-MIX với ba mức nhiễu; đo số bước được chứng nhận, gain so với memory-only, tổn hại khi 'cắt bỏ' bộ nhớ (lesion), và đường đi không cổng.",
+      "datasets": "SYN-MIX (d=15), n=1000.",
+      "baselines": "Memory-only; EGC-path (không cổng).",
+      "config": {
+        "sigma": [
+          0.5,
+          1.0,
+          4.0
+        ],
+        "seeds": 5
+      },
+      "metrics": [
+        "n_certified_steps",
+        "rmse_in_support",
+        "rmse_extrapolation",
+        "lesion_damage"
+      ],
+      "compute": "≈ 1 CPU-giờ",
+      "outputs": [
+        "results/J1.3/predictability.csv"
+      ],
+      "success": "Số bước chứng nhận giảm đơn điệu theo σ; ở σ=4 EGC ≤ EGC-path về RMSE.",
+      "failure": "Không đơn điệu, hoặc cổng không khác đường không cổng ở σ=4.",
+      "gate": "G1b — FAIL → bỏ khung Go-CLS khỏi tuyên bố khoa học, giữ EGC như phương pháp kỹ thuật.",
+      "triggers": [
+        "J1.7",
+        "J2.3",
+        "J2.7"
+      ]
+    },
+    {
+      "id": "J1.4",
+      "wave": 1,
+      "name": "Cổng mới lạ (novelty gating) và ngoại suy",
+      "goal": "Đo đóng góp của việc làm mờ bộ nhớ ngoài vùng quen thuộc vào sai số ngoại suy.",
+      "hypotheses": [
+        "H08",
+        "H23"
+      ],
+      "depends": [
+        "J1.2"
+      ],
+      "method": "OFAT: familiarity on/off; hai mức dịch chuyển x0. Ghi sai số trong vùng và ngoài vùng.",
+      "datasets": "SYN-MIX, SYN-SHIFT (x0 ∈ [1, 1.25] và [1, 1.5]).",
+      "baselines": "EGC familiarity=False; ECL-v1; HGB.",
+      "config": {
+        "familiarity": [
+          true,
+          false
+        ],
+        "shift": [
+          0.25,
+          0.5
+        ],
+        "n": [
+          2000
+        ],
+        "seeds": 5
+      },
+      "metrics": [
+        "rmse_in_support",
+        "rmse_extrapolation"
+      ],
+      "compute": "≈ 1 CPU-giờ",
+      "outputs": [
+        "results/J1.4/novelty.csv"
+      ],
+      "success": "familiarity=True giảm RMSE ngoại suy ≥ 10% và không làm tệ RMSE trong vùng > 2%.",
+      "failure": "Không cải thiện ngoại suy, hoặc tổn hại trong vùng > 2%.",
+      "gate": "Không chặn; quyết định mặc định familiarity.",
+      "triggers": [
+        "J2.1",
+        "J2.2",
+        "J2.4"
+      ]
+    },
+    {
+      "id": "J1.5",
+      "wave": 1,
+      "name": "Sàng lọc trên dữ liệu thật nhỏ",
+      "goal": "Quyết định có đáng chạy benchmark lớn: EGC (bộ nhớ kernel) so với memory-only, HGB, ECL-v1.",
+      "hypotheses": [
+        "H04",
+        "H10"
+      ],
+      "depends": [
+        "J1.2"
+      ],
+      "method": "6 bộ hồi quy OpenML nhỏ–vừa; 5 lần chia ngẫu nhiên 80/20; cấu hình mặc định, không tuning.",
+      "datasets": "concrete, airfoil, energy-efficiency, abalone, wine-quality, california-housing (lấy mẫu 5000).",
+      "baselines": "Memory-only (cùng kernel), HGB mặc định, ECL-v1 refit, Ridge.",
+      "config": {
+        "splits": 5
+      },
+      "metrics": [
+        "rmse",
+        "rank",
+        "n_certified_steps",
+        "fit_time"
+      ],
+      "compute": "≈ 4 CPU-giờ",
+      "outputs": [
+        "results/J1.5/screen.csv"
+      ],
+      "success": "EGC ≥ memory-only trên 6/6 (không tệ hơn có ý nghĩa) và không tệ hơn HGB > 10% trên ≥ 4/6.",
+      "failure": "Tệ hơn memory-only có ý nghĩa ở bất kỳ bộ nào (vi phạm H04), hoặc tệ hơn HGB > 10% trên đa số.",
+      "gate": "G1c.",
+      "triggers": [
+        "J2.0",
+        "J2.2",
+        "J2.3",
+        "J2.4",
+        "J2.6"
+      ]
+    },
+    {
+      "id": "J1.6",
+      "wave": 1,
+      "name": "Tiêu chí xếp hạng đề xuất (β)",
+      "goal": "Xác định trọng số giữa gain hệ kép và gain của G đứng riêng khi xếp hạng khối.",
+      "hypotheses": [
+        "H07"
+      ],
+      "depends": [
+        "J1.2"
+      ],
+      "method": "OFAT β; đo RMSE trong vùng, ngoại suy, số bước.",
+      "datasets": "SYN-MIX, SYN-SHIFT.",
+      "baselines": "Lẫn nhau.",
+      "config": {
+        "beta": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "n": [
+          2000
+        ],
+        "seeds": 5
+      },
+      "metrics": [
+        "rmse_in_support",
+        "rmse_extrapolation",
+        "n_certified_steps"
+      ],
+      "compute": "≈ 1 CPU-giờ",
+      "outputs": [
+        "results/J1.6/beta.csv"
+      ],
+      "success": "β=0.5 không thua β=0 trong vùng và tốt hơn ngoài vùng.",
+      "failure": "β=0 thắng cả hai → bỏ thành phần β (đơn giản hóa).",
+      "gate": "Không chặn; quyết định mặc định β.",
+      "triggers": [
+        "J2.1",
+        "J2.2"
+      ]
+    },
+    {
+      "id": "J1.7",
+      "wave": 1,
+      "name": "Đường cong lesion có phân bậc",
+      "goal": "Kiểm tra 'amnesia có phân bậc' (Go-CLS): tổn hại khi bỏ bộ nhớ phụ thuộc vào phần đã hợp nhất.",
+      "hypotheses": [
+        "H11"
+      ],
+      "depends": [
+        "J1.3"
+      ],
+      "method": "Với mô hình của J1.3, bỏ bộ nhớ sau k bước hợp nhất, k ∈ {0, T/2, T}; đo tổn hại.",
+      "datasets": "Như J1.3.",
+      "baselines": "Không.",
+      "config": {
+        "k": [
+          "0",
+          "T/2",
+          "T"
+        ]
+      },
+      "metrics": [
+        "lesion_damage"
+      ],
+      "compute": "< 0.5 CPU-giờ (tái dùng mô hình J1.3)",
+      "outputs": [
+        "results/J1.7/lesion.csv"
+      ],
+      "success": "Tổn hại giảm theo k ở σ thấp; gần như phẳng ở σ cao.",
+      "failure": "Không có cấu trúc phân bậc.",
+      "gate": "Không chặn.",
+      "triggers": [
+        "J3.6"
+      ]
+    },
+    {
+      "id": "J2.0",
+      "wave": 2,
+      "name": "Tích hợp bộ nhớ TFM (TabPFN-2.5 / TabICLv2)",
+      "goal": "Thay bộ nhớ kernel bằng mô hình nền tảng in-context; kiểm tra tương đương khi G=hằng số.",
+      "hypotheses": [
+        "H12"
+      ],
+      "depends": [
+        "J1.5"
+      ],
+      "method": "Bộ nhớ F(x | ngữ cảnh S, y−G). Kiểm thử: với 0 bước hợp nhất, EGC-TFM phải trùng TFM gốc (sai khác số học).",
+      "datasets": "3 bộ của J1.5.",
+      "baselines": "TFM gốc.",
+      "config": {
+        "memory": [
+          "tabpfn-2.5",
+          "tabicl-v2"
+        ]
+      },
+      "metrics": [
+        "max_abs_diff_vs_tfm",
+        "fit_time"
+      ],
+      "compute": "≈ 2 GPU-giờ (hoặc ≈ 10 CPU-giờ với n ≤ 3000)",
+      "outputs": [
+        "results/J2.0/integration.json"
+      ],
+      "success": "Sai khác ≤ 1e-4 khi G=hằng; pipeline chạy được n ≤ 10000.",
+      "failure": "Không tái lập được TFM gốc hoặc chi phí > 10× TFM.",
+      "gate": "G1d.",
+      "triggers": [
+        "J2.1",
+        "J2.8"
+      ]
+    },
+    {
+      "id": "J2.1",
+      "wave": 2,
+      "name": "EGC-TFM so với TFM trên tập con TabArena",
+      "goal": "Kiểm tra tuyên bố thực tiễn chính: hợp nhất có chứng nhận không bao giờ làm tệ hơn TFM và đôi khi cải thiện.",
+      "hypotheses": [
+        "H12",
+        "H13"
+      ],
+      "depends": [
+        "J2.0",
+        "J1.4",
+        "J1.6"
+      ],
+      "method": "Tập con hồi quy + phân loại nhị phân; 3 vùng cỡ mẫu (lấy mẫu con); giao thức TabArena.",
+      "datasets": "≈ 20 bộ TabArena (chọn trước, đóng băng trong registry).",
+      "baselines": "TFM (cùng loại), HGB/CatBoost mặc định, ECL-v1, memory-only kernel.",
+      "config": {
+        "n_regime": [
+          500,
+          2000,
+          10000
+        ],
+        "splits": 3
+      },
+      "metrics": [
+        "rmse_or_logloss",
+        "win_rate_vs_tfm",
+        "significant_losses",
+        "n_certified_steps"
+      ],
+      "compute": "≈ 40 GPU-giờ",
+      "outputs": [
+        "results/J2.1/tabarena.csv"
+      ],
+      "success": "0 trường hợp tệ hơn TFM có ý nghĩa; cải thiện có ý nghĩa trên ≥ 20% bộ.",
+      "failure": "Có trường hợp tệ hơn có ý nghĩa, hoặc < 5% cải thiện.",
+      "gate": "G2.",
+      "triggers": [
+        "J2.5",
+        "J3.2"
+      ]
+    },
+    {
+      "id": "J2.2",
+      "wave": 2,
+      "name": "Ablation thành phần",
+      "goal": "Mỗi thành phần phải có đóng góp không âm.",
+      "hypotheses": [
+        "H14",
+        "H24"
+      ],
+      "depends": [
+        "J1.4",
+        "J1.5",
+        "J1.6"
+      ],
+      "method": "OFAT từ mặc định: tắt chứng nhận (đường không cổng); cross-fit naive; xếp hạng chỉ hệ kép (β=0); tắt novelty; không refit.",
+      "datasets": "6 bộ J1.5 + SYN-MIX.",
+      "baselines": "EGC mặc định.",
+      "config": {
+        "variant": [
+          "no_gate",
+          "naive_oof",
+          "beta0",
+          "no_novelty",
+          "no_refit"
+        ],
+        "splits": 3
+      },
+      "metrics": [
+        "rmse",
+        "rmse_extrapolation",
+        "n_certified_steps"
+      ],
+      "compute": "≈ 6 CPU-giờ",
+      "outputs": [
+        "results/J2.2/ablation.csv"
+      ],
+      "success": "Không biến thể nào thắng mặc định có ý nghĩa.",
+      "failure": "Một biến thể đơn giản hơn thắng ổn định → thay mặc định.",
+      "gate": "Không chặn.",
+      "triggers": [
+        "J3.1",
+        "J3.2"
+      ]
+    },
+    {
+      "id": "J2.3",
+      "wave": 2,
+      "name": "Thang cỡ mẫu: gain cực đại ở n vừa",
+      "goal": "Kiểm tra dự đoán Go-CLS/lý thuyết tốc độ: lợi ích hợp nhất so với bộ nhớ thuần lớn nhất ở n vừa.",
+      "hypotheses": [
+        "H06",
+        "H21"
+      ],
+      "depends": [
+        "J1.3",
+        "J1.5"
+      ],
+      "method": "SYN-MIX và SYN-ADD (cộng tính thấp chiều + nhiễu chiều cao); 3 mức n.",
+      "datasets": "SYN-MIX, SYN-ADD.",
+      "baselines": "Memory-only; ECL-v1.",
+      "config": {
+        "n": [
+          300,
+          1000,
+          5000
+        ],
+        "seeds": 5
+      },
+      "metrics": [
+        "rmse",
+        "gain_vs_memory",
+        "log_log_slope"
+      ],
+      "compute": "≈ 4 CPU-giờ",
+      "outputs": [
+        "results/J2.3/scaling.csv"
+      ],
+      "success": "gain_vs_memory có cực đại trong miền; độ dốc log-log của EGC dốc hơn memory-only trên SYN-ADD.",
+      "failure": "gain đơn điệu, hoặc độ dốc không khác.",
+      "gate": "Không chặn.",
+      "triggers": [
+        "J3.2",
+        "J3.5",
+        "J3.6"
+      ]
+    },
+    {
+      "id": "J2.4",
+      "wave": 2,
+      "name": "Dịch chuyển phân phối trên dữ liệu thật",
+      "goal": "Cấu trúc đã hợp nhất có bền vững hơn bộ nhớ khi phân phối dịch chuyển không?",
+      "hypotheses": [
+        "H09",
+        "H15"
+      ],
+      "depends": [
+        "J1.4",
+        "J1.5"
+      ],
+      "method": "Chia theo biến/nhóm (train một miền, test miền khác) trên bộ có biến miền tự nhiên.",
+      "datasets": "4 bộ có cột miền (ví dụ năm, vùng địa lý) chọn trước; TableShift nếu cài được.",
+      "baselines": "Memory-only, HGB, ECL-v1, EGC-lesion (chỉ G).",
+      "config": {
+        "splits": 3
+      },
+      "metrics": [
+        "rmse_ood",
+        "rmse_id",
+        "ood_gap"
+      ],
+      "compute": "≈ 4 CPU-giờ",
+      "outputs": [
+        "results/J2.4/shift.csv"
+      ],
+      "success": "EGC có ood_gap nhỏ hơn memory-only trên ≥ 3/4.",
+      "failure": "Không khác hoặc tệ hơn.",
+      "gate": "Không chặn; kết quả vào Mục 27/29.",
+      "triggers": [
+        "J3.4"
+      ]
+    },
+    {
+      "id": "J2.5",
+      "wave": 2,
+      "name": "Khối đề xuất bởi LLM qua cổng (tùy chọn)",
+      "goal": "Cổng chứng nhận có ngăn được overfitting của đặc trưng/chương trình do LLM sinh không?",
+      "hypotheses": [
+        "H16",
+        "H17"
+      ],
+      "depends": [
+        "J2.1"
+      ],
+      "method": "LLM sinh ≤ 20 chương trình đặc trưng mỗi bộ chỉ từ S + mô tả cột; so sánh: thêm thẳng (kiểu 'giữ nếu CV tốt hơn') vs qua cổng EGC.",
+      "datasets": "6 bộ có tên cột có nghĩa.",
+      "baselines": "Không LLM; LLM không cổng.",
+      "config": {
+        "proposer": [
+          "none",
+          "llm_ungated",
+          "llm_gated"
+        ],
+        "splits": 3
+      },
+      "metrics": [
+        "rmse",
+        "n_llm_blocks_certified",
+        "test_minus_val_gap"
+      ],
+      "compute": "≈ 3 CPU-giờ + chi phí API LLM (≈ 6×20 lời gọi)",
+      "outputs": [
+        "results/J2.5/llm.csv"
+      ],
+      "success": "llm_gated ≥ none; llm_ungated có test_minus_val_gap lớn hơn llm_gated.",
+      "failure": "llm_gated thua none, hoặc không khác llm_ungated.",
+      "gate": "Không chặn; chỉ chạy nếu G2 PASS.",
+      "triggers": []
+    },
+    {
+      "id": "J2.6",
+      "wave": 2,
+      "name": "EGC cho phân loại",
+      "goal": "Mở rộng sang log-loss (bộ nhớ trên logit).",
+      "hypotheses": [
+        "H18"
+      ],
+      "depends": [
+        "J1.5"
+      ],
+      "method": "Bộ nhớ kernel trên phần dư gradient log-loss; chứng nhận bằng log-loss bị cắt.",
+      "datasets": "6 bộ phân loại nhị phân OpenML nhỏ.",
+      "baselines": "Memory-only, HGB, LogReg, ECL-v1.",
+      "config": {
+        "splits": 5
+      },
+      "metrics": [
+        "logloss",
+        "auc",
+        "n_certified_steps"
+      ],
+      "compute": "≈ 3 CPU-giờ",
+      "outputs": [
+        "results/J2.6/clf.csv"
+      ],
+      "success": "EGC ≥ memory-only trên 6/6.",
+      "failure": "Thua memory-only có ý nghĩa.",
+      "gate": "Không chặn.",
+      "triggers": []
+    },
+    {
+      "id": "J2.7",
+      "wave": 2,
+      "name": "Khôi phục cấu trúc đã hợp nhất",
+      "goal": "Lõi G có tương ứng với thành phần thật của f không (giá trị giải thích)?",
+      "hypotheses": [
+        "H19"
+      ],
+      "depends": [
+        "J1.3"
+      ],
+      "method": "So sánh khối được chứng nhận với các thành phần thật của SYN-MIX.",
+      "datasets": "SYN-MIX, n ∈ {1000, 5000}.",
+      "baselines": "ECL-v1, EBM (nếu cài được).",
+      "config": {
+        "n": [
+          1000,
+          5000
+        ],
+        "seeds": 10
+      },
+      "metrics": [
+        "precision_components",
+        "recall_components"
+      ],
+      "compute": "≈ 2 CPU-giờ",
+      "outputs": [
+        "results/J2.7/recovery.csv"
+      ],
+      "success": "precision ≥ 0.9.",
+      "failure": "precision < 0.7.",
+      "gate": "Không chặn.",
+      "triggers": []
+    },
+    {
+      "id": "J2.8",
+      "wave": 2,
+      "name": "Hồ sơ chi phí tính toán",
+      "goal": "Đo thời gian/bộ nhớ theo n và d cho bộ nhớ kernel và TFM.",
+      "hypotheses": [
+        "H20"
+      ],
+      "depends": [
+        "J2.0"
+      ],
+      "method": "Đo wall-time từng giai đoạn.",
+      "datasets": "SYN-MIX.",
+      "baselines": "HGB, TFM.",
+      "config": {
+        "n": [
+          1000,
+          5000,
+          20000
+        ],
+        "d": [
+          15
+        ]
+      },
+      "metrics": [
+        "fit_time",
+        "peak_memory"
+      ],
+      "compute": "≈ 2 CPU-giờ + 1 GPU-giờ",
+      "outputs": [
+        "results/J2.8/cost.csv"
+      ],
+      "success": "n=20000 chạy được trong < 30 phút (bộ nhớ Nyström/TFM).",
+      "failure": "Không chạy được n=20000.",
+      "gate": "Không chặn.",
+      "triggers": []
+    },
+    {
+      "id": "J3.1",
+      "wave": 3,
+      "name": "Kiểm thử đối kháng tính hợp lệ",
+      "goal": "Tìm phản ví dụ cho bảo đảm: đuôi nặng, ngoại lai, trùng lặp hàng, rò rỉ.",
+      "hypotheses": [
+        "H02",
+        "H03"
+      ],
+      "depends": [
+        "J2.2"
+      ],
+      "method": "Null khó: phần dư đuôi nặng, nhóm phụ thuộc (vi phạm i.i.d. – ghi nhận là ngoài phạm vi), hàng trùng giữa S và V.",
+      "datasets": "SYN-NULL biến thể.",
+      "baselines": "Không.",
+      "config": {
+        "variant": [
+          "heavy_tail",
+          "duplicates",
+          "grouped"
+        ],
+        "seeds": 200
+      },
+      "metrics": [
+        "false_consolidation_rate"
+      ],
+      "compute": "≈ 4 CPU-giờ",
+      "outputs": [
+        "results/J3.1/adversarial.csv"
+      ],
+      "success": "≤ α + 3·SE cho các biến thể i.i.d.; vi phạm ở 'grouped' được tài liệu hóa.",
+      "failure": "Vượt ngưỡng ở biến thể i.i.d.",
+      "gate": "Vào G3.",
+      "triggers": [
+        "J3.7"
+      ]
+    },
+    {
+      "id": "J3.2",
+      "wave": 3,
+      "name": "Xác nhận đăng ký trước (preregistered)",
+      "goal": "Tái kiểm tuyên bố trên bộ dữ liệu chưa từng dùng khi phát triển.",
+      "hypotheses": [
+        "H04",
+        "H12",
+        "H13"
+      ],
+      "depends": [
+        "J2.1",
+        "J2.2",
+        "J2.3"
+      ],
+      "method": "Đóng băng code + cấu hình; chạy một lần trên tập giữ lại.",
+      "datasets": "≈ 10 bộ TabArena giữ lại (chọn trước J2.1).",
+      "baselines": "Như J2.1.",
+      "config": {
+        "splits": 3
+      },
+      "metrics": [
+        "rmse_or_logloss",
+        "win_rate_vs_tfm",
+        "significant_losses"
+      ],
+      "compute": "≈ 20 GPU-giờ",
+      "outputs": [
+        "results/J3.2/confirm.csv"
+      ],
+      "success": "Tuyên bố J2.1 lặp lại.",
+      "failure": "Không lặp lại → thu hẹp tuyên bố.",
+      "gate": "Vào G3.",
+      "triggers": [
+        "J3.3",
+        "J3.4"
+      ]
+    },
+    {
+      "id": "J3.3",
+      "wave": 3,
+      "name": "Gói tái lập",
+      "goal": "Chạy lại toàn bộ bảng chính từ sạch.",
+      "hypotheses": [],
+      "depends": [
+        "J3.2"
+      ],
+      "method": "Container + seed cố định; 2 máy.",
+      "datasets": "Tất cả.",
+      "baselines": "—",
+      "config": {},
+      "metrics": [
+        "max_abs_diff_tables"
+      ],
+      "compute": "≈ 10 CPU-giờ",
+      "outputs": [
+        "results/J3.3/repro.json"
+      ],
+      "success": "Sai khác bảng ≤ 1e-6 (CPU) hoặc trong dao động seed (GPU).",
+      "failure": "Không tái lập.",
+      "gate": "Vào G3.",
+      "triggers": [
+        "J3.7"
+      ]
+    },
+    {
+      "id": "J3.4",
+      "wave": 3,
+      "name": "Phân tích thất bại",
+      "goal": "Khi nào EGC không giúp và vì sao.",
+      "hypotheses": [],
+      "depends": [
+        "J3.2",
+        "J2.4"
+      ],
+      "method": "Phân rã: không có cấu trúc thấp chiều; V quá nhỏ; thư viện khối thiếu; bộ nhớ đã tối ưu.",
+      "datasets": "Các bộ thua/hòa ở J2.1, J3.2.",
+      "baselines": "—",
+      "config": {},
+      "metrics": [
+        "failure_attribution"
+      ],
+      "compute": "≈ 2 CPU-giờ",
+      "outputs": [
+        "results/J3.4/failures.md"
+      ],
+      "success": "Mỗi thất bại có nguyên nhân được kiểm chứng.",
+      "failure": "—",
+      "gate": "Vào G3.",
+      "triggers": [
+        "J3.7"
+      ]
+    },
+    {
+      "id": "J3.5",
+      "wave": 3,
+      "name": "Kiểm tra số cho Mệnh đề giảm tốc độ (rate relief)",
+      "goal": "Ước lượng độ dốc học theo n cho thành phần cộng tính so với bộ nhớ thuần.",
+      "hypotheses": [
+        "H21"
+      ],
+      "depends": [
+        "J2.3"
+      ],
+      "method": "SYN-ADD với d ∈ {5, 20}; 4 mức n; hồi quy log-log.",
+      "datasets": "SYN-ADD.",
+      "baselines": "Memory-only.",
+      "config": {
+        "d": [
+          5,
+          20
+        ],
+        "n": [
+          500,
+          1000,
+          2000,
+          4000
+        ],
+        "seeds": 5
+      },
+      "metrics": [
+        "log_log_slope"
+      ],
+      "compute": "≈ 3 CPU-giờ",
+      "outputs": [
+        "results/J3.5/rates.csv"
+      ],
+      "success": "Độ dốc EGC ít phụ thuộc d; memory-only xấu đi rõ theo d.",
+      "failure": "Không khác biệt.",
+      "gate": "Vào G3.",
+      "triggers": [
+        "J3.7"
+      ]
+    },
+    {
+      "id": "J3.6",
+      "wave": 3,
+      "name": "Đối chiếu dự đoán Go-CLS",
+      "goal": "Kiểm tra định lượng các dự đoán của Sun et al. (2023) trên hệ học máy: overfit do hợp nhất toàn phần, amnesia phân bậc.",
+      "hypotheses": [
+        "H11",
+        "H22"
+      ],
+      "depends": [
+        "J1.7",
+        "J2.3"
+      ],
+      "method": "Mô hình thầy–trò tuyến tính như bài gốc (bộ nhớ kernel thay mạng Hopfield), quét SNR × n thưa.",
+      "datasets": "SYN-TS (teacher–student tuyến tính có nhiễu).",
+      "baselines": "Hợp nhất toàn phần; không hợp nhất.",
+      "config": {
+        "snr": [
+          0.25,
+          1,
+          4
+        ],
+        "n": [
+          200,
+          1000
+        ],
+        "seeds": 10
+      },
+      "metrics": [
+        "generalization_error",
+        "consolidated_fraction"
+      ],
+      "compute": "≈ 2 CPU-giờ",
+      "outputs": [
+        "results/J3.6/gocls.csv"
+      ],
+      "success": "Hợp nhất có cổng xấp xỉ quy tắc tối ưu của Go-CLS (sai khác ≤ 10%).",
+      "failure": "Không xấp xỉ.",
+      "gate": "Vào G3.",
+      "triggers": [
+        "J3.7"
+      ]
+    },
+    {
+      "id": "J3.7",
+      "wave": 3,
+      "name": "Kiểm toán tuyên bố và báo cáo",
+      "goal": "Mỗi tuyên bố trong Mục 29 phải gắn job + kết quả.",
+      "hypotheses": [],
+      "depends": [
+        "J3.1",
+        "J3.3",
+        "J3.4",
+        "J3.5",
+        "J3.6"
+      ],
+      "method": "Đối chiếu bảng tuyên bố với results/.",
+      "datasets": "—",
+      "baselines": "—",
+      "config": {},
+      "metrics": [
+        "claims_supported"
+      ],
+      "compute": "—",
+      "outputs": [
+        "results/J3.7/claims_audit.md"
+      ],
+      "success": "100% tuyên bố có bằng chứng.",
+      "failure": "Bỏ tuyên bố không có bằng chứng.",
+      "gate": "G3.",
+      "triggers": []
+    }
+  ]
+}

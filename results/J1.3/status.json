@@ -1,0 +1,46 @@
+{
+ "gate": "G1b",
+ "result": "FAIL",
+ "complete": true,
+ "monotone": false,
+ "egc_le_path_at_sigma4": true,
+ "table": {
+  "0.5": {
+   "n_certified_steps": 14.4,
+   "rmse_in_support": 0.6249148243528238,
+   "rmse_extrapolation": 1.0786435116287743,
+   "rmse_in_path": 0.7844314565426969,
+   "rmse_in_memory": 1.2031184214213688,
+   "lesion_damage": 0.06125588043187615
+  },
+  "1.0": {
+   "n_certified_steps": 17.6,
+   "rmse_in_support": 0.7917579759818084,
+   "rmse_extrapolation": 1.135370514970428,
+   "rmse_in_path": 0.9591008473972973,
+   "rmse_in_memory": 1.27714428777247,
+   "lesion_damage": 0.039278506047926376
+  },
+  "4.0": {
+   "n_certified_steps": 0.0,
+   "rmse_in_support": 1.65792911495453,
+   "rmse_extrapolation": 1.9814218178879606,
+   "rmse_in_path": 1.881847912646807,
+   "rmse_in_memory": 1.65792911495453,
+   "lesion_damage": 0.5484362592369771
+  }
+ },
+ "rule": "certified steps decrease monotonically in sigma and EGC <= EGC-path RMSE at sigma=4",
+ "provenance": {
+  "sources": [
+   "results/raw/J1.3/local"
+  ],
+  "n_rows": 60,
+  "code_sha": [
+   "6a16345-wip"
+  ],
+  "defaults_hash_now": "b883d7921697",
+  "defaults_hash_rows": [],
+  "merged_utc": "2026-12-11T16:01:45Z"
+ }
+}

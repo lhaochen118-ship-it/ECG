@@ -1,0 +1,181 @@
+{
+ "job": "J2.6",
+ "shard": 0,
+ "n_shards": 1,
+ "units": 30,
+ "done_now": 30,
+ "done_before": 0,
+ "failed": 0,
+ "remaining": [],
+ "wall_s": 366.0,
+ "rss_gb": [
+  0.12,
+  0.922
+ ],
+ "workers_final": 3,
+ "code_sha": "bd21d1ee57",
+ "git": null,
+ "host": {
+  "cpu": 4,
+  "python": "3.13.18",
+  "machine": "x86_64"
+ },
+ "versions": {
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "sklearn": "1.10.0",
+  "torch": "2.15.0+cpu"
+ },
+ "unit_walls": [
+  {
+   "uid": "spambase-split0",
+   "wall_s": 158.312,
+   "est_s": 43.8
+  },
+  {
+   "uid": "spambase-split2",
+   "wall_s": 158.693,
+   "est_s": 43.8
+  },
+  {
+   "uid": "spambase-split1",
+   "wall_s": 159.931,
+   "est_s": 43.8
+  },
+  {
+   "uid": "banknote-split0",
+   "wall_s": 6.531,
+   "est_s": 12.3
+  },
+  {
+   "uid": "banknote-split1",
+   "wall_s": 6.25,
+   "est_s": 12.3
+  },
+  {
+   "uid": "banknote-split2",
+   "wall_s": 6.202,
+   "est_s": 12.3
+  },
+  {
+   "uid": "banknote-split3",
+   "wall_s": 6.298,
+   "est_s": 12.3
+  },
+  {
+   "uid": "banknote-split4",
+   "wall_s": 5.957,
+   "est_s": 12.3
+  },
+  {
+   "uid": "qsar_biodeg-split0",
+   "wall_s": 19.283,
+   "est_s": 9.9
+  },
+  {
+   "uid": "qsar_biodeg-split1",
+   "wall_s": 18.437,
+   "est_s": 9.9
+  },
+  {
+   "uid": "qsar_biodeg-split2",
+   "wall_s": 21.787,
+   "est_s": 9.9
+  },
+  {
+   "uid": "qsar_biodeg-split3",
+   "wall_s": 22.306,
+   "est_s": 9.9
+  },
+  {
+   "uid": "qsar_biodeg-split4",
+   "wall_s": 21.584,
+   "est_s": 9.9
+  },
+  {
+   "uid": "diabetes-split0",
+   "wall_s": 6.42,
+   "est_s": 7.9
+  },
+  {
+   "uid": "diabetes-split1",
+   "wall_s": 7.187,
+   "est_s": 7.9
+  },
+  {
+   "uid": "diabetes-split2",
+   "wall_s": 3.749,
+   "est_s": 7.9
+  },
+  {
+   "uid": "diabetes-split3",
+   "wall_s": 5.338,
+   "est_s": 7.9
+  },
+  {
+   "uid": "spambase-split4",
+   "wall_s": 159.975,
+   "est_s": 43.8
+  },
+  {
+   "uid": "blood_transfusion-split0",
+   "wall_s": 2.257,
+   "est_s": 7.7
+  },
+  {
+   "uid": "blood_transfusion-split1",
+   "wall_s": 3.144,
+   "est_s": 7.7
+  },
+  {
+   "uid": "diabetes-split4",
+   "wall_s": 8.177,
+   "est_s": 7.9
+  },
+  {
+   "uid": "blood_transfusion-split2",
+   "wall_s": 3.325,
+   "est_s": 7.7
+  },
+  {
+   "uid": "blood_transfusion-split3",
+   "wall_s": 3.35,
+   "est_s": 7.7
+  },
+  {
+   "uid": "blood_transfusion-split4",
+   "wall_s": 2.318,
+   "est_s": 7.7
+  },
+  {
+   "uid": "spambase-split3",
+   "wall_s": 172.263,
+   "est_s": 43.8
+  },
+  {
+   "uid": "wdbc-split1",
+   "wall_s": 20.117,
+   "est_s": 6.6
+  },
+  {
+   "uid": "wdbc-split0",
+   "wall_s": 21.187,
+   "est_s": 6.6
+  },
+  {
+   "uid": "wdbc-split2",
+   "wall_s": 21.715,
+   "est_s": 6.6
+  },
+  {
+   "uid": "wdbc-split4",
+   "wall_s": 13.318,
+   "est_s": 6.6
+  },
+  {
+   "uid": "wdbc-split3",
+   "wall_s": 15.16,
+   "est_s": 6.6
+  }
+ ]
+}

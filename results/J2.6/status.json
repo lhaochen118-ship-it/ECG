@@ -1,0 +1,212 @@
+{
+ "hypothesis": "H18",
+ "result": "SUPPORT",
+ "complete": true,
+ "not_worse_than_memory": "6/6",
+ "defaults_hashes": [
+  "f3ea541fbf42"
+ ],
+ "table": {
+  "banknote": {
+   "logloss": {
+    "EGC": 0.031135298541414343,
+    "Memory": 0.13114498352364087,
+    "HGB": 0.030999304429890233,
+    "LogReg": 0.0559646911301092,
+    "ECL-v1": 0.05795856075283694
+   },
+   "auc": {
+    "EGC": 1.0,
+    "Memory": 1.0,
+    "HGB": 0.9996357012750454,
+    "LogReg": 0.9993035465552342,
+    "ECL-v1": 0.9994428372441874
+   },
+   "rank": {
+    "HGB": 1,
+    "EGC": 2,
+    "LogReg": 3,
+    "ECL-v1": 4,
+    "Memory": 5
+   },
+   "egc_minus_memory_ci": [
+    -0.10000968498222651,
+    -0.10117939012456571,
+    -0.0984143737721394
+   ],
+   "egc_sig_worse_than_memory": false,
+   "splits": 5,
+   "mean_certified_steps": 16.0
+  },
+  "blood_transfusion": {
+   "logloss": {
+    "EGC": 0.4777773059518669,
+    "Memory": 0.4777773059518669,
+    "HGB": 0.5720129781020636,
+    "LogReg": 0.48915941520035267,
+    "ECL-v1": 0.5353353054031332
+   },
+   "auc": {
+    "EGC": 0.7578947368421053,
+    "Memory": 0.7578947368421053,
+    "HGB": 0.6961988304093568,
+    "LogReg": 0.7418128654970759,
+    "ECL-v1": 0.6020955165692008
+   },
+   "rank": {
+    "EGC": 1,
+    "Memory": 2,
+    "LogReg": 3,
+    "ECL-v1": 4,
+    "HGB": 5
+   },
+   "egc_minus_memory_ci": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "egc_sig_worse_than_memory": false,
+   "splits": 5,
+   "mean_certified_steps": 0.0
+  },
+  "diabetes": {
+   "logloss": {
+    "EGC": 0.4787926153547378,
+    "Memory": 0.4787926153547378,
+    "HGB": 0.624743298363563,
+    "LogReg": 0.47115762935694006,
+    "ECL-v1": 0.48575392283555985
+   },
+   "auc": {
+    "EGC": 0.8400740740740741,
+    "Memory": 0.8400740740740741,
+    "HGB": 0.8167407407407408,
+    "LogReg": 0.8432962962962962,
+    "ECL-v1": 0.8427407407407408
+   },
+   "rank": {
+    "LogReg": 1,
+    "EGC": 2,
+    "Memory": 3,
+    "ECL-v1": 4,
+    "HGB": 5
+   },
+   "egc_minus_memory_ci": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "egc_sig_worse_than_memory": false,
+   "splits": 5,
+   "mean_certified_steps": 0.0
+  },
+  "qsar_biodeg": {
+   "logloss": {
+    "EGC": 0.30856189548947166,
+    "Memory": 0.30856189548947166,
+    "HGB": 0.339282630915286,
+    "LogReg": 0.3137761756358555,
+    "ECL-v1": 0.30082416706606646
+   },
+   "auc": {
+    "EGC": 0.9438430583501006,
+    "Memory": 0.9438430583501006,
+    "HGB": 0.9425251509054325,
+    "LogReg": 0.9333601609657947,
+    "ECL-v1": 0.9378470824949696
+   },
+   "rank": {
+    "ECL-v1": 1,
+    "EGC": 2,
+    "Memory": 3,
+    "LogReg": 4,
+    "HGB": 5
+   },
+   "egc_minus_memory_ci": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "egc_sig_worse_than_memory": false,
+   "splits": 5,
+   "mean_certified_steps": 0.0
+  },
+  "spambase": {
+   "logloss": {
+    "EGC": 0.15115442669170193,
+    "Memory": 0.24299571226254538,
+    "HGB": 0.12499518873204592,
+    "LogReg": 0.21909504972439758,
+    "ECL-v1": 0.1766717104056736
+   },
+   "auc": {
+    "EGC": 0.9867758721131155,
+    "Memory": 0.9792183812711672,
+    "HGB": 0.9899562585779595,
+    "LogReg": 0.9712570475033818,
+    "ECL-v1": 0.9828549423857341
+   },
+   "rank": {
+    "HGB": 1,
+    "EGC": 2,
+    "ECL-v1": 3,
+    "LogReg": 4,
+    "Memory": 5
+   },
+   "egc_minus_memory_ci": [
+    -0.09184128557084344,
+    -0.09710075295361593,
+    -0.08644958777351311
+   ],
+   "egc_sig_worse_than_memory": false,
+   "splits": 5,
+   "mean_certified_steps": 32.0
+  },
+  "wdbc": {
+   "logloss": {
+    "EGC": 0.18371614387087876,
+    "Memory": 0.18371614387087876,
+    "HGB": 0.0988810521490299,
+    "LogReg": 0.07164351276068245,
+    "ECL-v1": 0.1096327408135003
+   },
+   "auc": {
+    "EGC": 0.9971560846560846,
+    "Memory": 0.9971560846560846,
+    "HGB": 0.9939814814814815,
+    "LogReg": 0.9966931216931216,
+    "ECL-v1": 0.9964285714285713
+   },
+   "rank": {
+    "LogReg": 1,
+    "HGB": 2,
+    "ECL-v1": 3,
+    "EGC": 4,
+    "Memory": 5
+   },
+   "egc_minus_memory_ci": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "egc_sig_worse_than_memory": false,
+   "splits": 5,
+   "mean_certified_steps": 0.0
+  }
+ },
+ "rule": "EGC log-loss not significantly worse than memory-only (bootstrap CI over 5 splits) on 6/6",
+ "provenance": {
+  "sources": [
+   "results/raw/J2.6/local"
+  ],
+  "n_rows": 150,
+  "code_sha": [
+   "bd21d1ee57"
+  ],
+  "defaults_hash_now": "f3ea541fbf42",
+  "defaults_hash_rows": [
+   "f3ea541fbf42"
+  ],
+  "merged_utc": "2026-12-11T16:39:56Z"
+ }
+}

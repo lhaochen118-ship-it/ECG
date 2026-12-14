@@ -1,0 +1,3 @@
+ECG_START job=J2.6 shard=0/1 units=30 todo=30 workers=3 cpu=4 code_sha=bd21d1ee57
+[hb] 16:38:36Z elapsed=301s done=13/30 failed=0 rss_gb=(0.12, 0.0)
+ECG_DONE job=J2.6 shard=0 wall=366.0s

@@ -1,0 +1,438 @@
+{
+  "schema_version": "1.1",
+  "project": "ECG",
+  "status": "PLAN_ONLY",
+  "audited_branch": "claude/egc-stronger-memory",
+  "audited_commit": "9e3a996933f4d11f1589a1728bf876bcf7daed33",
+  "owner_approval_required_before_execution": true,
+  "jobs": [
+    {
+      "job_id": "G0-A",
+      "wave": "W0",
+      "direction_id": "COMMON",
+      "depends_on": [],
+      "status": "PLANNED",
+      "description": "Code integrity and reproducibility: seven exact tests"
+    },
+    {
+      "job_id": "G0-B",
+      "wave": "W0",
+      "direction_id": "COMMON",
+      "depends_on": [],
+      "status": "PLANNED",
+      "description": "Statistical validity: eight null designs, 2,000 replications each, plus power"
+    },
+    {
+      "job_id": "G0-C",
+      "wave": "W0",
+      "direction_id": "COMMON",
+      "depends_on": [],
+      "status": "PLANNED",
+      "description": "Baseline refresh: six smoke cases and required model families"
+    },
+    {
+      "job_id": "G0-D",
+      "wave": "W0",
+      "direction_id": "COMMON",
+      "depends_on": [],
+      "status": "PLANNED",
+      "description": "Fresh dataset panel: 24 tasks across six regimes"
+    },
+    {
+      "job_id": "D01-S",
+      "wave": "W1",
+      "direction_id": "D01",
+      "depends_on": [
+        "G0-A",
+        "G0-B",
+        "G0-C",
+        "G0-D"
+      ],
+      "status": "PLANNED_CONDITIONAL",
+      "description": "Run all registered D01 screening test cases."
+    },
+    {
+      "job_id": "D01-D",
+      "wave": "W2",
+      "direction_id": "D01",
+      "depends_on": [
+        "D01-S"
+      ],
+      "status": "PLANNED_CONDITIONAL",
+      "description": "Mechanism-specific development only if D01-S passes."
+    },
+    {
+      "job_id": "D01-C",
+      "wave": "W3",
+      "direction_id": "D01",
+      "depends_on": [
+        "D01-D"
+      ],
+      "status": "PLANNED_CONDITIONAL",
+      "description": "Fresh confirmation only if D01-D passes and direction is selected."
+    },
+    {
+      "job_id": "D02-S",
+      "wave": "W1",
+      "direction_id": "D02",
+      "depends_on": [
+        "G0-A",
+        "G0-B",
+        "G0-C",
+        "G0-D"
+      ],
+      "status": "PLANNED_CONDITIONAL",
+      "description": "Run all registered D02 screening test cases."
+    },
+    {
+      "job_id": "D02-D",
+      "wave": "W2",
+      "direction_id": "D02",
+      "depends_on": [
+        "D02-S"
+      ],
+      "status": "PLANNED_CONDITIONAL",
+      "description": "Mechanism-specific development only if D02-S passes."
+    },
+    {
+      "job_id": "D02-C",
+      "wave": "W3",
+      "direction_id": "D02",
+      "depends_on": [
+        "D02-D"
+      ],
+      "status": "PLANNED_CONDITIONAL",
+      "description": "Fresh confirmation only if D02-D passes and direction is selected."
+    },
+    {
+      "job_id": "D03-S",
+      "wave": "W1",
+      "direction_id": "D03",
+      "depends_on": [
+        "G0-A",
+        "G0-B",
+        "G0-C",
+        "G0-D"
+      ],
+      "status": "PLANNED_CONDITIONAL",
+      "description": "Run all registered D03 screening test cases."
+    },
+    {
+      "job_id": "D03-D",
+      "wave": "W2",
+      "direction_id": "D03",
+      "depends_on": [
+        "D03-S"
+      ],
+      "status": "PLANNED_CONDITIONAL",
+      "description": "Mechanism-specific development only if D03-S passes."
+    },
+    {
+      "job_id": "D03-C",
+      "wave": "W3",
+      "direction_id": "D03",
+      "depends_on": [
+        "D03-D"
+      ],
+      "status": "PLANNED_CONDITIONAL",
+      "description": "Fresh confirmation only if D03-D passes and direction is selected."
+    },
+    {
+      "job_id": "D04-S",
+      "wave": "W1",
+      "direction_id": "D04",
+      "depends_on": [
+        "G0-A",
+        "G0-B",
+        "G0-C",
+        "G0-D"
+      ],
+      "status": "PLANNED_CONDITIONAL",
+      "description": "Run all registered D04 screening test cases."
+    },
+    {
+      "job_id": "D04-D",
+      "wave": "W2",
+      "direction_id": "D04",
+      "depends_on": [
+        "D04-S"
+      ],
+      "status": "PLANNED_CONDITIONAL",
+      "description": "Mechanism-specific development only if D04-S passes."
+    },
+    {
+      "job_id": "D04-C",
+      "wave": "W3",
+      "direction_id": "D04",
+      "depends_on": [
+        "D04-D"
+      ],
+      "status": "PLANNED_CONDITIONAL",
+      "description": "Fresh confirmation only if D04-D passes and direction is selected."
+    },
+    {
+      "job_id": "D05-S",
+      "wave": "W1",
+      "direction_id": "D05",
+      "depends_on": [
+        "G0-A",
+        "G0-B",
+        "G0-C",
+        "G0-D"
+      ],
+      "status": "PLANNED_CONDITIONAL",
+      "description": "Run all registered D05 screening test cases."
+    },
+    {
+      "job_id": "D05-D",
+      "wave": "W2",
+      "direction_id": "D05",
+      "depends_on": [
+        "D05-S"
+      ],
+      "status": "PLANNED_CONDITIONAL",
+      "description": "Mechanism-specific development only if D05-S passes."
+    },
+    {
+      "job_id": "D05-C",
+      "wave": "W3",
+      "direction_id": "D05",
+      "depends_on": [
+        "D05-D"
+      ],
+      "status": "PLANNED_CONDITIONAL",
+      "description": "Fresh confirmation only if D05-D passes and direction is selected."
+    },
+    {
+      "job_id": "D06-S",
+      "wave": "W1",
+      "direction_id": "D06",
+      "depends_on": [
+        "G0-A",
+        "G0-B",
+        "G0-C",
+        "G0-D"
+      ],
+      "status": "PLANNED_CONDITIONAL",
+      "description": "Run all registered D06 screening test cases."
+    },
+    {
+      "job_id": "D06-D",
+      "wave": "W2",
+      "direction_id": "D06",
+      "depends_on": [
+        "D06-S"
+      ],
+      "status": "PLANNED_CONDITIONAL",
+      "description": "Mechanism-specific development only if D06-S passes."
+    },
+    {
+      "job_id": "D06-C",
+      "wave": "W3",
+      "direction_id": "D06",
+      "depends_on": [
+        "D06-D"
+      ],
+      "status": "PLANNED_CONDITIONAL",
+      "description": "Fresh confirmation only if D06-D passes and direction is selected."
+    },
+    {
+      "job_id": "D07-S",
+      "wave": "W1",
+      "direction_id": "D07",
+      "depends_on": [
+        "G0-A",
+        "G0-B",
+        "G0-C",
+        "G0-D"
+      ],
+      "status": "PLANNED_CONDITIONAL",
+      "description": "Run all registered D07 screening test cases."
+    },
+    {
+      "job_id": "D07-D",
+      "wave": "W2",
+      "direction_id": "D07",
+      "depends_on": [
+        "D07-S"
+      ],
+      "status": "PLANNED_CONDITIONAL",
+      "description": "Mechanism-specific development only if D07-S passes."
+    },
+    {
+      "job_id": "D07-C",
+      "wave": "W3",
+      "direction_id": "D07",
+      "depends_on": [
+        "D07-D"
+      ],
+      "status": "PLANNED_CONDITIONAL",
+      "description": "Fresh confirmation only if D07-D passes and direction is selected."
+    },
+    {
+      "job_id": "D08-S",
+      "wave": "W1",
+      "direction_id": "D08",
+      "depends_on": [
+        "G0-A",
+        "G0-B",
+        "G0-C",
+        "G0-D"
+      ],
+      "status": "PLANNED_CONDITIONAL",
+      "description": "Run all registered D08 screening test cases."
+    },
+    {
+      "job_id": "D08-D",
+      "wave": "W2",
+      "direction_id": "D08",
+      "depends_on": [
+        "D08-S"
+      ],
+      "status": "PLANNED_CONDITIONAL",
+      "description": "Mechanism-specific development only if D08-S passes."
+    },
+    {
+      "job_id": "D08-C",
+      "wave": "W3",
+      "direction_id": "D08",
+      "depends_on": [
+        "D08-D"
+      ],
+      "status": "PLANNED_CONDITIONAL",
+      "description": "Fresh confirmation only if D08-D passes and direction is selected."
+    },
+    {
+      "job_id": "D09-S",
+      "wave": "W1",
+      "direction_id": "D09",
+      "depends_on": [
+        "G0-A",
+        "G0-B",
+        "G0-C",
+        "G0-D"
+      ],
+      "status": "PLANNED_CONDITIONAL",
+      "description": "Run all registered D09 screening test cases."
+    },
+    {
+      "job_id": "D09-D",
+      "wave": "W2",
+      "direction_id": "D09",
+      "depends_on": [
+        "D09-S"
+      ],
+      "status": "PLANNED_CONDITIONAL",
+      "description": "Mechanism-specific development only if D09-S passes."
+    },
+    {
+      "job_id": "D09-C",
+      "wave": "W3",
+      "direction_id": "D09",
+      "depends_on": [
+        "D09-D"
+      ],
+      "status": "PLANNED_CONDITIONAL",
+      "description": "Fresh confirmation only if D09-D passes and direction is selected."
+    },
+    {
+      "job_id": "D10-S",
+      "wave": "W1",
+      "direction_id": "D10",
+      "depends_on": [
+        "G0-A",
+        "G0-B",
+        "G0-C",
+        "G0-D"
+      ],
+      "status": "PLANNED_CONDITIONAL",
+      "description": "Run all registered D10 screening test cases."
+    },
+    {
+      "job_id": "D10-D",
+      "wave": "W2",
+      "direction_id": "D10",
+      "depends_on": [
+        "D10-S"
+      ],
+      "status": "PLANNED_CONDITIONAL",
+      "description": "Mechanism-specific development only if D10-S passes."
+    },
+    {
+      "job_id": "D10-C",
+      "wave": "W3",
+      "direction_id": "D10",
+      "depends_on": [
+        "D10-D"
+      ],
+      "status": "PLANNED_CONDITIONAL",
+      "description": "Fresh confirmation only if D10-D passes and direction is selected."
+    },
+    {
+      "job_id": "D11-S",
+      "wave": "W1",
+      "direction_id": "D11",
+      "depends_on": [
+        "G0-A",
+        "G0-B",
+        "G0-C",
+        "G0-D"
+      ],
+      "status": "PLANNED_CONDITIONAL",
+      "description": "Run all registered D11 screening test cases."
+    },
+    {
+      "job_id": "D11-D",
+      "wave": "W2",
+      "direction_id": "D11",
+      "depends_on": [
+        "D11-S"
+      ],
+      "status": "PLANNED_CONDITIONAL",
+      "description": "Mechanism-specific development only if D11-S passes."
+    },
+    {
+      "job_id": "D11-C",
+      "wave": "W3",
+      "direction_id": "D11",
+      "depends_on": [
+        "D11-D"
+      ],
+      "status": "PLANNED_CONDITIONAL",
+      "description": "Fresh confirmation only if D11-D passes and direction is selected."
+    },
+    {
+      "job_id": "D12-S",
+      "wave": "W1",
+      "direction_id": "D12",
+      "depends_on": [
+        "G0-A",
+        "G0-B",
+        "G0-C",
+        "G0-D"
+      ],
+      "status": "PLANNED_CONDITIONAL",
+      "description": "Run all registered D12 screening test cases."
+    },
+    {
+      "job_id": "D12-D",
+      "wave": "W2",
+      "direction_id": "D12",
+      "depends_on": [
+        "D12-S"
+      ],
+      "status": "PLANNED_CONDITIONAL",
+      "description": "Mechanism-specific development only if D12-S passes."
+    },
+    {
+      "job_id": "D12-C",
+      "wave": "W3",
+      "direction_id": "D12",
+      "depends_on": [
+        "D12-D"
+      ],
+      "status": "PLANNED_CONDITIONAL",
+      "description": "Fresh confirmation only if D12-D passes and direction is selected."
+    }
+  ]
+}

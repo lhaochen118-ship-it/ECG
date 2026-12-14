@@ -1,0 +1,135 @@
+T01 B0 ROW 2.3156 0.0 [] [] 0 1s
+T01 B2 ROW 0.5706 0.0488 [] [] 0 6s
+T01 B3 ROW 0.572 0.0417 [] [] 0 6s
+T01 M1 ROW 0.5815 0.0368 [] [4, 7] 5 6s
+T01 B1 ROW 0.5707 -0.0023 [] [] 0 8s
+T01 M1-noRollback ROW 0.5815 0.0368 [] [4, 7] 5 6s
+T01 M1-noDetector ROW 0.5811 0.026 [] [] 4 6s
+T02 B0 ROW 0.4015 0.0 [] [] 0 1s
+T01 M1-noReplay ROW 0.604 0.0724 [] [4, 7] 2 6s
+T02 B2 ROW 0.3936 0.0432 [] [] 0 2s
+T01 M1-fixedThr ROW 0.5815 0.0368 [] [4, 7] 5 6s
+T02 B1 ROW 0.3644 -0.0062 [] [] 0 3s
+T02 B3 ROW 0.3737 0.0005 [] [] 0 2s
+T02 M1-noRollback ROW 0.3787 -0.0058 [] [] 2 2s
+T02 M1 ROW 0.3787 -0.0058 [] [] 2 3s
+T02 M1-noDetector ROW 0.3787 -0.0058 [] [] 2 2s
+T02 M1-noReplay ROW 0.3988 0.0492 [] [] 1 2s
+T03 B0 ROW 0.7364 0.0 [] [] 0 1s
+T02 M1-fixedThr ROW 0.3787 -0.0079 [] [] 3 3s
+T03 B2 ROW 0.6608 0.2175 [] [] 0 2s
+T03 B3 ROW 0.619 0.1083 [] [] 0 2s
+T03 B1 ROW 0.6461 0.0232 [] [] 0 3s
+T03 M1-noRollback ROW 0.6549 0.2315 [] [4, 7] 4 2s
+T03 M1 ROW 0.6461 0.2476 [7] [4] 2 2s
+T03 M1-noDetector ROW 0.6296 0.0897 [7] [] 7 2s
+T03 M1-noReplay ROW 0.6626 0.2676 [7] [4] 1 2s
+T04 B0 ROW 1.0219 0.0 [] [] 0 1s
+T03 M1-fixedThr ROW 0.6383 0.2262 [] [4, 7] 5 2s
+T04 B2 ROW 0.6846 0.7509 [] [] 0 2s
+T04 B3 ROW 0.6799 0.2243 [] [] 0 2s
+T04 B1 ROW 0.7603 0.0364 [] [] 0 3s
+T04 M1-noRollback ROW 0.65 0.4375 [] [4, 7, 8] 5 2s
+T04 M1 ROW 0.65 0.4375 [] [4, 7, 8] 5 2s
+T04 M1-noDetector ROW 0.6962 0.1897 [] [] 8 2s
+T04 M1-noReplay ROW 0.656 0.8187 [] [4, 7, 8] 4 2s
+T05 B0 ROW 0.4855 0.0 [] [] 0 1s
+T04 M1-fixedThr ROW 0.642 0.5698 [] [4, 7, 8] 7 3s
+T05 B2 ROW 0.4626 0.0018 [] [] 0 2s
+T05 B3 ROW 0.4612 0.0043 [] [] 0 2s
+T05 B1 ROW 0.4534 -0.0028 [] [] 0 3s
+T05 M1-noRollback ROW 0.4657 -0.0031 [] [] 1 2s
+T05 M1 ROW 0.4657 -0.0031 [] [] 1 3s
+T05 M1-noDetector ROW 0.4657 -0.0031 [] [] 1 2s
+T05 M1-noReplay ROW 0.4853 0.0 [] [] 0 2s
+T01 B0 ROW 2.3498 0.0 [] [] 0 1s
+T05 M1-fixedThr ROW 0.4668 -0.0039 [] [] 2 2s
+T01 B2 ROW 0.5881 0.0433 [] [] 0 5s
+T01 B3 ROW 0.5901 0.0307 [] [] 0 6s
+T01 B1 ROW 0.5847 0.0012 [] [] 0 8s
+T01 M1 ROW 0.5998 0.0389 [] [4, 7] 4 7s
+T01 M1-noRollback ROW 0.5998 0.0389 [] [4, 7] 4 6s
+T02 B0 ROW 0.4114 0.0 [] [] 0 1s
+T01 M1-noDetector ROW 0.5977 0.0233 [] [] 4 6s
+T01 M1-noReplay ROW 0.6117 0.0685 [] [4, 7] 2 5s
+T02 B2 ROW 0.412 0.0115 [] [] 0 2s
+T02 B1 ROW 0.3789 -0.0028 [] [] 0 3s
+T01 M1-fixedThr ROW 0.5995 0.0337 [] [4, 7] 5 6s
+T02 B3 ROW 0.3869 0.0061 [] [] 0 2s
+T02 M1 ROW 0.4081 0.0274 [9] [7, 8, 9, 10] 4 2s
+T02 M1-noRollback ROW 0.4057 0.0198 [] [7, 8, 9] 4 2s
+T02 M1-noReplay ROW 0.4211 0.0414 [] [] 1 2s
+T02 M1-noDetector ROW 0.3996 -0.0031 [] [] 4 2s
+T03 B0 ROW 0.7448 0.0 [] [] 0 1s
+T02 M1-fixedThr ROW 0.3996 0.0178 [] [7, 8] 5 2s
+T03 B2 ROW 0.6718 0.207 [] [] 0 2s
+T03 B3 ROW 0.6246 0.1132 [] [] 0 2s
+T03 B1 ROW 0.6519 0.0233 [] [] 0 3s
+T03 M1 ROW 0.6408 0.2165 [] [4, 7] 5 2s
+T03 M1-noRollback ROW 0.6408 0.2165 [] [4, 7] 5 2s
+T03 M1-noDetector ROW 0.6345 0.0877 [7] [] 6 2s
+T03 M1-noReplay ROW 0.6713 0.266 [7] [4] 1 2s
+T04 B0 ROW 1.048 0.0 [] [] 0 1s
+T03 M1-fixedThr ROW 0.6463 0.2242 [] [4, 7] 6 3s
+T04 B3 ROW 0.6819 0.2253 [] [] 0 2s
+T04 B2 ROW 0.6873 0.7852 [] [] 0 2s
+T04 B1 ROW 0.7613 0.0402 [] [] 0 3s
+T04 M1-noRollback ROW 0.6345 0.5775 [] [4, 7, 8] 7 2s
+T04 M1-noDetector ROW 0.698 0.1862 [] [] 8 2s
+T04 M1 ROW 0.6345 0.5775 [] [4, 7, 8] 7 3s
+T04 M1-noReplay ROW 0.6685 0.8686 [] [4, 7, 8] 4 2s
+T05 B0 ROW 0.4819 0.0 [] [] 0 1s
+T04 M1-fixedThr ROW 0.64 0.5805 [] [4, 7, 8] 7 2s
+T05 B2 ROW 0.4717 -0.0034 [] [] 0 2s
+T05 B3 ROW 0.4703 -0.0006 [] [] 0 2s
+T05 B1 ROW 0.4634 -0.0052 [] [] 0 3s
+T05 M1-noReplay ROW 0.497 0.0 [] [] 0 2s
+T05 M1 ROW 0.477 -0.0042 [] [] 1 2s
+T05 M1-noRollback ROW 0.477 -0.0042 [] [] 1 2s
+T05 M1-noDetector ROW 0.477 -0.0042 [] [] 1 2s
+T01 B0 ROW 2.3385 0.0 [] [] 0 1s
+T05 M1-fixedThr ROW 0.4722 -0.001 [] [] 2 3s
+T01 B2 ROW 0.5582 0.046 [] [] 0 5s
+T01 B3 ROW 0.5655 0.0246 [] [] 0 5s
+T01 B1 ROW 0.5544 -0.0049 [] [] 0 8s
+T01 M1 ROW 0.5687 0.031 [] [4, 7] 5 6s
+T01 M1-noRollback ROW 0.5687 0.031 [] [4, 7] 5 5s
+T02 B0 ROW 0.3985 0.0 [] [] 0 1s
+T01 M1-noDetector ROW 0.5709 0.0144 [] [] 5 6s
+T01 M1-noReplay ROW 0.592 0.0747 [] [4, 7] 3 6s
+T02 B2 ROW 0.4012 0.0107 [] [] 0 2s
+T02 B1 ROW 0.3741 -0.0082 [] [] 0 3s
+T01 M1-fixedThr ROW 0.5687 0.031 [] [4, 7] 5 6s
+T02 B3 ROW 0.3852 0.0008 [] [] 0 2s
+T02 M1 ROW 0.3794 -0.0041 [] [] 2 2s
+T02 M1-noRollback ROW 0.3794 -0.0041 [] [] 2 2s
+T02 M1-noDetector ROW 0.3794 -0.0041 [] [] 2 2s
+T02 M1-noReplay ROW 0.3972 0.0426 [] [] 1 2s
+T03 B0 ROW 0.7621 0.0 [] [] 0 1s
+T02 M1-fixedThr ROW 0.3794 -0.0041 [] [] 2 3s
+T03 B2 ROW 0.6635 0.2048 [] [] 0 2s
+T03 B3 ROW 0.6173 0.1093 [] [] 0 2s
+T03 B1 ROW 0.6492 0.0194 [] [] 0 3s
+T03 M1-noRollback ROW 0.6383 0.2499 [] [4, 7] 4 2s
+T03 M1-noDetector ROW 0.6322 0.0817 [7] [] 6 2s
+T03 M1 ROW 0.6383 0.2499 [] [4, 7] 4 3s
+T03 M1-noReplay ROW 0.6551 0.2871 [7] [4] 1 2s
+T04 B0 ROW 1.0723 0.0 [] [] 0 1s
+T04 B2 ROW 0.6836 0.8075 [] [] 0 2s
+T03 M1-fixedThr ROW 0.6324 0.2202 [] [4, 7] 5 3s
+T04 B3 ROW 0.6796 0.2232 [] [] 0 2s
+T04 B1 ROW 0.7647 0.0334 [] [] 0 3s
+T04 M1-noRollback ROW 0.6289 0.6105 [] [4, 7, 8] 7 2s
+T04 M1-noDetector ROW 0.7117 0.1837 [8] [] 7 2s
+T04 M1 ROW 0.6289 0.6105 [] [4, 7, 8] 7 3s
+T04 M1-noReplay ROW 0.655 0.9809 [] [4, 7, 8] 4 2s
+T05 B0 ROW 0.4756 0.0 [] [] 0 1s
+T04 M1-fixedThr ROW 0.6289 0.6105 [] [4, 7, 8] 7 2s
+T05 B2 ROW 0.4625 -0.0013 [] [] 0 2s
+T05 B1 ROW 0.456 -0.007 [] [] 0 3s
+T05 B3 ROW 0.4622 -0.0016 [] [] 0 2s
+T05 M1-noRollback ROW 0.4678 -0.0029 [] [] 1 2s
+T05 M1 ROW 0.4678 -0.0029 [] [] 1 3s
+T05 M1-noReplay ROW 0.4856 0.0 [] [] 0 2s
+T05 M1-noDetector ROW 0.4678 -0.0029 [] [] 1 2s
+T05 M1-fixedThr ROW 0.4678 -0.0029 [] [] 1 3s

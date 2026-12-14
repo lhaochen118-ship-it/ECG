@@ -1,0 +1,71 @@
+{
+ "job": "J2.8",
+ "shard": 1,
+ "n_shards": 2,
+ "units": 8,
+ "done_now": 8,
+ "done_before": 0,
+ "failed": 0,
+ "remaining": [],
+ "wall_s": 1250.5,
+ "rss_gb": [
+  0.035,
+  15.121
+ ],
+ "workers_final": 1,
+ "code_sha": "88128bbcef",
+ "git": null,
+ "host": {
+  "cpu": 4,
+  "python": "3.13.18",
+  "machine": "x86_64"
+ },
+ "versions": {
+  "numpy": "2.1.3",
+  "scipy": "1.16.3",
+  "sklearn": "1.6.1",
+  "torch": "2.11.0+cpu"
+ },
+ "unit_walls": [
+  {
+   "uid": "kernel_memory_only-n20000",
+   "wall_s": 1156.75,
+   "est_s": 1800.0
+  },
+  {
+   "uid": "egc_kernel-n5000",
+   "wall_s": 54.594,
+   "est_s": 50.0
+  },
+  {
+   "uid": "kernel_memory_only-n5000",
+   "wall_s": 23.579,
+   "est_s": 30.0
+  },
+  {
+   "uid": "egc_kernel-n1000",
+   "wall_s": 7.409,
+   "est_s": 5.0
+  },
+  {
+   "uid": "hgb-n20000",
+   "wall_s": 1.892,
+   "est_s": 2.0
+  },
+  {
+   "uid": "kernel_memory_only-n1000",
+   "wall_s": 1.765,
+   "est_s": 2.0
+  },
+  {
+   "uid": "hgb-n1000",
+   "wall_s": 1.694,
+   "est_s": 1.0
+  },
+  {
+   "uid": "hgb-n5000",
+   "wall_s": 1.725,
+   "est_s": 1.0
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{"delta": 0, "sizes": "bal", "icc": 0.6, "method": "grid", "R": 10000, "rej100": 0, "rej200": 14, "n80": null, "median_stop": 401.0, "secs": 1.997}
+{"delta": 0, "sizes": "bal", "icc": 0.6, "method": "agrapa", "R": 10000, "rej100": 65, "rej200": 157, "n80": null, "median_stop": 401.0, "secs": 0.18}
+{"delta": 0, "sizes": "1to50", "icc": 0.6, "method": "grid", "R": 10000, "rej100": 2, "rej200": 16, "n80": null, "median_stop": 401.0, "secs": 1.973}
+{"delta": 0, "sizes": "1to50", "icc": 0.6, "method": "agrapa", "R": 10000, "rej100": 67, "rej200": 129, "n80": null, "median_stop": 401.0, "secs": 0.188}
+{"delta": 0.2, "sizes": "bal", "icc": 0.6, "method": "grid", "R": 2000, "rej100": 186, "rej200": 1281, "n80": 243.20000000000005, "median_stop": 173.0, "secs": 0.395}
+{"delta": 0.2, "sizes": "bal", "icc": 0.6, "method": "agrapa", "R": 2000, "rej100": 863, "rej200": 1673, "n80": 185.20000000000005, "median_stop": 111.0, "secs": 0.028}
+{"delta": 0.2, "sizes": "1to50", "icc": 0.6, "method": "grid", "R": 2000, "rej100": 186, "rej200": 1218, "n80": 260.0, "median_stop": 178.0, "secs": 0.364}
+{"delta": 0.2, "sizes": "1to50", "icc": 0.6, "method": "agrapa", "R": 2000, "rej100": 803, "rej200": 1585, "n80": 206.0, "median_stop": 119.0, "secs": 0.031}
