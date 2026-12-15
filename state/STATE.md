@@ -1,9 +1,10 @@
 > **Cập nhật 2026-12-14:** bảng bên dưới là của EGC v2 (12/12). Từ đó đã chạy:
 > - research_v3 (`research_v3/STATUS_V3.md`);
 > - research_v4 (`research_v4/STATUS_V4.md`);
-> - research_v5 / V5.1 CSRA (`research_v5/STATUS_V5.md`, `research_v5/HANDOFF_V5.md`).
+> - research_v5 / V5.1 CSRA (`research_v5/STATUS_V5.md`, `research_v5/HANDOFF_V5.md`);
+> - **research_v6 / V6.0 SABER (2026-12-15): `research_v6/STATUS_V6.md`, `research_v6/HANDOFF_V6.md`. W2, W3 gate FAIL → W4 NOT_RUN.**
 >
-> Quyết định mới: D-022..D-025 trong `state/DECISIONS.md`. Ba việc tiếp theo: xem `research_v5/HANDOFF_V5.md` §6.
+> Quyết định mới: D-022..D-030 trong `state/DECISIONS.md`. Việc tiếp theo: `research_v6/HANDOFF_V6.md` §7 + `research_v6/NEXT_BATCH_IDEAS.md`.
 
 # STATE (cập nhật 2026-12-12 09:20 UTC — mọi job đã xong; loop dừng)
 
