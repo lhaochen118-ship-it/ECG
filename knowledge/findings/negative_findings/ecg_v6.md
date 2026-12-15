@@ -30,3 +30,14 @@ Nguồn tổng: `research_v6/HANDOFF_V6.md`, `research_v6/FINAL_REPORT_V6.md`. S
 
 ### V6-S1-16 — Phân bổ nhãn thích nghi không giúp
 - **Bằng chứng:** trung vị số nhãn tới khi chứng nhận: adaptive 500 so với uniform 400 (hinoiseA); 400 so với 600 (onebin).
+
+### V6-W3 — SABER ở L_w=.25 chứng nhận 0/100 unit trên dữ liệu thật; retrain thắng
+- **Bằng chứng:** NO_UPDATE 100/100.
+- **Ở L_w=0:** temporal 40/40, california 2/10, diamonds 1/10, còn lại 0.
+- **So sánh:** retrain_HSV thắng gấp 5–50 lần trên IID; recent_only/recency_weighted/ScoreStop thắng trên temporal.
+- **Lesion:** SABER_local_no_cert có gain dương trên 10/10 → chứng nhận quá bảo thủ (κ, α bị chia mỏng).
+- **Nguồn:** `research_v6/results/W3-DEV/REPORT.md`.
+
+### V6-W3-A1 — Ngưỡng round-off tuyệt đối (1e-10) hỏng khi |y| lớn
+- **Bằng chứng:** 9/50 unit lỗi (diamonds/california/salaries). Đã sửa bằng ngưỡng tương đối (D-030).
+- **Bài học:** mọi kiểm tra số học phải tương đối theo thang của dữ liệu.
