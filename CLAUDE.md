@@ -1,7 +1,7 @@
 # CLAUDE.md — ECG (EGC v2.0: Evidence-Gated Consolidation)
 
 Đọc theo thứ tự, chỉ mở đúng phần cần (T1):
-0. **Mới nhất (2026-12-14): `research_v5/HANDOFF_V5.md` + `research_v5/STATUS_V5.md`** (V3→V4→V5.1, toàn bộ kết quả, giả thuyết, hướng tiếp).
+0. **Mới nhất (2026-12-15): `research_v6/HANDOFF_V6.md` + `research_v6/STATUS_V6.md` (SABER V6.0); trước đó `research_v5/HANDOFF_V5.md` + `research_v5/STATUS_V5.md`** (V3→V4→V5.1, toàn bộ kết quả, giả thuyết, hướng tiếp).
 1. File này. 1b. `docs/HANDOFF.md` (chuyển giao đầy đủ: kết quả, giả thuyết, suy luận, việc tiếp) + `docs/DIRECTION_B_STRONGER_MEMORY.md` (hướng b). 2. `state/STATE.md` (3 việc tiếp theo + blocker). 3. `docs/IMPLEMENTATION_PLAN.md` (chia việc, luồng,
    slot). 4. `docs/OPS_PLAYBOOK.md` (bài học → cơ chế trong code). 5. Kế hoạch gốc: `docs/plan/` (RESEARCH_MASTER_PLAN,
    EXPERIMENT_REGISTRY.json, EXECUTION_PLAN.yaml, ALGORITHM_SPECIFICATION.md) — nguồn sự thật về khoa học.
@@ -26,6 +26,11 @@
 - Đổi hướng nghiên cứu, mở PR, xoá dữ liệu, viết lại lịch sử git: hỏi chủ dự án.
 
 ## Vận hành (tóm tắt; chi tiết `docs/OPS_PLAYBOOK.md`)
+- **Quy tắc giao tiếp & tự chủ (chủ dự án 2026-12-15, D-028; chi tiết `research_v6/OPS_RULES_V6.md`):** hạn chế in nội dung
+  ra màn hình — chỉ hiện thanh tiến độ %; khi xong (hầu hết) mới báo kết quả tích cực/tiêu cực trên bao nhiêu test case.
+  Không dừng lại hỏi ý kiến; hướng/ý tưởng mới tự nghĩ ra → ghi vào repo (`research_v6/NEXT_BATCH_IDEAS.md`) để lần
+  sau chạy đồng loạt. Không cần phát cảnh báo về token Kaggle/HuggingFace (vẫn KHÔNG commit token). Chỉ hỏi khi gặp
+  vấn đề môi trường hoặc cần thêm acc Kaggle để tăng tốc.
 - Điều phối: `python ops/kq.py loop ops/plan.json` (nền) ; trạng thái `python ops/kq.py status`; plan sinh bởi
   `python ops/make_plan.py`. State bền ở `$SCRATCH/kqwork/` (sống qua restart container), bản ẩn danh
   `ops/state_anon.json`.

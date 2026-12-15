@@ -1,0 +1,154 @@
+{
+ "A0-01": {
+  "fail": 0,
+  "failed_units": 0,
+  "n": 20,
+  "verdict": "PASS"
+ },
+ "A0-02": {
+  "fail": 0,
+  "failed_units": 0,
+  "n": 20,
+  "verdict": "PASS"
+ },
+ "A0-03": {
+  "fail": 0,
+  "failed_units": 0,
+  "n": 50,
+  "verdict": "PASS"
+ },
+ "A0-04": {
+  "fail": 0,
+  "failed_units": 0,
+  "n": 20,
+  "verdict": "PASS"
+ },
+ "A0-05": {
+  "fail": 0,
+  "failed_units": 0,
+  "n": 10000,
+  "verdict": "PASS"
+ },
+ "A0-06": {
+  "fail": 0,
+  "failed_units": 0,
+  "n": 10000,
+  "verdict": "PASS"
+ },
+ "A0-07": {
+  "fail": 0,
+  "failed_units": 0,
+  "n": 100,
+  "verdict": "PASS"
+ },
+ "A0-08": {
+  "fail": 0,
+  "failed_units": 0,
+  "n": 10000,
+  "verdict": "PASS"
+ },
+ "A0-09": {
+  "design0": {
+   "cp_upper95": 0.033587428098608846,
+   "failed_units": 0,
+   "k": 24,
+   "limit": 0.035,
+   "n": 1000,
+   "rate": 0.024,
+   "verdict": "PASS"
+  },
+  "design1": {
+   "cp_upper95": 0.018141892240076254,
+   "failed_units": 0,
+   "k": 11,
+   "limit": 0.035,
+   "n": 1000,
+   "rate": 0.011,
+   "verdict": "PASS"
+  },
+  "design2": {
+   "cp_upper95": 0.028930122851398708,
+   "failed_units": 0,
+   "k": 20,
+   "limit": 0.035,
+   "n": 1000,
+   "rate": 0.02,
+   "verdict": "PASS"
+  }
+ },
+ "A0-10": {
+  "fail": 0,
+  "failed_units": 0,
+  "n": 10000,
+  "verdict": "PASS"
+ },
+ "A0-11": {
+  "fail": 0,
+  "failed_units": 0,
+  "n": 100,
+  "verdict": "PASS"
+ },
+ "A0-12": {
+  "cp_upper95": 0.005973551516349557,
+  "failed_units": 0,
+  "k": 0,
+  "limit": 0.035,
+  "n": 500,
+  "rate": 0.0,
+  "verdict": "PASS"
+ },
+ "A0-13": {
+  "fail": 0,
+  "failed_units": 0,
+  "n": 10000,
+  "verdict": "PASS"
+ },
+ "A0-14": {
+  "cp_upper95": 0.041019868160438115,
+  "failed_units": 0,
+  "k": 13,
+  "limit": 0.035,
+  "n": 500,
+  "rate": 0.026,
+  "verdict": "FAIL"
+ },
+ "A0-15": {
+  "fail": 0,
+  "failed_units": 0,
+  "n": 10000,
+  "verdict": "PASS"
+ },
+ "A0-16": {
+  "fail": 0,
+  "failed_units": 0,
+  "n": 1000,
+  "verdict": "PASS"
+ },
+ "A0-17": {
+  "cp_upper95": 0.029513049607039925,
+  "failed_units": 0,
+  "k": 0,
+  "limit": 0.035,
+  "n": 100,
+  "rate": 0.0,
+  "verdict": "PASS"
+ },
+ "A0-18": {
+  "fail": 0,
+  "failed_units": 0,
+  "n": 100,
+  "verdict": "PASS"
+ },
+ "A0-19": {
+  "fail": 0,
+  "failed_units": 0,
+  "n": 1000,
+  "verdict": "PASS"
+ },
+ "A0-20": {
+  "fail": 0,
+  "failed_units": 0,
+  "n": 58,
+  "verdict": "PASS"
+ }
+}

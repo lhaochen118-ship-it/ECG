@@ -1,0 +1,23 @@
+{
+ "A0-01": "PASS",
+ "A0-02": "PASS",
+ "A0-03": "PASS",
+ "A0-04": "PASS",
+ "A0-05": "PASS",
+ "A0-06": "PASS",
+ "A0-07": "PASS",
+ "A0-08": "PASS",
+ "A0-09": "PASS",
+ "A0-10": "PASS",
+ "A0-11": "PASS",
+ "A0-12": "PASS",
+ "A0-13": "PASS",
+ "A0-14": "FAIL",
+ "A0-15": "PASS",
+ "A0-16": "PASS",
+ "A0-17": "PASS",
+ "A0-18": "PASS",
+ "A0-19": "PASS",
+ "A0-20": "PASS",
+ "W1_GATE": "FAIL"
+}

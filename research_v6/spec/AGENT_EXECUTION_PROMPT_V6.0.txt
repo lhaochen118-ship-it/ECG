@@ -1,0 +1,64 @@
+AGENT EXECUTION PROMPT — ECG SABER V6.0
+
+ROLE
+Act as a mathematically rigorous ML researcher and implementation engineer. Execute SABER V6.0 exactly. Do not interpret assumptions loosely or report unrun experiments as completed.
+
+REPOSITORY
+https://github.com/lhaochen118-ship-it/ECG
+Audited main HEAD: 0b3b08f9497a10b89a0f741b75faa31c5f042dcc
+
+FIRST ACTIONS
+1. Verify current HEAD, branch, working tree and data usage ledger.
+2. Read V5 handoff, final report, E3b full result, E3 red flag, P2 and S2 reports.
+3. Read every V6 file in this package.
+4. Read full papers and appendices for ScoreStop, aLTT, weighted risk control under shift, Anytime-Valid Conformal Risk Control, Choi PPC and Certify or Refuse.
+5. Do not start W1 until W0 novelty and data gates pass.
+
+METHOD
+- F trained on H and frozen.
+- One residual path G selected using S only.
+- Partition/support gate fixed using registered metadata/unlabeled design data.
+- Finite scale grid includes zero.
+- Simultaneous betting lower confidence sequences for every registered bin/scale pair on V.
+- Target bin-mass confidence set from independent U_T^mass.
+- Robust LP over simplex/box intersection.
+- Within-bin shift penalty kappa = B/2 * (exp(L_w*h)-1).
+- Deploy exactly the predictor that was certified.
+
+CRITICAL NO-LEAKAGE RULES
+- Path-only builder must not accept y_V.
+- Do not call V5 FrozenBaseCRB.fit_frozen in a way that consumes V labels before local-scale certification.
+- y_T is sealed until all decisions are frozen.
+- L_w, bins, metric, alpha/delta, scale grid and thresholds are pre-registered.
+- If L_w is estimated, add a valid confidence bound and allocate its error probability.
+- No concept-shift guarantee is allowed.
+
+THEOREMS
+Prove T1–T6 in SABER_METHOD_AND_THEOREMS_V6.0.md before claiming formal validity. T7 is optional. T8/T9 are research targets and must not be claimed until proved.
+
+EXECUTION WAVES
+W0: repository, prior-art, data and protocol audit.
+W1: correctness tests and theorem implementation checks.
+W2: synthetic null calibration, power and stress tests.
+W3: V5 development tasks only.
+W4: fresh untouched confirmation tasks/domain pairs.
+
+Do not scale to W2 before W1 passes. Do not start W4 before a new confirmation protocol is locked and W3 passes.
+
+BASELINES
+Mandatory: V5 global CRB, V5 pointwise S, SABER fixed, SABER local-no-cert, LGB_HS, LGB_recent_only, LGB_recency_weighted, LGB_tuned_HS, ScoreStop/SCST where faithfully implementable, LTT/aLTT and weighted LTT where estimands match.
+
+OUTPUTS PER JOB
+protocol.md, protocol.sha256, LOCK.json, append-only raw JSONL, pre-written analysis.py, summary.json with exact CIs, verdict.json, REPORT.md, runtime/RAM and claim-ledger update.
+
+REPOSITORY SAFETY
+- All new work under research_v6/.
+- Do not modify ecl/, ecl/_reference/, ops/kq.py, production defaults, V5 locks or V5 results.
+- Do not commit, push, switch branch or change project state without explicit owner approval.
+- Preserve all failed, timed-out, OOM and non-finite units.
+
+FINAL REPORT
+For every theorem: proof status and assumptions.
+For every test: raw count, verdict and exact CI.
+For every real task: target Huber gain, certification, abstention, label cost and comparison to recency-aware retraining.
+Do not claim 90% NeurIPS acceptance. Do not claim novelty before the full-paper audit.

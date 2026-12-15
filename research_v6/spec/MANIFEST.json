@@ -1,0 +1,36 @@
+{
+  "package": "ECG SABER Research Execution V6.0",
+  "status": "specification_and_reference_helper_only_no_v6_research_experiments_run",
+  "repository": "https://github.com/lhaochen118-ship-it/ECG",
+  "audited_main_head": "0b3b08f9497a10b89a0f741b75faa31c5f042dcc",
+  "test_case_count": 56,
+  "wave_counts": {
+    "W0": 6,
+    "W1": 20,
+    "W2": 20,
+    "W3": 6,
+    "W4": 4
+  },
+  "pdf_pages": 27,
+  "reference_helper_tests": 12,
+  "reference_helper_status": "12 passed",
+  "files": [
+    "AGENT_EXECUTION_PROMPT_V6.0.txt",
+    "SABER_PRIOR_ART_AND_NOVELTY_MATRIX_V6.0.md",
+    "SABER_METHOD_AND_THEOREMS_V6.0.md",
+    "SABER_RESEARCH_EXECUTION_SPEC_V6.0.md",
+    "README.md",
+    "TEST_CASE_REGISTRY_V6.0.json",
+    "SABER_PSEUDOCODE_AND_CODE_GUIDE_V6.0.md",
+    "TEST_DEPENDENCY_GRAPH_V6.0.json",
+    "ECG_SABER_Research_Execution_V6.0.pdf",
+    "tests/test_saber_core.py",
+    "reference/saber_core.py",
+    "reference/__pycache__/saber_core.cpython-313.pyc",
+    "tests/.pytest_cache/README.md",
+    "tests/.pytest_cache/CACHEDIR.TAG",
+    "tests/.pytest_cache/.gitignore",
+    "tests/__pycache__/test_saber_core.cpython-313-pytest-9.0.2.pyc",
+    "tests/.pytest_cache/v/cache/nodeids"
+  ]
+}

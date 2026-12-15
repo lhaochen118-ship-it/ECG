@@ -1,0 +1,977 @@
+{
+  "version": "6.0",
+  "method": "SABER",
+  "status": "specification_only_no_v6_experiments_run",
+  "repository": "https://github.com/lhaochen118-ship-it/ECG",
+  "audited_main_head": "0b3b08f9497a10b89a0f741b75faa31c5f042dcc",
+  "test_case_count": 56,
+  "wave_counts": {
+    "W0": 6,
+    "W1": 20,
+    "W2": 20,
+    "W3": 6,
+    "W4": 4
+  },
+  "tests": [
+    {
+      "test_id": "C0-01",
+      "wave": "W0",
+      "category": "audit",
+      "title": "Repository/protected-path guard",
+      "smoke": "1 audit",
+      "screening": "each wave",
+      "full": "each wave",
+      "pass_condition": "HEAD and working tree recorded; protected paths unchanged",
+      "depends_on": [],
+      "notes": ""
+    },
+    {
+      "test_id": "C0-02",
+      "wave": "W0",
+      "category": "audit",
+      "title": "Protocol/code/data hash lock",
+      "smoke": "1 toy job",
+      "screening": "each job",
+      "full": "each job",
+      "pass_condition": "hashes fixed before raw results are opened",
+      "depends_on": [],
+      "notes": ""
+    },
+    {
+      "test_id": "C0-03",
+      "wave": "W0",
+      "category": "data",
+      "title": "H/S/V/T and unlabeled split isolation",
+      "smoke": "100 synthetic rows",
+      "screening": "100 splits",
+      "full": "every real task",
+      "pass_condition": "no row/group/time leakage",
+      "depends_on": [],
+      "notes": ""
+    },
+    {
+      "test_id": "C0-04",
+      "wave": "W0",
+      "category": "repro",
+      "title": "Seed determinism",
+      "smoke": "3 units twice",
+      "screening": "100 units",
+      "full": "100 units",
+      "pass_condition": "same seed reproduces data/path/predictions",
+      "depends_on": [],
+      "notes": ""
+    },
+    {
+      "test_id": "C0-05",
+      "wave": "W0",
+      "category": "data",
+      "title": "Data-use/license audit",
+      "smoke": "metadata only",
+      "screening": "all candidates",
+      "full": "all confirmation tasks",
+      "pass_condition": "no V5 dev task is called fresh confirmation",
+      "depends_on": [],
+      "notes": ""
+    },
+    {
+      "test_id": "C0-06",
+      "wave": "W0",
+      "category": "novelty",
+      "title": "Full-paper prior-art kill audit",
+      "smoke": "abstract scan",
+      "screening": "nearest works",
+      "full": "full text and appendices",
+      "pass_condition": "no duplicate theorem; novelty matrix signed off",
+      "depends_on": [],
+      "notes": ""
+    },
+    {
+      "test_id": "A0-01",
+      "wave": "W1",
+      "category": "correctness",
+      "title": "Frozen base immutability",
+      "smoke": "1 base",
+      "screening": "20 seeds",
+      "full": "100 seeds",
+      "pass_condition": "F hash and predictions never change",
+      "depends_on": [
+        "C0-01",
+        "C0-02",
+        "C0-03"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "A0-02",
+      "wave": "W1",
+      "category": "correctness",
+      "title": "S-only residual path",
+      "smoke": "1 toy path",
+      "screening": "20 seeds",
+      "full": "100 seeds",
+      "pass_condition": "G/path/M_j are functions of H/S only",
+      "depends_on": [
+        "C0-01",
+        "C0-02",
+        "C0-03"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "A0-03",
+      "wave": "W1",
+      "category": "correctness",
+      "title": "V-label mutation invariance",
+      "smoke": "permute yV once",
+      "screening": "50 seeds",
+      "full": "200 seeds",
+      "pass_condition": "changing yV changes CS/scale only, not G/partition/caps",
+      "depends_on": [
+        "C0-01",
+        "C0-02",
+        "C0-03"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "A0-04",
+      "wave": "W1",
+      "category": "correctness",
+      "title": "Target-label isolation",
+      "smoke": "mutate yT once",
+      "screening": "20 seeds",
+      "full": "100 seeds",
+      "pass_condition": "yT cannot change model or certificate",
+      "depends_on": [
+        "C0-01",
+        "C0-02",
+        "C0-03"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "A0-05",
+      "wave": "W1",
+      "category": "correctness",
+      "title": "Huber displacement bound",
+      "smoke": "100 pairs",
+      "screening": "10k pairs",
+      "full": "1m pairs",
+      "pass_condition": "abs(D) <= L*a*M + tolerance",
+      "depends_on": [
+        "C0-01",
+        "C0-02",
+        "C0-03"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "A0-06",
+      "wave": "W1",
+      "category": "correctness",
+      "title": "Gruss penalty inequality",
+      "smoke": "100 distributions",
+      "screening": "10k distributions",
+      "full": "1m distributions",
+      "pass_condition": "empirical conditional shift <= kappa",
+      "depends_on": [
+        "C0-01",
+        "C0-02",
+        "C0-03"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "A0-07",
+      "wave": "W1",
+      "category": "correctness",
+      "title": "Exact-bin limit",
+      "smoke": "Lw=0",
+      "screening": "100 cases",
+      "full": "10k cases",
+      "pass_condition": "kappa=0 and source/target conditional means agree",
+      "depends_on": [
+        "C0-01",
+        "C0-02",
+        "C0-03"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "A0-08",
+      "wave": "W1",
+      "category": "correctness",
+      "title": "Betting Z lower bound",
+      "smoke": "boundary values",
+      "screening": "10k values",
+      "full": "1m values",
+      "pass_condition": "Z >= -1 for every registered theta",
+      "depends_on": [
+        "C0-01",
+        "C0-02",
+        "C0-03"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "A0-09",
+      "wave": "W1",
+      "category": "correctness",
+      "title": "E-process null calibration",
+      "smoke": "100 reps",
+      "screening": "1k reps",
+      "full": "5k reps/design",
+      "pass_condition": "false crossing CP upper <= alpha+.01",
+      "depends_on": [
+        "C0-01",
+        "C0-02",
+        "C0-03"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "A0-10",
+      "wave": "W1",
+      "category": "correctness",
+      "title": "Theta monotonicity",
+      "smoke": "100 vectors",
+      "screening": "10k vectors",
+      "full": "100k vectors",
+      "pass_condition": "log E(theta) non-increasing",
+      "depends_on": [
+        "C0-01",
+        "C0-02",
+        "C0-03"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "A0-11",
+      "wave": "W1",
+      "category": "correctness",
+      "title": "Lower-CS inversion",
+      "smoke": "strong alternative",
+      "screening": "100 reps",
+      "full": "1k reps",
+      "pass_condition": "finite lower bound; numerical monotonicity",
+      "depends_on": [
+        "C0-01",
+        "C0-02",
+        "C0-03"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "A0-12",
+      "wave": "W1",
+      "category": "correctness",
+      "title": "Simultaneous bin/scale coverage",
+      "smoke": "J=2,K=2",
+      "screening": "500 reps",
+      "full": "5k reps",
+      "pass_condition": "coverage lower CI >= 1-alpha-.01",
+      "depends_on": [
+        "C0-01",
+        "C0-02",
+        "C0-03"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "A0-13",
+      "wave": "W1",
+      "category": "correctness",
+      "title": "Target CP interval edges",
+      "smoke": "k=0,k=n,middle",
+      "screening": "10k cases",
+      "full": "100k cases",
+      "pass_condition": "correct edge handling and empirical q inside interval",
+      "depends_on": [
+        "C0-01",
+        "C0-02",
+        "C0-03"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "A0-14",
+      "wave": "W1",
+      "category": "correctness",
+      "title": "Target-mass coverage",
+      "smoke": "J=4,m=500",
+      "screening": "500 reps",
+      "full": "5k reps",
+      "pass_condition": "coverage lower CI >= 1-delta-.01",
+      "depends_on": [
+        "C0-01",
+        "C0-02",
+        "C0-03"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "A0-15",
+      "wave": "W1",
+      "category": "correctness",
+      "title": "Simplex confidence-set feasibility",
+      "smoke": "100 vectors",
+      "screening": "10k vectors",
+      "full": "100k vectors",
+      "pass_condition": "Q nonempty and includes empirical mass",
+      "depends_on": [
+        "C0-01",
+        "C0-02",
+        "C0-03"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "A0-16",
+      "wave": "W1",
+      "category": "correctness",
+      "title": "LP vs brute force",
+      "smoke": "J=3",
+      "screening": "1k random LPs",
+      "full": "10k LPs",
+      "pass_condition": "greedy LP equals exact solver/vertex enumeration",
+      "depends_on": [
+        "C0-01",
+        "C0-02",
+        "C0-03"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "A0-17",
+      "wave": "W1",
+      "category": "correctness",
+      "title": "Local-scale post-selection",
+      "smoke": "J=2,K=5",
+      "screening": "100 reps",
+      "full": "1k reps",
+      "pass_condition": "simultaneous CS protects selected scale",
+      "depends_on": [
+        "C0-01",
+        "C0-02",
+        "C0-03"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "A0-18",
+      "wave": "W1",
+      "category": "correctness",
+      "title": "Support-gate fallback",
+      "smoke": "one unsupported bin",
+      "screening": "100 cases",
+      "full": "10k cases",
+      "pass_condition": "predictor equals F exactly in inactive bins",
+      "depends_on": [
+        "C0-01",
+        "C0-02",
+        "C0-03"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "A0-19",
+      "wave": "W1",
+      "category": "correctness",
+      "title": "Certificate/deployment identity",
+      "smoke": "100 X rows",
+      "screening": "1k rows",
+      "full": "100k rows",
+      "pass_condition": "same operations produce identical predictions",
+      "depends_on": [
+        "C0-01",
+        "C0-02",
+        "C0-03"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "A0-20",
+      "wave": "W1",
+      "category": "correctness",
+      "title": "Alpha/delta accounting",
+      "smoke": "boundary configs",
+      "screening": "property tests",
+      "full": "property tests",
+      "pass_condition": "reject alpha+delta+delta_w above budget",
+      "depends_on": [
+        "C0-01",
+        "C0-02",
+        "C0-03"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "S1-01",
+      "wave": "W2",
+      "category": "synthetic",
+      "title": "Exact-ratio global null",
+      "smoke": "100 reps",
+      "screening": "1k reps",
+      "full": "5k reps/design",
+      "pass_condition": "false certificate CP upper <= alpha+delta+.01",
+      "depends_on": [
+        "A0-01",
+        "A0-05",
+        "A0-12",
+        "A0-14",
+        "A0-16",
+        "A0-17"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "S1-02",
+      "wave": "W2",
+      "category": "synthetic",
+      "title": "Exact-ratio heterogeneous-bin null",
+      "smoke": "100 reps",
+      "screening": "1k reps",
+      "full": "5k reps/design",
+      "pass_condition": "familywise calibration holds",
+      "depends_on": [
+        "A0-01",
+        "A0-05",
+        "A0-12",
+        "A0-14",
+        "A0-16",
+        "A0-17"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "S1-03",
+      "wave": "W2",
+      "category": "synthetic",
+      "title": "High but constant density ratio",
+      "smoke": "100 reps",
+      "screening": "500 reps",
+      "full": "2k reps",
+      "pass_condition": "no Wmax penalty; coverage and power reported",
+      "depends_on": [
+        "A0-01",
+        "A0-05",
+        "A0-12",
+        "A0-14",
+        "A0-16",
+        "A0-17"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "S1-04",
+      "wave": "W2",
+      "category": "synthetic",
+      "title": "Within-bin ratio variation within Lw",
+      "smoke": "100 reps",
+      "screening": "500 reps",
+      "full": "2k reps",
+      "pass_condition": "false-certificate gate holds under registered Lw",
+      "depends_on": [
+        "A0-01",
+        "A0-05",
+        "A0-12",
+        "A0-14",
+        "A0-16",
+        "A0-17"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "S1-05",
+      "wave": "W2",
+      "category": "synthetic",
+      "title": "Ratio oscillation beyond Lw",
+      "smoke": "100 reps",
+      "screening": "500 reps",
+      "full": "1k stress reps",
+      "pass_condition": "outside theorem; report boundary, no guarantee claim",
+      "depends_on": [
+        "A0-01",
+        "A0-05",
+        "A0-12",
+        "A0-14",
+        "A0-16",
+        "A0-17"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "S1-06",
+      "wave": "W2",
+      "category": "synthetic",
+      "title": "Concept-shift negative control",
+      "smoke": "100 reps",
+      "screening": "500 reps",
+      "full": "1k stress reps",
+      "pass_condition": "must not claim covariate-shift guarantee",
+      "depends_on": [
+        "A0-01",
+        "A0-05",
+        "A0-12",
+        "A0-14",
+        "A0-16",
+        "A0-17"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "S1-07",
+      "wave": "W2",
+      "category": "synthetic",
+      "title": "Source support hole",
+      "smoke": "100 reps",
+      "screening": "500 reps",
+      "full": "2k reps",
+      "pass_condition": "patch disabled in unsupported bin",
+      "depends_on": [
+        "A0-01",
+        "A0-05",
+        "A0-12",
+        "A0-14",
+        "A0-16",
+        "A0-17"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "S1-08",
+      "wave": "W2",
+      "category": "synthetic",
+      "title": "Rare target-mass bin",
+      "smoke": "100 reps",
+      "screening": "500 reps",
+      "full": "2k reps",
+      "pass_condition": "Q coverage holds; abstention explicit",
+      "depends_on": [
+        "A0-01",
+        "A0-05",
+        "A0-12",
+        "A0-14",
+        "A0-16",
+        "A0-17"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "S1-09",
+      "wave": "W2",
+      "category": "synthetic",
+      "title": "One high-gain target bin",
+      "smoke": "100 reps",
+      "screening": "500 reps",
+      "full": "2k reps",
+      "pass_condition": "power >=80% at registered moderate n",
+      "depends_on": [
+        "A0-01",
+        "A0-05",
+        "A0-12",
+        "A0-14",
+        "A0-16",
+        "A0-17"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "S1-10",
+      "wave": "W2",
+      "category": "synthetic",
+      "title": "Mixed positive and negative bins",
+      "smoke": "100 reps",
+      "screening": "500 reps",
+      "full": "2k reps",
+      "pass_condition": "local scale chooses zero in harmful bins; target LCB calibrated",
+      "depends_on": [
+        "A0-01",
+        "A0-05",
+        "A0-12",
+        "A0-14",
+        "A0-16",
+        "A0-17"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "S1-11",
+      "wave": "W2",
+      "category": "synthetic",
+      "title": "Low variance, small positive gain",
+      "smoke": "100 reps",
+      "screening": "500 reps",
+      "full": "2k reps",
+      "pass_condition": "compare betting-CS power to V5 and EB-CS",
+      "depends_on": [
+        "A0-01",
+        "A0-05",
+        "A0-12",
+        "A0-14",
+        "A0-16",
+        "A0-17"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "S1-12",
+      "wave": "W2",
+      "category": "synthetic",
+      "title": "High variance, same mean",
+      "smoke": "100 reps",
+      "screening": "500 reps",
+      "full": "2k reps",
+      "pass_condition": "no type-I inflation; power degradation quantified",
+      "depends_on": [
+        "A0-01",
+        "A0-05",
+        "A0-12",
+        "A0-14",
+        "A0-16",
+        "A0-17"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "S1-13",
+      "wave": "W2",
+      "category": "synthetic",
+      "title": "Local scale grid selection",
+      "smoke": "100 reps",
+      "screening": "500 reps",
+      "full": "2k reps",
+      "pass_condition": "selected scale has simultaneous lower-bound coverage",
+      "depends_on": [
+        "A0-01",
+        "A0-05",
+        "A0-12",
+        "A0-14",
+        "A0-16",
+        "A0-17"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "S1-14",
+      "wave": "W2",
+      "category": "synthetic",
+      "title": "SABER vs pointwise envelope",
+      "smoke": "100 reps",
+      "screening": "500 reps",
+      "full": "5k reps",
+      "pass_condition": ">=20pp power gain or >=30% fewer labels in registered J=4 designs",
+      "depends_on": [
+        "A0-01",
+        "A0-05",
+        "A0-12",
+        "A0-14",
+        "A0-16",
+        "A0-17"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "S1-15",
+      "wave": "W2",
+      "category": "synthetic",
+      "title": "Target-mass uncertainty stress",
+      "smoke": "100 reps",
+      "screening": "500 reps",
+      "full": "2k reps",
+      "pass_condition": "LP lower bound never exceeds oracle target gain on covered event",
+      "depends_on": [
+        "A0-01",
+        "A0-05",
+        "A0-12",
+        "A0-14",
+        "A0-16",
+        "A0-17"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "S1-16",
+      "wave": "W2",
+      "category": "synthetic",
+      "title": "Adaptive vs uniform allocation",
+      "smoke": "100 reps",
+      "screening": "500 reps",
+      "full": "2k reps",
+      "pass_condition": "validity retained; savings reported vs active RR",
+      "depends_on": [
+        "A0-01",
+        "A0-05",
+        "A0-12",
+        "A0-14",
+        "A0-16",
+        "A0-17"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "S1-17",
+      "wave": "W2",
+      "category": "synthetic",
+      "title": "Optional stopping",
+      "smoke": "100 paths",
+      "screening": "1k paths",
+      "full": "5k paths",
+      "pass_condition": "anytime false-certificate CP upper <= alpha+delta+.01",
+      "depends_on": [
+        "A0-01",
+        "A0-05",
+        "A0-12",
+        "A0-14",
+        "A0-16",
+        "A0-17"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "S1-18",
+      "wave": "W2",
+      "category": "synthetic",
+      "title": "Bin count scaling J=2,4,8,16",
+      "smoke": "100 reps",
+      "screening": "500 reps",
+      "full": "2k reps per core J",
+      "pass_condition": "coverage holds; power/runtime curve reported",
+      "depends_on": [
+        "A0-01",
+        "A0-05",
+        "A0-12",
+        "A0-14",
+        "A0-16",
+        "A0-17"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "S1-19",
+      "wave": "W2",
+      "category": "synthetic",
+      "title": "No-residual negative control",
+      "smoke": "100 reps",
+      "screening": "500 reps",
+      "full": "2k reps",
+      "pass_condition": "NO_UPDATE or no positive certificate",
+      "depends_on": [
+        "A0-01",
+        "A0-05",
+        "A0-12",
+        "A0-14",
+        "A0-16",
+        "A0-17"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "S1-20",
+      "wave": "W2",
+      "category": "synthetic",
+      "title": "Multiplicity/adversarial scale selection",
+      "smoke": "100 reps",
+      "screening": "500 reps",
+      "full": "2k reps",
+      "pass_condition": "no post-selection inflation",
+      "depends_on": [
+        "A0-01",
+        "A0-05",
+        "A0-12",
+        "A0-14",
+        "A0-16",
+        "A0-17"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "R3-01",
+      "wave": "W3",
+      "category": "real-development",
+      "title": "Replay E3 temporal support mismatch",
+      "smoke": "bike, 1 seed, n=2k",
+      "screening": "bike/wind, 5 seeds",
+      "full": "bike/wind, 10 seeds",
+      "pass_condition": "unsupported target bins are off; no patch extrapolation",
+      "depends_on": [
+        "S1-01",
+        "S1-04",
+        "S1-07",
+        "S1-14"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "R3-02",
+      "wave": "W3",
+      "category": "real-development",
+      "title": "Replay E3b same-window design",
+      "smoke": "bike, 1 seed",
+      "screening": "bike/wind, 5 seeds",
+      "full": "bike/wind, 10 seeds",
+      "pass_condition": "target gain and certificate reported without retuning",
+      "depends_on": [
+        "S1-01",
+        "S1-04",
+        "S1-07",
+        "S1-14"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "R3-03",
+      "wave": "W3",
+      "category": "real-development",
+      "title": "Six non-temporal development tasks",
+      "smoke": "1 task, 1 seed",
+      "screening": "6 tasks, 5 seeds",
+      "full": "6 tasks, 10 seeds",
+      "pass_condition": "task-level utility and abstention reported",
+      "depends_on": [
+        "S1-01",
+        "S1-04",
+        "S1-07",
+        "S1-14"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "R3-04",
+      "wave": "W3",
+      "category": "real-development",
+      "title": "Fair retraining baselines",
+      "smoke": "1 task",
+      "screening": "all dev tasks",
+      "full": "all dev tasks",
+      "pass_condition": "include recent-only and recency-weighted LGB",
+      "depends_on": [
+        "S1-01",
+        "S1-04",
+        "S1-07",
+        "S1-14"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "R3-05",
+      "wave": "W3",
+      "category": "real-development",
+      "title": "Lw sensitivity curve",
+      "smoke": "Lw={0,.5}",
+      "screening": "Lw={0,.25,.5,1}",
+      "full": "registered 4 values",
+      "pass_condition": "no post-hoc Lw choice",
+      "depends_on": [
+        "S1-01",
+        "S1-04",
+        "S1-07",
+        "S1-14"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "R3-06",
+      "wave": "W3",
+      "category": "real-development",
+      "title": "Partition/support leakage audit",
+      "smoke": "one design split",
+      "screening": "all tasks",
+      "full": "all tasks",
+      "pass_condition": "bins/gates independent of V and T labels",
+      "depends_on": [
+        "S1-01",
+        "S1-04",
+        "S1-07",
+        "S1-14"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "C4-01",
+      "wave": "W4",
+      "category": "confirmation",
+      "title": "Fresh tabular confirmation",
+      "smoke": "dry run",
+      "screening": "1-2 tasks pipeline",
+      "full": ">=4 untouched regression tasks x 10 splits",
+      "pass_condition": "task-level 95% CI and >=70% positive tasks",
+      "depends_on": [
+        "R3-01",
+        "R3-02",
+        "R3-03",
+        "R3-04",
+        "R3-05",
+        "R3-06"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "C4-02",
+      "wave": "W4",
+      "category": "confirmation",
+      "title": "Fresh temporal/domain confirmation",
+      "smoke": "metadata audit",
+      "screening": "1-2 pairs pipeline",
+      "full": ">=4 untouched temporal/domain pairs",
+      "pass_condition": "support/covariate assumptions pre-registered",
+      "depends_on": [
+        "R3-01",
+        "R3-02",
+        "R3-03",
+        "R3-04",
+        "R3-05",
+        "R3-06"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "C4-03",
+      "wave": "W4",
+      "category": "confirmation",
+      "title": "Final safety audit",
+      "smoke": "dry run",
+      "screening": "all jobs",
+      "full": "all certified units",
+      "pass_condition": "one-sided CP upper harmful <= alpha+delta+.02",
+      "depends_on": [
+        "R3-01",
+        "R3-02",
+        "R3-03",
+        "R3-04",
+        "R3-05",
+        "R3-06"
+      ],
+      "notes": ""
+    },
+    {
+      "test_id": "C4-04",
+      "wave": "W4",
+      "category": "confirmation",
+      "title": "Final practical utility gate",
+      "smoke": "dry run",
+      "screening": "1 task baselines",
+      "full": "all confirmation pairs",
+      "pass_condition": "positive task-level CI; beat pointwise S; one temporal win vs recency retrain",
+      "depends_on": [
+        "R3-01",
+        "R3-02",
+        "R3-03",
+        "R3-04",
+        "R3-05",
+        "R3-06"
+      ],
+      "notes": ""
+    }
+  ],
+  "global_rules": [
+    "All V6 work under research_v6/ only.",
+    "Path G, bins, M_j, metric, L_w and scale grid fixed before V labels.",
+    "V labels only for simultaneous local-scale confidence sequences.",
+    "Target labels T sealed until all decisions locked.",
+    "Huber certification does not certify RMSE/MSE.",
+    "No arbitrary concept-shift or arbitrary time-series guarantee.",
+    "Exact one-sided 95% Clopper-Pearson intervals for false-certificate and coverage rates.",
+    "No W2 before W1; no W4 before W3 and fresh protocol lock."
+  ]
+}

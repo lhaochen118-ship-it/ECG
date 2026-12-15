@@ -1,0 +1,92 @@
+{
+  "version": "6.0",
+  "waves": {
+    "W0": [
+      "C0-01",
+      "C0-02",
+      "C0-03",
+      "C0-04",
+      "C0-05",
+      "C0-06"
+    ],
+    "W1": [
+      "A0-01",
+      "A0-02",
+      "A0-03",
+      "A0-04",
+      "A0-05",
+      "A0-06",
+      "A0-07",
+      "A0-08",
+      "A0-09",
+      "A0-10",
+      "A0-11",
+      "A0-12",
+      "A0-13",
+      "A0-14",
+      "A0-15",
+      "A0-16",
+      "A0-17",
+      "A0-18",
+      "A0-19",
+      "A0-20"
+    ],
+    "W2": [
+      "S1-01",
+      "S1-02",
+      "S1-03",
+      "S1-04",
+      "S1-05",
+      "S1-06",
+      "S1-07",
+      "S1-08",
+      "S1-09",
+      "S1-10",
+      "S1-11",
+      "S1-12",
+      "S1-13",
+      "S1-14",
+      "S1-15",
+      "S1-16",
+      "S1-17",
+      "S1-18",
+      "S1-19",
+      "S1-20"
+    ],
+    "W3": [
+      "R3-01",
+      "R3-02",
+      "R3-03",
+      "R3-04",
+      "R3-05",
+      "R3-06"
+    ],
+    "W4": [
+      "C4-01",
+      "C4-02",
+      "C4-03",
+      "C4-04"
+    ]
+  },
+  "dependencies": {
+    "W1": [
+      "W0"
+    ],
+    "W2": [
+      "W1"
+    ],
+    "W3": [
+      "W2"
+    ],
+    "W4": [
+      "W3"
+    ]
+  },
+  "track_policy": "Single integrated method; no independent E/P/S continuation.",
+  "stop_rules": [
+    "Any active-bin theorem assumption violation stops certification for that bin.",
+    "Any predictor/certificate mismatch stops the method.",
+    "Any false-certificate gate failure stops scale-up.",
+    "Concept-shift tests are stress tests only."
+  ]
+}

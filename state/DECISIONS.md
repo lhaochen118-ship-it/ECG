@@ -207,3 +207,12 @@ Chủ dự án chọn "Sửa và chạy full".
   commit `1c46246`, trước khi chạy full.
 - Kết quả full: E3b-01 FAIL (3/8 task dương, không có lợi thế thực dụng so với retrain); an toàn 0/66.
 - Theo spec, E4 bị chặn. Chi tiết: `research_v5/results/E3b-REAL/FULL_RESULT.md`.
+
+## D-028 (2026-12-15) — Quy tắc giao tiếp/tự chủ mới + bắt đầu V6.0 SABER
+Chủ dự án gửi gói `ECG_SABER_Research_Execution_V6.0` ("Chạy đi, nhớ áp dụng tất cả quy tắc tối ưu đã quy định").
+Quy tắc mới (ghi vào CLAUDE.md + `research_v6/OPS_RULES_V6.md`):
+- Hạn chế in ra màn hình; chỉ hiện tiến độ %; khi xong báo số test case tích cực/tiêu cực.
+- Không dừng hỏi ý kiến; ý tưởng mới → `research_v6/NEXT_BATCH_IDEAS.md` cho lần chạy đồng loạt sau.
+- Không cần cảnh báo token Kaggle/HF (vẫn không commit token). Chỉ hỏi khi lỗi môi trường / cần thêm acc Kaggle.
+- Gói V6 nói "không commit/push khi chưa được phép"; chủ dự án đã cho phép tự chạy toàn bộ → commit/push lên nhánh
+  làm việc như các lượt trước (merge vào main vẫn cần lệnh cho phép chính xác).

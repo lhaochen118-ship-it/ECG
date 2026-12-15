@@ -1,0 +1,15 @@
+{
+ "version": "6.0",
+ "master_seed": 61000000,
+ "alpha": 0.025, "delta_mass": 0.025, "delta_w": 0.0, "budget": 0.05, "gamma": 0.0,
+ "scale_grid": [0.0, 0.25, 0.5, 0.75, 1.0],
+ "lambda_grid": [0.05, 0.1, 0.2, 0.4, 0.6, 0.8, 1.0], "lambda_weights": "uniform", "bisection_iterations": 48,
+ "alpha_allocation": "alpha / (n_active_bins * n_positive_scales)  (active set fixed before V labels)",
+ "support_gate": {"p_min": 0.01, "n_min": 30, "delta_gate": 0.025, "note": "policy gate; delta_gate is not part of the error budget (gate only switches patches OFF)"},
+ "partition_real": "P-FSCORE: 4 equal-mass inner bins of standardised F(x) on U_S^design + 2 out-of-support bins (always inactive)",
+ "Lw_real_primary": 0.25, "Lw_real_curve": [0.0, 0.25, 0.5, 1.0],
+ "huber_delta": "1.345 * MAD(y_S)  (repository HuberLoss.from_targets; L = delta)",
+ "caps": "M_j = 0.995 quantile of |G(X_S)| in bin j (S only); 0 if n_S,j < 30",
+ "deploy_rule": "deploy local patch iff state == CERTIFIED_IMPROVEMENT, else F",
+ "levels": {"smoke": "registry smoke sizes", "screening": "registry screening sizes", "full": "registry full sizes"}
+}
