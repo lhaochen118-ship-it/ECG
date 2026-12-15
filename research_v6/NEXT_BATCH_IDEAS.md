@@ -59,3 +59,15 @@ Each idea has: ID, motivation (observed result), proposed test, PASS criterion. 
 
 ## I-11 Label allocation: no further work
 - S1-16: adaptive is not better than uniform (median 500 vs 400). Do NOT pursue unless a new design has strong bin heterogeneity.
+
+## I-12 SABER has no power on real data at L_w=.25 (W3 screening) → make L_w data-driven or bin-narrow
+- **Motivation:** W3 screening: SABER at L_w=.25 has 0 certificates on all 41 valid units; at L_w=0 it certifies 100% on bike and wind
+  (gain 4.3e3 and .7) but 0 on the IID tasks, where WLTT/LTT_global deploy on california/diamonds.
+- **Proposal:** (a) run I-04 (estimate the L_w UCB from unlabeled U_S vs U_T); in IID that gives L_w ≈ 0 → κ ≈ 0;
+  (b) quantile-based h_j on the F-score is too large for heavy-tailed y → define the metric on the *rank* of F(x) (h_j = .25 mass),
+  so that L_w is in units of rank and does not depend on the range of y.
+- **PASS:** certification on ≥ 3/8 W3 tasks with FC in W2 unchanged.
+
+## I-13 α spread too thin (4 bins × 4 scales) on IID tasks
+- **Motivation:** at L_w=0 SABER certifies 0 on 6 IID tasks; the single-hypothesis LTT_global deploys on 2/6.
+- **Proposal:** a hierarchical α: first test the global scale (α/2), then the bins (α/2 split); or a sequential closed test (fixed-sequence over scales a=.25→1).
