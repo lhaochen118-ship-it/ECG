@@ -79,3 +79,18 @@ Ngoài gate, báo cáo thêm:
   **xấp xỉ**: số mẫu hiệu dụng nhỏ hơn nV. Kết quả temporal được báo riêng.
 - Vì V và T trộn lẫn trong cùng giai đoạn, E3b trả lời câu hỏi "cập nhật có cải thiện giai đoạn hiện tại không", **không** phải dự báo tương lai xa hơn T.
 - moneyball (1232 dòng) chỉ chạy ở size "full", vì pool S+V khoảng 430 dòng.
+
+## Amendment A1 (2026-12-15, sau screening, TRƯỚC full; chủ dự án duyệt)
+
+**Lỗi phát hiện ở screening** (`SCREENING_RESULT.md` §3): ở size "full", nS = round(n·20/35) có thể vượt S-pool vài
+dòng. Unit khi đó bị bỏ qua, nên size "full" mất hẳn ở moneyball, bike và qsar, và mất một phần ở wind. Gate (b)
+≥ 6/8 vì vậy không thể đạt về mặt cơ học.
+
+**Sửa:** ở size "full", S = toàn bộ S-pool và V = toàn bộ V-pool (nS = |S-pool|, nV = |V-pool|). Các size 500, 2000
+và 5000 giữ nguyên.
+
+**Những gì không đổi:** arm, gate, luật red flag, α, seed full (10 seed, độc lập với screening vì seed phụ thuộc
+level) và mọi tham số khác.
+
+Lock được làm lại sau amendment này. Commit trước đó (`c4f9094`) là bản khoá gốc. Kết quả screening vẫn giữ là kết
+quả của code gốc.

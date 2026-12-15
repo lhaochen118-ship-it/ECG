@@ -52,6 +52,7 @@ for j in JOBS:
     check("job:" + j, "lock verifies", lk == "True", lk)
 check("job:W0-W1", "junit files", len(list((R / "W0-W1").glob("junit_*.xml"))) >= 4)
 check("job:C0-03-REAL", "verdict PASS", '"PASS"' in txt("research_v5/results/C0-03-REAL/verdict.json"))
+check("job:E3b-REAL", "FULL_RESULT.md", (R / "E3b-REAL/FULL_RESULT.md").exists())
 check("job:E3b-REAL", "SCREENING_RESULT.md", (R / "E3b-REAL/SCREENING_RESULT.md").exists())
 check("job:E3-REAL", "RED_FLAG_SCREENING.md", (R / "E3-REAL/RED_FLAG_SCREENING.md").exists())
 
@@ -59,7 +60,7 @@ check("job:E3-REAL", "RED_FLAG_SCREENING.md", (R / "E3-REAL/RED_FLAG_SCREENING.m
 DOCS = {
     "research_v5/HANDOFF_V5.md": ["Bối cảnh", "E1b + F1", "Hạ tầng", "Kết quả", "Sai lệch", "Giả thuyết",
                                    "Suy luận", "Hướng phát triển", "Vận hành", "Bài học vận hành", "E3b",
-                                   "red flag", "ScoreStop", "W4", "H-E6", "H-E7", "D-026", "SCREENING_RESULT"],
+                                   "red flag", "ScoreStop", "W4", "H-E6", "H-E7", "D-026", "SCREENING_RESULT", "FULL_RESULT"],
     "research_v5/STATUS_V5.md": ["E3b-01", "E3-01", "W4"],
     "research_v5/FINAL_REPORT_V5.md": ["Track E", "Track P", "Track S", "Trạng thái định lý", "E3b"],
     "research_v5/README.md": ["HANDOFF_V5", "FINAL_REPORT_V5", "DATA_USAGE_LEDGER", "restore_data"],
@@ -67,7 +68,7 @@ DOCS = {
     "research_v3/GPU_TIMING_AND_NEXT_DIRECTION.md": ["66,2%", "J3.3"],
     "research_v3/STATUS_V3.md": ["D3b"],
     "research_v4/STATUS_V4.md": ["V5.1"],
-    "state/DECISIONS.md": ["D-022", "D-023", "D-024", "D-025", "D-026"],
+    "state/DECISIONS.md": ["D-022", "D-023", "D-024", "D-025", "D-026", "D-027"],
     "state/STATE.md": ["research_v5"],
     "CLAUDE.md": ["HANDOFF_V5"],
     "docs/HANDOFF.md": ["HANDOFF_V5"],

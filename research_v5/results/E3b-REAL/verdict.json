@@ -1,0 +1,9 @@
+{
+ "job": "E3b-REAL",
+ "level": "full",
+ "verdict": {
+  "E3b-01": "FAIL",
+  "practical_advantage_vs_retrain": false,
+  "red_flag": false
+ }
+}

@@ -55,3 +55,7 @@ Nguồn tổng: `research_v5/HANDOFF_V5.md`. Số liệu: `research_v3/jobs/*`, 
 - 5 task iid/grouped: CRB_cert = 0 ở mọi ô, trong khi retrain_HS +.02…+.11 và tuned_HS tới +.20. Dự báo gate E3b FAIL.
 - Lỗi thiết kế: size "full" bị bỏ do làm tròn nS ở 3/8 task.
 - **Nguồn:** `research_v5/results/E3b-REAL/SCREENING_RESULT.md`.
+
+### V5-E3b-full — Gate E3b FAIL: CRB không có lợi thế thực dụng so với retrain trên dữ liệu thật
+- Size full: 3/8 task dương; median 0; retrain_HS ≥ CRB ở 6/8. Ở iid/grouped, CRB luôn bỏ phiếu trắng.
+- **Nguồn:** `research_v5/results/E3b-REAL/FULL_RESULT.md`.
