@@ -32,4 +32,30 @@ Each idea has: ID, motivation (observed result), proposed test, PASS criterion. 
 - If W3 shows that recency-weighted retraining wins on temporal tasks: use F = recency-weighted LGB (H+S) as the frozen base and let SABER certify
   the local patch on top. The goal is a "safe layer" on the strongest baseline.
 
-(More ideas are added after the W2/W3 results.)
+
+## I-07 Gate rules with multiplicity control (fixes W2 gate FAIL)
+- **Motivation:** W2 mass_coverage_all applied a per-design rule (CP upper ≤ δ+.01) to 49 designs without correction. The pooled miss rate is .0211
+  (CP upper .0218 < δ), yet at a true rate of .022 the chance that ≥1 design exceeds the threshold is ≈ .98 → the gate FAILs because of the test design.
+- **Proposal:** future protocols use (a) a pooled CP over all designs + (b) a per-design Bonferroni CP (α_gate/|designs|) or Holm.
+  Apply the same to "0 certificates" rules (S1-19): replace them with "false-cert CP upper ≤ α" when G is useless but non-zero.
+- **PASS:** a protocol-only change; lock it before the next batch.
+
+## I-08 Within-bin tilt: estimate the within-bin w directly (SABER-W)
+- **Motivation:** S1-04 tilt alternatives: SABER power 0 (κ too large); WLTT-grid has 99.6% false certs (invalid).
+- **Proposal:** each bin keeps a support gate but adds a within-bin importance weight estimated on unlabeled U_S/U_T (cross-fit), with a
+  *clipped* weighted betting CS plus an e-value budget for the weight error (δ_w). It sits between SABER (worst-case κ) and WLTT (trusts the weights).
+- **Test:** S1-04, S1-05, S1-06 + W3. **PASS:** FC ≤ .06 on tiltnull/beyond; power ≥ .5 on tiltalt_Lw.5.
+
+## I-09 Concept-drift sentinel (S1-06)
+- **Motivation:** drift .8 → 100% false certificates for every covariate-shift method; drift .3 → LCB > truth 81%.
+- **Proposal:** a small labelled sample from T (U_T^probe, 50–100 labels) and a two-sample e-test of P(y|x) residuals between V and the probe;
+  if the e-value > 1/α_d → ABSTAIN. Budget α_d is taken from the .05 total.
+- **PASS:** drift .8 FC ≤ .06; power loss ≤ 10 pp on S1-03/09/10.
+
+## I-10 Hybrid WLTT/SABER switch when the patch is good everywhere
+- **Motivation:** S1-12 (n=2000) WLTT-grid 1989 vs SABER 733; S1-14 B WLTT-grid 3086 vs SABER 1677 — with noisy labels a global patch is stronger.
+- **Proposal:** add a "global bin" to the menu (one global scale for all active bins) with α split 50/50 between local and global; κ stays per bin.
+- **PASS:** power ≥ max(SABER, WLTT-grid) − 5 pp on S1-03/09/10/12/14; FC as in W2.
+
+## I-11 Label allocation: no further work
+- S1-16: adaptive is not better than uniform (median 500 vs 400). Do NOT pursue unless a new design has strong bin heterogeneity.

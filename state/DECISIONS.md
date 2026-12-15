@@ -216,3 +216,10 @@ Quy tắc mới (ghi vào CLAUDE.md + `research_v6/OPS_RULES_V6.md`):
 - Không cần cảnh báo token Kaggle/HF (vẫn không commit token). Chỉ hỏi khi lỗi môi trường / cần thêm acc Kaggle.
 - Gói V6 nói "không commit/push khi chưa được phép"; chủ dự án đã cho phép tự chạy toàn bộ → commit/push lên nhánh
   làm việc như các lượt trước (merge vào main vẫn cần lệnh cho phép chính xác).
+
+## D-029 (2026-12-15) — W2 gate FAIL (lỗi đa kiểm định của luật gate); vẫn chạy W3 dev; W4 bị chặn
+- W2 full: 16 PASS, 3 REPORTED, 1 FAIL (S1-19: 2/2000 chứng nhận với G≡.001, luật "0 chứng nhận").
+- Gate FAIL chỉ ở `mass_coverage_all`: 3/49 design vượt ngưỡng từng design. Miss gộp .0211 (CP trên .0218 < δ).
+- Không đổi luật đã khoá. Lý do: W3 là phát triển, không phải xác nhận, nên vẫn chạy (ghi chú gate FAIL).
+- W4 (xác nhận trên task mới) KHÔNG chạy vì gate W2 FAIL theo luật khoá → NOT_RUN.
+- Đề xuất sửa luật gate: `research_v6/NEXT_BATCH_IDEAS.md` I-07.
