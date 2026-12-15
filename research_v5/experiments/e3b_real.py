@@ -60,8 +60,11 @@ def unit(u):
                 regime=("temporal_same_period" if tord is not None else "grouped" if groups is not None else "iid"))
     if n > avail:
         return dict(base, status="ok", skipped="n_update exceeds available S+V pool")
-    nS = int(round(n * 20 / 35))
-    nV = n - nS
+    if size == "full":                       # amendment A1 (2026-12-15, before full): whole pools, no 20:15 rounding
+        nS, nV = len(Sp), len(Vp)
+    else:
+        nS = int(round(n * 20 / 35))
+        nV = n - nS
     if nS > len(Sp) or nV > len(Vp):
         return dict(base, status="ok", skipped="n_update exceeds S or V pool")
     if tord is not None:
