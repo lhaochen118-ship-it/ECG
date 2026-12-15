@@ -1,0 +1,32 @@
+{
+ "level": "smoke",
+ "n_rows": 1,
+ "n_failed": 0,
+ "failures": [],
+ "skipped": [],
+ "tables": {
+  "bike_sharing_dc|n=500": {
+   "CRB_cert": 0.0,
+   "CRB_cert_rmse_ratio": 1.0,
+   "CRB_uncert": 0.6081382243902583,
+   "CRB_uncert_rmse_ratio": 0.6253836600869541,
+   "LGB_retrain_HS": 0.0014502026382961063,
+   "LGB_retrain_HS_rmse_ratio": 0.9993729857327548,
+   "LGB_retrain_HSV": 0.03430740779166949,
+   "LGB_retrain_HSV_rmse_ratio": 0.9828259220567088,
+   "LGB_tuned_HS": -0.0034690405386712778,
+   "LGB_tuned_HS_rmse_ratio": 1.0019819924401459,
+   "n_seeds": 1,
+   "cert_rate": 0.0,
+   "median_t_CRB": 1.589989423751831,
+   "median_t_HS": 0.5248041152954102,
+   "median_t_tune": 5.237753629684448
+  },
+  "safety": {
+   "red_flags": [],
+   "n_certified": 0,
+   "n_certified_harmful_T": 0,
+   "n_units": 1
+  }
+ }
+}

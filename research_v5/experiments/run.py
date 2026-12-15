@@ -36,6 +36,9 @@ def main(job, level, workers=4):
     elif job == "E3-REAL":
         from research_v5.experiments.e3_real import unit, units
         n = run_units(unit, units(level), w, workers, key=("test_id", "design_id", "replicate_id"))
+    elif job == "E3b-REAL":
+        from research_v5.experiments.e3b_real import unit, units
+        n = run_units(unit, units(level), w, workers, key=("test_id", "design_id", "replicate_id"))
     elif job == "P2-REAL":
         from research_v5.experiments.p2_real import unit, units
         n = run_units(unit, units(level), w, workers, key=("test_id", "design_id", "replicate_id"))

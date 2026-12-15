@@ -191,3 +191,12 @@ Sửa đổi so với spec (ghi trong protocol trước full):
 
 Code chỉ nằm trong `research_v5/`. Không đổi `ecl/` hay defaults. Loop kq vẫn tắt. Kết quả và hướng tiếp:
 `research_v5/HANDOFF_V5.md`.
+
+## D-026 (2026-12-15, chủ dự án) — E3b: V cùng giai đoạn với T; chạy screening
+Sau red flag ở E3 screening (bike, temporal: chứng nhận trên V nhưng hại T vì T nằm ngoài support của V), chủ dự án
+yêu cầu viết giao thức E3 mới với V cùng giai đoạn T, rồi chạy screening.
+- Thiết kế: giai đoạn triển khai (30% cuối) được chia thành khối (bike 24 h, wind 7 ngày), gán ngẫu nhiên vào V hoặc T.
+  Task iid/grouped giữ nguyên như E3. Seed mới.
+- Luật red flag đăng ký trước.
+- Đây là sai lệch cố ý khỏi spec §4.4 ("latest T").
+- Giao thức: `research_v5/results/E3b-REAL/protocol.md`, khoá ở commit `c4f9094`. Full chỉ chạy sau khi chủ dự án đồng ý.

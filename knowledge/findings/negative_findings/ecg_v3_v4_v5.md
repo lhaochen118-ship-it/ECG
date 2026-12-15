@@ -50,3 +50,8 @@ Nguồn tổng: `research_v5/HANDOFF_V5.md`. Số liệu: `research_v3/jobs/*`, 
   season ngoại suy sai.
 - **Hàm ý:** cần V cùng support với T, hoặc bảo vệ support khi áp patch. E3 dừng ở screening.
 - **Nguồn:** `research_v5/results/E3-REAL/RED_FLAG_SCREENING.md`.
+
+### V5-E3b — Trên task iid/grouped thật, CRB luôn bỏ phiếu trắng; retrain cùng số nhãn tốt hơn
+- 5 task iid/grouped: CRB_cert = 0 ở mọi ô, trong khi retrain_HS +.02…+.11 và tuned_HS tới +.20. Dự báo gate E3b FAIL.
+- Lỗi thiết kế: size "full" bị bỏ do làm tròn nS ở 3/8 task.
+- **Nguồn:** `research_v5/results/E3b-REAL/SCREENING_RESULT.md`.
