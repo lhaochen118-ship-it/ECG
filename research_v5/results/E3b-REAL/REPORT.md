@@ -8,7 +8,9 @@ thành khối và gán ngẫu nhiên vào V hoặc T; task iid/grouped giữ nh�
   chứng nhận) < −.05.
 - **Gate:** giống E3, ở size full.
 - **Sai lệch cố ý khỏi spec §4.4** ("latest T").
-- **Trạng thái:** xem verdict_screening.json / verdict.json; full chỉ chạy khi chủ dự án đồng ý.
+- **Screening** (`SCREENING_RESULT.md`): không red flag; 0/19 chứng nhận gây hại; bike n = 2000 nay bỏ phiếu trắng.
+- **Thực dụng âm:** chỉ dương ở bike/wind; dự báo gate FAIL.
+- **Lỗi size "full"** bỏ 3 task (cần amendment A1). Full chưa chạy.
 
 ## Khoá giao thức
 
@@ -23,6 +25,7 @@ sha có thể là commit sau khi job bắt đầu; tính toàn vẹn của code 
 
 | level | units | wall (s) | workers | code_sha | python | numpy | lightgbm |
 |---|---|---|---|---|---|---|---|
+| screening | 160 | 373 | 4 | 50bdab30c8 | 3.13.18 | 2.5.5 | 4.7.0 |
 | smoke | 1 | 10 | 1 | c4f9094080 | 3.13.18 | 2.5.5 | 4.7.0 |
 
 ## Số unit (raw)
@@ -30,19 +33,23 @@ sha có thể là commit sau khi job bắt đầu; tính toàn vẹn của code 
 | level | dòng | status | tổng runtime unit (s) | peak RAM tối đa (MB) |
 |---|---|---|---|---|
 | smoke | 1 | {'ok': 1} | 10.2 | 304.11328125 |
-| screening | 54 | {'ok': 54} | 432.2 | 332.02734375 |
+| screening | 160 | {'ok': 160} | 1457.9 | 554.7578125 |
 
-## verdict_smoke.json
+## verdict_screening.json
 
 ```json
 {
  "job": "E3b-REAL",
- "level": "smoke",
+ "level": "screening",
  "verdict": {
+  "E3b-01": "SCREEN",
+  "practical_advantage_vs_retrain": true,
   "red_flag": false
  }
 }
 ```
+
+Bảng đầy đủ kèm CI chính xác (Clopper–Pearson một phía, k/n): `summary_screening.json`.
 
 ## Sai lệch dùng chung cho mọi job V5
 

@@ -24,3 +24,9 @@ Nguồn tổng: `research_v5/HANDOFF_V5.md`.
 - Robust false-cert ≤ .004.
 - Khi giả định bị vi phạm (S1-08/09): robust sai ≤ 2.5%, trong khi plug-in/oracle sai 86–89%.
 - **Nguồn:** `research_v5/results/S1-SIM/`.
+
+### V5-E3b — V cùng giai đoạn với T thì chứng nhận chặn được patch có hại trên dữ liệu thật
+- 0/19 chứng nhận gây hại.
+- bike n = 2000: bỏ phiếu trắng 5/5 (CRB_uncert −.64). house_prices: bỏ phiếu trắng (CRB_uncert −.15).
+- Ở bike/wind (temporal), CRB_cert thắng retrain_HS/tuned_HS cùng số nhãn (+.16…+.74).
+- **Nguồn:** `research_v5/results/E3b-REAL/SCREENING_RESULT.md`.

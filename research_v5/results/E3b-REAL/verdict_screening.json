@@ -1,0 +1,9 @@
+{
+ "job": "E3b-REAL",
+ "level": "screening",
+ "verdict": {
+  "E3b-01": "SCREEN",
+  "practical_advantage_vs_retrain": true,
+  "red_flag": false
+ }
+}

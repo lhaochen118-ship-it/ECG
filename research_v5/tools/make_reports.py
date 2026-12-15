@@ -75,7 +75,9 @@ thành khối và gán ngẫu nhiên vào V hoặc T; task iid/grouped giữ nh�
   chứng nhận) < −.05.
 - **Gate:** giống E3, ở size full.
 - **Sai lệch cố ý khỏi spec §4.4** ("latest T").
-- **Trạng thái:** xem verdict_screening.json / verdict.json; full chỉ chạy khi chủ dự án đồng ý.""",
+- **Screening** (`SCREENING_RESULT.md`): không red flag; 0/19 chứng nhận gây hại; bike n = 2000 nay bỏ phiếu trắng.
+- **Thực dụng âm:** chỉ dương ở bike/wind; dự báo gate FAIL.
+- **Lỗi size "full"** bỏ 3 task (cần amendment A1). Full chưa chạy.""",
 }
 
 

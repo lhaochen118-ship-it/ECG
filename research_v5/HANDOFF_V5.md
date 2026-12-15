@@ -307,6 +307,7 @@ task và ngân sách, nên không được tự chạy trong phiên này.
 | H-E4 | Tương tác cặp (PAIR) | **Bác bỏ ở n = 2000** (E2-04 FAIL: 25%); ủng hộ ở n = 5000 (78%) |
 | H-E5 | Trên dữ liệu thật CRB_cert thắng F và không thua retrain | **Không ủng hộ** (E3 screening: chủ yếu abstain; retrain_HSV tốt hơn). **Bác bỏ cho regime temporal**: chứng nhận 5/5 nhưng hại −154% trên bike n = 2000 |
 | H-E6 | Chứng nhận trên V bảo vệ được T khi T dịch chuyển theo thời gian (khác support) | **Bác bỏ** (E3 red flag: chứng nhận 5/5 nhưng gain T −154%). E3b kiểm phiên bản có V cùng giai đoạn với T |
+| H-E7 | Khi V cùng phân phối với T, chứng nhận chặn được patch có hại trên dữ liệu thật | **Ủng hộ** (E3b screening: 0/19 chứng nhận gây hại; bike n = 2000 và house_prices bỏ phiếu trắng dù CRB_uncert hại −.15…−.64) |
 | H-P1 | IUT global + group-conditional hợp lệ (false-safe ≤ α) | **Ủng hộ** (max .032 CP upper) |
 | H-P2 | Allocation bottleneck tiết kiệm nhãn | **Ủng hộ so với uniform. Không ủng hộ so với active RR khi H1 đúng** |
 | H-P3 | Pareto-safe khả thi trên dữ liệu thật | **Chưa ủng hộ** (screening 0% accept; nhóm nhỏ và gain nhỏ) |
@@ -337,7 +338,12 @@ task và ngân sách, nên không được tự chạy trong phiên này.
 
 ## 6. Hướng phát triển và việc tiếp theo (xếp theo ưu tiên)
 
-1. **E3 protocol mới — ĐÃ VIẾT VÀ KHOÁ: E3b-REAL** (`results/E3b-REAL/protocol.md`, commit `c4f9094`). V cùng giai đoạn với T bằng cách gán khối ngẫu nhiên trong giai đoạn triển khai; có luật red flag đăng ký trước; smoke OK. Việc tiếp: chạy screening → full. Các phương án đã cân nhắc lúc đầu:
+1. **E3b screening ĐÃ CHẠY** (`results/E3b-REAL/SCREENING_RESULT.md`).
+   - **An toàn dương:** không red flag; 0/19 chứng nhận gây hại; ô gây red flag ở E3 nay bỏ phiếu trắng.
+   - **Thực dụng âm:** chỉ dương ở bike/wind; ở iid/grouped luôn bỏ phiếu trắng, retrain tốt hơn; dự báo gate FAIL.
+   - **Lỗi size "full"** (làm tròn nS vượt S-pool) bỏ moneyball, bike, qsar; cần amendment A1 trước khi chạy full.
+   - **Việc tiếp:** chủ dự án quyết định có sửa A1 và chạy full không.
+   Giao thức gốc: **E3b-REAL** (`results/E3b-REAL/protocol.md`, commit `c4f9094`). V cùng giai đoạn với T bằng cách gán khối ngẫu nhiên trong giai đoạn triển khai; có luật red flag đăng ký trước; smoke OK. Việc tiếp: chạy screening → full. Các phương án đã cân nhắc lúc đầu:
    - (a) V phải cùng giai đoạn hoặc cùng support với T, hoặc tách temporal thành stress test;
    - (b) **chứng nhận có bảo vệ support**: chỉ áp patch khi x nằm trong vùng covariate có trong V, ngoài vùng đó trả về F;
    - (c) seed mới, khoá trước, rồi chạy screening → full.
