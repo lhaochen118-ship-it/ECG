@@ -1,6 +1,6 @@
 # AUDIT CHECKLIST (sinh tự động bởi `research_v5/tools/audit_handoff.py`)
 
-Tổng 162 mục; FAIL 2.
+Tổng 166 mục; FAIL 1.
 
 | nhóm | mục | kết quả | chi tiết |
 |---|---|---|---|
@@ -97,6 +97,7 @@ Tổng 162 mục; FAIL 2.
 | job:S2-REAL | lock verifies | PASS | True |
 | job:W0-W1 | junit files | PASS |  |
 | job:C0-03-REAL | verdict PASS | PASS |  |
+| job:E3b-REAL | SCREENING_RESULT.md | PASS |  |
 | job:E3-REAL | RED_FLAG_SCREENING.md | PASS |  |
 | doc | research_v5/HANDOFF_V5.md exists | PASS |  |
 | doc | research_v5/HANDOFF_V5.md contains 'Bối cảnh' | PASS |  |
@@ -114,7 +115,9 @@ Tổng 162 mục; FAIL 2.
 | doc | research_v5/HANDOFF_V5.md contains 'ScoreStop' | PASS |  |
 | doc | research_v5/HANDOFF_V5.md contains 'W4' | PASS |  |
 | doc | research_v5/HANDOFF_V5.md contains 'H-E6' | PASS |  |
+| doc | research_v5/HANDOFF_V5.md contains 'H-E7' | PASS |  |
 | doc | research_v5/HANDOFF_V5.md contains 'D-026' | PASS |  |
+| doc | research_v5/HANDOFF_V5.md contains 'SCREENING_RESULT' | PASS |  |
 | doc | research_v5/STATUS_V5.md exists | PASS |  |
 | doc | research_v5/STATUS_V5.md contains 'E3b-01' | PASS |  |
 | doc | research_v5/STATUS_V5.md contains 'E3-01' | PASS |  |
@@ -158,12 +161,12 @@ Tổng 162 mục; FAIL 2.
 | doc | knowledge/findings/positive_findings/ecg_v3_v4_v5.md exists | PASS |  |
 | doc | knowledge/findings/positive_findings/ecg_v3_v4_v5.md contains 'V5-E2' | PASS |  |
 | doc | knowledge/findings/positive_findings/ecg_v3_v4_v5.md contains 'V3-D3b' | PASS |  |
+| doc | knowledge/findings/positive_findings/ecg_v3_v4_v5.md contains 'V5-E3b' | PASS |  |
 | doc | research_v5/tools/restore_data.py exists | PASS |  |
 | doc | research_v5/tools/restore_data.py contains 'sha256' | PASS |  |
 | chat | archive exists | PASS |  |
 | chat | all 16 owner messages archived | PASS |  |
-| git | no uncommitted changes (besides this checklist) | **FAIL** |  M research_v5/results/E3b-REAL/raw/screening/E3b-01.jsonl
- |
+| git | no uncommitted changes (besides this checklist) | PASS |  |
 | git | no Kaggle token pattern in tracked files | PASS |  |
 | git | branch pushed (0 commits ahead of upstream) | PASS | 0 |
-| git | branch merged into main (0 commits not on main) | **FAIL** | 3 commits not on main |
+| git | branch merged into main (0 commits not on main) | **FAIL** | 5 commits not on main |
