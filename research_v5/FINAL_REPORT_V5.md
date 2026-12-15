@@ -78,5 +78,6 @@ nhất là P0-05 run 1 (test FAIL rồi sửa), đã ghi ở `results/W0-W1/run1
   dùng.
 - **Ngoài red flag:** CRB_cert chủ yếu abstain. Khi chứng nhận được thì retrain_HSV thường tốt bằng hoặc hơn, nên
   không có lợi thế thực dụng.
+- **E3b-01 (giao thức mới, V cùng giai đoạn với T, commit `c4f9094`):** xem `results/E3b-REAL/`.
 - **E4 không được phép.** Cần giao thức E3 mới (V cùng giai đoạn với T, hoặc bảo vệ support) do chủ dự án duyệt.
 - Chi tiết: `results/E3-REAL/RED_FLAG_SCREENING.md`.

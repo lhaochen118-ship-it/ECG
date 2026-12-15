@@ -69,6 +69,13 @@ INTERP = {
 - **Hệ quả:** không chạy full (spec §8). Verdict E3-01 = STOPPED_AT_SCREENING. Lượt full tự khởi động bị dừng sau 28
   unit; raw được giữ ở `raw/full_ABORTED_screening_redflag/` và không dùng.
 - **Giá trị thực dụng ở screening:** CRB_cert dương chỉ ở bike/wind/qsar. retrain_HSV thường tốt hơn.""",
+    "E3b-REAL": """Giao thức E3 mới (D-026): V cùng giai đoạn với T. Với bike/wind, giai đoạn triển khai (30% cuối) được chia
+thành khối và gán ngẫu nhiên vào V hoặc T; task iid/grouped giữ như E3; seed mới.
+- **Luật red flag đăng ký trước:** ô (task, size) có ≥ 3 seed được chứng nhận và gain T trung vị (trên các seed được
+  chứng nhận) < −.05.
+- **Gate:** giống E3, ở size full.
+- **Sai lệch cố ý khỏi spec §4.4** ("latest T").
+- **Trạng thái:** xem verdict_screening.json / verdict.json; full chỉ chạy khi chủ dự án đồng ý.""",
 }
 
 
