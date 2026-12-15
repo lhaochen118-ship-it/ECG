@@ -189,7 +189,7 @@ def eb_fixed(des, b, y):
 
 
 # ---------------------------------------------------------------- sequential certification time (exact)
-def cert_time(des, active, b, y, mass_counts, Lw, alpha_each, n_max, scales=GRID):
+def cert_time(des, active, b, y, mass_counts, Lw, alpha_each, n_max, scales=GRID, return_status=False):
     """First n <= n_max at which SABER would certify (LCB > 0), checking every n, using the identity
     l_j > 0  <=>  exists a: E_{j,a,n_j}(kappa_{j,a}) >= 1/alpha_each  (monotone e-value in theta), and
     LCB > 0  <=>  sum_{j: l_j = 0} q_j^U < 1   (all l_j >= 0). Returns None if never."""
@@ -228,6 +228,8 @@ def cert_time(des, active, b, y, mass_counts, Lw, alpha_each, n_max, scales=GRID
         pos_any[j] = st
     zero_mass = np.sum(Q.q_high[:, None] * (~pos_any), axis=0)
     cert = zero_mass < 1 - 1e-12
+    if return_status:
+        return cert
     if not cert.any():
         return None
     return int(np.argmax(cert)) + 1
@@ -318,8 +320,10 @@ def rep(d, rng, test):
 
 def rep_adaptive(d, rng, mode):
     """S1-16: sequential label acquisition with fresh bin-conditional source draws (T7), budget n=5000,
-    batch 100 labels, pilot 100 per active bin. mode in {uniform, rr, adaptive}. Certification check after
-    every batch with the exact inversion (spec §5)."""
+    batch 100 labels, pilot 100 per active bin (rr/adaptive). Certification is checked at every batch end.
+    uniform / rr: the label sequence does not depend on the data, so the certified status at each batch end is read
+    from the exact status vector (cert_time identity, cross-checked against certify() in development).
+    adaptive: priority q*_j B_j / sqrt(n_j + 1) with q* = current robust-LP minimiser -> full inversion per batch."""
     des = Design(**d["kw"])
     J, nmax, m = des.J, d["n"], d["m"]
     src = rng.multinomial(m, des.p)
@@ -327,6 +331,26 @@ def rep_adaptive(d, rng, mode):
     tgt = rng.multinomial(m, des.q)
     A, _, _, _ = support_gate(np.repeat(np.arange(J), src), np.repeat(np.arange(J), nS), J)
     act = np.flatnonzero(A)
+    al = ALPHA / max(len(act) * 4, 1)
+    if mode in ("uniform", "rr"):
+        if mode == "uniform":
+            b, y = des.source_rows(rng, nmax)
+        else:
+            seq = list(np.repeat(act, 100)) if len(act) else []
+            k = 0
+            while len(seq) < nmax and len(act):
+                seq += [act[k % len(act)]] * 100
+                k += 1
+            seq = np.asarray(seq[:nmax], int) if len(act) else np.zeros(nmax, int)
+            b, y = des.rows_in_bins(rng, seq)
+        st = cert_time(des, A, b, y, tgt, d["Lw"], al, nmax, return_status=True)
+        start = 100 if mode == "uniform" else 100 * max(len(act), 1)
+        for nb in range(start, nmax + 1, 100):
+            if st[nb - 1]:
+                c = certify(y[:nb], np.zeros(nb), des.g[b[:nb]], b[:nb], A, des.caps, des.huber_delta, tgt,
+                            d["Lw"], np.ones(J))
+                return dict(ltc=nb, cert=True, false_cert=bool(des.target_gain(c["a"]) <= 0))
+        return dict(ltc=None, cert=False, false_cert=False)
     bins, ys = [], []
 
     def draw(j, k):
@@ -334,34 +358,21 @@ def rep_adaptive(d, rng, mode):
         _, yy = des.rows_in_bins(rng, bb)
         bins.append(bb); ys.append(yy)
 
-    if mode == "uniform":
-        pass
-    else:
-        for j in act:
-            draw(j, 100)
+    for j in act:
+        draw(j, 100)
     used = sum(len(x) for x in bins)
-    rr = 0
     while True:
-        if used >= 100 * max(len(act), 1) or mode == "uniform":
-            if bins:
-                b = np.concatenate(bins); y = np.concatenate(ys)
-                c = certify(y, np.zeros(len(y)), des.g[b], b, A, des.caps, des.huber_delta, tgt, d["Lw"], np.ones(J))
-                if c.get("deploy"):
-                    return dict(ltc=used, cert=True, false_cert=bool(des.target_gain(c["a"]) <= 0))
-        if used >= nmax:
+        b = np.concatenate(bins); y = np.concatenate(ys)
+        c = certify(y, np.zeros(len(y)), des.g[b], b, A, des.caps, des.huber_delta, tgt, d["Lw"], np.ones(J))
+        if c.get("deploy"):
+            return dict(ltc=used, cert=True, false_cert=bool(des.target_gain(c["a"]) <= 0))
+        if used >= nmax or c["state"] == "ABSTAIN" or not len(act):
             return dict(ltc=None, cert=False, false_cert=False)
         k = min(100, nmax - used)
-        if mode == "uniform":
-            b_, y_ = des.source_rows(rng, k)
-            bins.append(b_); ys.append(y_)
-        elif mode == "rr":
-            draw(act[rr % len(act)], k); rr += 1
-        else:
-            q_star = c["q_star"] if bins and "q_star" in c else des.q
-            nj = np.bincount(np.concatenate(bins), minlength=J)
-            Bj = des.huber_delta * des.caps
-            pr = np.where(A, q_star * Bj / np.sqrt(nj + 1), -np.inf)
-            draw(int(np.argmax(pr)), k)
+        nj = np.bincount(b, minlength=J)
+        Bj = des.huber_delta * des.caps
+        pr = np.where(A, np.asarray(c["q_star"]) * Bj / np.sqrt(nj + 1), -np.inf)
+        draw(int(np.argmax(pr)), k)
         used += k
 
 

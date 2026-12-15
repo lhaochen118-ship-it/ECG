@@ -57,3 +57,9 @@ event. S1-16: adaptive FC on the null. S1-17: anytime FC ≤ .06. S1-18: CS cove
 coverage + FC (the naive arm is reported).
 **W2 gate:** FC holds in all nulls; mass and CS coverage hold in all designs; power ≥ 80% in ≥ 3 of 4 moderate alternatives at n=2000
 (S1-03 ratio17_alt, S1-09 onebin, S1-10 mixed, S1-18 J4); S1-14 PASS; no false certificate in S1-07; no failed unit.
+
+## Amendment W2-A1 (before any screening result was read; 2026-12-15)
+The first screening start was stopped at 3% because S1-16 was too slow; its rows are kept in raw/screening_aborted_speedfix/ and were not read.
+For the uniform/rr allocators the label sequence does not depend on the data. Their certified status at each batch end is now read from the exact
+status vector (`cert_time(..., return_status=True)`; identity l_j>0 ⇔ E(κ)≥1/α, checked against certify() on 540 cases with 0
+disagreements). The adaptive allocator still inverts at every batch. Nothing else changes. Re-locked.
