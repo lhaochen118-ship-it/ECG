@@ -200,3 +200,10 @@ yêu cầu viết giao thức E3 mới với V cùng giai đoạn T, rồi chạ
 - Luật red flag đăng ký trước.
 - Đây là sai lệch cố ý khỏi spec §4.4 ("latest T").
 - Giao thức: `research_v5/results/E3b-REAL/protocol.md`, khoá ở commit `c4f9094`. Full chỉ chạy sau khi chủ dự án đồng ý.
+
+## D-027 (2026-12-15, chủ dự án) — E3b amendment A1 + chạy full
+Chủ dự án chọn "Sửa và chạy full".
+- Amendment A1: ở size "full", S = toàn bộ S-pool, V = toàn bộ V-pool. Sửa lỗi làm tròn bỏ mất 3 task. Khoá lại ở
+  commit `1c46246`, trước khi chạy full.
+- Kết quả full: E3b-01 FAIL (3/8 task dương, không có lợi thế thực dụng so với retrain); an toàn 0/66.
+- Theo spec, E4 bị chặn. Chi tiết: `research_v5/results/E3b-REAL/FULL_RESULT.md`.

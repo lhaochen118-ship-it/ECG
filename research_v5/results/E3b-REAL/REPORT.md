@@ -10,12 +10,13 @@ thành khối và gán ngẫu nhiên vào V hoặc T; task iid/grouped giữ nh�
 - **Sai lệch cố ý khỏi spec §4.4** ("latest T").
 - **Screening** (`SCREENING_RESULT.md`): không red flag; 0/19 chứng nhận gây hại; bike n = 2000 nay bỏ phiếu trắng.
 - **Thực dụng âm:** chỉ dương ở bike/wind; dự báo gate FAIL.
-- **Lỗi size "full"** bỏ 3 task (cần amendment A1). Full chưa chạy.
+- **Lỗi size "full"** bỏ 3 task; đã sửa bằng amendment A1 (commit `1c46246`).
+- **Full: E3b-01 FAIL** (3/8 task dương; retrain ≥ CRB ở 6/8). An toàn: 0/66 chứng nhận gây hại. Xem `FULL_RESULT.md`.
 
 ## Khoá giao thức
 
-- protocol.sha256: `d783de8108efcdc58ca87016948b8913e7cda80f1318dcdb5a0476f00bd81414`
-- LOCK.json: 10 file được hash, khoá lúc 2026-12-15T12:40:31Z
+- protocol.sha256: `087b3b8f73356c4ef45705e29e4c2823b8ae094ce5a77e9a08e0b6884ae28ed1`
+- LOCK.json: 10 file được hash, khoá lúc 2026-12-15T13:22:39Z
 - Verify: `python -c "from research_v5.common.lock import verify; print(verify('research_v5/results/E3b-REAL'))"`
 
 ## Các lượt chạy (provenance)
@@ -25,6 +26,7 @@ sha có thể là commit sau khi job bắt đầu; tính toàn vẹn của code 
 
 | level | units | wall (s) | workers | code_sha | python | numpy | lightgbm |
 |---|---|---|---|---|---|---|---|
+| full | 320 | 885 | 4 | 88a5cb12fe | 3.13.18 | 2.5.5 | 4.7.0 |
 | screening | 160 | 373 | 4 | 50bdab30c8 | 3.13.18 | 2.5.5 | 4.7.0 |
 | smoke | 1 | 10 | 1 | c4f9094080 | 3.13.18 | 2.5.5 | 4.7.0 |
 
@@ -34,22 +36,23 @@ sha có thể là commit sau khi job bắt đầu; tính toàn vẹn của code 
 |---|---|---|---|---|
 | smoke | 1 | {'ok': 1} | 10.2 | 304.11328125 |
 | screening | 160 | {'ok': 160} | 1457.9 | 554.7578125 |
+| full | 320 | {'ok': 320} | 3501.4 | 557.16796875 |
 
-## verdict_screening.json
+## verdict.json
 
 ```json
 {
  "job": "E3b-REAL",
- "level": "screening",
+ "level": "full",
  "verdict": {
-  "E3b-01": "SCREEN",
-  "practical_advantage_vs_retrain": true,
+  "E3b-01": "FAIL",
+  "practical_advantage_vs_retrain": false,
   "red_flag": false
  }
 }
 ```
 
-Bảng đầy đủ kèm CI chính xác (Clopper–Pearson một phía, k/n): `summary_screening.json`.
+Bảng đầy đủ kèm CI chính xác (Clopper–Pearson một phía, k/n): `summary.json`.
 
 ## Sai lệch dùng chung cho mọi job V5
 

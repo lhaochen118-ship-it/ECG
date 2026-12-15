@@ -77,7 +77,8 @@ thành khối và gán ngẫu nhiên vào V hoặc T; task iid/grouped giữ nh�
 - **Sai lệch cố ý khỏi spec §4.4** ("latest T").
 - **Screening** (`SCREENING_RESULT.md`): không red flag; 0/19 chứng nhận gây hại; bike n = 2000 nay bỏ phiếu trắng.
 - **Thực dụng âm:** chỉ dương ở bike/wind; dự báo gate FAIL.
-- **Lỗi size "full"** bỏ 3 task (cần amendment A1). Full chưa chạy.""",
+- **Lỗi size "full"** bỏ 3 task; đã sửa bằng amendment A1 (commit `1c46246`).
+- **Full: E3b-01 FAIL** (3/8 task dương; retrain ≥ CRB ở 6/8). An toàn: 0/66 chứng nhận gây hại. Xem `FULL_RESULT.md`.""",
 }
 
 

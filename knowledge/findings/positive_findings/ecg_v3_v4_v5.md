@@ -30,3 +30,8 @@ Nguồn tổng: `research_v5/HANDOFF_V5.md`.
 - bike n = 2000: bỏ phiếu trắng 5/5 (CRB_uncert −.64). house_prices: bỏ phiếu trắng (CRB_uncert −.15).
 - Ở bike/wind (temporal), CRB_cert thắng retrain_HS/tuned_HS cùng số nhãn (+.16…+.74).
 - **Nguồn:** `research_v5/results/E3b-REAL/SCREENING_RESULT.md`.
+
+### V5-E3b-full — An toàn trên dữ liệu thật (0/66) và lợi thế ở dịch chuyển theo thời gian
+- 66 unit được chứng nhận, 0 gây hại (CP upper .044).
+- Task temporal: bike .72 so với retrain .004; wind .19 so với retrain .14.
+- **Nguồn:** `research_v5/results/E3b-REAL/FULL_RESULT.md`.

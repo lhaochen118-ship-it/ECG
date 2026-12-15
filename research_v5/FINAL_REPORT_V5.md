@@ -18,7 +18,7 @@ Số liệu gốc nằm ở `results/<JOB>/summary.json`; diễn giải ở `HAN
 |---|---|
 | Trạng thái định lý | Tính hợp lệ (P[chứng nhận một bước không cải thiện] ≤ α) dựa trên: Z bị chặn chứng minh được (Huber, diff_bound = δM, δ từ y_S), cross-fit toàn learner (V độc lập có điều kiện với đường đi), Bonferroni theo checkpoint. **Được ủng hộ thực nghiệm**: E1 với 35k rep trực tiếp và 2000 rep end-to-end; E2 harmful 0/4500 |
 | Test PASS | E0-01..14; E1-01..05, 08, 09; E1-06, 07; E2-01, 02, 03 (gate), E2-06, 07 |
-| Test FAIL | **E2-04** (PAIR XOR ở n = 2000: 25% chứng nhận, gain trung vị 0) |
+| Test FAIL | **E2-04** (PAIR XOR ở n = 2000: 25% chứng nhận, gain trung vị 0); **E3b-01** (gate dữ liệu thật: 3/8 task dương, không có lợi thế thực dụng). E3-01 dừng ở screening (red flag) |
 | REPORTED | E1-10 (power theo drift), E2-05, E2-08, E2-09 |
 | Unit raw | E1-DIRECT full 180 task / 35k rep; E1-E2E full 2000 unit; E2 full 4500 unit (cùng số unit ở screening, độc lập); 0 unit lỗi |
 | CI chứng nhận sai chính xác | E1 trực tiếp: upper .0029–.0339. E1-06: 1/1000, upper .0047. E1-07: 0/1000, upper ≤ .006. E2-06/07: 0/100 mỗi ô, upper .0295 |
@@ -27,7 +27,7 @@ Số liệu gốc nằm ở `results/<JOB>/summary.json`; diễn giải ở `HAN
 | Runtime | E1-DIRECT full 69 s; E1-E2E full 240 s (3 worker); E2 screening 3116 s (3 worker), full 2755 s (4 worker); mỗi unit 2–5 s |
 | Abstention | Null: 99.9–100%. n = 500: 93–100% kể cả khi có tín hiệu |
 | Hạn chế | Power ≈ 0 ở n ≤ 500. PAIR yếu. **Regime temporal: chứng nhận đúng trên V nhưng hại trên T (E3 red flag).** Trên dữ liệu thật chủ yếu abstain. Chỉ chứng nhận Huber; RMSE không chứng nhận. Arm "cross-fit certification" chưa chạy |
-| Job được phép tiếp | Không có job nào được tự chạy. E3 dừng ở screening do red flag; cần giao thức E3 mới (chủ dự án duyệt). E4 bị chặn |
+| Job được phép tiếp | **E4 bị chặn** (E3b FAIL). Chỉ được làm: một giao thức W4 mới, hẹp hơn (task temporal, V cùng giai đoạn với T), do chủ dự án duyệt |
 
 ## Track P — Pareto-safe (IUT global + mọi nhóm)
 
@@ -83,6 +83,8 @@ nhất là P0-05 run 1 (test FAIL rồi sửa), đã ghi ở `results/W0-W1/run1
   - Chứng nhận gây hại: 0/19.
   - Thực dụng: dương chỉ ở bike/wind; dự báo gate FAIL.
   - Lỗi size "full" làm mất 3 task.
-  - Full chưa chạy. Xem `results/E3b-REAL/SCREENING_RESULT.md`.
+  - **Full (sau amendment A1): E3b-01 FAIL.** Median 0; 3/8 task dương; retrain ≥ CRB ở 6/8.
+  - **An toàn full:** 0/66 chứng nhận gây hại (CP upper .044).
+  - Xem `results/E3b-REAL/FULL_RESULT.md`.
 - **E4 không được phép.** Cần giao thức E3 mới (V cùng giai đoạn với T, hoặc bảo vệ support) do chủ dự án duyệt.
 - Chi tiết: `results/E3-REAL/RED_FLAG_SCREENING.md`.
