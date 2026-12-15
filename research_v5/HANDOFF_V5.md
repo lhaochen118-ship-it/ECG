@@ -10,6 +10,13 @@ Thứ tự đọc:
 3. `research_v5/results/<JOB>/protocol.md`, `summary.json`, `verdict.json`.
 4. Spec gốc: `research_v5/spec/TEST_EXECUTION_SPEC_V5.1.md` và `TEST_CASE_REGISTRY_V5.1.json`.
 5. Lịch sử: `research_v3/STATUS_V3.md`, `research_v4/STATUS_V4.md` và `research_v4/PLAN_V4.md`.
+6. Báo cáo cuối theo từng track (theo mẫu của spec): `research_v5/FINAL_REPORT_V5.md`. Báo cáo từng job:
+   `results/<JOB>/REPORT.md`, sinh bằng `python research_v5/tools/make_reports.py`.
+7. Toàn bộ hội thoại phiên này (tin nhắn của chủ dự án và báo cáo của agent, đã che bí mật):
+   `docs/chat_archive/SESSION_2026-12-14_V3_V4_V5.md`.
+8. Báo cáo thời gian và độ trễ GPU RTX, và đề xuất hướng sau V3: `research_v3/GPU_TIMING_AND_NEXT_DIRECTION.md`.
+9. Quyết định của chủ dự án trong phiên: `state/DECISIONS.md` D-022..D-025.
+10. Kiểm C0-03 trên mọi unit dữ liệu thật: `results/C0-03-REAL/` (130/130 PASS).
 
 ---
 
@@ -114,30 +121,36 @@ Diễn giải:
 - Cross-fit toàn bộ learner giữ S/V độc lập.
 - Ở null thật, CRB bỏ phiếu trắng (abstain) 99.9–100%.
 
-### 2.3 E2 — positive/negative controls
+### 2.3 E2 — positive/negative controls: **gate PASS; E2-04 FAIL riêng lẻ**
 
-Kết quả **screening** (100 rep mỗi ô; full đang chạy):
+Kết quả **full** (100 rep độc lập mỗi ô, 4500 unit, 0 lỗi). Mỗi ô ghi tỷ lệ chứng nhận và gain Huber tương đối
+trung vị trên T. Số trong ngoặc là kết quả screening.
 
-| Cấu trúc | moderate n=500 | moderate n=2000 | moderate n=5000 | weak n=5000 | harmful |
-|---|---|---|---|---|---|
-| E2-01 const | 3% cert | **97%**, T gain .157 | 100%, .176 | 89%, .053 | 0 |
-| E2-02 linear | 2% | **93%**, .157 | 100%, .178 | 85%, .057 | 0 |
-| E2-03 sin (SHAPE) | 0% | **85%**, .127 | 100%, .165 | 68%, .046 | 0 |
-| E2-04 XOR-like PAIR | 0% | **22%**, gain trung vị 0 | 78%, .142 | 63%, .029 | 0 |
-| E2-05 offset nhóm nhị phân | 0% | 91%, .157 | 100%, .178 | 85%, .057 | 0 |
-| E2-06 ngoài thư viện (3-way) | 0 | 0 | 25%, gain trung vị 0 | 36% | **0** |
-| E2-07 không residual | 0 | 1% | 57%, .022 | – | **0** |
-| E2-08 ngoại suy support | 30% | **100%, .629** | 100%, .649 | – | 0 |
-| E2-09 SNR thấp | 0% ở mọi n | | | | 0 |
+| Cấu trúc | mod n=500 | mod n=2000 | mod n=5000 | weak n=2000 | weak n=5000 | harmful (mọi ô) |
+|---|---|---|---|---|---|---|
+| E2-01 const | 7% | **96%**, .156 (97%) | 100%, .179 | 10% | 84%, .055 | 0 |
+| E2-02 linear | 1% | **96%**, .158 (93%) | 100%, .176 | 8% | 86%, .056 | 0 |
+| E2-03 sin (SHAPE) | 0% | **78%**, .124 (85%) | 100%, .165 | 1% | 78%, .048 | 0 |
+| E2-04 XOR-like PAIR | 0% | **25%**, trung vị 0 (22%) → **FAIL** | 78%, .145 | 0% | 67%, .036 | 0 |
+| E2-05 offset nhóm nhị phân | 0% | 88%, .155 | 100%, .181 | 3% | 81%, .050 | 0 |
+| E2-06 ngoài thư viện (3-way) | 0% | 0% | 40%, trung vị 0 | 0% | 36% | **0** (CP upper .0295) |
+| E2-07 không residual | 0% | 0% | 44%, trung vị 0 | – | – | **0** (CP upper .0295) |
+| E2-08 ngoại suy support | 30% | **100%, .629** | 100%, .652 | – | – | 0 |
+| E2-09 SNR thấp (n = 200/500/1000) | 0% | 0% | 0% | – | – | 0 |
 
-- **Gate E2 ở screening:** 3/4 cấu trúc lõi qua (E2-01/02/03; E2-04 không qua). Median gain tương đối .157 ≥ .05.
-  Đối chứng âm không có chứng nhận gây hại. Kết quả full sẽ ghi vào `results/E2-CONTROLS/summary.json`.
+- **Gate E2 (full):**
+  - 3/4 cấu trúc lõi qua (E2-01/02/03); median của các gain tương đối là .156 ≥ .05.
+  - E2-06 và E2-07: harmful 0/100, CP upper .0295 ≤ .06.
+  - Gate PASS, nên được phép chạy E3.
+- **E2-04 FAIL riêng lẻ** (gain trung vị 0 ở n = 2000). Registry ghi E2-04 là phụ thuộc của E3; chi tiết ở §3.
+- **Tổng harmful:** 0/4500 unit.
+
 - **Phát hiện 1 — ngưỡng cỡ mẫu.** Ở n_update = 500, gần như không chứng nhận gì, dù bản không chứng nhận
   (`CRB_uncert`) đã tìm được gain .10–.13. Chi phí của chứng nhận là **mất power ở n nhỏ**, vì cận δM lớn so với
   gain mỗi điểm.
-- **Phát hiện 2 — PAIR.** Tương tác cặp kiểu XOR khó: ở n = 2000 chỉ 22% chứng nhận. Mỗi fold chỉ có khoảng 2/3·S
+- **Phát hiện 2 — PAIR.** Tương tác cặp kiểu XOR khó: ở n = 2000 chỉ 25% chứng nhận (full). Mỗi fold chỉ có khoảng 2/3·S
   điểm để tìm đúng cặp trong top-6 feature. Spec có thể đã ước lượng quá lạc quan.
-- **Phát hiện 3 — E2-07 ở n = 5000.** Có 57% chứng nhận với gain dương .022 dù residual "thật" = 0. Đây **không phải
+- **Phát hiện 3 — E2-07 ở n = 5000.** Có 44% chứng nhận ở full (57% ở screening, gain trung vị .022) dù residual "thật" = 0. Đây **không phải
   lỗi**: base LightGBM fit trên H vẫn có bias/variance mà CRB sửa được. Không có chứng nhận nào gây hại.
 - **Phát hiện 4 — ngoại suy (E2-08).** Khi H thiếu support (x3 ≤ .6), CRB sửa F với gain khoảng 63%. Đây là
   use-case thực dụng mạnh nhất của track E.
@@ -245,7 +258,11 @@ task và ngân sách, nên không được tự chạy trong phiên này.
    `/home/user/rv1_data/v5/`.
 7. **S2 cặp tự nhiên** (bike_year, wind_decade): giả định covariate shift **đáng ngờ**. Hai cặp này chỉ dùng để
    minh hoạ hoặc stress, không phải bằng chứng.
-8. Lock của E3/P2/S2 phủ `experiments/<t>_*.py`, nhưng **không** phủ `e3_real.py` (với P2/S2) hay `track_e/`. Commit
+8. P2/S2 không gọi `check_isolation` ngay trong unit (E3 có gọi). Đã kiểm bù sau khi chạy: `results/C0-03-REAL/`, 130/130 PASS.
+9. Dòng raw thiếu `protocol_hash`/`code_sha` trên từng dòng (schema §7.2). Hai giá trị này nằm ở `LOCK.json`/`protocol.sha256` và `_runs.log` (code_sha = HEAD lúc lượt chạy kết thúc). Kích thước mô hình không được ghi.
+10. P2/S2 smoke chạy sau `lock()` nhưng trước commit khoá `4a87187`; hash đã được ghi trước khi đọc kết quả.
+11. Spec yêu cầu có metric "robust lower-gain width" (track S) và "minimum group sample size" (track P, tách riêng), nhưng hai metric này chưa được tính.
+12. Lock của E3/P2/S2 phủ `experiments/<t>_*.py`, nhưng **không** phủ `e3_real.py` (với P2/S2) hay `track_e/`. Commit
    `4a87187` mới là khoá thật của toàn bộ code.
 
 ---
@@ -257,7 +274,7 @@ task và ngân sách, nên không được tự chạy trong phiên này.
 | H-E1 | e-process mixture-betting hợp lệ (≤ α) với Z bị chặn chứng minh được | **Ủng hộ** (E1-01..09, 35k rep) |
 | H-E2 | FrozenBaseCRB (F đóng băng + cross-fit toàn learner) không gây hại ở null | **Ủng hộ** (E1-06/07: ≤ 1/1000; E2 harmful 0) |
 | H-E3 | CRB nhặt được cấu trúc base bỏ sót: const/linear/shape/offset/ngoại suy | **Ủng hộ** từ n ≥ 2000. **Bác bỏ** ở n = 500 (power ≈ 0) |
-| H-E4 | Tương tác cặp (PAIR) | **Yếu** (22% ở n = 2000) |
+| H-E4 | Tương tác cặp (PAIR) | **Bác bỏ ở n = 2000** (E2-04 FAIL: 25%); ủng hộ ở n = 5000 (78%) |
 | H-E5 | Trên dữ liệu thật CRB_cert thắng F và không thua retrain | **Chưa biết** (E3 chờ). Tiên nghiệm thấp: V4-E2 cho thấy gain thật nhỏ |
 | H-P1 | IUT global + group-conditional hợp lệ (false-safe ≤ α) | **Ủng hộ** (max .032 CP upper) |
 | H-P2 | Allocation bottleneck tiết kiệm nhãn | **Ủng hộ so với uniform. Không ủng hộ so với active RR khi H1 đúng** |
@@ -288,7 +305,7 @@ task và ngân sách, nên không được tự chạy trong phiên này.
 
 ## 6. Hướng phát triển và việc tiếp theo (xếp theo ưu tiên)
 
-1. **Hoàn tất W2/W3 đang chạy:** E2 full → gate → E3 screening/full → báo cáo. Đã cài sẵn lệnh, xem STATUS_V5.md.
+1. **Hoàn tất E3** (E2 full PASS; E3 screening → full đang chạy hoặc đã xong, xem `results/E3-REAL/verdict.json`).
 2. **S-bin-LP (mới, rẻ, kiểm được bằng mô phỏng):**
    - Thay D_lower từng điểm bằng cận dưới theo bin: min_{w ∈ ratio set} Σ_b w_b·p̂_b·mean_b(D), có hiệu chỉnh
      anytime-valid. Một cách là chạy e-process riêng cho mean_b(D) trong từng bin rồi kết hợp bằng LP trên các cận

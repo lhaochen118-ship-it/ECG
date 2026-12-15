@@ -28,6 +28,7 @@ sha có thể là commit sau khi job bắt đầu; tính toàn vẹn của code 
 | level | dòng | status | tổng runtime unit (s) | peak RAM tối đa (MB) |
 |---|---|---|---|---|
 | smoke | 1 | {'ok': 1} | 7.5 | 265.51953125 |
+| screening | 29 | {'ok': 29} | 240.5 | 330.00390625 |
 
 ## verdict_smoke.json
 
