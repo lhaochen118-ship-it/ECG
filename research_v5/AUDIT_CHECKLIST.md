@@ -168,8 +168,10 @@ Tổng 169 mục; FAIL 1.
 | doc | research_v5/tools/restore_data.py exists | PASS |  |
 | doc | research_v5/tools/restore_data.py contains 'sha256' | PASS |  |
 | chat | archive exists | PASS |  |
-| chat | all 18 owner messages archived | PASS |  |
-| git | no uncommitted changes (besides this checklist) | PASS |  |
+| chat | all 19 owner messages archived | PASS |  |
+| git | no uncommitted changes (besides this checklist) | **FAIL** |  M docs/chat_archive/SESSION_2026-12-14_V3_V4_V5.md
+ M research_v5/AUDIT_CHECKLIST.md
+ |
 | git | no Kaggle token pattern in tracked files | PASS |  |
 | git | branch pushed (0 commits ahead of upstream) | PASS | 0 |
-| git | branch merged into main (0 commits not on main) | **FAIL** | 3 commits not on main |
+| git | branch merged into main (0 commits not on main) | PASS | 0 commits not on main |
