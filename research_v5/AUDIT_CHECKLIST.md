@@ -1,6 +1,6 @@
 # AUDIT CHECKLIST (sinh tự động bởi `research_v5/tools/audit_handoff.py`)
 
-Tổng 162 mục; FAIL 4.
+Tổng 162 mục; FAIL 2.
 
 | nhóm | mục | kết quả | chi tiết |
 |---|---|---|---|
@@ -69,7 +69,7 @@ Tổng 162 mục; FAIL 4.
 | job:E3b-REAL | analysis.py | PASS |  |
 | job:E3b-REAL | LOCK.json | PASS |  |
 | job:E3b-REAL | protocol.sha256 | PASS |  |
-| job:E3b-REAL | REPORT.md | **FAIL** |  |
+| job:E3b-REAL | REPORT.md | PASS |  |
 | job:E3b-REAL | verdict*.json | PASS |  |
 | job:E3b-REAL | summary*.json | PASS |  |
 | job:E3b-REAL | raw/*/_runs.log (provenance) | PASS |  |
@@ -161,13 +161,9 @@ Tổng 162 mục; FAIL 4.
 | doc | research_v5/tools/restore_data.py exists | PASS |  |
 | doc | research_v5/tools/restore_data.py contains 'sha256' | PASS |  |
 | chat | archive exists | PASS |  |
-| chat | all 16 owner messages archived | **FAIL** | 2026-12-15T12:23:52.746Z,2026-12-15T12:39:00.484Z,2026-12-15T13:03:00.524Z |
-| git | no uncommitted changes (besides this checklist) | **FAIL** |  M research_v5/FINAL_REPORT_V5.md
- M research_v5/HANDOFF_V5.md
- M state/DECISIONS.md
-?? research_v5/results/E3b-REAL/raw/screening/
-?? research_v5/tools/audit_handoff.py
+| chat | all 16 owner messages archived | PASS |  |
+| git | no uncommitted changes (besides this checklist) | **FAIL** |  M research_v5/results/E3b-REAL/raw/screening/E3b-01.jsonl
  |
 | git | no Kaggle token pattern in tracked files | PASS |  |
 | git | branch pushed (0 commits ahead of upstream) | PASS | 0 |
-| git | branch merged into main (0 commits not on main) | **FAIL** | 2 commits not on main |
+| git | branch merged into main (0 commits not on main) | **FAIL** | 3 commits not on main |
