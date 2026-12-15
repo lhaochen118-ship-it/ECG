@@ -1,0 +1,1600 @@
+{
+ "note": "S\u1ed5 s\u1eed d\u1ee5ng task: m\u1ed7i ph\u1ea7n t\u1eed l\u00e0 [slug, metadata, s\u1ed1 job \u0111\u00e3 d\u00f9ng, danh s\u00e1ch job]. Task ch\u01b0a c\u00f3 job n\u00e0o c\u1ee7a V5 v\u1eabn c\u00f3 th\u1ec3 \u0111\u00e3 b\u1ecb V1\u2013V4 d\u00f9ng. Ch\u1ecdn task cho W4 (confirm) ch\u1ec9 t\u1eeb nh\u1eefng task CH\u01afA d\u00f9ng; danh s\u00e1ch \u1ee9ng vi\u00ean ch\u01b0a d\u00f9ng c\u1ee7a V4-R0-DATA n\u1eb1m \u1edf research_v4/jobs/V4-R0-DATA/DATA_V4.md.",
+ "tasks": [
+  [
+   "adult",
+   {
+    "src": "G0-D",
+    "task": "binary",
+    "n": "48842",
+    "d": "14",
+    "lic": "Public",
+    "part": "confirm"
+   },
+   4,
+   [
+    "research_v1/G0-D",
+    "research_v1/local",
+    "research_v2/A5-REAL-GROUPED",
+    "research_v3/R0-REPO-AUDIT"
+   ]
+  ],
+  [
+   "credit_approval",
+   {
+    "src": "G0-D",
+    "task": "binary",
+    "n": "690",
+    "d": "15",
+    "lic": "Public",
+    "part": "screen"
+   },
+   6,
+   [
+    "research_v1/G0-C",
+    "research_v1/G0-D",
+    "research_v1/failed",
+    "research_v1/g0c_e08",
+    "research_v1/g0c_e10",
+    "research_v1/local"
+   ]
+  ],
+  [
+   "house_prices_ames",
+   {
+    "src": "G0-D",
+    "task": "regression",
+    "n": "1460",
+    "d": "79",
+    "lic": "Public",
+    "part": "confirm"
+   },
+   8,
+   [
+    "research_v1/G0-D",
+    "research_v1/local",
+    "research_v3/D-ARD",
+    "research_v3/D4-ARD-FRESH-DEV",
+    "research_v3/R0-REPO-AUDIT",
+    "research_v3/RESEARCH_PLAN_V3.0.md",
+    "research_v5/E3-REAL",
+    "research_v5/P2-REAL"
+   ]
+  ],
+  [
+   "horse_colic",
+   {
+    "src": "G0-D",
+    "task": "binary",
+    "n": "368",
+    "d": "21",
+    "lic": "Public",
+    "part": "screen"
+   },
+   6,
+   [
+    "research_v1/G0-C",
+    "research_v1/G0-D",
+    "research_v1/failed",
+    "research_v1/g0c_e08",
+    "research_v1/g0c_e10",
+    "research_v1/local"
+   ]
+  ],
+  [
+   "sick_thyroid",
+   {
+    "src": "G0-D",
+    "task": "binary",
+    "n": "3772",
+    "d": "28",
+    "lic": "Public",
+    "part": "screen"
+   },
+   7,
+   [
+    "research_v1/D02-S",
+    "research_v1/G0-C",
+    "research_v1/G0-D",
+    "research_v1/failed",
+    "research_v1/g0c_e08",
+    "research_v1/g0c_e10"
+   ]
+  ],
+  [
+   "cylinder_bands",
+   {
+    "src": "G0-D",
+    "task": "binary",
+    "n": "540",
+    "d": "36",
+    "lic": "Public",
+    "part": "confirm"
+   },
+   2,
+   [
+    "research_v1/G0-D",
+    "research_v1/local"
+   ]
+  ],
+  [
+   "dresses_sales",
+   {
+    "src": "G0-D",
+    "task": "binary",
+    "n": "500",
+    "d": "12",
+    "lic": "Public",
+    "part": "confirm"
+   },
+   2,
+   [
+    "research_v1/G0-D",
+    "research_v1/local"
+   ]
+  ],
+  [
+   "bank_customer_churn",
+   {
+    "src": "G0-D",
+    "task": "binary",
+    "n": "10000",
+    "d": "10",
+    "lic": "Public",
+    "part": "screen"
+   },
+   8,
+   [
+    "research_v1/D02-S",
+    "research_v1/D09-S",
+    "research_v1/G0-C",
+    "research_v1/G0-D",
+    "research_v1/failed",
+    "research_v1/g0c_e08"
+   ]
+  ],
+  [
+   "pbcseq",
+   {
+    "src": "G0-D",
+    "task": "binary",
+    "n": "1945",
+    "d": "15",
+    "lic": "Public",
+    "part": "screen"
+   },
+   12,
+   [
+    "research_v1/",
+    "research_v1/D02-S",
+    "research_v1/D09-S",
+    "research_v1/G0-C",
+    "research_v1/G0-D",
+    "research_v1/d02_e08"
+   ]
+  ],
+  [
+   "medicare_charges",
+   {
+    "src": "G0-D",
+    "task": "regression",
+    "n": "163065",
+    "d": "5",
+    "lic": "Public",
+    "part": "confirm"
+   },
+   6,
+   [
+    "research_v1/D10-C",
+    "research_v1/G0-D",
+    "research_v1/local",
+    "research_v2/A5-REAL-GROUPED",
+    "research_v2/BLUEPRINT_V2.1.txt",
+    "research_v3/R0-REPO-AUDIT"
+   ]
+  ],
+  [
+   "eucalyptus",
+   {
+    "src": "G0-D",
+    "task": "binary",
+    "n": "736",
+    "d": "15",
+    "lic": "Public",
+    "part": "screen"
+   },
+   8,
+   [
+    "research_v1/D05-S",
+    "research_v1/G0-C",
+    "research_v1/G0-D",
+    "research_v1/failed",
+    "research_v1/g0c_e08",
+    "research_v1/g0c_e10"
+   ]
+  ],
+  [
+   "avocado_sales",
+   {
+    "src": "G0-D",
+    "task": "regression",
+    "n": "18249",
+    "d": "12",
+    "lic": "public",
+    "part": "confirm"
+   },
+   7,
+   [
+    "research_v1/D04-C",
+    "research_v1/D10-C",
+    "research_v1/G0-D",
+    "research_v1/local",
+    "research_v2/A5-REAL-GROUPED",
+    "research_v2/BLUEPRINT_V2.1.txt"
+   ]
+  ],
+  [
+   "moneyball",
+   {
+    "src": "G0-D",
+    "task": "regression",
+    "n": "1232",
+    "d": "9",
+    "lic": "Public",
+    "part": "screen"
+   },
+   7,
+   [
+    "research_v1/",
+    "research_v1/D02-S",
+    "research_v1/D03-S",
+    "research_v1/D05-S",
+    "research_v1/D09-S",
+    "research_v1/G0-C",
+    "research_v5/E3-REAL"
+   ]
+  ],
+  [
+   "mip2016_runtime",
+   {
+    "src": "G0-D",
+    "task": "regression",
+    "n": "1090",
+    "d": "144",
+    "lic": "Public",
+    "part": "confirm"
+   },
+   7,
+   [
+    "research_v1/D04-C",
+    "research_v1/D10-C",
+    "research_v1/G0-D",
+    "research_v1/local",
+    "research_v2/A5-REAL-GROUPED",
+    "research_v2/BLUEPRINT_V2.1.txt"
+   ]
+  ],
+  [
+   "electricity_nsw",
+   {
+    "src": "G0-D",
+    "task": "binary",
+    "n": "45312",
+    "d": "7",
+    "lic": "Public",
+    "part": "screen"
+   },
+   14,
+   [
+    "research_v1/",
+    "research_v1/D02-S",
+    "research_v1/D09-S",
+    "research_v1/G0-C",
+    "research_v1/G0-D",
+    "research_v1/failed"
+   ]
+  ],
+  [
+   "online_news",
+   {
+    "src": "G0-D",
+    "task": "regression",
+    "n": "39644",
+    "d": "58",
+    "lic": "Public",
+    "part": "screen"
+   },
+   9,
+   [
+    "research_v1/D09-S",
+    "research_v1/G0-C",
+    "research_v1/G0-D",
+    "research_v1/failed",
+    "research_v1/g0c_e08",
+    "research_v1/g0c_e10"
+   ]
+  ],
+  [
+   "bike_sharing_dc",
+   {
+    "src": "G0-D",
+    "task": "regression",
+    "n": "17379",
+    "d": "11",
+    "lic": "Public",
+    "part": "screen"
+   },
+   9,
+   [
+    "research_v1/D03-S",
+    "research_v1/G0-C",
+    "research_v1/G0-D",
+    "research_v1/d03_full.log",
+    "research_v1/failed",
+    "research_v1/g0c_e08",
+    "research_v5/E3-REAL",
+    "research_v5/P2-REAL",
+    "research_v5/S2-REAL"
+   ]
+  ],
+  [
+   "beijing_pm25",
+   {
+    "src": "G0-D",
+    "task": "regression",
+    "n": "43824",
+    "d": "10",
+    "lic": "CC-BY",
+    "part": "confirm"
+   },
+   7,
+   [
+    "research_v1/D04-C",
+    "research_v1/G0-D",
+    "research_v1/local",
+    "research_v2/BLUEPRINT_V2.1.txt",
+    "research_v2/C3-TEMPORAL-REAL",
+    "research_v2/X2-TFM-RECENCY"
+   ]
+  ],
+  [
+   "wind_ireland",
+   {
+    "src": "G0-D",
+    "task": "regression",
+    "n": "6574",
+    "d": "13",
+    "lic": "Public",
+    "part": "screen"
+   },
+   8,
+   [
+    "research_v1/D05-S",
+    "research_v1/G0-C",
+    "research_v1/G0-D",
+    "research_v1/failed",
+    "research_v1/g0c_e08",
+    "research_v1/g0c_e10",
+    "research_v5/E3-REAL",
+    "research_v5/S2-REAL"
+   ]
+  ],
+  [
+   "electricity_prices_icon",
+   {
+    "src": "G0-D",
+    "task": "regression",
+    "n": "38014",
+    "d": "15",
+    "lic": "Public",
+    "part": "confirm"
+   },
+   6,
+   [
+    "research_v1/G0-D",
+    "research_v1/local",
+    "research_v2/C3-TEMPORAL-REAL",
+    "research_v2/X2-TFM-RECENCY",
+    "research_v3/R0-REPO-AUDIT",
+    "research_v3/RESEARCH_PLAN_V3.0.md"
+   ]
+  ],
+  [
+   "kickstarter_projects",
+   {
+    "src": "G0-D",
+    "task": "binary",
+    "n": "331675",
+    "d": "6",
+    "lic": "CC BY-NC-SA 4.0",
+    "part": "confirm"
+   },
+   4,
+   [
+    "research_v1/G0-D",
+    "research_v1/local",
+    "research_v2/C3-TEMPORAL-REAL",
+    "research_v2/X2-TFM-RECENCY"
+   ]
+  ],
+  [
+   "bioresponse",
+   {
+    "src": "G0-D",
+    "task": "binary",
+    "n": "3751",
+    "d": "1776",
+    "lic": "Public Domain",
+    "part": "screen"
+   },
+   8,
+   [
+    "research_v1/",
+    "research_v1/D04-S",
+    "research_v1/G0-C",
+    "research_v1/G0-D",
+    "research_v1/failed",
+    "research_v1/g0c_e08"
+   ]
+  ],
+  [
+   "hiva_agnostic",
+   {
+    "src": "G0-D",
+    "task": "multiclass",
+    "n": "3845",
+    "d": "1617",
+    "lic": "Public",
+    "part": "screen"
+   },
+   7,
+   [
+    "research_v1/D04-S",
+    "research_v1/G0-C",
+    "research_v1/G0-D",
+    "research_v1/failed",
+    "research_v1/g0c_e08",
+    "research_v1/g0c_e10"
+   ]
+  ],
+  [
+   "qsar_tid_11",
+   {
+    "src": "G0-D",
+    "task": "regression",
+    "n": "5742",
+    "d": "1024",
+    "lic": "Public",
+    "part": "confirm"
+   },
+   7,
+   [
+    "research_v1/G0-D",
+    "research_v1/local",
+    "research_v3/D-ARD",
+    "research_v3/D4-ARD-FRESH-DEV",
+    "research_v3/R0-REPO-AUDIT",
+    "research_v4/",
+    "research_v5/E3-REAL"
+   ]
+  ],
+  [
+   "arcene",
+   {
+    "src": "G0-D",
+    "task": "binary",
+    "n": "100",
+    "d": "10000",
+    "lic": "Public",
+    "part": "confirm"
+   },
+   2,
+   [
+    "research_v1/G0-D",
+    "research_v1/local"
+   ]
+  ],
+  [
+   "ova_breast",
+   {
+    "src": "G0-D",
+    "task": "binary",
+    "n": "1545",
+    "d": "10935",
+    "lic": "Public",
+    "part": "screen"
+   },
+   8,
+   [
+    "research_v1/",
+    "research_v1/D04-S",
+    "research_v1/G0-C",
+    "research_v1/G0-D",
+    "research_v1/failed",
+    "research_v1/g0c_e08"
+   ]
+  ],
+  [
+   "santander_value",
+   {
+    "src": "G0-D",
+    "task": "regression",
+    "n": "4459",
+    "d": "4991",
+    "lic": "Public",
+    "part": "screen"
+   },
+   8,
+   [
+    "research_v1/D04-S",
+    "research_v1/G0-C",
+    "research_v1/G0-D",
+    "research_v1/failed",
+    "research_v1/g0c_e08",
+    "research_v1/g0c_e10"
+   ]
+  ],
+  [
+   "mercedes_benz",
+   {
+    "src": "G0-D",
+    "task": "regression",
+    "n": "4209",
+    "d": "376",
+    "lic": "Public",
+    "part": "confirm"
+   },
+   5,
+   [
+    "research_v1/G0-D",
+    "research_v1/local",
+    "research_v3/D4-ARD-FRESH-DEV",
+    "research_v3/R0-REPO-AUDIT",
+    "research_v4/"
+   ]
+  ],
+  [
+   "internet_ads",
+   {
+    "src": "G0-D",
+    "task": "binary",
+    "n": "3279",
+    "d": "1558",
+    "lic": "Public",
+    "part": "confirm"
+   },
+   2,
+   [
+    "research_v1/G0-D",
+    "research_v1/local"
+   ]
+  ],
+  [
+   "click_prediction",
+   {
+    "src": "G0-D",
+    "task": "binary",
+    "n": "39948",
+    "d": "9",
+    "lic": "Public",
+    "part": "screen"
+   },
+   7,
+   [
+    "research_v1/D09-S",
+    "research_v1/G0-C",
+    "research_v1/G0-D",
+    "research_v1/failed",
+    "research_v1/g0c_e08",
+    "research_v1/g0c_e10"
+   ]
+  ],
+  [
+   "employee_salaries",
+   {
+    "src": "G0-D",
+    "task": "regression",
+    "n": "9228",
+    "d": "8",
+    "lic": "Public Domain (CC0)",
+    "part": "confirm"
+   },
+   8,
+   [
+    "research_v1/G0-D",
+    "research_v1/local",
+    "research_v3/",
+    "research_v3/D-ARD",
+    "research_v3/D4-ARD-FRESH-DEV",
+    "research_v3/R0-REPO-AUDIT",
+    "research_v5/E3-REAL",
+    "research_v5/P2-REAL"
+   ]
+  ],
+  [
+   "mammography",
+   {
+    "src": "G0-D",
+    "task": "binary",
+    "n": "11183",
+    "d": "6",
+    "lic": "Public",
+    "part": "confirm"
+   },
+   2,
+   [
+    "research_v1/G0-D",
+    "research_v1/local"
+   ]
+  ],
+  [
+   "satellite",
+   {
+    "src": "G0-D",
+    "task": "binary",
+    "n": "5100",
+    "d": "36",
+    "lic": "Public",
+    "part": "screen"
+   },
+   6,
+   [
+    "research_v1/G0-C",
+    "research_v1/G0-D",
+    "research_v1/failed",
+    "research_v1/g0c_e08",
+    "research_v1/g0c_e10",
+    "research_v1/local"
+   ]
+  ],
+  [
+   "kick",
+   {
+    "src": "G0-D",
+    "task": "binary",
+    "n": "72983",
+    "d": "32",
+    "lic": "CC0",
+    "part": "screen"
+   },
+   15,
+   [
+    "research_v1/",
+    "research_v1/D02-S",
+    "research_v1/D03-S",
+    "research_v1/D09-S",
+    "research_v1/G0-C",
+    "research_v1/G0-D"
+   ]
+  ],
+  [
+   "allstate_claims",
+   {
+    "src": "G0-D",
+    "task": "regression",
+    "n": "188318",
+    "d": "130",
+    "lic": "Public",
+    "part": "confirm"
+   },
+   6,
+   [
+    "research_v1/G0-D",
+    "research_v1/local",
+    "research_v3/D4-ARD-FRESH-DEV",
+    "research_v3/R0-REPO-AUDIT",
+    "research_v3/RESEARCH_PLAN_V3.0.md",
+    "research_v4/"
+   ]
+  ],
+  [
+   "diabetes130us",
+   {
+    "src": "G0-D",
+    "task": "binary",
+    "n": "71518",
+    "d": "47",
+    "lic": "CC BY 4.0",
+    "part": "confirm"
+   },
+   4,
+   [
+    "research_v1/G0-D",
+    "research_v1/local",
+    "research_v2/A5-REAL-GROUPED",
+    "research_v3/R0-REPO-AUDIT"
+   ]
+  ],
+  [
+   "creditcard_fraud",
+   {
+    "src": "G0-D",
+    "task": "binary",
+    "n": "284807",
+    "d": "29",
+    "lic": "Public",
+    "part": "screen"
+   },
+   8,
+   [
+    "research_v1/",
+    "research_v1/D02-S",
+    "research_v1/G0-C",
+    "research_v1/G0-D",
+    "research_v1/failed",
+    "research_v1/g0c_e08"
+   ]
+  ],
+  [
+   "aps_failure",
+   {
+    "src": "G0-D",
+    "task": "binary",
+    "n": "76000",
+    "d": "170",
+    "lic": "CC BY 4.0",
+    "part": "screen"
+   },
+   6,
+   [
+    "research_v1/G0-C",
+    "research_v1/G0-D",
+    "research_v1/failed",
+    "research_v1/g0c_e08",
+    "research_v1/g0c_e10",
+    "research_v1/local"
+   ]
+  ],
+  [
+   "give_me_some_credit",
+   {
+    "src": "G0-D",
+    "task": "binary",
+    "n": "150000",
+    "d": "10",
+    "lic": "Public",
+    "part": "confirm"
+   },
+   2,
+   [
+    "research_v1/G0-D",
+    "research_v1/local"
+   ]
+  ],
+  [
+   "airline_satisfaction",
+   {
+    "src": "G0-D",
+    "task": "binary",
+    "n": "129880",
+    "d": "21",
+    "lic": "CC0: Public Domain",
+    "part": "confirm"
+   },
+   2,
+   [
+    "research_v1/G0-D",
+    "research_v1/local"
+   ]
+  ],
+  [
+   "diamonds",
+   {
+    "src": "G0-D",
+    "task": "regression",
+    "n": "53940",
+    "d": "9",
+    "lic": "MIT License",
+    "part": "screen"
+   },
+   9,
+   [
+    "research_v1/",
+    "research_v1/D02-S",
+    "research_v1/D03-S",
+    "research_v1/D09-S",
+    "research_v1/G0-C",
+    "research_v1/G0-D",
+    "research_v5/E3-REAL",
+    "research_v5/P2-REAL",
+    "research_v5/S2-REAL"
+   ]
+  ],
+  [
+   "porto_seguro",
+   {
+    "src": "G0-D",
+    "task": "binary",
+    "n": "595212",
+    "d": "57",
+    "lic": "Public",
+    "part": "screen"
+   },
+   6,
+   [
+    "research_v1/G0-C",
+    "research_v1/G0-D",
+    "research_v1/failed",
+    "research_v1/g0c_e08",
+    "research_v1/g0c_e10",
+    "research_v1/local"
+   ]
+  ],
+  [
+   "kdd98",
+   {
+    "src": "G0-D",
+    "task": "binary",
+    "n": "82318",
+    "d": "477",
+    "lic": "Public",
+    "part": "screen"
+   },
+   6,
+   [
+    "research_v1/G0-C",
+    "research_v1/G0-D",
+    "research_v1/failed",
+    "research_v1/g0c_e08",
+    "research_v1/g0c_e10",
+    "research_v1/local"
+   ]
+  ],
+  [
+   "kddcup09_appetency",
+   {
+    "src": "G0-D",
+    "task": "binary",
+    "n": "50000",
+    "d": "212",
+    "lic": "Public",
+    "part": "confirm"
+   },
+   2,
+   [
+    "research_v1/G0-D",
+    "research_v1/local"
+   ]
+  ],
+  [
+   "higgs",
+   {
+    "src": "G0-D",
+    "task": "binary",
+    "n": "98050",
+    "d": "28",
+    "lic": "Public",
+    "part": "confirm"
+   },
+   2,
+   [
+    "research_v1/G0-D",
+    "research_v1/local"
+   ]
+  ],
+  [
+   "concrete",
+   {
+    "src": "npz",
+    "n": 1030,
+    "d": 8
+   },
+   15,
+   [
+    "bench/",
+    "docs/",
+    "experiments/J1_5.py",
+    "experiments/J2_0.py",
+    "experiments/J2_2.py",
+    "experiments/J3_3_units.json"
+   ]
+  ],
+  [
+   "spambase",
+   {
+    "src": "npz",
+    "task": "binary",
+    "n": 4601,
+    "d": 57
+   },
+   11,
+   [
+    "bench/",
+    "docs/",
+    "experiments/J2_6.py",
+    "experiments/J3_3_units.json",
+    "knowledge/",
+    "research_v1/G0-D"
+   ]
+  ],
+  [
+   "diabetes",
+   {
+    "src": "npz",
+    "task": "binary",
+    "n": 768,
+    "d": 8
+   },
+   17,
+   [
+    "bench/",
+    "docs/",
+    "experiments/J2_6.py",
+    "experiments/J3_3_units.json",
+    "research_v1/G0-D",
+    "research_v1/local"
+   ]
+  ],
+  [
+   "ta_credit_card_clients_default",
+   {
+    "src": "npz",
+    "task": "binary",
+    "n": 30000,
+    "d": 23
+   },
+   9,
+   [
+    "docs/",
+    "experiments/J3_3_units.json",
+    "results/J2.1c",
+    "results/J3.2",
+    "results/J3.3",
+    "results/J3.4"
+   ]
+  ],
+  [
+   "ta_healthcare_insurance_expenses",
+   {
+    "src": "npz",
+    "task": "regression",
+    "n": 1338,
+    "d": 6
+   },
+   7,
+   [
+    "docs/",
+    "knowledge/",
+    "results/J2.1",
+    "results/J3.4",
+    "results/failures.md",
+    "results/rows.jsonl"
+   ]
+  ],
+  [
+   "ta_marketing_campaign",
+   {
+    "src": "npz"
+   },
+   3,
+   [
+    "results/J3.2",
+    "results/J3.3",
+    "results/rows.jsonl"
+   ]
+  ],
+  [
+   "energy_efficiency",
+   {
+    "src": "npz",
+    "n": 768,
+    "d": 8
+   },
+   10,
+   [
+    "bench/",
+    "docs/",
+    "experiments/J1_5.py",
+    "experiments/J2_2.py",
+    "research_v1/G0-D",
+    "results/J1.5"
+   ]
+  ],
+  [
+   "ta_another_dataset_on_used_fiat_500",
+   {
+    "src": "npz"
+   },
+   3,
+   [
+    "results/J2.1",
+    "results/J3.3",
+    "results/rows.jsonl"
+   ]
+  ],
+  [
+   "ta_amazon_employee_access",
+   {
+    "src": "npz"
+   },
+   3,
+   [
+    "results/J2.1",
+    "results/J3.3",
+    "results/rows.jsonl"
+   ]
+  ],
+  [
+   "ta_food_delivery_time",
+   {
+    "src": "npz"
+   },
+   3,
+   [
+    "results/J2.1",
+    "results/J3.3",
+    "results/rows.jsonl"
+   ]
+  ],
+  [
+   "ta_naticusdroid",
+   {
+    "src": "npz"
+   },
+   3,
+   [
+    "results/J3.2",
+    "results/J3.3",
+    "results/rows.jsonl"
+   ]
+  ],
+  [
+   "blood_transfusion",
+   {
+    "src": "npz",
+    "task": "binary",
+    "n": 748,
+    "d": 4
+   },
+   8,
+   [
+    "bench/",
+    "experiments/J2_6.py",
+    "experiments/J3_3_units.json",
+    "results/J2.1",
+    "results/J2.6",
+    "results/J3.3"
+   ]
+  ],
+  [
+   "ta_polish_companies_bankruptcy",
+   {
+    "src": "npz",
+    "task": "binary",
+    "n": 5910,
+    "d": 64
+   },
+   7,
+   [
+    "docs/",
+    "results/J2.1c",
+    "results/J3.2",
+    "results/J3.4",
+    "results/failures.md",
+    "results/rows.jsonl"
+   ]
+  ],
+  [
+   "brazilian_houses",
+   {
+    "src": "npz",
+    "n": 10000,
+    "d": 49
+   },
+   8,
+   [
+    "bench/",
+    "docs/",
+    "experiments/J2_4.py",
+    "knowledge/",
+    "research_v1/G0-D",
+    "results/J2.4"
+   ]
+  ],
+  [
+   "banknote",
+   {
+    "src": "npz",
+    "task": "binary",
+    "n": 1372,
+    "d": 4
+   },
+   9,
+   [
+    "bench/",
+    "docs/",
+    "experiments/J2_6.py",
+    "knowledge/",
+    "research_v1/G0-D",
+    "results/J2.6"
+   ]
+  ],
+  [
+   "ta_bank_marketing",
+   {
+    "src": "npz"
+   },
+   3,
+   [
+    "results/J3.2",
+    "results/J3.3",
+    "results/rows.jsonl"
+   ]
+  ],
+  [
+   "ta_in_vehicle_coupon_recommendation",
+   {
+    "src": "npz",
+    "task": "binary",
+    "n": 12684,
+    "d": 24
+   },
+   9,
+   [
+    "docs/",
+    "experiments/J3_3_units.json",
+    "results/J2.1c",
+    "results/J3.2",
+    "results/J3.3",
+    "results/J3.4"
+   ]
+  ],
+  [
+   "ta_credit_g",
+   {
+    "src": "npz"
+   },
+   3,
+   [
+    "results/J3.2",
+    "results/J3.3",
+    "results/rows.jsonl"
+   ]
+  ],
+  [
+   "wdbc",
+   {
+    "src": "npz",
+    "task": "binary",
+    "n": 569,
+    "d": 30
+   },
+   9,
+   [
+    "bench/",
+    "docs/",
+    "experiments/J2_6.py",
+    "experiments/J3_3_units.json",
+    "results/J2.6",
+    "results/J3.3"
+   ]
+  ],
+  [
+   "california_housing",
+   {
+    "src": "npz",
+    "n": 5000,
+    "d": 8
+   },
+   9,
+   [
+    "bench/",
+    "docs/",
+    "experiments/J1_5.py",
+    "experiments/J2_0.py",
+    "experiments/J2_2.py",
+    "experiments/J2_4.py",
+    "research_v5/E3-REAL",
+    "research_v5/P2-REAL",
+    "research_v5/S2-REAL"
+   ]
+  ],
+  [
+   "ta_diabetes",
+   {
+    "src": "npz",
+    "task": "binary",
+    "n": 768,
+    "d": 8
+   },
+   17,
+   [
+    "bench/",
+    "docs/",
+    "experiments/J2_6.py",
+    "experiments/J3_3_units.json",
+    "research_v1/G0-D",
+    "research_v1/local"
+   ]
+  ],
+  [
+   "qsar_biodeg",
+   {
+    "src": "npz",
+    "task": "binary",
+    "n": 1055,
+    "d": 41
+   },
+   8,
+   [
+    "bench/",
+    "experiments/J2_6.py",
+    "experiments/J3_3_units.json",
+    "results/J2.1",
+    "results/J2.6",
+    "results/J3.3"
+   ]
+  ],
+  [
+   "airfoil",
+   {
+    "src": "npz",
+    "n": 1503,
+    "d": 5
+   },
+   16,
+   [
+    "bench/",
+    "docs/",
+    "experiments/J1_5.py",
+    "experiments/J2_2.py",
+    "experiments/J3_3_units.json",
+    "knowledge/"
+   ]
+  ],
+  [
+   "health_insurance",
+   {
+    "src": "npz",
+    "n": 10000,
+    "d": 25
+   },
+   8,
+   [
+    "bench/",
+    "docs/",
+    "experiments/J2_4.py",
+    "knowledge/",
+    "research_v1/G0-D",
+    "results/J2.4"
+   ]
+  ],
+  [
+   "ta_houses",
+   {
+    "src": "npz",
+    "task": "regression",
+    "n": 20640,
+    "d": 8
+   },
+   13,
+   [
+    "bench/",
+    "docs/",
+    "experiments/J2_4.py",
+    "experiments/J3_3_units.json",
+    "knowledge/",
+    "research_v1/G0-D"
+   ]
+  ],
+  [
+   "wine_quality",
+   {
+    "src": "npz",
+    "n": 4898,
+    "d": 11
+   },
+   19,
+   [
+    "bench/",
+    "docs/",
+    "experiments/J1_5.py",
+    "experiments/J2_0.py",
+    "experiments/J2_2.py",
+    "experiments/J3_3_units.json"
+   ]
+  ],
+  [
+   "ta_wine_quality",
+   {
+    "src": "npz",
+    "task": "regression",
+    "n": 6497,
+    "d": 12
+   },
+   19,
+   [
+    "bench/",
+    "docs/",
+    "experiments/J1_5.py",
+    "experiments/J2_0.py",
+    "experiments/J2_2.py",
+    "experiments/J3_3_units.json"
+   ]
+  ],
+  [
+   "ta_online_shoppers_intention",
+   {
+    "src": "npz",
+    "task": "binary",
+    "n": 12330,
+    "d": 17
+   },
+   9,
+   [
+    "docs/",
+    "experiments/J3_3_units.json",
+    "results/J2.1c",
+    "results/J3.2",
+    "results/J3.3",
+    "results/J3.4"
+   ]
+  ],
+  [
+   "ta_fitness_club",
+   {
+    "src": "npz"
+   },
+   2,
+   [
+    "results/J2.1",
+    "results/rows.jsonl"
+   ]
+  ],
+  [
+   "ta_hr_analytics_job_change_of_data_scientists",
+   {
+    "src": "npz"
+   },
+   3,
+   [
+    "results/J3.2",
+    "results/J3.3",
+    "results/rows.jsonl"
+   ]
+  ],
+  [
+   "ta_qsar_fish_toxicity",
+   {
+    "src": "npz"
+   },
+   3,
+   [
+    "results/J2.1",
+    "results/J3.3",
+    "results/rows.jsonl"
+   ]
+  ],
+  [
+   "ta_airfoil_self_noise",
+   {
+    "src": "npz",
+    "task": "regression",
+    "n": 1503,
+    "d": 5
+   },
+   8,
+   [
+    "docs/",
+    "experiments/J3_3_units.json",
+    "results/J2.1",
+    "results/J3.3",
+    "results/J3.4",
+    "results/failures.md"
+   ]
+  ],
+  [
+   "cps88wages",
+   {
+    "src": "npz",
+    "n": 10000,
+    "d": 12
+   },
+   8,
+   [
+    "bench/",
+    "docs/",
+    "experiments/J2_4.py",
+    "knowledge/",
+    "research_v1/G0-D",
+    "results/J2.4"
+   ]
+  ],
+  [
+   "ta_miami_housing",
+   {
+    "src": "npz",
+    "task": "regression",
+    "n": 13776,
+    "d": 15
+   },
+   6,
+   [
+    "docs/",
+    "results/J2.1",
+    "results/J3.4",
+    "results/failures.md",
+    "results/rows.jsonl",
+    "results/status.json"
+   ]
+  ],
+  [
+   "ta_hazelnut_spread_contaminant_detection",
+   {
+    "src": "npz"
+   },
+   3,
+   [
+    "results/J2.1",
+    "results/J3.3",
+    "results/rows.jsonl"
+   ]
+  ],
+  [
+   "kings_county",
+   {
+    "src": "npz",
+    "n": 10000,
+    "d": 132
+   },
+   8,
+   [
+    "bench/",
+    "docs/",
+    "experiments/J2_4.py",
+    "knowledge/",
+    "research_v1/G0-D",
+    "results/J2.4"
+   ]
+  ],
+  [
+   "abalone",
+   {
+    "src": "npz",
+    "n": 4177,
+    "d": 10
+   },
+   14,
+   [
+    "bench/",
+    "docs/",
+    "experiments/J1_5.py",
+    "experiments/J2_2.py",
+    "experiments/J3_3_units.json",
+    "research_v1/G0-D"
+   ]
+  ],
+  [
+   "ta_churn",
+   {
+    "src": "npz",
+    "task": "binary",
+    "n": 5000,
+    "d": 19
+   },
+   15,
+   [
+    "docs/",
+    "research_v1/D02-S",
+    "research_v1/D09-S",
+    "research_v1/G0-C",
+    "research_v1/G0-D",
+    "research_v1/failed"
+   ]
+  ],
+  [
+   "ta_jm1",
+   {
+    "src": "npz",
+    "task": "binary",
+    "n": 10885,
+    "d": 21
+   },
+   11,
+   [
+    "docs/",
+    "experiments/J3_3_units.json",
+    "knowledge/",
+    "results/J2.1",
+    "results/J2.1c",
+    "results/J3.3"
+   ]
+  ],
+  [
+   "ta_taiwanese_bankruptcy_prediction",
+   {
+    "src": "npz",
+    "task": "binary",
+    "n": 6819,
+    "d": 94
+   },
+   9,
+   [
+    "docs/",
+    "experiments/J3_3_units.json",
+    "results/J2.1",
+    "results/J2.1c",
+    "results/J3.3",
+    "results/J3.4"
+   ]
+  ],
+  [
+   "ta_blood_transfusion_service_center",
+   {
+    "src": "npz"
+   },
+   2,
+   [
+    "results/J2.1",
+    "results/rows.jsonl"
+   ]
+  ],
+  [
+   "ta_is_this_a_good_customer",
+   {
+    "src": "npz"
+   },
+   2,
+   [
+    "results/J2.1",
+    "results/rows.jsonl"
+   ]
+  ],
+  [
+   "ta_seismic_bumps",
+   {
+    "src": "npz"
+   },
+   2,
+   [
+    "results/J2.1",
+    "results/rows.jsonl"
+   ]
+  ],
+  [
+   "ta_heloc",
+   {
+    "src": "npz",
+    "task": "binary",
+    "n": 10459,
+    "d": 23
+   },
+   9,
+   [
+    "docs/",
+    "experiments/J3_3_units.json",
+    "results/J2.1",
+    "results/J2.1c",
+    "results/J3.3",
+    "results/J3.4"
+   ]
+  ],
+  [
+   "ta_e_commereshippingdata",
+   {
+    "src": "npz"
+   },
+   3,
+   [
+    "results/J3.2",
+    "results/J3.3",
+    "results/rows.jsonl"
+   ]
+  ],
+  [
+   "ta_qsar_biodeg",
+   {
+    "src": "npz"
+   },
+   8,
+   [
+    "bench/",
+    "experiments/J2_6.py",
+    "experiments/J3_3_units.json",
+    "results/J2.1",
+    "results/J2.6",
+    "results/J3.3"
+   ]
+  ]
+ ]
+}

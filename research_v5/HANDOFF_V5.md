@@ -17,6 +17,9 @@ Thứ tự đọc:
 8. Báo cáo thời gian và độ trễ GPU RTX, và đề xuất hướng sau V3: `research_v3/GPU_TIMING_AND_NEXT_DIRECTION.md`.
 9. Quyết định của chủ dự án trong phiên: `state/DECISIONS.md` D-022..D-025.
 10. Kiểm C0-03 trên mọi unit dữ liệu thật: `results/C0-03-REAL/` (130/130 PASS).
+11. Sổ sử dụng task (dùng để chọn task chưa đụng cho W4): `research_v5/DATA_USAGE_LEDGER.json`.
+12. Khôi phục dữ liệu: `research_v5/tools/restore_data.py`. california_housing: xem `research_v5/README.md`.
+13. Red flag của E3: `results/E3-REAL/RED_FLAG_SCREENING.md`. Kết quả âm/dương dạng thẻ: `knowledge/findings/*/ecg_v3_v4_v5.md`.
 
 ---
 
