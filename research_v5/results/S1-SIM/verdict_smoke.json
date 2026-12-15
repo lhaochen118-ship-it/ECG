@@ -1,0 +1,17 @@
+{
+ "job": "S1-SIM",
+ "level": "smoke",
+ "verdict": {
+  "S1-01": "SCREEN",
+  "S1-02": "SCREEN",
+  "S1-03": "SCREEN",
+  "S1-04": "SCREEN",
+  "S1-06": "SCREEN",
+  "S1-05": "SCREEN",
+  "S1-07": "SCREEN",
+  "S1-08": "SCREEN",
+  "S1-09": "SCREEN",
+  "S1-10": "SCREEN",
+  "S1 gate": "SCREEN"
+ }
+}

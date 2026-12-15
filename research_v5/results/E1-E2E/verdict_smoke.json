@@ -1,0 +1,8 @@
+{
+ "job": "E1-E2E",
+ "level": "smoke",
+ "verdict": {
+  "E1-06": "SCREEN",
+  "E1-07": "SCREEN"
+ }
+}

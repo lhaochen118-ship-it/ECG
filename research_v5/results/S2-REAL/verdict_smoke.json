@@ -1,0 +1,8 @@
+{
+ "job": "S2-REAL",
+ "level": "smoke",
+ "verdict": "REPORTED",
+ "safety_flag": false,
+ "failures": 0,
+ "note": "registry S2-01: coverage diagnostics, finite W_max, target scored after certificate"
+}

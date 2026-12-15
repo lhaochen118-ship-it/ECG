@@ -1,0 +1,240 @@
+{
+ "cases": [
+  {
+   "file": "junit_cps.xml",
+   "name": "test_C0_01_repo_guard",
+   "time_s": 0.025,
+   "status": "passed"
+  },
+  {
+   "file": "junit_cps.xml",
+   "name": "test_C0_02_protocol_lock",
+   "time_s": 0.017,
+   "status": "passed"
+  },
+  {
+   "file": "junit_cps.xml",
+   "name": "test_C0_03_split_isolation",
+   "time_s": 0.119,
+   "status": "passed"
+  },
+  {
+   "file": "junit_cps.xml",
+   "name": "test_C0_04_reproducibility",
+   "time_s": 12.98,
+   "status": "passed"
+  },
+  {
+   "file": "junit_cps.xml",
+   "name": "test_P0_01_iut_logic",
+   "time_s": 0.041,
+   "status": "passed"
+  },
+  {
+   "file": "junit_cps.xml",
+   "name": "test_P0_02_negative_margin_transform",
+   "time_s": 0.003,
+   "status": "passed"
+  },
+  {
+   "file": "junit_cps.xml",
+   "name": "test_P0_03_global_stream_is_population_iid",
+   "time_s": 0.263,
+   "status": "passed"
+  },
+  {
+   "file": "junit_cps.xml",
+   "name": "test_P0_04_group_conditional_streams",
+   "time_s": 0.149,
+   "status": "passed"
+  },
+  {
+   "file": "junit_cps.xml",
+   "name": "test_P0_05_predictable_allocation",
+   "time_s": 4.031,
+   "status": "passed"
+  },
+  {
+   "file": "junit_cps.xml",
+   "name": "test_S0_01_cp_edges",
+   "time_s": 2.812,
+   "status": "passed"
+  },
+  {
+   "file": "junit_cps.xml",
+   "name": "test_S0_02_simultaneous_coverage",
+   "time_s": 12.405,
+   "status": "passed"
+  },
+  {
+   "file": "junit_cps.xml",
+   "name": "test_S0_03_pointwise_lower_envelope",
+   "time_s": 0.009,
+   "status": "passed"
+  },
+  {
+   "file": "junit_cps.xml",
+   "name": "test_S0_04_robust_z_lower_bound",
+   "time_s": 0.064,
+   "status": "passed"
+  },
+  {
+   "file": "junit_cps.xml",
+   "name": "test_S0_05_uv_independence",
+   "time_s": 4.548,
+   "status": "passed"
+  },
+  {
+   "file": "junit_cps.xml",
+   "name": "test_S0_06_support_violation",
+   "time_s": 1.52,
+   "status": "passed"
+  },
+  {
+   "file": "junit_cps.xml",
+   "name": "test_S0_07_alpha_delta_accounting",
+   "time_s": 0.005,
+   "status": "passed"
+  },
+  {
+   "file": "junit_e0a.xml",
+   "name": "test_E0_01_frozen_base",
+   "time_s": 15.625,
+   "status": "passed"
+  },
+  {
+   "file": "junit_e0a.xml",
+   "name": "test_E0_02_split_isolation",
+   "time_s": 0.402,
+   "status": "passed"
+  },
+  {
+   "file": "junit_e0a.xml",
+   "name": "test_E0_03_zero_patch_identity",
+   "time_s": 79.327,
+   "status": "passed"
+  },
+  {
+   "file": "junit_e0a.xml",
+   "name": "test_E0_04_v_label_mutation",
+   "time_s": 57.325,
+   "status": "passed"
+  },
+  {
+   "file": "junit_e0a.xml",
+   "name": "test_E0_05_full_learner_crossfit",
+   "time_s": 71.046,
+   "status": "passed"
+  },
+  {
+   "file": "junit_e0a.xml",
+   "name": "test_E0_06_fold_leakage_sentinel",
+   "time_s": 122.007,
+   "status": "passed"
+  },
+  {
+   "file": "junit_e0a.xml",
+   "name": "test_E0_07_predictor_certificate_equality",
+   "time_s": 3.91,
+   "status": "passed"
+  },
+  {
+   "file": "junit_e0a.xml",
+   "name": "test_E0_08_huber_lower_bound",
+   "time_s": 0.626,
+   "status": "passed"
+  },
+  {
+   "file": "junit_e0a.xml",
+   "name": "test_E0_09_z_contract",
+   "time_s": 0.002,
+   "status": "passed"
+  },
+  {
+   "file": "junit_e0a.xml",
+   "name": "test_E0_10_eprocess_direct_product",
+   "time_s": 3.959,
+   "status": "passed"
+  },
+  {
+   "file": "junit_e0a.xml",
+   "name": "test_E0_11_checkpoint_multiplicity",
+   "time_s": 5.687,
+   "status": "passed"
+  },
+  {
+   "file": "junit_e0a.xml",
+   "name": "test_E0_12_no_cert_fallback",
+   "time_s": 8.612,
+   "status": "passed"
+  },
+  {
+   "file": "junit_e0a.xml",
+   "name": "test_E0_14_refit_not_certified",
+   "time_s": 1.078,
+   "status": "passed"
+  },
+  {
+   "file": "junit_e0b.xml",
+   "name": "test_E0_13_adversarial[constant]",
+   "time_s": 126.878,
+   "status": "passed"
+  },
+  {
+   "file": "junit_e0b.xml",
+   "name": "test_E0_13_adversarial[duplicates]",
+   "time_s": 86.636,
+   "status": "passed"
+  },
+  {
+   "file": "junit_e0b.xml",
+   "name": "test_E0_13_adversarial[nan_x]",
+   "time_s": 39.319,
+   "status": "passed"
+  },
+  {
+   "file": "junit_e0b.xml",
+   "name": "test_E0_13_adversarial[extreme_scale]",
+   "time_s": 56.059,
+   "status": "passed"
+  },
+  {
+   "file": "junit_e0b.xml",
+   "name": "test_E0_13_adversarial[nan_y]",
+   "time_s": 0.012,
+   "status": "passed"
+  },
+  {
+   "file": "junit_e0b.xml",
+   "name": "test_E0_13_adversarial[inf_x]",
+   "time_s": 0.19,
+   "status": "passed"
+  },
+  {
+   "file": "junit_specref.xml",
+   "name": "test_ratio_bounds_contain_known_piecewise_ratio",
+   "time_s": 0.001,
+   "status": "passed"
+  },
+  {
+   "file": "junit_specref.xml",
+   "name": "test_lower_envelope_uses_correct_endpoint_for_sign",
+   "time_s": 0.001,
+   "status": "passed"
+  },
+  {
+   "file": "junit_specref.xml",
+   "name": "test_support_failure_abstains_not_epsilon_clips",
+   "time_s": 0.001,
+   "status": "passed"
+  },
+  {
+   "file": "junit_specref.xml",
+   "name": "test_robust_z_respects_minus_one",
+   "time_s": 0.0,
+   "status": "passed"
+  }
+ ],
+ "n": 39,
+ "n_failed": 0
+}

@@ -160,3 +160,34 @@ Protocol D04-C / D10-C khoá ở 00a08e8 trước mọi lần chạy; chỉ dùn
 2. Acc không có L4 x4: RTX PRO 6000, cùng quy tắc, giới hạn chờ 40 phút.
 Cài đặt: `research_v2/ops/krun.py` (đẩy/huỷ/đẩy lại/đổi acc, precheck), `research_v2/lib/multigpu.py` (1 tiến trình mỗi GPU,
 hàng đợi LPT động), `research_v2/ops/gpu_caps.json` (acc → shape, đo bằng kernel `research_v2/ops/probe_gpu.py`).
+
+## D-022 (2026-12-14, chủ dự án) — V3.0 pivot: mở D3b với định nghĩa null mới
+D3 FAIL vì gate "any step" (2/104, Wilson upper .067). Hai sự kiện đó đều có ích. Chủ dự án đồng ý mở D3b: seed mới
+hoàn toàn (base 76.000.000) và null mới = "consolidation gây hại" (thay cho "có bước được chứng nhận"). D3b PASS
+(harmful 0/104). Chi tiết: `research_v3/jobs/D3b-ARD-EGC-INTEGRATION/REPORT.md`.
+
+## D-023 (2026-12-14, chủ dự án) — bỏ D5, đóng V3
+D5-ARD-SCALABILITY bị bỏ qua (D4 FAIL, D6 bị chặn). Không chạy thêm job V3 nào. Kết quả đã merge (PR #1, #2).
+
+## D-024 (2026-12-14, chủ dự án) — V4: residual chứng nhận trên LightGBM
+Chủ dự án chọn hướng 1 trong đề xuất sau V3 (`research_v3/GPU_TIMING_AND_NEXT_DIRECTION.md`) và yêu cầu mở rộng
+thêm các idea F1–F6. Plan: `research_v4/PLAN_V4.md` (PR #3). Chạy W0/E0 (PR #4), rồi E1/E2 (PR #5), cả hai FAIL:
+- E1: lệch loss (chứng nhận Huber, nhưng base và metric là MSE).
+- E2: thiếu power.
+
+## D-025 (2026-12-14, chủ dự án) — V5.1 CSRA + "E1b gộp F1"
+Chủ dự án gửi gói `ECG_CSRA_Test_Execution_V5.1` (75 test, track E/P/S) và yêu cầu chạy đề xuất "E1b gộp F1 (loss
+bình phương + cross-fit)" cùng toàn bộ test. Cách hiện thực:
+- Spec §1.2 cấm chứng nhận bằng `ClippedSquaredLoss.from_targets()` (cận lấy từ quantile mẫu). Vì vậy chứng nhận
+  bằng Huber với δ lấy từ y_S. δ ≈ 7 so với residual ≈ 1, nên Huber gần như bình phương. RMSE chỉ là metric phụ,
+  không chứng nhận.
+- F1 = FrozenBaseCRB với toàn bộ residual learner được cross-fit. Arm "cross-fit certification" chưa chạy.
+
+Sửa đổi so với spec (ghi trong protocol trước full):
+- P0-05: tie-break với dung sai 1e-9.
+- P1: dung sai 1e-12 khi gán nhãn null.
+- S1: amendment A1 (thêm thiết kế nhiễu thấp).
+- P2: γ0 = 0, ε = .01.
+
+Code chỉ nằm trong `research_v5/`. Không đổi `ecl/` hay defaults. Loop kq vẫn tắt. Kết quả và hướng tiếp:
+`research_v5/HANDOFF_V5.md`.

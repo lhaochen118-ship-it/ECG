@@ -1,0 +1,71 @@
+AGENT EXECUTION PROMPT — ECG CSRA TEST SPECIFICATION V5.1
+
+You are implementing and executing the test plan for ECG / EGC — Certified Safe Residual Adaptation (CSRA).
+
+SOURCE REPOSITORY
+https://github.com/lhaochen118-ship-it/ECG
+Audit reference HEAD: 0371a26aacfc3e07dcc798f6905126359b767fcf
+Before work, verify current main HEAD and inspect any changes. V5.0 is a plan only; do not claim any V5 tests have already run.
+
+READ THESE FILES FIRST
+- TEST_EXECUTION_SPEC_V5.1.md
+- PSEUDOCODE_AND_CODE_GUIDE_V5.1.md
+- REPO_CODE_MAP_V5.1.md
+- TEST_CASE_REGISTRY_V5.1.json
+- TEST_DEPENDENCY_GRAPH_V5.1.json
+
+SCIENTIFIC SCOPE
+Three independent tracks:
+E — frozen-base certified residual boosting.
+P — Pareto-safe groupwise adaptation with predictable adaptive label allocation.
+S — shift-robust target-risk certification under a finite-bin, piecewise-constant density-ratio confidence set.
+
+DO NOT merge the tracks before each passes its own gates.
+
+MANDATORY CORRECTIONS
+1. Train base F on H only and freeze it.
+2. Residual path/proposal uses S only; V labels enter only certification.
+3. Cross-fit the entire residual learner, not only the base predictions.
+4. Do not use ECL.predict unchanged: it initializes from f0_, not external F(X). Implement a custom prediction adapter that starts at F(X) and applies exactly the clipped segment certified on V.
+5. Huber certificate is for Huber risk only, never RMSE.
+6. P must use an independent global population stream and separate group-conditional streams. Do not use adaptively oversampled group labels as an unweighted global sample.
+7. P group margin transform uses margin=-epsilon and requires B_P>epsilon.
+8. S must build W from independent unlabeled U_S/U_T; do not use labelled V to fit W.
+9. S finite-bin confidence intervals use exact CP + Bonferroni; if any source-bin lower bound is zero, W_max is unbounded and the method must ABSTAIN. Never replace denominator by epsilon or clip weights.
+10. The piecewise-constant ratio theorem does not cover within-bin ratio variation or concept shift.
+
+EXECUTION ORDER
+- W0: C0-01..C0-04 and prior-art audit.
+- W1: E0-01..E0-14; P0-01..P0-05; S0-01..S0-07.
+- W2: E1/E2; P1; S1.
+- W3: E3/P2/S2 only if corresponding W2 gates pass.
+- W4: E4/P3/S3 only after a clean W3 pass and a locked fresh confirmation protocol.
+
+SMOKE FIRST
+Use the exact smoke sample sizes in the registry. A smoke run checks code and contracts only; it is not a scientific result. Do not start full simulations before smoke and screening pass.
+
+SCALE-UP
+- E1 direct e-process: 5,000 independent reps per registered null distribution.
+- E1 end-to-end CRB null: 500–1,000 reps after direct process calibration.
+- E2: 100 reps per structure and n_update {500, 2k, 5k}.
+- P1: 2,000 independent reps per registered design.
+- S1 core exact-ratio designs: 5,000 reps per registered design.
+- Real dev and confirmation sizes as specified in the test spec.
+All replications must regenerate independent datasets.
+
+GATES
+Use the thresholds in the specification exactly. Do not tune alpha, delta, clipping, group definitions, bins, or thresholds after opening full results. If a gate fails, preserve the negative result and prune only descendants in that track.
+
+OUTPUT PER TEST
+protocol.md, protocol SHA256, append-only raw JSONL, pre-written analysis script, summary with exact CIs, verdict.json, REPORT.md, provenance and resource usage.
+
+SAFETY / REPOSITORY
+- New code only under research_v5/.
+- Do not modify ecl/, ecl/_reference/, production defaults, or ops/kq.py.
+- Keep old execution loop OFF.
+- Do not touch non-ECG kernels or other users' jobs.
+- No branch switch, commit, push, or state mutation without explicit owner approval.
+- Report every failed, timed-out, OOM and non-finite unit.
+
+FINAL REPORT
+For each track state: theorem status, test IDs passed/failed, raw unit counts, exact false-certification CI, power, label cost, runtime, abstention, limitations, and next allowed jobs. Do not claim 90% NeurIPS acceptance. Do not make a novelty claim without full-paper prior-art comparison.

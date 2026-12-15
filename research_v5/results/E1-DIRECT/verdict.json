@@ -1,0 +1,15 @@
+{
+ "job": "E1-DIRECT",
+ "level": "full",
+ "verdict": {
+  "E1-01": "PASS",
+  "E1-02": "PASS",
+  "E1-03": "PASS",
+  "E1-04": "PASS",
+  "E1-05": "PASS",
+  "E1-08": "PASS",
+  "E1-09": "PASS",
+  "E1-10|drift=0.05": "REPORTED",
+  "E1-10|drift=0.1": "REPORTED"
+ }
+}

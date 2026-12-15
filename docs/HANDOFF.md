@@ -1,3 +1,5 @@
+> **Cập nhật 2026-12-14:** kết quả mới nhất (V3, V4, V5.1 CSRA) ở `research_v5/HANDOFF_V5.md`; V3: `research_v3/STATUS_V3.md`; V4: `research_v4/STATUS_V4.md`.
+
 # HANDOFF — ECG / EGC v2.0 (Evidence-Gated Consolidation) — tài liệu chuyển giao đầy đủ
 
 Ngày: 2026-12-12. Trạng thái: **mọi job đã chạy xong; G2 và G3 FAIL ⇒ không công bố (D-014); orchestrator đã dừng.**

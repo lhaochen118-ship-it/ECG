@@ -1,0 +1,16 @@
+{
+ "job": "E2-CONTROLS",
+ "level": "smoke",
+ "verdict": {
+  "E2-01..04 gate": "SCREEN",
+  "E2-01": "SCREEN",
+  "E2-02": "SCREEN",
+  "E2-03": "SCREEN",
+  "E2-04": "SCREEN",
+  "E2-05": "SCREEN",
+  "E2-08": "SCREEN",
+  "E2-09": "SCREEN",
+  "E2-06": "SCREEN",
+  "E2-07": "SCREEN"
+ }
+}

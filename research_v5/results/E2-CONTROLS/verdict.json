@@ -1,0 +1,16 @@
+{
+ "job": "E2-CONTROLS",
+ "level": "full",
+ "verdict": {
+  "E2-01..04 gate": "PASS",
+  "E2-01": "PASS",
+  "E2-02": "PASS",
+  "E2-03": "PASS",
+  "E2-04": "FAIL",
+  "E2-05": "REPORTED",
+  "E2-08": "REPORTED",
+  "E2-09": "REPORTED",
+  "E2-06": "PASS",
+  "E2-07": "PASS"
+ }
+}

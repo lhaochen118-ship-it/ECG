@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="16" time="35.305" timestamp="2026-12-14T13:16:35.646888+00:00" hostname="vm"><testcase classname="research_v5.tests.test_c0" name="test_C0_01_repo_guard" time="0.015" /><testcase classname="research_v5.tests.test_c0" name="test_C0_02_protocol_lock" time="0.006" /><testcase classname="research_v5.tests.test_c0" name="test_C0_03_split_isolation" time="0.113" /><testcase classname="research_v5.tests.test_c0" name="test_C0_04_reproducibility" time="12.553" /><testcase classname="research_v5.tests.test_p0" name="test_P0_01_iut_logic" time="0.040" /><testcase classname="research_v5.tests.test_p0" name="test_P0_02_negative_margin_transform" time="0.003" /><testcase classname="research_v5.tests.test_p0" name="test_P0_03_global_stream_is_population_iid" time="0.263" /><testcase classname="research_v5.tests.test_p0" name="test_P0_04_group_conditional_streams" time="0.162" /><testcase classname="research_v5.tests.test_p0" name="test_P0_05_predictable_allocation" time="0.153"><failure message="assert ([0, 0, 0, 0, 0, 2, ...] == [0, 0, 0, 0, 0, 4, ...]&#10;  &#10;  At index 5 diff: 2 != 4&#10;  Use -v to get more diff)">def test_P0_05_predictable_allocation():
+        alpha, m0, cap, g_floor = 0.05, 20, 400, 1e-3
+        n_dec, checked = 0, 0
+        target = reps(1, 10_000, 100_000)
+        s = 0
+        while n_dec &lt; target:
+            rng = make_rng(51_000_000, "P", "P0-05", s)
+            s += 1
+            K = int(rng.integers(2, 6))
+            mu = rng.uniform(0.0, 0.3, K)
+            streams = [np.where(rng.uniform(size=cap) &lt; (1 + m) / 2, 1.0, -1.0) for m in mu]
+            zs = [z_group(x, 0.02, 1.0) for x in streams]
+            states = [prefix_states(z) for z in zs]
+            log = []
+            fast = allocate(states, "adaptive_bottleneck", alpha, m0, cap, 10 ** 9, g_floor, log=log)
+            ref = sequential_reference([list(z) for z in zs], "adaptive_bottleneck", alpha, m0, cap, 10 ** 9, g_floor)
+            dec = [g for (kind, g, _) in log if kind == "alloc"]
+&gt;           assert dec == ref["decisions"] and fast["n"] == ref["n"] and fast["crossed"] == ref["crossed"]
+E           assert ([0, 0, 0, 0, 0, 2, ...] == [0, 0, 0, 0, 0, 4, ...]
+E             
+E             At index 5 diff: 2 != 4
+E             Use -v to get more diff)
+
+research_v5/tests/test_p0.py:109: AssertionError</failure></testcase><testcase classname="research_v5.tests.test_s0" name="test_S0_01_cp_edges" time="2.814" /><testcase classname="research_v5.tests.test_s0" name="test_S0_02_simultaneous_coverage" time="12.120" /><testcase classname="research_v5.tests.test_s0" name="test_S0_03_pointwise_lower_envelope" time="0.008" /><testcase classname="research_v5.tests.test_s0" name="test_S0_04_robust_z_lower_bound" time="0.060" /><testcase classname="research_v5.tests.test_s0" name="test_S0_05_uv_independence" time="4.459" /><testcase classname="research_v5.tests.test_s0" name="test_S0_06_support_violation" time="1.549" /><testcase classname="research_v5.tests.test_s0" name="test_S0_07_alpha_delta_accounting" time="0.005" /></testsuite></testsuites>

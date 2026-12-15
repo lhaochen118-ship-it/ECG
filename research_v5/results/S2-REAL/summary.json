@@ -1,0 +1,106 @@
+{
+ "job": "S2-REAL",
+ "level": "full",
+ "n_rows": 40,
+ "n_failed": 0,
+ "pairs": {
+  "bike_year": {
+   "n": 10,
+   "plausibility": "natural temporal pair (covariate shift assumed, doubtful)",
+   "decisions": {
+    "NOT_CERTIFIED": 10
+   },
+   "robust_cert_rate": 0.0,
+   "unweighted_cert_rate": 0.1,
+   "plugin_cert_rate": 0.1,
+   "oracle_cert_rate": null,
+   "coverage": [],
+   "median_w_max": 1.350215534043591,
+   "median_target_gain_rel": -0.003014060832730818,
+   "median_source_V_gain_rel": -8.583638600676423e-05,
+   "false_cert_T": 0,
+   "unweighted_false_cert_T": 0,
+   "median_runtime_s": 1.127950668334961
+  },
+  "california_income": {
+   "n": 10,
+   "plausibility": "selection_on_X (assumption holds by construction)",
+   "decisions": {
+    "NOT_CERTIFIED": 10
+   },
+   "robust_cert_rate": 0.0,
+   "unweighted_cert_rate": 0.0,
+   "plugin_cert_rate": 0.0,
+   "oracle_cert_rate": 0.0,
+   "coverage": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "median_w_max": 5.733495733404586,
+   "median_target_gain_rel": 0.011912635445991353,
+   "median_source_V_gain_rel": -0.006789193050636454,
+   "false_cert_T": 0,
+   "unweighted_false_cert_T": 0,
+   "median_runtime_s": 1.199439525604248
+  },
+  "diamonds_carat": {
+   "n": 10,
+   "plausibility": "selection_on_X (assumption holds by construction)",
+   "decisions": {
+    "NOT_CERTIFIED": 10
+   },
+   "robust_cert_rate": 0.0,
+   "unweighted_cert_rate": 0.1,
+   "plugin_cert_rate": 0.0,
+   "oracle_cert_rate": 0.0,
+   "coverage": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "median_w_max": 4.78740845996995,
+   "median_target_gain_rel": 0.007090928716189356,
+   "median_source_V_gain_rel": 0.0005706509129398062,
+   "false_cert_T": 0,
+   "unweighted_false_cert_T": 0,
+   "median_runtime_s": 2.715767741203308
+  },
+  "wind_decade": {
+   "n": 10,
+   "plausibility": "natural temporal pair (covariate shift assumed, doubtful)",
+   "decisions": {
+    "NOT_CERTIFIED": 10
+   },
+   "robust_cert_rate": 0.0,
+   "unweighted_cert_rate": 0.0,
+   "plugin_cert_rate": 0.0,
+   "oracle_cert_rate": null,
+   "coverage": [],
+   "median_w_max": 1.5761884054469975,
+   "median_target_gain_rel": -0.014439938471447932,
+   "median_source_V_gain_rel": -0.003215490024721913,
+   "false_cert_T": 0,
+   "unweighted_false_cert_T": 0,
+   "median_runtime_s": 1.1522493362426758
+  }
+ },
+ "hold_units": 20,
+ "hold_false_cert_T": 0,
+ "hold_false_cert_cp_upper": 0.13910834066826516,
+ "hold_coverage": "20/20"
+}

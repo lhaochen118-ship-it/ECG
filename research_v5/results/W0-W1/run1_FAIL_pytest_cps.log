@@ -1,0 +1,31 @@
+........F.......                                                         [100%]
+=================================== FAILURES ===================================
+______________________ test_P0_05_predictable_allocation _______________________
+
+    def test_P0_05_predictable_allocation():
+        alpha, m0, cap, g_floor = 0.05, 20, 400, 1e-3
+        n_dec, checked = 0, 0
+        target = reps(1, 10_000, 100_000)
+        s = 0
+        while n_dec < target:
+            rng = make_rng(51_000_000, "P", "P0-05", s)
+            s += 1
+            K = int(rng.integers(2, 6))
+            mu = rng.uniform(0.0, 0.3, K)
+            streams = [np.where(rng.uniform(size=cap) < (1 + m) / 2, 1.0, -1.0) for m in mu]
+            zs = [z_group(x, 0.02, 1.0) for x in streams]
+            states = [prefix_states(z) for z in zs]
+            log = []
+            fast = allocate(states, "adaptive_bottleneck", alpha, m0, cap, 10 ** 9, g_floor, log=log)
+            ref = sequential_reference([list(z) for z in zs], "adaptive_bottleneck", alpha, m0, cap, 10 ** 9, g_floor)
+            dec = [g for (kind, g, _) in log if kind == "alloc"]
+>           assert dec == ref["decisions"] and fast["n"] == ref["n"] and fast["crossed"] == ref["crossed"]
+E           assert ([0, 0, 0, 0, 0, 2, ...] == [0, 0, 0, 0, 0, 4, ...]
+E             
+E             At index 5 diff: 2 != 4
+E             Use -v to get more diff)
+
+research_v5/tests/test_p0.py:109: AssertionError
+=========================== short test summary info ============================
+FAILED research_v5/tests/test_p0.py::test_P0_05_predictable_allocation - asse...
+1 failed, 15 passed in 35.30s

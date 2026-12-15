@@ -1,0 +1,8 @@
+{
+ "job": "E1-E2E",
+ "level": "full",
+ "verdict": {
+  "E1-06": "PASS",
+  "E1-07": "PASS"
+ }
+}

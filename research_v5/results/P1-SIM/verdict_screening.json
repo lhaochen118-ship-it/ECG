@@ -1,0 +1,17 @@
+{
+ "job": "P1-SIM",
+ "level": "screening",
+ "verdict": {
+  "P1-02": "SCREEN",
+  "P1-03": "SCREEN",
+  "P1-04": "SCREEN",
+  "P1-05": "SCREEN",
+  "P1-06": "SCREEN",
+  "P1-07": "SCREEN",
+  "P1-01": "SCREEN",
+  "P1-08": "SCREEN",
+  "P1-09": "SCREEN",
+  "P1-10": "SCREEN",
+  "P1 gate": "SCREEN"
+ }
+}

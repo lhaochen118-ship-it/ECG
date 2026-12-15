@@ -1,0 +1,32 @@
+{
+ "job": "S2-REAL",
+ "level": "smoke",
+ "n_rows": 1,
+ "n_failed": 0,
+ "pairs": {
+  "diamonds_carat": {
+   "n": 1,
+   "plausibility": "selection_on_X (assumption holds by construction)",
+   "decisions": {
+    "NOT_CERTIFIED": 1
+   },
+   "robust_cert_rate": 0.0,
+   "unweighted_cert_rate": 0.0,
+   "plugin_cert_rate": 0.0,
+   "oracle_cert_rate": 0.0,
+   "coverage": [
+    true
+   ],
+   "median_w_max": 4.738406597163304,
+   "median_target_gain_rel": 0.0036294758581105475,
+   "median_source_V_gain_rel": 0.0007704083596726683,
+   "false_cert_T": 0,
+   "unweighted_false_cert_T": 0,
+   "median_runtime_s": 2.6568031311035156
+  }
+ },
+ "hold_units": 1,
+ "hold_false_cert_T": 0,
+ "hold_false_cert_cp_upper": 0.95,
+ "hold_coverage": "1/1"
+}

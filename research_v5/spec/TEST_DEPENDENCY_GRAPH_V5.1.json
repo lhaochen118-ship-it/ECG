@@ -1,0 +1,61 @@
+{
+  "version": "5.1",
+  "waves": {
+    "W0": [
+      "C0-01",
+      "C0-02",
+      "C0-03",
+      "C0-04"
+    ],
+    "W1": [
+      "E0-01..E0-14",
+      "P0-01..P0-05",
+      "S0-01..S0-07"
+    ],
+    "W2": [
+      "E1-01..E1-10",
+      "E2-01..E2-09",
+      "P1-01..P1-10",
+      "S1-01..S1-10"
+    ],
+    "W3": [
+      "E3-01",
+      "P2-01",
+      "S2-01"
+    ],
+    "W4": [
+      "E4-01",
+      "P3-01",
+      "S3-01"
+    ]
+  },
+  "track_dependencies": {
+    "E": [
+      "C0",
+      "E0",
+      "E1+E2",
+      "E3",
+      "E4"
+    ],
+    "P": [
+      "C0",
+      "P0",
+      "P1",
+      "P2",
+      "P3"
+    ],
+    "S": [
+      "C0",
+      "S0",
+      "S1",
+      "S2",
+      "S3"
+    ]
+  },
+  "cross_track_dependencies": [],
+  "rules": [
+    "failed gate prunes only descendants in same track",
+    "do not launch W2 for a track until its W1 gate passes",
+    "do not launch W4 without a locked fresh confirmation protocol"
+  ]
+}
