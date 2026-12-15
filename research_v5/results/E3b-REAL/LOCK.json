@@ -1,0 +1,16 @@
+{
+ "files": {
+  "research_v5/common/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "research_v5/common/analysis.py": "7a8380a4be6f69aace84548343658e4ee0fc2ef8d34ebec43a88252dfa219cef",
+  "research_v5/common/core.py": "bc4e9a40876d18cd8895074cbc8523bfb2a341f5fb8f8d0fd7d865e0b251565e",
+  "research_v5/common/eproc.py": "9d00cf32c6de4e85ca6b54f82ec5498d9bd0836feb45efd10d7664849f82a3c8",
+  "research_v5/common/lock.py": "848421e742cc4028cf9bfeeb019eb2c173363a7eec9356ee678a1cd287efe5ed",
+  "research_v5/common/splits.py": "83890b457efb23b7cff80c9100d9d1b06bb3fa82734f593c3d8eb3f2194a2145",
+  "research_v5/experiments/e3b_real.py": "003a08ee4bc2d42f9f8ac5ed3ec7e9303433187e265aa274dea086ac4a2ba8d2",
+  "research_v5/protocol/global_config.json": "bb9170cdf85ef37fb7d1647db4c0de568f0f981678d7e3a083266561a736d696",
+  "research_v5/results/E3b-REAL/analysis.py": "b3fd8e0b9ee1bfcf12afc5ad148cfe237765d58ae03e8b41e8d4bcfd7392e6d3",
+  "research_v5/results/E3b-REAL/protocol.md": "d783de8108efcdc58ca87016948b8913e7cda80f1318dcdb5a0476f00bd81414"
+ },
+ "time": "2026-12-15T12:40:31Z",
+ "track": "E3b"
+}
