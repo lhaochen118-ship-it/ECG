@@ -44,3 +44,9 @@ Nguồn tổng: `research_v5/HANDOFF_V5.md`. Số liệu: `research_v3/jobs/*`, 
 
 ### Vận hành — hàng đợi RTX Kaggle
 - **Bằng chứng:** thời gian chờ chiếm 66.2% tổng thời gian job GPU; J3.3 chờ 97.6%. **Nguồn:** `research_v3/GPU_TIMING_AND_NEXT_DIRECTION.md`.
+
+### V5-E3 — Chứng nhận trên V không bảo vệ được T khi dữ liệu dịch chuyển theo thời gian (red flag)
+- **Bằng chứng:** bike_sharing ở n = 2000, chứng nhận 5/5 nhưng gain T −1.54. S = hè, V = thu, T = đông; patch theo
+  season ngoại suy sai.
+- **Hàm ý:** cần V cùng support với T, hoặc bảo vệ support khi áp patch. E3 dừng ở screening.
+- **Nguồn:** `research_v5/results/E3-REAL/RED_FLAG_SCREENING.md`.

@@ -6,7 +6,11 @@
 - **Gate đăng ký trước:** ở size full, (a) median gain các task > 0, (b) ≥ 6/8 task dương, (c) không task nào < −5%;
   thêm so sánh xem retrain có trội hơn không.
 - **Phụ thuộc:** registry ghi E2-04 là phụ thuộc. E2-04 yếu, nhưng gate E2 tổng (3/4) cho phép chạy.
-- **Trạng thái:** xem verdict.json. Nếu verdict.json chưa có thì job chưa chạy hoặc đang chạy.
+- **Screening RED FLAG** (xem `RED_FLAG_SCREENING.md`): bike_sharing (temporal) ở n = 2000 được chứng nhận 5/5 nhưng
+  gain trên T là −1.54, vì T (mùa đông) nằm ngoài support của S/V (hè/thu), tức V và T không cùng phân phối.
+- **Hệ quả:** không chạy full (spec §8). Verdict E3-01 = STOPPED_AT_SCREENING. Lượt full tự khởi động bị dừng sau 28
+  unit; raw được giữ ở `raw/full_ABORTED_screening_redflag/` và không dùng.
+- **Giá trị thực dụng ở screening:** CRB_cert dương chỉ ở bike/wind/qsar. retrain_HSV thường tốt hơn.
 
 ## Khoá giao thức
 
@@ -21,6 +25,7 @@ sha có thể là commit sau khi job bắt đầu; tính toàn vẹn của code 
 
 | level | units | wall (s) | workers | code_sha | python | numpy | lightgbm |
 |---|---|---|---|---|---|---|---|
+| screening | 120 | 295 | 4 | e0433df17d | 3.13.18 | 2.5.5 | 4.7.0 |
 | smoke | 1 | 9 | 2 | 4a87187032 | 3.13.18 | 2.5.5 | 4.7.0 |
 
 ## Số unit (raw)
@@ -28,17 +33,19 @@ sha có thể là commit sau khi job bắt đầu; tính toàn vẹn của code 
 | level | dòng | status | tổng runtime unit (s) | peak RAM tối đa (MB) |
 |---|---|---|---|---|
 | smoke | 1 | {'ok': 1} | 7.5 | 265.51953125 |
-| screening | 29 | {'ok': 29} | 240.5 | 330.00390625 |
+| screening | 120 | {'ok': 120} | 1132.2 | 567.1015625 |
 
-## verdict_smoke.json
+## verdict_screening.json
 
 ```json
 {
  "job": "E3-REAL",
- "level": "smoke",
+ "level": "screening",
  "verdict": {}
 }
 ```
+
+Bảng đầy đủ kèm CI chính xác (Clopper–Pearson một phía, k/n): `summary_screening.json`.
 
 ## Sai lệch dùng chung cho mọi job V5
 

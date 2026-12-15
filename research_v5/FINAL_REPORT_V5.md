@@ -26,8 +26,8 @@ Số liệu gốc nằm ở `results/<JOB>/summary.json`; diễn giải ở `HAN
 | Chi phí nhãn | n_update = |S|+|V| ∈ {500, 2000, 5000} (S 60 / V 40). V dùng trung vị khoảng 580 nhãn trước khi dừng (E1-06) |
 | Runtime | E1-DIRECT full 69 s; E1-E2E full 240 s (3 worker); E2 screening 3116 s (3 worker), full 2755 s (4 worker); mỗi unit 2–5 s |
 | Abstention | Null: 99.9–100%. n = 500: 93–100% kể cả khi có tín hiệu |
-| Hạn chế | Power ≈ 0 ở n ≤ 500. PAIR yếu. Gain trên dữ liệu thật chưa rõ (E3). Chỉ chứng nhận Huber; RMSE không chứng nhận. Arm "cross-fit certification" chưa chạy |
-| Job được phép tiếp | E3-REAL (dev). E4 chỉ khi E3 PASS **và** có giao thức xác nhận mới được khoá trên task chưa đụng |
+| Hạn chế | Power ≈ 0 ở n ≤ 500. PAIR yếu. **Regime temporal: chứng nhận đúng trên V nhưng hại trên T (E3 red flag).** Trên dữ liệu thật chủ yếu abstain. Chỉ chứng nhận Huber; RMSE không chứng nhận. Arm "cross-fit certification" chưa chạy |
+| Job được phép tiếp | Không có job nào được tự chạy. E3 dừng ở screening do red flag; cần giao thức E3 mới (chủ dự án duyệt). E4 bị chặn |
 
 ## Track P — Pareto-safe (IUT global + mọi nhóm)
 
@@ -72,4 +72,11 @@ nhất là P0-05 run 1 (test FAIL rồi sửa), đã ghi ở `results/W0-W1/run1
 
 ## Track E — E3 (dữ liệu thật)
 
-Xem `results/E3-REAL/REPORT.md` và `verdict.json`. Phần này được cập nhật khi E3 chạy xong.
+- **E3-01 = STOPPED_AT_SCREENING (red flag).** bike_sharing (temporal) ở n = 2000: chứng nhận 5/5 nhưng gain T
+  −1.54, vì T (mùa đông) nằm ngoài support của S/V (hè/thu).
+- **Unit raw:** screening 120 unit (88 chạy, 32 bỏ qua do n_update > pool, 0 lỗi); full bị dừng sau 28 unit, không
+  dùng.
+- **Ngoài red flag:** CRB_cert chủ yếu abstain. Khi chứng nhận được thì retrain_HSV thường tốt bằng hoặc hơn, nên
+  không có lợi thế thực dụng.
+- **E4 không được phép.** Cần giao thức E3 mới (V cùng giai đoạn với T, hoặc bảo vệ support) do chủ dự án duyệt.
+- Chi tiết: `results/E3-REAL/RED_FLAG_SCREENING.md`.

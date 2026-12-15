@@ -64,7 +64,11 @@ INTERP = {
 - **Gate đăng ký trước:** ở size full, (a) median gain các task > 0, (b) ≥ 6/8 task dương, (c) không task nào < −5%;
   thêm so sánh xem retrain có trội hơn không.
 - **Phụ thuộc:** registry ghi E2-04 là phụ thuộc. E2-04 yếu, nhưng gate E2 tổng (3/4) cho phép chạy.
-- **Trạng thái:** xem verdict.json. Nếu verdict.json chưa có thì job chưa chạy hoặc đang chạy.""",
+- **Screening RED FLAG** (xem `RED_FLAG_SCREENING.md`): bike_sharing (temporal) ở n = 2000 được chứng nhận 5/5 nhưng
+  gain trên T là −1.54, vì T (mùa đông) nằm ngoài support của S/V (hè/thu), tức V và T không cùng phân phối.
+- **Hệ quả:** không chạy full (spec §8). Verdict E3-01 = STOPPED_AT_SCREENING. Lượt full tự khởi động bị dừng sau 28
+  unit; raw được giữ ở `raw/full_ABORTED_screening_redflag/` và không dùng.
+- **Giá trị thực dụng ở screening:** CRB_cert dương chỉ ở bike/wind/qsar. retrain_HSV thường tốt hơn.""",
 }
 
 

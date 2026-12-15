@@ -208,13 +208,23 @@ trung vị trên T. Số trong ngoặc là kết quả screening.
 
 ### 2.6 W3 — dữ liệu thật (chỉ dev task)
 
-- **E3-REAL** (8 task dev):
-  - Arms: F_frozen, CRB_cert, CRB_uncert, LGB_retrain_HS, LGB_retrain_HSV, LGB_tuned_HS (lưới 6 cấu hình).
-  - Gate (đăng ký trước): ở size full, median gain của task (a) > 0, (b) ≥ 6/8 task dương, (c) không task nào
-    < −5%. Có so sánh xem retrain có trội hơn không.
-  - Đã khoá. Smoke OK. **Screening/full chờ gate E2 full.**
-  - Lưu ý: registry ghi E2-04 là phụ thuộc của E3, mà E2-04 nhiều khả năng FAIL riêng lẻ. Gate E2 tổng (3/4) vẫn cho
-    phép chạy E3; cần ghi rõ điều này.
+- **E3-REAL** (8 task dev): **red flag ở screening → dừng, không chạy full** (`results/E3-REAL/RED_FLAG_SCREENING.md`).
+  - Arms: F_frozen, CRB_cert, CRB_uncert, LGB_retrain_HS, LGB_retrain_HSV, LGB_tuned_HS.
+  - **Red flag:** bike_sharing (temporal), n = 2000. Chứng nhận 5/5 seed nhưng gain Huber trên T là −1.39…−1.59 (RMSE
+    126 → 200).
+  - **Chẩn đoán:** split temporal H → S → V → T. S chỉ có hè, V chỉ có thu, T chủ yếu mùa đông. Patch theo
+    season/month ngoại suy sai sang mùa đông.
+    - Chứng nhận chỉ đúng cho phân phối V; T không cùng phân phối với V nên giả định bị vi phạm. Đây không phải lỗi
+      e-process.
+    - Đây là **giới hạn thực dụng nghiêm trọng**: an toàn được chứng nhận không chuyển qua được dịch chuyển thời gian.
+  - **Phần còn lại của screening:**
+    - CRB_cert dương ở bike (n = 500: .52; n = 5000: .68), wind (n = 2000: .16), qsar (n = 2000: .04).
+    - california, diamonds, employee, house: luôn abstain (gain 0).
+    - LGB_retrain_HSV thường tốt hơn CRB_cert, nên **không có lợi thế thực dụng** theo spec §9.
+  - **Ô bỏ qua** vì n_update > pool: moneyball mọi n, employee/qsar/wind 5000, house 2000/5000. Không có unit lỗi.
+  - **Lượt full** tự khởi động sau screening và bị dừng sau 28 unit. Raw giữ ở `raw/full_ABORTED_screening_redflag/`,
+    không phân tích.
+  - Registry ghi E2-04 (FAIL) là phụ thuộc của E3; gate E2 tổng (3/4) cho phép chạy.
 - **P2-REAL** (5 task có nhóm định nghĩa từ covariate):
   - Screening: **25/25 ABSTAIN_INSUFFICIENT_EVIDENCE**, false-safe 0.
   - Nguyên nhân 1: nhóm nhỏ (< m0 = 20 dòng ở nửa group của V; bike: spring/winter; house_prices: 4 nhóm hiếm).
@@ -236,7 +246,7 @@ trung vị trên T. Số trong ngoặc là kết quả screening.
     - Unweighted chứng nhận 1/10 ở bike_year và 1/10 ở diamonds_carat; cả hai không gây hại trên T.
     - Gain target trung vị: wind −1.4%, bike −.3%, diamonds +.7%, california +1.2%.
   - Kết luận: an toàn nhưng **không có power trên dữ liệu thật**. Đây là điều §5.2 dự đoán.
-- Kết quả E3: xem STATUS_V5.md khi chạy xong.
+- Kết quả E3: dừng ở screening do red flag (xem mục E3 ở trên).
 
 ### 2.7 W4 (E4-01, P3-01, S3-01) — **KHÔNG chạy**
 
@@ -275,7 +285,7 @@ task và ngân sách, nên không được tự chạy trong phiên này.
 | H-E2 | FrozenBaseCRB (F đóng băng + cross-fit toàn learner) không gây hại ở null | **Ủng hộ** (E1-06/07: ≤ 1/1000; E2 harmful 0) |
 | H-E3 | CRB nhặt được cấu trúc base bỏ sót: const/linear/shape/offset/ngoại suy | **Ủng hộ** từ n ≥ 2000. **Bác bỏ** ở n = 500 (power ≈ 0) |
 | H-E4 | Tương tác cặp (PAIR) | **Bác bỏ ở n = 2000** (E2-04 FAIL: 25%); ủng hộ ở n = 5000 (78%) |
-| H-E5 | Trên dữ liệu thật CRB_cert thắng F và không thua retrain | **Chưa biết** (E3 chờ). Tiên nghiệm thấp: V4-E2 cho thấy gain thật nhỏ |
+| H-E5 | Trên dữ liệu thật CRB_cert thắng F và không thua retrain | **Không ủng hộ** (E3 screening: chủ yếu abstain; retrain_HSV tốt hơn). **Bác bỏ cho regime temporal**: chứng nhận 5/5 nhưng hại −154% trên bike n = 2000 |
 | H-P1 | IUT global + group-conditional hợp lệ (false-safe ≤ α) | **Ủng hộ** (max .032 CP upper) |
 | H-P2 | Allocation bottleneck tiết kiệm nhãn | **Ủng hộ so với uniform. Không ủng hộ so với active RR khi H1 đúng** |
 | H-P3 | Pareto-safe khả thi trên dữ liệu thật | **Chưa ủng hộ** (screening 0% accept; nhóm nhỏ và gain nhỏ) |
@@ -298,14 +308,19 @@ task và ngân sách, nên không được tự chạy trong phiên này.
      |patch| cục bộ.
 4. **Track S:** unweighted sai gần như chắc chắn dưới shift. Robust an toàn nhưng envelope từng điểm làm mất power,
    nên **envelope theo bin (LP)** là cải tiến rõ ràng nhất có thể kiểm được ngay bằng mô phỏng S1.
-5. **Track P:** đóng góp thực là *tính hợp lệ của IUT với luồng tách* cộng *fail-fast*, không phải tiết kiệm nhãn so
+5. **Phạm vi của chứng nhận là phân phối của V** (E3 red flag). Khi T dịch chuyển theo thời gian hoặc nằm ngoài support của V, chứng nhận "an toàn" có thể sai rất nặng (−154%). Mọi claim thực dụng phải đi kèm điều kiện V và T cùng phân phối, hoặc có cơ chế bảo vệ support.
+6. **Track P:** đóng góp thực là *tính hợp lệ của IUT với luồng tách* cộng *fail-fast*, không phải tiết kiệm nhãn so
    với baseline thông minh. Trên dữ liệu thật cần nhóm đủ lớn hoặc gộp nhóm nhỏ (đăng ký trước).
 
 ---
 
 ## 6. Hướng phát triển và việc tiếp theo (xếp theo ưu tiên)
 
-1. **Hoàn tất E3** (E2 full PASS; E3 screening → full đang chạy hoặc đã xong, xem `results/E3-REAL/verdict.json`).
+1. **E3 protocol mới (cần chủ dự án quyết định):**
+   - (a) V phải cùng giai đoạn hoặc cùng support với T, hoặc tách temporal thành stress test;
+   - (b) **chứng nhận có bảo vệ support**: chỉ áp patch khi x nằm trong vùng covariate có trong V, ngoài vùng đó trả về F;
+   - (c) seed mới, khoá trước, rồi chạy screening → full.
+   Đây là ưu tiên số 1 vì liên quan trực tiếp tới an toàn.
 2. **S-bin-LP (mới, rẻ, kiểm được bằng mô phỏng):**
    - Thay D_lower từng điểm bằng cận dưới theo bin: min_{w ∈ ratio set} Σ_b w_b·p̂_b·mean_b(D), có hiệu chỉnh
      anytime-valid. Một cách là chạy e-process riêng cho mean_b(D) trong từng bin rồi kết hợp bằng LP trên các cận
