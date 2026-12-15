@@ -319,7 +319,7 @@ task và ngân sách, nên không được tự chạy trong phiên này.
 
 ## 6. Hướng phát triển và việc tiếp theo (xếp theo ưu tiên)
 
-1. **E3 protocol mới (cần chủ dự án quyết định):**
+1. **E3 protocol mới — ĐÃ VIẾT VÀ KHOÁ: E3b-REAL** (`results/E3b-REAL/protocol.md`, commit `c4f9094`). V cùng giai đoạn với T bằng cách gán khối ngẫu nhiên trong giai đoạn triển khai; có luật red flag đăng ký trước; smoke OK. Việc tiếp: chạy screening → full. Các phương án đã cân nhắc lúc đầu:
    - (a) V phải cùng giai đoạn hoặc cùng support với T, hoặc tách temporal thành stress test;
    - (b) **chứng nhận có bảo vệ support**: chỉ áp patch khi x nằm trong vùng covariate có trong V, ngoài vùng đó trả về F;
    - (c) seed mới, khoá trước, rồi chạy screening → full.
