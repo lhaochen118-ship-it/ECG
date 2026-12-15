@@ -13,6 +13,7 @@ from scipy.special import logsumexp
 LAMBDAS = np.array([0.05, 0.1, 0.2, 0.4, 0.6, 0.8, 1.0])      # fixed (reference default), uniform weights
 ITER = 48
 TOL = 1e-10
+RTOL = 1e-9   # amendment W3-A1: round-off of Huber-loss differences grows with |y|; tolerance is relative to B
 
 
 def _log_e(Dp, mask, B, theta, lam, logpi):
@@ -51,9 +52,10 @@ def lower_cs_batch(streams, B, alpha, lambdas=LAMBDAS, iterations=ITER):
         d = np.asarray(streams[s], float)
         if not np.all(np.isfinite(d)):
             raise ValueError("non-finite D")
-        if d.min() < -B[s] - TOL or d.max() > B[s] + TOL:
+        tol = TOL + RTOL * max(1.0, float(B[s]))
+        if d.min() < -B[s] - tol or d.max() > B[s] + tol:
             raise ValueError("observed D violates [-B,B]")
-        Dp[r, :len(d)] = np.clip(d, -B[s], B[s])          # float round-off only (|excess| <= TOL checked above)
+        Dp[r, :len(d)] = np.clip(d, -B[s], B[s])          # float round-off only (|excess| <= tol checked above)
         mask[r, :len(d)] = True
     Bi, thr = B[idx], np.log(1.0 / alpha[idx])
     eps = np.maximum(1e-12, 1e-10 * Bi)

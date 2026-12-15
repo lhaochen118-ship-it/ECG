@@ -38,3 +38,15 @@ the certificate responds to y_V mutation only.
 **W3 gate (spec):** R3-01 PASS; SABER mean target gain > 0 on ≥ 3 of 8 tasks (temporal tasks taken from E3b); SABER certification rate >
 S_pointwise rate (all units); ≥ 1 temporal task where SABER's mean gain beats LGB_retrain_HS and both recency-weighted arms; no failed units.
 If no temporal task survives the recency-weighted baselines → the temporal claim is dropped (spec).
+
+## Amendment W3-A1 (2026-12-15, after screening, before full; no full result exists)
+- **Screening:** 9/50 units (IID diamonds ×3, california_housing ×2, employee_salaries ×4) stopped with "observed D violates [−B,B]".
+- **Cause: floating-point round-off, not a logic error.**
+  - |D| ≤ δ·a·M_j holds exactly, because G is clipped to ±M_j and Huber is δ-Lipschitz (A0-05: 0/1e6).
+  - These tasks have |y| ~ 1e4–1e5, so the Huber losses are ~1e7–1e10, and their round-off exceeds the absolute tolerance TOL = 1e-10.
+- **Fix (`common/betting_cs.py`):** tolerance = 1e-10 + 1e-9·max(1,B). Values inside the tolerance are clipped to [−B,B], as before.
+  - Inputs that did not raise before give bit-identical output, because the clip is unchanged and only the error condition is relaxed.
+  - Every completed W0/W1/W2 unit therefore stays valid. Their locks are re-issued with the old LOCK saved as `LOCK_pre_W3A1.json`.
+- The screening verdicts were already computed with the failures included (`summary_screening.json`, W3_GATE FAIL with 9 failed units).
+  The 9 failed units are NOT re-run at screening (to save CPU). Full (10 seeds, which include the same task × seed combinations) runs under the fix.
+- No arm, rule, parameter or task was changed. Full runs after this amendment.

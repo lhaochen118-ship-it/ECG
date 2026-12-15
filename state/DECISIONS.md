@@ -223,3 +223,9 @@ Quy tắc mới (ghi vào CLAUDE.md + `research_v6/OPS_RULES_V6.md`):
 - Không đổi luật đã khoá. Lý do: W3 là phát triển, không phải xác nhận, nên vẫn chạy (ghi chú gate FAIL).
 - W4 (xác nhận trên task mới) KHÔNG chạy vì gate W2 FAIL theo luật khoá → NOT_RUN.
 - Đề xuất sửa luật gate: `research_v6/NEXT_BATCH_IDEAS.md` I-07.
+
+## D-030 (2026-12-15) — Amendment W3-A1: dung sai làm tròn tương đối trong betting CS
+- W3 screening: 9/50 unit lỗi "observed D violates [−B,B]" do round-off khi |y| lớn.
+- Sửa `common/betting_cs.py`: tol = 1e-10 + 1e-9·max(1,B). Với mọi input trước đây không lỗi, đầu ra trùng bit-for-bit.
+- Stress test: sai số thực tối đa 8.6e-14·B.
+- Lock W0/W1/W2/W3 cấp lại; lock cũ lưu ở `LOCK_pre_W3A1.json`. Screening giữ nguyên (gate FAIL có 9 unit lỗi); chạy full sau sửa.

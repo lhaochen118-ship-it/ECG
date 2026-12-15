@@ -2,7 +2,7 @@
  "files": {
   "research_v6/common/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "research_v6/common/analysis.py": "748183a2901fa52060a8ffc9ecd17d8316be24d2aeba89258693b058517ed2e3",
-  "research_v6/common/betting_cs.py": "9b9eb170663b1685ae5aa4fcf996420e55d87abd87dda0de2b66b145a645b1f6",
+  "research_v6/common/betting_cs.py": "bbf478e77d684c2d0a3546696576ca56c3d3844b172e5256cd81f778e64649fd",
   "research_v6/common/core.py": "eb7a5237d64e742cbe838c5bed5e758529fd92c53cc1552eaa0fa33144d96f70",
   "research_v6/common/lock.py": "805725b402e9657a014fcc27a321551e2901d36b185e3031661661f05f5fcbdd",
   "research_v6/common/saber_reference.py": "668b22ef9884e099c060a86bdc8b54210adebb36239cdc9cadca74346a725da6",
@@ -10,7 +10,7 @@
   "research_v6/experiments/w3_development.py": "c933597438e4c19d73537bcecbeafe0479b9b95092cf18ee5eb58fb9da973c40",
   "research_v6/protocol/global_config.json": "63e0675ec7a5711833929821cd6506a665af8c264bb84f5e10abeca46b65200f",
   "research_v6/results/W3-DEV/analysis.py": "fa5a3bf6e30b13fa20d539e9894e379ddec5df512277c54367b0bb2829f02656",
-  "research_v6/results/W3-DEV/protocol.md": "8294b4edfd44cd409bf5e1e59bbc408d44e526a21ca330b04b8341b86bd00d9d",
+  "research_v6/results/W3-DEV/protocol.md": "3ebd339f79d2054f38cbd22592049f51e7afb725a06a23c878ac69cfe8e0e16d",
   "research_v6/saber/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "research_v6/saber/certificate.py": "eeacd962228717232a99c79bee07ec866d6d3d19b624a4c8f0858bea2e3aa8b6",
   "research_v6/saber/local_patch.py": "0e8ec88af5c1f476984953245793093b2b9db830780d96d09260b3b780135f4f",
@@ -20,5 +20,5 @@
   "research_v6/saber/synth.py": "eb7b6052550b0698ecb43002320b382d5a670c7f051ad2cefac88841b914dbdc"
  },
  "module": "w3_development",
- "time": "2026-12-15T15:19:18Z"
+ "time": "2026-12-15T17:43:29Z"
 }
