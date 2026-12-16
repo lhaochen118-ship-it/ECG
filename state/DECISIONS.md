@@ -229,3 +229,10 @@ Quy tắc mới (ghi vào CLAUDE.md + `research_v6/OPS_RULES_V6.md`):
 - Sửa `common/betting_cs.py`: tol = 1e-10 + 1e-9·max(1,B). Với mọi input trước đây không lỗi, đầu ra trùng bit-for-bit.
 - Stress test: sai số thực tối đa 8.6e-14·B.
 - Lock W0/W1/W2/W3 cấp lại; lock cũ lưu ở `LOCK_pre_W3A1.json`. Screening giữ nguyên (gate FAIL có 9 unit lỗi); chạy full sau sửa.
+
+## D-031 (2026-12-16, chủ dự án: "Chạy V7") — bắt đầu V7 SABER-X + CMM theo `research_v6/RESEARCH_DIRECTIONS_V7.md`
+- Cây mới `research_v7/` (không sửa code/lock V6; V6 dùng lại qua import). Seed master 71000000.
+- Job: X0-AUDIT, X1-CORRECTNESS, X2-SYNTH (replay W2, so cặp V6 vs SABER-X), X3-DEV (replay W3, cùng split/F/plan),
+  X4-CONFIRM (4 task OpenML CTR23 chưa đụng, sha256 khoá; chỉ chạy nếu GATE_X2 và GATE_X3 PASS).
+- Mọi protocol + analysis khoá (LOCK.json) trước khi chạy full. X4 có công bố 1 unit smoke chạy trước khi khoá (kiểm tra
+  pipeline); luật C1/C2 lấy nguyên từ RESEARCH_DIRECTIONS_V7.
