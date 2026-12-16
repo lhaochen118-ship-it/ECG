@@ -1,0 +1,3 @@
+{"job": "w3", "module": "w3_replay", "level": "full", "n_units": 112, "todo": 112, "head": "0ce313c17182d2ade5896a4c29c5894330488798", "workers": 4, "python": "3.13.18", "shard": null, "versions": {"numpy": "2.5.5", "scipy": "1.18.1", "cvxpy": "1.9.4"}, "start": "2026-12-16T10:22:29Z"}
+{"job": "w3", "module": "w3_replay", "level": "full", "n_units": 112, "todo": 9, "head": "0ce313c17182d2ade5896a4c29c5894330488798", "workers": 1, "python": "3.13.18", "shard": null, "versions": {"numpy": "2.5.5", "scipy": "1.18.1", "cvxpy": "1.9.4"}, "start": "2026-12-16T10:43:02Z"}
+{"end": "2026-12-16T10:45:12Z", "wall_s": 129.7}

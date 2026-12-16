@@ -1,0 +1,48 @@
+{
+ "package": "ECG_VECTOR_Research_Execution_V7.0",
+ "date": "2026-12-16",
+ "claims": [
+  {
+   "id": "VEC-C1",
+   "claim": "VECTOR certificate controls harmful deployment at alpha on every null/out-of-scope-in-assumption cell",
+   "evidence": "W2 full G1/G2 (CP upper <= .0076), E2E harmful 0, W3 0 harmful, semi null_shift CP .0068",
+   "status": "SUPPORTED"
+  },
+  {
+   "id": "VEC-C2",
+   "claim": "VECTOR has higher power than SABER on structured (mixture) shift",
+   "evidence": "W2 full power at n_V=500: M2 .708 vs .089; M3 .999 vs .038; M4 .999 vs 0; semi select .782 vs .11, gap 1.0 vs 0",
+   "status": "SUPPORTED (synthetic + semi-synthetic)"
+  },
+  {
+   "id": "VEC-C3",
+   "claim": "VECTOR reaches 80% power on M2 at n_V=500",
+   "evidence": "V2-06 .708",
+   "status": "NOT SUPPORTED (NEG); .988 at n_V=1000"
+  },
+  {
+   "id": "VEC-C4",
+   "claim": "VECTOR primary gains on real development tasks",
+   "evidence": "R3-03: 0/100 deployments; R3-05 NEG",
+   "status": "NOT SUPPORTED (FAIL utility, validity intact)"
+  },
+  {
+   "id": "VEC-C5",
+   "claim": "Batch-mode VECTOR with clipped directions deploys safely on large-gain real tasks",
+   "evidence": "W3b full: bike 20/20 deploys, 0 harmful, median gain .0032-.0036",
+   "status": "DEVELOPMENT ONLY (not confirmatory)"
+  },
+  {
+   "id": "VEC-C6",
+   "claim": "T3* <= min(T3, HKZ)",
+   "evidence": "W0 numeric check k=1..64, 4 alphas; reports/theorems.md",
+   "status": "SUPPORTED (numerical + proof sketch)"
+  },
+  {
+   "id": "VEC-C7",
+   "claim": "Confirmatory W4",
+   "evidence": "not run",
+   "status": "BLOCKED: W3 FAIL and only 2 fresh families (44974, 44975)"
+  }
+ ]
+}

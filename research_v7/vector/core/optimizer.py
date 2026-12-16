@@ -10,6 +10,8 @@ from __future__ import annotations
 import numpy as np
 
 _CACHE = {}
+DPP_MAX_ROWS = 256      # above this many eps rows a DPP Parameter costs O(rows^2) memory in cvxpy's parameter tensor
+                        # (measured: 2 GB at m = 5000, OOM at 20000); constant data is O(rows K) and the same program
 
 
 def _factor(X):
@@ -21,6 +23,8 @@ def _factor(X):
 
 def _problem(K, r, coord, pop, epsS_n, epsT_m):
     import cvxpy as cp
+    epsS_n = epsS_n if epsS_n <= DPP_MAX_ROWS else -1   # large blocks are added per call (see conic_solve)
+    epsT_m = epsT_m if epsT_m <= DPP_MAX_ROWS else -1
     key = (K, r, coord, pop, epsS_n, epsT_m)
     if key in _CACHE:
         return _CACHE[key]
@@ -36,10 +40,10 @@ def _problem(K, r, coord, pop, epsS_n, epsT_m):
     else:
         P["RW"] = cp.Parameter((K, K))
         obj -= 2 * cp.norm(P["RW"] @ a, 2)
-    if epsS_n:
+    if 0 < epsS_n <= DPP_MAX_ROWS:
         P["ES"] = cp.Parameter((epsS_n, K))
         obj -= 2 * cp.norm(P["ES"] @ a, 1)
-    if epsT_m:
+    if 0 < epsT_m <= DPP_MAX_ROWS:
         P["ET"] = cp.Parameter((epsT_m, K))
         obj -= 2 * cp.norm(P["ET"] @ a, 1)
     if pop:
@@ -67,12 +71,24 @@ def conic_solve(p, bh):
         P["lin"].value = p.noise.c * p.noise.colnorm
     else:
         P["RW"].value = p.noise.c * _factor(p.W)
+    big = []                                           # large eps blocks: same terms with constant data (not cached)
     if epsS_n:
-        P["ES"].value = p.eps_s * p.W
+        if "ES" in P:
+            P["ES"].value = p.eps_s * p.W
+        else:
+            big.append(p.eps_s * p.W)
     if epsT_m:
-        P["ET"].value = (p.eps_t / p.DT.shape[0]) * p.DT
+        if "ET" in P:
+            P["ET"].value = (p.eps_t / p.DT.shape[0]) * p.DT
+        else:
+            big.append((p.eps_t / p.DT.shape[0]) * p.DT)
     if pop:
         P["tb"].value, P["tq"].value = p.tb, p.tq
+    if big:
+        obj = prob.objective.args[0]
+        for E in big:
+            obj = obj - 2 * cp.norm(E @ a, 1)
+        prob = cp.Problem(cp.Maximize(obj), prob.constraints)
     try:
         prob.solve(solver=cp.CLARABEL)
     except Exception:                                  # solver failure => no conic proposal (fail closed upstream)

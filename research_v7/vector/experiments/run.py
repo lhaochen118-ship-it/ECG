@@ -9,6 +9,8 @@ for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXP
     os.environ[_v] = "1"
 
 import argparse
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from concurrent.futures.process import BrokenProcessPool
 import importlib
 import json
 import subprocess
@@ -91,15 +93,33 @@ def main(argv=None):
     tot_cost = sum(u.get("cost", 1.0) for u in todo) or 1.0
     acc, last = 0.0, -1
     t0 = time.time()
-    with get_context("spawn").Pool(a.workers) as pool, open(rows_p, "a") as f:
-        for u, out, err, dt in pool.imap_unordered(_work, [(a.module, u) for u in todo]):
-            f.write(dumps(dict(unit=u, out=out, err=err, rt=round(dt, 3))) + "\n")
-            f.flush()
-            acc += u.get("cost", 1.0)
-            pct = int(100 * acc / tot_cost)
-            if pct != last:
-                last = pct
-                (d / "progress.txt").write_text(f"{pct}% ({time.time() - t0:.0f}s)\n")
+    workers, pending = a.workers, list(todo)
+    with open(rows_p, "a") as f:
+        while pending:
+            # a worker killed by the OS (e.g. cgroup OOM) breaks the executor instead of hanging it (multiprocessing.Pool
+            # hangs forever on a lost task): the unfinished units are re-run with half the workers (OPS: OOM -> fewer workers)
+            finished = set()
+            try:
+                with ProcessPoolExecutor(workers, mp_context=get_context("spawn")) as ex:
+                    futs = [ex.submit(_work, (a.module, u)) for u in pending]
+                    for fu in as_completed(futs):
+                        u, out, err, dt = fu.result()
+                        f.write(dumps(dict(unit=u, out=out, err=err, rt=round(dt, 3))) + "\n")
+                        f.flush()
+                        finished.add(u["unit_id"])
+                        acc += u.get("cost", 1.0)
+                        pct = int(100 * acc / tot_cost)
+                        if pct != last:
+                            last = pct
+                            (d / "progress.txt").write_text(f"{pct}% ({time.time() - t0:.0f}s)\n")
+                pending = []
+            except BrokenProcessPool:
+                pending = [u for u in pending if u["unit_id"] not in finished]
+                if workers == 1:
+                    sys.exit(f"worker died with workers=1 on {len(pending)} units")
+                workers = max(1, workers // 2)
+                with open(d / "run_meta.jsonl", "a") as fm:
+                    fm.write(json.dumps(dict(broken_pool=True, retry_workers=workers, left=len(pending))) + "\n")
     with open(d / "run_meta.jsonl", "a") as fm:
         fm.write(json.dumps(dict(end=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                                  wall_s=round(time.time() - t0, 1))) + "\n")
