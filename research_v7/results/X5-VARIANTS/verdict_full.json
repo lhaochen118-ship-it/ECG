@@ -1,0 +1,22 @@
+{
+ "base_betting": "REFERENCE",
+ "clip75_betting": "STRONG_POS",
+ "clip90_betting": "STRONG_POS",
+ "clip95_betting": "STRONG_POS",
+ "coverage_all": "PASS",
+ "cv_alloc": "MILD_NEG",
+ "cv_beta.5": "MILD_NEG",
+ "fh_eb": "MILD_NEG",
+ "fixseq_betting": "MILD_NEG",
+ "fixseq_clip90": "STRONG_POS",
+ "fixseq_fh_eb": "MILD_NEG",
+ "menu_clips": "STRONG_POS",
+ "probe1000_and": "MIXED",
+ "probe1000_only": "MIXED",
+ "probe300_and": "MIXED",
+ "probe300_only": "MIXED",
+ "sanity_base_eq_X3": "PASS",
+ "split_betting": "MILD_NEG",
+ "split_menu": "STRONG_POS",
+ "units": "PASS"
+}
