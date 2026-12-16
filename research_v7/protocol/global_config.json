@@ -1,0 +1,13 @@
+{
+ "version": "7.0",
+ "master_seed": 71000000,
+ "alpha": 0.025, "delta_mass": 0.025, "budget": 0.05, "gamma": 0.0,
+ "scale_grid": [0.0, 0.25, 0.5, 0.75, 1.0],
+ "lambda_grid": [0.05, 0.1, 0.2, 0.4, 0.6, 0.8, 1.0], "lambda_weights": "uniform", "bisection_iterations": 48,
+ "saberx": "SABER V6 pipeline (partition, gate, caps, builder, mass set, robust LP) with the shift penalty replaced by the Gamma-expectile betting lower CS (Theorem X2); Gamma_j = exp(L_w * h_j); per-(bin,scale) alpha/(n_active*4)",
+ "Lw_real_primary": 0.25, "Lw_real_curve": [0.0, 0.25, 0.5, 1.0],
+ "gamma_star_grid": [1.0, 1.25, 1.5, 2.0, 3.0, 5.0, 10.0, 25.0],
+ "cmm": "candidates built on H+S only; clipped residual vs F at M_c = .995 quantile |c-F| on S; Bonferroni alpha/K; select max LCB among LCB>0; Gamma=1 (regime A)",
+ "cmm_primary_cs": "betting mixture (lambda grid), same as V6",
+ "huber_delta": "1.345 * MAD(y_S) (unchanged from V6, for comparability)"
+}
