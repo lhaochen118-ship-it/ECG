@@ -1,0 +1,18 @@
+{
+ "files": {
+  "research_v7/common/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "research_v7/common/analysis.py": "13321c2792e0fdaca17b9dd541b14be12e51f64e2c10c0420c23e38d39c1d9b4",
+  "research_v7/common/core.py": "c0f879ead07687593c0d946caae824a0a836dc84a3bed8bd07bd657589ae6c79",
+  "research_v7/common/lock.py": "4d411c8d7868b9f34a4013ea30015dda6d208fe9f8d75df7937b8e3912aa3866",
+  "research_v7/common/xcs.py": "615c8a02a19e8dd193ee256c95897084b9fac50376b4c9efcf5f3cbefc2f981c",
+  "research_v7/experiments/x5_variants.py": "00beb1da60d8bbd888dde898a8c3ea15cb6c42e5f9e62664642f43cabe93661f",
+  "research_v7/protocol/global_config.json": "21af3cac9fb1f6cf615790c7900387eae0d0e495caa33e1aa3aaaa0081207587",
+  "research_v7/results/X5-VARIANTS/analysis.py": "25a9cb9311e9bbadc8823400c32a281c4520fc574daf21f0f778dfe9bc479f54",
+  "research_v7/results/X5-VARIANTS/protocol.md": "9b686979d0a9952ac64734eea7caf5b1817a73c922a1ce911e6e179c2d52e7a6",
+  "research_v7/saberx/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "research_v7/saberx/certificate_x.py": "cd70f68ad4f7104ff7e4515b5950dc3c7af42cf37abead7b79259162c3fe5885",
+  "research_v7/saberx/cmm.py": "2242c16e245b1dd29e67f55302960f99587efe2656d75a581d5bffe435375bee"
+ },
+ "module": "x5_variants",
+ "time": "2026-12-16T05:35:01Z"
+}

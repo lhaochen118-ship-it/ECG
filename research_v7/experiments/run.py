@@ -14,7 +14,7 @@ from research_v7.common.core import ROOT, RawWriter, peak_mb, progress
 from research_v7.common.lock import require
 
 JOBS = {"X0-AUDIT": "x0_audit", "X1-CORRECTNESS": "x1_correctness", "X2-SYNTH": "x2_synthetic",
-        "X3-DEV": "x3_development", "X4-CONFIRM": "x4_confirmation"}
+        "X3-DEV": "x3_development", "X4-CONFIRM": "x4_confirmation", "X5-VARIANTS": "x5_variants"}
 
 
 def _safe(a):

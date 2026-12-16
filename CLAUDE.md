@@ -31,6 +31,8 @@
   Không dừng lại hỏi ý kiến; hướng/ý tưởng mới tự nghĩ ra → ghi vào repo (`research_v6/NEXT_BATCH_IDEAS.md`) để lần
   sau chạy đồng loạt. Không cần phát cảnh báo về token Kaggle/HuggingFace (vẫn KHÔNG commit token). Chỉ hỏi khi gặp
   vấn đề môi trường hoặc cần thêm acc Kaggle để tăng tốc.
+- **Thang đánh giá (chủ dự án 2026-12-16, D-033; `research_v7/OPS_RULES_V7.md`):** chỉ gắn FAIL cho một hướng khi kết quả
+  thực sự rất tiêu cực; hướng FAIL → rà code kỹ (ghi biên bản); hướng hơi âm (MILD_NEG) → bắt buộc thử biến thể/setup khác.
 - Điều phối: `python ops/kq.py loop ops/plan.json` (nền) ; trạng thái `python ops/kq.py status`; plan sinh bởi
   `python ops/make_plan.py`. State bền ở `$SCRATCH/kqwork/` (sống qua restart container), bản ẩn danh
   `ops/state_anon.json`.

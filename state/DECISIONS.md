@@ -240,3 +240,9 @@ Quy tắc mới (ghi vào CLAUDE.md + `research_v6/OPS_RULES_V6.md`):
 ## D-032 (2026-12-16) — Amendment X3-A1: sửa số unit kỳ vọng 80 → 100
 - Lỗi số học trong protocol X3 (quên đếm 20 unit E3). Sửa trước khi phân tích bất kỳ dòng full nào; chỉ đổi con số.
 - Lock cấp lại; lock cũ `research_v7/results/X3-DEV/LOCK_pre_A1.json`.
+
+## D-033 (2026-12-16, chủ dự án) — hạ ngưỡng FAIL; hướng âm nhẹ phải thử biến thể
+"Hạ ngưỡng đánh giá fail… Chỉ đánh fail khi 1 hướng thực sự cho ra kết quả quá tiêu cực… kiểm tra lại code thật kĩ nếu 1
+hướng fail… hướng tiêu cực 1 chút thì thử nghiệm thêm / đổi 1 chút." → thang STRONG_POS/POS/MIXED/MILD_NEG/FAIL trong
+`research_v7/OPS_RULES_V7.md`. Áp dụng ngay: X5-VARIANTS (biến thể cho cv, PrPl-EB, probe, power IID của CMM) + phân loại
+lại kết quả V6/V7 (`research_v7/RECLASSIFICATION_V7.md`).

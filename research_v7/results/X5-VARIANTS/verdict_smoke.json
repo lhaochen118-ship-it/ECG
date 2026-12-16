@@ -1,0 +1,22 @@
+{
+ "base_betting": "REFERENCE",
+ "clip75_betting": "MIXED",
+ "clip90_betting": "MIXED",
+ "clip95_betting": "MIXED",
+ "coverage_all": "PASS",
+ "cv_alloc": "MIXED",
+ "cv_beta.5": "MIXED",
+ "fh_eb": "MIXED",
+ "fixseq_betting": "MIXED",
+ "fixseq_clip90": "MIXED",
+ "fixseq_fh_eb": "MIXED",
+ "menu_clips": "MIXED",
+ "probe1000_and": "POS",
+ "probe1000_only": "POS",
+ "probe300_and": "POS",
+ "probe300_only": "POS",
+ "sanity_base_eq_X3": "PASS",
+ "split_betting": "MIXED",
+ "split_menu": "MIXED",
+ "units": "PASS"
+}
