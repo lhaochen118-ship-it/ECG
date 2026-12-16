@@ -1,6 +1,6 @@
 # AUDIT CHECKLIST V6 (sinh tự động bởi `research_v6/tools/audit_v6.py`)
 
-Tổng 94 mục; FAIL 0.
+Tổng 95 mục; FAIL 0.
 
 | nhóm | mục | kết quả | chi tiết |
 |---|---|---|---|
@@ -96,5 +96,6 @@ Tổng 94 mục; FAIL 0.
 | doc | knowledge/findings/positive_findings/ecg_v6.md exists | PASS |  |
 | doc | knowledge/findings/positive_findings/ecg_v6.md contains 'S1-14' | PASS |  |
 | chat | V6 archive exists | PASS |  |
+| chat | all 21 owner messages archived | PASS |  |
 | git | no uncommitted changes (besides this checklist) | PASS |  |
 | git | no Kaggle token pattern in tracked files | PASS |  |
