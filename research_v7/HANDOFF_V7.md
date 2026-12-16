@@ -17,17 +17,17 @@
 |---|---|---|
 | P-X1 | SABER-X có power ≥ .5 trên tilt khai báo (V6 = 0) | XÁC NHẬN (1.000/.989) |
 | P-X2 | SABER-X L_w .25 chứng nhận ≥ 8/10 ở bike và wind E3b | XÁC NHẬN (10/10, 10/10) |
-| P-X3 | CMM tăng triển khai IID có ích | MỘT PHẦN: 12/60 dev, 14/40 xác nhận, 0 hại; vẫn bỏ lỡ phần lớn gain retrain |
-| E1 | CS khác (PrPl-EB) mạnh hơn betting | BÁC BỎ |
-| E2 | Biến kiểm soát giảm phương sai đáng kể | BÁC BỎ (var ratio ≈ .9–1.0) |
-| E3 | Probe 100 nhãn đủ cho regime B | BÁC BỎ (power quá thấp) |
+| P-X3 | CMM tăng triển khai IID có ích | MỘT PHẦN: 12/60 dev, 14/40 xác nhận, 0 hại; vẫn bỏ lỡ phần lớn gain retrain → **sau X5/X6: menu_clips sửa được (§8)** |
+| E1 | CS khác (PrPl-EB) mạnh hơn betting | BÁC BỎ (biến thể fh_eb ở X5/X6 vẫn MILD_NEG) |
+| E2 | Biến kiểm soát giảm phương sai đáng kể | BÁC BỎ (var ratio ≈ .9–1.0; biến thể cv_alloc/cv_beta.5 MILD_NEG) |
+| E3 | Probe 100 nhãn đủ cho regime B | BÁC BỎ (power quá thấp); probe 300/1000 ở X5: MIXED |
 
 ## 4. Suy luận
 - Nút thắt V6 là phạt Grüss, không phải CS hay partition: thay bằng expectile là đủ để mở khoá temporal.
 - Ở IID, gain thật (retrain_HS) nhỏ so với biên B → CS cần n_V lớn; Bonferroni/K làm nặng thêm. Đây là mục tiêu V8.
 - Γ* là thước đo có ý nghĩa: bike (10) bền, wind (1.25–1.5) mong manh — khớp trực giác về mức dịch chuyển.
 
-## 5. Việc tiếp (ưu tiên)
+## 5. Việc tiếp (ưu tiên) — BẢN GỐC trước X5/X6; bản cập nhật ở §8
 1. J-01 sample-splitting / fixed-sequence CMM để tăng power IID (giữ hợp lệ).
 2. J-06 dữ liệu temporal chưa đụng để xác nhận phần temporal (X4 chỉ IID).
 3. J-02 báo đường cong gain-vs-Γ; J-03 menu recency nhiều τ; J-04 probe tuần tự; J-05 phát hiện drift với k nhãn.

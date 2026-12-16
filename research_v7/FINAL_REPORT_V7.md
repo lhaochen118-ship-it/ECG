@@ -42,7 +42,7 @@ lấy lại power không; (ii) chọn trong menu ứng viên (retrain/recency/pa
 2. CMM an toàn (0 hại trên 140 unit dev + xác nhận) và lấy phần lớn gain ở temporal; ở IID còn bảo thủ — điểm yếu chính.
 3. Concept drift vẫn không thể chứng nhận khi thiếu nhãn (N1); Γ* là công cụ báo độ nhạy, không phải bảo đảm.
 4. Giả thuyết cho V8: mất power ở IID chủ yếu do Bonferroni/K và do CS betting cần n_V lớn khi gain nhỏ so với B.
-   Hướng: J-01 (sample splitting / fixed-sequence) — xem `NEXT_BATCH_IDEAS_V7.md`.
+   Hướng: J-01 (sample splitting / fixed-sequence) — xem `NEXT_BATCH_IDEAS_V7.md`. **(Đã kiểm ở §6: nguyên nhân chính là B lỏng, sửa bằng clip.)**
 
 ## 5. Giới hạn / mối đe doạ hiệu lực
 - Dev task trùng V6/V5 (đã thấy trước); chỉ X4 là xác nhận, và chỉ IID.

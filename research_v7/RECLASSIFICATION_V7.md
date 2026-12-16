@@ -13,7 +13,7 @@ reading, used to decide what gets more experiments. Evidence column points to th
 | E2 control variate weaker | REPORTED | MILD_NEG (cv_alloc 20, cv_beta.5 29 /120) | same cause + α split + range (1+β)B; next: J-09 |
 | E3 probe 100 labels too weak | REPORTED | MIXED (probe 300/1000: 12/20 E3 deploys, 0 harm) | benchmark has no true regime-B shift → J-05/J-10 |
 | Fixed-sequence / split-V selection (new in X5) | – | MILD_NEG (order wrong on temporal; split loses half of V) | fixseq_clip90 is STRONG_POS in aggregate but 10–12/20 on E3/E3b → J-08 data-driven order |
-| X4 C2 holds only trivially on cpu_activity / grid_stability (0 deploys) | PASS (C2) | MIXED | clip menus deploy there 5–9/10 (2nd use) → X6 |
+| X4 C2 holds only trivially on cpu_activity / grid_stability (0 deploys) | PASS (C2) | MIXED | clip menus deploy there 5–9/10 (2nd use); on fresh X6 tasks the same pattern holds (naval 0 → 8–10/10) |
 | S1-06 concept drift .8 → FC 2000/2000 (all methods) | REPORTED | **IMPOSSIBLE (theorem N1)**, not a method failure | needs target labels: J-05, J-10 |
 | S1-05 ratio oscillation beyond L_w | REPORTED | POS (0 FC; competing WLTT-grid 37 %) | – |
 | X0-04 novelty | PARTIAL_PASS | MIXED | `results/X0-AUDIT/NOVELTY_MATRIX_V7.md` |

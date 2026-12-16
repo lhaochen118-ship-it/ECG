@@ -92,3 +92,5 @@ Danh sách đầy đủ ở `NEXT_BATCH_IDEAS.md` (I-01..I-13), dùng cho lần 
 - Commit/push lên nhánh `claude/amazing-fermi-6xlnop`. Merge vào main cần lệnh cho phép chính xác của chủ dự án.
 - Raw W2 full nặng 85 MB; GitHub cảnh báo nhưng chấp nhận.
 - Lưu trữ hội thoại: `docs/chat_archive/SESSION_2026-12-15_V6.md`.
+
+**Cập nhật 2026-12-16 (sau V7):** V7 đã chạy xong — kết quả `research_v7/STATUS_V7.md`, `research_v7/HANDOFF_V7.md`; phân loại lại các FAIL của V6 theo thang D-033: `research_v7/RECLASSIFICATION_V7.md`.

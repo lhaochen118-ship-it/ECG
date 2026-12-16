@@ -9,6 +9,9 @@ Giả thuyết/phương pháp được ủng hộ, hiệu ứng có thật, kế
 | [`tier_quant_V15.md`](tier_quant_V15.md), [`tier_quant_V16.md`](tier_quant_V16.md) | dòng qlab V15–V16: kiểm định đa mô hình, ước lượng Fisher bền vững (seqnorm) — V15-P1…P8; V16-P1…P7 | `experiments/qlab_docs/REPORT_V15_V16.md, RESULTS_V15/V16` |
 | [`V9_handoff_phase1-5.md`](V9_handoff_phase1-5.md) | handoff V9.0, Bước 1–5: pilot, CPU diagnostics, gate | `handoff/Quantization_AI_Full_Handoff_Phases_1-5_V9.0/…/outputs/step_05/` |
 | [`egc_v2.md`](egc_v2.md) | dòng ECG: EGC v2.0 (Evidence-Gated Consolidation) — J1.1–J3.7, gate G0–G3 | `docs/HANDOFF.md`, `results/*/status.json`, `state/DECISIONS.md` |
+| [`ecg_v3_v4_v5.md`](ecg_v3_v4_v5.md) | dòng ECG V3–V5.1 (CRB, CSRA) | `research_v3..v5/STATUS_V*.md`, `research_v5/HANDOFF_V5.md` |
+| [`ecg_v6.md`](ecg_v6.md) | dòng ECG V6.0 SABER | `research_v6/STATUS_V6.md`, `research_v6/HANDOFF_V6.md` |
+| [`ecg_v7.md`](ecg_v7.md) | dòng ECG V7 SABER-X + CMM, X5 biến thể, X6 xác nhận mới — V7-P1…P7, V7-N1…N11 | `research_v7/STATUS_V7.md`, `research_v7/FINAL_REPORT_V7.md`, `research_v7/RECLASSIFICATION_V7.md` |
 
 Các file ở đây là **bản rút gọn có trỏ nguồn**; số liệu đầy đủ, bảng và log vẫn nằm ở nguồn. Khi số ở đây khác nguồn, nguồn đúng — sửa lại mục ở đây.
 
