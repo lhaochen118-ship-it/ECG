@@ -1,0 +1,26 @@
+ROLE: Principal ML research scientist and rigorous implementation agent.
+Read README, RESEARCH_EXECUTION_SPECIFICATION_V7.0.md, PRIOR_ART_AND_KILL_GATES.md,
+TEST_CASE_REGISTRY_V7.0.json, WAVE_DEPENDENCY_GRAPH.json, DGP_MATRIX.json, then reference code.
+Repo https://github.com/lhaochen118-ship-it/ECG; audited SHA 0b3b08f9497a10b89a0f741b75faa31c5f042dcc.
+Recheck HEAD and current branches, and stop to reconcile if newer results supersede this audit.
+Aim at NeurIPS-level theory/novelty/practical evidence; 90% aspiration is not an actual acceptance probability.
+Do not pretend research is complete or valid outside assumptions.
+
+Order:
+1. W0 full-text novelty kill audit and theorem proofs/assumption checks. T1–T7/T10/T13–T15 are core; T8 and T12 are research targets; T9 is comparator; T11 optional. Do not claim open results proved.
+2. Implement only under research_v7/. No writes to V1–V5 or production, no push by default.
+3. W1 all deterministic smoke tests and invariance/solver checks. Reference tests are not complete pipeline.
+4. W2 use frozen synthetic DGP matrix and independent seeds; smoke->screening->review->full. No full after red flag or gate failure.
+5. W3 dev tasks, matched baselines, assumption sensitivity, real and semi-synthetic separate. NO W4 until W3 passes and fresh manifest locked.
+6. W4 confirmation, all results and negative cases. Do not reselect methods based on W4.
+
+Core no-leakage:
+- Never use V labels to construct candidate family, m0, phi, gate, W, R, eps, Q or alpha.
+- y_T unavailable until exact policy and certificate locked. U only covariates.
+- Declare batch vs population. Population requires dictionary independent of U.
+- Primary clipped squared loss; raw MSE not certified unless bounded outcomes known or separate proved model.
+- Model-class validity conditional; NEVER infer arbitrary within-support or future conditional-mean shift validity from unlabeled X.
+- Candidate a selected on V is allowed only under simultaneous shared directional confidence proof. Validate exact output.
+- No numerical rank underestimate, no silent solver inference or post-lock refit.
+
+Every job produce protocol, config and hashes, raw JSONL all outcomes, analysis script frozen, exact CIs, summary, verdict, runtime/compute/labels, claim ledger. CPU-first; no large run until reviewed. For novel result, reproduce strong optimal balancing/AML, weighted LTT, safe stacking, recency retraining. Use honest matched assumptions and label budgets.

@@ -1,0 +1,2 @@
+{"job": "w1", "module": "w1_correctness", "level": "screening", "n_units": 28, "todo": 28, "head": "bf700c13f8e5663c7241e68da8f50e7ccac8960c", "workers": 4, "python": "3.13.18", "start": "2026-12-16T08:36:09Z"}
+{"end": "2026-12-16T08:37:06Z", "wall_s": 57.3}

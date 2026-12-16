@@ -1,0 +1,21 @@
+PASS test_bias_exact_support_relaxation
+PASS test_bias_random_worst_cases
+PASS test_conditional_noise_ball_micro
+PASS test_exact_contrast
+PASS test_exact_fallback
+PASS test_fail_closed_unknown
+PASS test_lcb_zero_and_concave
+PASS test_no_identification_direction
+PASS test_no_update_null_exact
+PASS test_population_penalty
+PASS test_q_psd
+PASS test_radius_monotone
+PASS test_reject_invalid_input
+PASS test_shapes_and_feature_only
+PASS test_sharp_tv
+PASS test_simplex_projection
+PASS test_strong_signal_and_oracle
+PASS test_valid_prediction_range
+PASS test_vlabel_only_bhat
+PASS test_zero_feature_map
+20/20 PASS; reference tests only

@@ -1,0 +1,86 @@
+{
+  "status": "unregistered_diagnostic_only",
+  "seed": 880721,
+  "model": "known common intercept; independent Bernoulli source observations, target bins uniform; exact population mean and fixed candidate; not a native dataset",
+  "note": "Pooled scalar is a strong comparator and may outperform VECTOR bound in rank one. Not proof of novelty or general superiority.",
+  "rows": [
+    {
+      "p": 0.5,
+      "J": 8,
+      "nV": 128,
+      "reps": 2000,
+      "vector_any_rate": 0.0,
+      "pooled_scalar_any_rate": 0.0065,
+      "local_any_rate": 0.0025,
+      "local_active_mass": 0.0003125,
+      "vector_gain_avg": 0.0,
+      "pooled_scalar_gain_avg": -1.196796127712421e-06,
+      "local_gain_avg": -4.815453126084949e-07
+    },
+    {
+      "p": 0.5,
+      "J": 8,
+      "nV": 512,
+      "reps": 2000,
+      "vector_any_rate": 0.0,
+      "pooled_scalar_any_rate": 0.0085,
+      "local_any_rate": 0.0045,
+      "local_active_mass": 0.0005625,
+      "vector_gain_avg": 0.0,
+      "pooled_scalar_gain_avg": -3.901289162088474e-07,
+      "local_gain_avg": -3.082481250488228e-07
+    },
+    {
+      "p": 0.5,
+      "J": 8,
+      "nV": 2048,
+      "reps": 2000,
+      "vector_any_rate": 0.0,
+      "pooled_scalar_any_rate": 0.009,
+      "local_any_rate": 0.005,
+      "local_active_mass": 0.000625,
+      "vector_gain_avg": 0.0,
+      "pooled_scalar_gain_avg": -4.0985673171363896e-07,
+      "local_gain_avg": -3.90009825793248e-08
+    },
+    {
+      "p": 0.6,
+      "J": 8,
+      "nV": 128,
+      "reps": 2000,
+      "vector_any_rate": 0.097,
+      "pooled_scalar_any_rate": 0.463,
+      "local_any_rate": 0.038,
+      "local_active_mass": 0.004875,
+      "vector_gain_avg": 0.00032491819560314126,
+      "pooled_scalar_gain_avg": 0.0020809327799099276,
+      "local_gain_avg": 3.168388626335815e-05
+    },
+    {
+      "p": 0.6,
+      "J": 8,
+      "nV": 512,
+      "reps": 2000,
+      "vector_any_rate": 0.823,
+      "pooled_scalar_any_rate": 0.98,
+      "local_any_rate": 0.3855,
+      "local_active_mass": 0.0584375,
+      "vector_gain_avg": 0.0035084546254402424,
+      "pooled_scalar_gain_avg": 0.00665772893264794,
+      "local_gain_avg": 0.0001992664907945975
+    },
+    {
+      "p": 0.6,
+      "J": 8,
+      "nV": 2048,
+      "reps": 2000,
+      "vector_any_rate": 1.0,
+      "pooled_scalar_any_rate": 1.0,
+      "local_any_rate": 0.997,
+      "local_active_mass": 0.507125,
+      "vector_gain_avg": 0.008240386852595254,
+      "pooled_scalar_gain_avg": 0.009145359145491132,
+      "local_gain_avg": 0.00200142242443878
+    }
+  ]
+}

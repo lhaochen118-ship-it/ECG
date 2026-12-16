@@ -1,0 +1,14 @@
+{
+ "level": "full",
+ "n": 6,
+ "n_pass": 6,
+ "results": {
+  "C0-01": true,
+  "C0-02": true,
+  "C0-03": true,
+  "C0-04": true,
+  "C0-05": true,
+  "C0-06": true
+ },
+ "verdict": "PASS"
+}

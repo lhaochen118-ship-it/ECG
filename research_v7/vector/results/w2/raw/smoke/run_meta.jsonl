@@ -1,0 +1,2 @@
+{"job": "w2", "module": "w2_synth", "level": "smoke", "n_units": 267, "todo": 267, "head": "bf700c13f8e5663c7241e68da8f50e7ccac8960c", "workers": 4, "python": "3.13.18", "start": "2026-12-16T08:38:52Z"}
+{"end": "2026-12-16T08:45:15Z", "wall_s": 382.4}
