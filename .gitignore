@@ -20,3 +20,4 @@ research_v1/jobs/D04-S/raw/stress.jsonl
 research_v1/jobs/D04-S/raw/pip_freeze.txt
 research_v1/jobs/D04-C/raw/*.jsonl
 research_v1/jobs/D10-C/raw/*.jsonl
+research_v7/data/cache/

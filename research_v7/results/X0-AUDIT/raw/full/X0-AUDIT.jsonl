@@ -1,0 +1,4 @@
+{"test_id": "X0-02", "unit_id": "X0-02", "n_checks": 4, "n_fail": 0, "status": "ok", "runtime_s": 0.009584426879882812, "peak_memory_mb": 94.80859375, "job_id": "X0-AUDIT", "level": "full"}
+{"test_id": "X0-04", "unit_id": "X0-04", "n_checks": 1, "n_fail": 0, "status": "ok", "runtime_s": 8.225440979003906e-05, "peak_memory_mb": 94.80859375, "job_id": "X0-AUDIT", "level": "full"}
+{"test_id": "X0-03", "unit_id": "X0-03", "n_checks": 4, "n_fail": 0, "code_hits": {"superconductivity": [], "physiochemical_protein": [], "grid_stability": [], "cpu_activity": []}, "status": "ok", "runtime_s": 0.04311561584472656, "peak_memory_mb": 94.80859375, "job_id": "X0-AUDIT", "level": "full"}
+{"test_id": "X0-01", "unit_id": "X0-01", "n_checks": 5, "n_fail": 0, "W0-AUDIT": "True", "W1-CORRECTNESS": "True", "W2-SYNTH": "True", "W3-DEV": "True", "dirty": "", "status": "ok", "runtime_s": 2.7853965759277344, "peak_memory_mb": 94.80859375, "job_id": "X0-AUDIT", "level": "full"}
