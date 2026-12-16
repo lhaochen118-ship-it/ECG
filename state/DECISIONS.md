@@ -246,3 +246,9 @@ Quy tắc mới (ghi vào CLAUDE.md + `research_v6/OPS_RULES_V6.md`):
 hướng fail… hướng tiêu cực 1 chút thì thử nghiệm thêm / đổi 1 chút." → thang STRONG_POS/POS/MIXED/MILD_NEG/FAIL trong
 `research_v7/OPS_RULES_V7.md`. Áp dụng ngay: X5-VARIANTS (biến thể cho cv, PrPl-EB, probe, power IID của CMM) + phân loại
 lại kết quả V6/V7 (`research_v7/RECLASSIFICATION_V7.md`).
+
+## D-034 (2026-12-16) — X5 kết quả + mở X6-FRESH (xác nhận mới cho biến thể clip)
+X5-VARIANTS (khám phá, khoá eedd14f): clip chặt / menu clip STRONG_POS (vùng A triển khai 46 → 84–89 /120, hại 0–1);
+fh_eb, cv, fixseq, split MILD_NEG; probe 300/1000 MIXED; coverage PASS; sanity base == X3 PASS. Vì lưới clip được chọn
+sau smoke X4 và task X4 dùng lần 2 → khoá X6-FRESH (4 task CTR23 chưa đụng: kin8nm, pumadyn32nh, naval, sarcos; bỏ cột
+đích phụ đăng ký trước) TRƯỚC khi chạy unit nào. Kết quả: `research_v7/results/X6-FRESH/REPORT.md`.

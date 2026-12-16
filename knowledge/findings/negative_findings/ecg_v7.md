@@ -6,3 +6,9 @@
 - V7-N5: Concept drift .8 (ngoài định lý): FC 2000/2000 cho cả V6 và SABER-X — đúng như bất khả N1.
 - V7-N6: Novelty chỉ PARTIAL (Delbaen 2013; Casgrain–Larsson–Ziegel 2022; Choe–Ramdas 2021).
 - V7-N7: Ứng viên ngây thơ rất hay hại: recent_only_S 60/60 IID, recency_weighted_HS 18/20 bike, retrain_HS 13/20 bike.
+- V7-N8 (X5): fh_eb (EB cố định chân trời), control variate (cv_alloc, cv_beta.5) vẫn kém betting sau biến thể (vùng A
+  20–29/120 vs 46) — MILD_NEG, không FAIL (hợp lệ, code đúng); cần B nhỏ (J-09).
+- V7-N9 (X5): fixed-sequence phụ thuộc thứ tự: retrain_HS đầu → tốt ở IID/X4 nhưng E3/E3b chỉ 10–12/20 (temporal cần
+  recent_only_S); split-V mất nửa V (split_betting 30/120). MILD_NEG → J-08.
+- V7-N10 (X5): probe 300/1000 nhãn chỉ MIXED (12/20 E3, 0 hại) — benchmark không có dịch chuyển loại B thật nên không
+  thể hơn base (20/20); cần benchmark drift thật (J-10).

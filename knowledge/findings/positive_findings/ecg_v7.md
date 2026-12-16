@@ -4,3 +4,6 @@
 - V7-P3: Dữ liệu thật: SABER-X chứng nhận bike/wind 40/40 unit temporal (V6 0/40), 0 hại.
 - V7-P4: CMM-betting 0 hại trên 100 unit dev + 40 unit xác nhận OpenML mới; E3b lấy 92.5% gain oracle.
 - V7-P5: Γ* phân biệt độ bền: bike 10, wind 1.25–1.5, IID 0.
+- V7-P6 (X5, khám phá): clip chặt ứng viên về F (.75–.90 quantile |c−F| trên S) hoặc menu nhiều mức clip (α/4K) sửa power
+  IID của CMM: vùng A triển khai 46 → 84–89 /120, captured .337 → .62–.64, hại 0–1/120 (1 hại = −0.5% oracle, α-miss).
+  Nguyên nhân gốc: B/sd(D) = 9–38 trên task thật; CS betting cược tối đa λ = 1 theo B. Coverage mọi CS mới PASS.

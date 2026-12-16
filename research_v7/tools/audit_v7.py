@@ -8,8 +8,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 V7 = ROOT / "research_v7"
-JOBS = ["X0-AUDIT", "X1-CORRECTNESS", "X2-SYNTH", "X3-DEV", "X4-CONFIRM"]
-DOCS = ["STATUS_V7.md", "HANDOFF_V7.md", "FINAL_REPORT_V7.md", "NEXT_BATCH_IDEAS_V7.md"]
+JOBS = ["X0-AUDIT", "X1-CORRECTNESS", "X2-SYNTH", "X3-DEV", "X4-CONFIRM", "X5-VARIANTS", "X6-FRESH"]
+DOCS = ["STATUS_V7.md", "HANDOFF_V7.md", "FINAL_REPORT_V7.md", "NEXT_BATCH_IDEAS_V7.md", "RECLASSIFICATION_V7.md", "OPS_RULES_V7.md"]
 res = []
 
 
@@ -41,7 +41,8 @@ if (V7 / "STATUS_V7.md").exists():
     for j in JOBS:
         chk(f"STATUS mentions {j}", j in s)
 chk("CLAUDE.md points to V7", "research_v7/HANDOFF_V7.md" in (ROOT / "CLAUDE.md").read_text())
-chk("DECISIONS D-031", "D-031" in (ROOT / "state/DECISIONS.md").read_text())
+for dd in ("D-031", "D-032", "D-033", "D-034"):
+    chk(f"DECISIONS {dd}", dd in (ROOT / "state/DECISIONS.md").read_text())
 chk("STATE mentions V7", "V7" in (ROOT / "state/STATE.md").read_text())
 for p in ("knowledge/findings/negative_findings/ecg_v7.md", "knowledge/findings/positive_findings/ecg_v7.md",
           "docs/chat_archive/SESSION_2026-12-16_V7.md"):

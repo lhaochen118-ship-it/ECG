@@ -32,3 +32,28 @@ triển khai; đo power theo k trên S1-06.
 ### J-06 Xác nhận temporal trên dữ liệu temporal chưa đụng
 X4 chỉ có IID (không có dữ liệu temporal mới). Cần 2–3 bộ temporal mới (ví dụ chuỗi năng lượng/giao thông công khai
 khác) với sha256 khoá, chạy E3b-style như X3.
+
+## Bổ sung sau X5-VARIANTS / X6-FRESH (thang D-033)
+Trạng thái J-01..J-04 sau X5: J-01 (sample-splitting) ĐÃ THỬ = split_betting MILD_NEG, split_menu STRONG_POS nhưng kém
+menu_clips; J-04 (probe lớn) ĐÃ THỬ = probe 300/1000 MIXED (12/20 E3, 0 hại). Phát hiện chính X5: clip chặt
+(.75–.90) / menu nhiều mức clip là bản sửa power IID (46 → 84–89 /120 triển khai vùng A, 0–1 hại).
+
+### J-07 Menu clip mịn + chọn clip có nguyên tắc — ƯU TIÊN 1
+Lưới clip {.995,.95,.90,.75} → thêm .5, .6 và "clip theo B/sd mục tiêu" (chọn M trên S sao cho B ≈ k·sd(c−F) trên S).
+Bonferroni α/(K·L) tăng chậm (log), lợi ích B giảm tuyến tính. Đo đường gain-captured theo clip (đánh đổi bias của c
+bị kéo về F vs power). Xác nhận trên task mới (sau X6).
+### J-08 Fixed-sequence với thứ tự dữ liệu-hướng (từ S, không đọc V)
+fixseq sai khi thứ tự sai (E3/E3b 10–12/20 vì retrain_HS đứng đầu). Xếp thứ tự theo CV-gain trên S (hoặc theo
+H→S thời gian cho temporal). Giữ FWER α nhờ thứ tự xác định trước V.
+### J-09 fh_eb / control variate trên menu đã clip
+fh_eb và cv chỉ thua betting vì B lớn; khi B nhỏ (clip .75) EB có thể ngang/hơn betting ở n nhỏ. Chạy lại X5 với
+fh_eb/cv trên clip .75/.90.
+### J-10 Regime B thật: benchmark có concept drift có kiểm soát + probe tuần tự
+X5 probe không thể hơn base vì E3 bike/wind không có drift loại B (V và T đồng hướng). Cần benchmark có drift thật
+(nhãn đổi theo thời gian, ví dụ đảo dấu một hệ số sau mốc) để đo probe 300/1000 + e-process tuần tự (dừng sớm).
+### J-11 Chấm lại FAIL cũ V1–V5 theo thang D-033 và chạy biến thể
+Danh sách + biến thể đề xuất: `RECLASSIFICATION_V7.md` (V4 E2 CRB, V5 E2-04 XOR là MILD_NEG → chạy lại với clip chặt
+và n lớn).
+### J-12 Clip theo vùng (local clip)
+Clip c−F theo bin của P-FSCORE thay vì một M toàn cục: vùng mà c lệch xa F (rủi ro) bị kéo mạnh, vùng an toàn giữ
+nguyên. Giữ B nhỏ mà không mất gain ở vùng tốt.
