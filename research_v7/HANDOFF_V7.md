@@ -35,3 +35,21 @@
 ## 6. Quy tắc
 Như CLAUDE.md (D-028): chỉ hiện tiến độ %, báo kết quả cuối; không commit token; khoá protocol trước full; merge main
 cần lệnh cho phép chính xác của chủ dự án. Chưa tạo PR cho V7.
+
+## 7. Bài học vận hành / kỹ thuật (từ phiên V7, để lần sau không lặp lại)
+- **Lock V7 băm theo glob** `common/*.py`, `saberx/*.py`, `experiments/<module>.py`: thêm file mới vào `common/` hoặc
+  `saberx/` làm MỌI lock cũ verify FAIL ("(new)"). Code mới cho job sau → đặt trong `experiments/<module>.py` của job đó
+  (như X5) hoặc thư mục mới (`research_v7/data/`). `experiments/run.py` không bị băm (sửa JOBS an toàn).
+- Chạy `analysis.py` cần `PYTHONPATH=.` (gọi trực tiếp bằng đường dẫn).
+- Thời gian (4 vCPU, 4 worker): X1 full ~6 phút (X1-04: 1 lệnh CS expectile 6 checkpoint ≈ .064 s); X3 full ~45 phút
+  (qsar_tid_11 ≈ 20 phút/unit, bike ≈ 11 s, wind ≈ 4 s, moneyball ≈ 1 s); X2 full ~30 phút; X4 full ~5 phút
+  (superconductivity 73–85 s/unit). Tất cả chạy cục bộ, không cần Kaggle.
+- OpenML: `api.openml.org/data/v1/download/<file_id>` trả 301 (HTML) — dùng parquet
+  `https://data.openml.org/datasets/<did//10000:04d>/<did>/dataset_<did>.pq`; sha256 ghi trong `data/x4_tasks.py`.
+  grid_stability có cột `stabf` = hàm của target (rò nhãn) → bỏ.
+- Seed V7 (`make_rng(…, 71000000)`) khác V6: X2 replay cùng design nhưng khác dữ liệu → S1-19 V6 (2/2000) không tái hiện
+  (0/2000). X3 dùng lại key rng V6 nên split/F/plan trùng W3 (so cặp được).
+- Runner sắp unit theo cost (LPT): unit nặng chạy trước → thanh tiến độ đứng ở 0% khá lâu, không phải treo.
+- Quan sát kỹ thuật quan trọng (động cơ X5): trên task thật B/sd(D) ≈ 20–30 (B = δ·M, M = quantile .995 của |c−F| trên S);
+  CS betting chỉ cược tối đa λ = 1 so với B → biên lỏng làm mất power. Siết clip (.95/.90/.75) giảm B mà gần như không mất
+  gain (smoke: cpu_activity được triển khai khi clip ≤ .95; wind clip .90 gain 1.79 > oracle .995 1.66).
