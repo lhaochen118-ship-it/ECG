@@ -4,7 +4,9 @@
 > - research_v5 / V5.1 CSRA (`research_v5/STATUS_V5.md`, `research_v5/HANDOFF_V5.md`);
 > - **research_v6 / V6.0 SABER (2026-12-15): `research_v6/STATUS_V6.md`, `research_v6/HANDOFF_V6.md`. W2, W3 gate FAIL → W4 NOT_RUN.**
 >
-> Quyết định mới: D-022..D-030 trong `state/DECISIONS.md`. Việc tiếp theo: `research_v6/HANDOFF_V6.md` §7 + `research_v6/NEXT_BATCH_IDEAS.md`.
+> - **research_v7 / SABER-X + CMM (2026-12-16): `research_v7/STATUS_V7.md`, `research_v7/HANDOFF_V7.md`. V7: 5/5 gate PASS (X0–X4), 39 test: 31 PASS, 1 PARTIAL, 6 REPORTED, 1 NOT_RUN, 0 FAIL.**
+>
+> Quyết định mới: D-022..D-032 trong `state/DECISIONS.md`. Việc tiếp theo: `research_v7/HANDOFF_V7.md` §5 + `research_v7/NEXT_BATCH_IDEAS_V7.md`.
 
 # STATE (cập nhật 2026-12-12 09:20 UTC — mọi job đã xong; loop dừng)
 
