@@ -1,0 +1,166 @@
+{
+ "_gate": {
+  "C1": {
+   "cp_upper95": 0.07215752450551455,
+   "k": 0,
+   "n": 40,
+   "pass_": true
+  },
+  "C2": {
+   "pass_": true,
+   "tasks": {
+    "cpu_activity": 0.0,
+    "grid_stability": 0.0,
+    "physiochemical_protein": 0.25167670142801424,
+    "superconductivity": 2.361639637912676
+   }
+  },
+  "failed": []
+ },
+ "cpu_activity": {
+  "captured": 0.0,
+  "deploy": 0,
+  "harm": 0,
+  "mean_gain_betting": 0.0,
+  "n": 10,
+  "naive_harm": {
+   "recent_only_S": 9,
+   "retrain_HS": 0,
+   "saber_global": 6
+  },
+  "oracle_mean": 0.2730092018613841,
+  "picks": {
+   "F": 10
+  },
+  "saberx": {
+   "0.0": 0,
+   "0.25": 0,
+   "0.5": 0,
+   "1.0": 0
+  },
+  "variants": {
+   "cv": {
+    "deploy": 0,
+    "mean_gain": 0.0
+   },
+   "prpl": {
+    "deploy": 0,
+    "mean_gain": 0.0
+   },
+   "ttest": {
+    "deploy": 6,
+    "mean_gain": 0.12091002990350426
+   }
+  }
+ },
+ "grid_stability": {
+  "captured": 0.0,
+  "deploy": 0,
+  "harm": 0,
+  "mean_gain_betting": 0.0,
+  "n": 10,
+  "naive_harm": {
+   "recent_only_S": 10,
+   "retrain_HS": 0,
+   "saber_global": 3
+  },
+  "oracle_mean": 4.95057946380458e-06,
+  "picks": {
+   "F": 10
+  },
+  "saberx": {
+   "0.0": 0,
+   "0.25": 0,
+   "0.5": 0,
+   "1.0": 0
+  },
+  "variants": {
+   "cv": {
+    "deploy": 0,
+    "mean_gain": 0.0
+   },
+   "prpl": {
+    "deploy": 0,
+    "mean_gain": 0.0
+   },
+   "ttest": {
+    "deploy": 9,
+    "mean_gain": 4.399727535984905e-06
+   }
+  }
+ },
+ "physiochemical_protein": {
+  "captured": 0.9,
+  "deploy": 9,
+  "harm": 0,
+  "mean_gain_betting": 0.25167670142801424,
+  "n": 10,
+  "naive_harm": {
+   "recent_only_S": 10,
+   "retrain_HS": 0,
+   "saber_global": 3
+  },
+  "oracle_mean": 0.28509426502016877,
+  "picks": {
+   "F": 1,
+   "retrain_HS": 9
+  },
+  "saberx": {
+   "0.0": 5,
+   "0.25": 0,
+   "0.5": 0,
+   "1.0": 0
+  },
+  "variants": {
+   "cv": {
+    "deploy": 3,
+    "mean_gain": 0.09612969589752199
+   },
+   "prpl": {
+    "deploy": 8,
+    "mean_gain": 0.2272271813823651
+   },
+   "ttest": {
+    "deploy": 10,
+    "mean_gain": 0.28509426502016877
+   }
+  }
+ },
+ "superconductivity": {
+  "captured": 0.5,
+  "deploy": 5,
+  "harm": 0,
+  "mean_gain_betting": 2.361639637912676,
+  "n": 10,
+  "naive_harm": {
+   "recent_only_S": 10,
+   "retrain_HS": 0,
+   "saber_global": 5
+  },
+  "oracle_mean": 4.4417661169470595,
+  "picks": {
+   "F": 5,
+   "retrain_HS": 5
+  },
+  "saberx": {
+   "0.0": 2,
+   "0.25": 0,
+   "0.5": 0,
+   "1.0": 0
+  },
+  "variants": {
+   "cv": {
+    "deploy": 0,
+    "mean_gain": 0.0
+   },
+   "prpl": {
+    "deploy": 0,
+    "mean_gain": 0.0
+   },
+   "ttest": {
+    "deploy": 9,
+    "mean_gain": 4.126339926221378
+   }
+  }
+ }
+}
