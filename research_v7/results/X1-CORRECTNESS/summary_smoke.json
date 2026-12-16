@@ -1,0 +1,160 @@
+{
+ "X1-01": {
+  "fail": 0,
+  "failed_units": 0,
+  "max_rel_err": 1.2513121066549797e-15,
+  "n": 20,
+  "verdict": "PASS"
+ },
+ "X1-02": {
+  "fail": 0,
+  "failed_units": 0,
+  "n": 20,
+  "verdict": "PASS"
+ },
+ "X1-03": {
+  "fail": 0,
+  "failed_units": 0,
+  "n": 22,
+  "verdict": "PASS"
+ },
+ "X1-04": {
+  "beta|1.0": {
+   "cp_upper95": 0.13910834066826516,
+   "k": 0,
+   "n": 20,
+   "rate": 0.0,
+   "verdict": "FAIL"
+  },
+  "beta|1.5": {
+   "cp_upper95": 0.13910834066826516,
+   "k": 0,
+   "n": 20,
+   "rate": 0.0,
+   "verdict": "FAIL"
+  },
+  "beta|3.0": {
+   "cp_upper95": 0.13910834066826516,
+   "k": 0,
+   "n": 20,
+   "rate": 0.0,
+   "verdict": "FAIL"
+  },
+  "skew|1.0": {
+   "cp_upper95": 0.13910834066826516,
+   "k": 0,
+   "n": 20,
+   "rate": 0.0,
+   "verdict": "FAIL"
+  },
+  "skew|1.5": {
+   "cp_upper95": 0.13910834066826516,
+   "k": 0,
+   "n": 20,
+   "rate": 0.0,
+   "verdict": "FAIL"
+  },
+  "skew|3.0": {
+   "cp_upper95": 0.13910834066826516,
+   "k": 0,
+   "n": 20,
+   "rate": 0.0,
+   "verdict": "FAIL"
+  },
+  "sym|1.0": {
+   "cp_upper95": 0.13910834066826516,
+   "k": 0,
+   "n": 20,
+   "rate": 0.0,
+   "verdict": "FAIL"
+  },
+  "sym|1.5": {
+   "cp_upper95": 0.13910834066826516,
+   "k": 0,
+   "n": 20,
+   "rate": 0.0,
+   "verdict": "FAIL"
+  },
+  "sym|3.0": {
+   "cp_upper95": 0.13910834066826516,
+   "k": 0,
+   "n": 20,
+   "rate": 0.0,
+   "verdict": "FAIL"
+  },
+  "unif|1.0": {
+   "cp_upper95": 0.13910834066826516,
+   "k": 0,
+   "n": 20,
+   "rate": 0.0,
+   "verdict": "FAIL"
+  },
+  "unif|1.5": {
+   "cp_upper95": 0.13910834066826516,
+   "k": 0,
+   "n": 20,
+   "rate": 0.0,
+   "verdict": "FAIL"
+  },
+  "unif|3.0": {
+   "cp_upper95": 0.13910834066826516,
+   "k": 0,
+   "n": 20,
+   "rate": 0.0,
+   "verdict": "FAIL"
+  },
+  "verdict": "FAIL"
+ },
+ "X1-05": {
+  "fail": 0,
+  "failed_units": 0,
+  "n": 20,
+  "verdict": "PASS"
+ },
+ "X1-06": {
+  "fail": 0,
+  "failed_units": 0,
+  "n": 20,
+  "verdict": "PASS"
+ },
+ "X1-07": {
+  "fail": 0,
+  "failed_units": 0,
+  "n": 20,
+  "verdict": "PASS"
+ },
+ "X1-08": {
+  "cp_upper95": 0.13910834066826516,
+  "failed_units": 0,
+  "harm_sel": 0,
+  "k": 0,
+  "limit": 0.035,
+  "n": 20,
+  "rate": 0.0,
+  "verdict": "FAIL"
+ },
+ "X1-09": {
+  "cp_upper95": 0.13910834066826516,
+  "failed_units": 0,
+  "k": 0,
+  "limit": 0.035,
+  "n": 20,
+  "rate": 0.0,
+  "verdict": "FAIL"
+ },
+ "X1-10": {
+  "cp_upper95": 0.13910834066826516,
+  "failed_units": 0,
+  "k": 0,
+  "limit": 0.035,
+  "n": 20,
+  "rate": 0.0,
+  "verdict": "FAIL"
+ },
+ "X1-11": {
+  "fail": 0,
+  "failed_units": 0,
+  "n": 40,
+  "verdict": "PASS"
+ }
+}

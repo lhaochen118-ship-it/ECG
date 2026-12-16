@@ -1,0 +1,26 @@
+{
+ "X0-01": {
+  "fail": 0,
+  "failed_units": 0,
+  "n": 5,
+  "verdict": "PASS"
+ },
+ "X0-02": {
+  "fail": 0,
+  "failed_units": 0,
+  "n": 4,
+  "verdict": "PASS"
+ },
+ "X0-03": {
+  "fail": 0,
+  "failed_units": 0,
+  "n": 4,
+  "verdict": "PASS"
+ },
+ "X0-04": {
+  "fail": 0,
+  "failed_units": 0,
+  "n": 1,
+  "verdict": "PASS"
+ }
+}
