@@ -236,3 +236,7 @@ Quy tắc mới (ghi vào CLAUDE.md + `research_v6/OPS_RULES_V6.md`):
   X4-CONFIRM (4 task OpenML CTR23 chưa đụng, sha256 khoá; chỉ chạy nếu GATE_X2 và GATE_X3 PASS).
 - Mọi protocol + analysis khoá (LOCK.json) trước khi chạy full. X4 có công bố 1 unit smoke chạy trước khi khoá (kiểm tra
   pipeline); luật C1/C2 lấy nguyên từ RESEARCH_DIRECTIONS_V7.
+
+## D-032 (2026-12-16) — Amendment X3-A1: sửa số unit kỳ vọng 80 → 100
+- Lỗi số học trong protocol X3 (quên đếm 20 unit E3). Sửa trước khi phân tích bất kỳ dòng full nào; chỉ đổi con số.
+- Lock cấp lại; lock cũ `research_v7/results/X3-DEV/LOCK_pre_A1.json`.

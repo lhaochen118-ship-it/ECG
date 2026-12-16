@@ -7,12 +7,12 @@
   "research_v7/common/xcs.py": "615c8a02a19e8dd193ee256c95897084b9fac50376b4c9efcf5f3cbefc2f981c",
   "research_v7/experiments/x3_development.py": "2c1168b4ca58b5212e2659bbc26df3393febd77eb281dcbe93eed24908bd1143",
   "research_v7/protocol/global_config.json": "21af3cac9fb1f6cf615790c7900387eae0d0e495caa33e1aa3aaaa0081207587",
-  "research_v7/results/X3-DEV/analysis.py": "75ce24d6a3bc47a098fe07a33e1d62e9196af88ff47d86a77e348891367bda3d",
-  "research_v7/results/X3-DEV/protocol.md": "573da61a4fa96946548cfecbc5f85d0f67ba8624274bae7a68840be48f0491f0",
+  "research_v7/results/X3-DEV/analysis.py": "91755dcf37dc45e5334c0739fd45f50b12a1ee17c8b8a42ea1a076ea05207886",
+  "research_v7/results/X3-DEV/protocol.md": "617d67217c314b3bf5c3a16c4a7318377284ec0dd18d6ffdd188293a203d8d4a",
   "research_v7/saberx/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "research_v7/saberx/certificate_x.py": "cd70f68ad4f7104ff7e4515b5950dc3c7af42cf37abead7b79259162c3fe5885",
   "research_v7/saberx/cmm.py": "2242c16e245b1dd29e67f55302960f99587efe2656d75a581d5bffe435375bee"
  },
  "module": "x3_development",
- "time": "2026-12-16T02:00:51Z"
+ "time": "2026-12-16T02:33:11Z"
 }

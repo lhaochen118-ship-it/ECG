@@ -10,6 +10,8 @@ Gate GATE_X3 = PASS iff all of:
  (a) CMM-betting harmful deployments over regime-A units: one-sided 95% CP upper <= .10;
  (b) E3b mean captured fraction of oracle gain (selected gain / max(0, best candidate gain), units with oracle > 0) >= .5;
  (c) P-X2: SABER-X L_w=.25 CERTIFIED_IMPROVEMENT on >= 8/10 seeds for E3b bike_sharing_dc AND >= 8/10 for E3b wind_ireland;
- (d) no failed units (80 expected).
+ (d) no failed units (100 expected: 2 temporal tasks x {E3,E3b} x 10 + 6 IID tasks x 10).
+Amendment X3-A1 (2026-12-16, before any full row was analysed): the original text said "80 expected", an arithmetic
+error (E3 units were omitted from the count); corrected to 100. No other change. Old lock kept as LOCK_pre_A1.json.
 REPORTED: P-X3 (IID deploy rate and gains of CMM variants), E1 (prpl/ttest vs betting), E2 (cv variance ratios, gains),
 E3 probe (harm in regime B with and without probe), Gamma* per unit, naive (uncertified) harm rates, SABER-X L_w curve.

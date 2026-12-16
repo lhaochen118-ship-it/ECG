@@ -56,7 +56,7 @@ def main(level):
     cc = {t: sum(r["saberx"]["0.25"]["deploy"] for r in ok if r["design"] == "E3b" and r["task"] == t)
           for t in ("bike_sharing_dc", "wind_ireland")}
     Gc = dict(cert=cc, pass_=all(v >= 8 for v in cc.values()))
-    Gd = dict(failed=failed, n_ok=len(ok), pass_=not failed and len(ok) == 80)
+    Gd = dict(failed=failed, n_ok=len(ok), pass_=not failed and len(ok) == 100)
     S["_gate"] = dict(a=Ga, b=Gb, c=Gc, d=Gd)
     V = {"X3-a_harm_regimeA": "PASS" if Ga["pass_"] else "FAIL", "X3-b_captured_E3b": "PASS" if Gb["pass_"] else "FAIL",
          "X3-c_P-X2": "PASS" if Gc["pass_"] else "FAIL", "X3-d_units": "PASS" if Gd["pass_"] else "FAIL",
