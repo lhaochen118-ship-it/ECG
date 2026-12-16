@@ -1,2 +1,2 @@
-{"job": "w0", "module": "w0_audit", "level": "full", "n_units": 6, "todo": 6, "head": "bf700c13f8e5663c7241e68da8f50e7ccac8960c", "workers": 4, "python": "3.13.18", "start": "2026-12-16T08:35:39Z"}
-{"end": "2026-12-16T08:35:40Z", "wall_s": 0.5}
+{"job": "w0", "module": "w0_audit", "level": "full", "n_units": 6, "todo": 6, "head": "6b4001fcbb864c0baca5c6d2b5058c84795e731b", "workers": 4, "python": "3.13.18", "shard": null, "versions": {"numpy": "2.5.5", "scipy": "1.18.1", "cvxpy": "1.9.4"}, "start": "2026-12-16T09:05:48Z"}
+{"end": "2026-12-16T09:05:49Z", "wall_s": 0.9}

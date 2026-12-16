@@ -1,0 +1,185 @@
+{
+  "waves": {
+    "W0": [
+      "C0-01",
+      "C0-02",
+      "C0-03",
+      "C0-04",
+      "C0-05",
+      "C0-06"
+    ],
+    "W1": [
+      "A0-01",
+      "A0-02",
+      "A0-03",
+      "A0-04",
+      "A0-05",
+      "A0-06",
+      "A0-07",
+      "A0-08",
+      "A0-09",
+      "A0-10",
+      "A0-11",
+      "A0-12",
+      "A0-13",
+      "A0-14",
+      "A0-15",
+      "A0-16",
+      "A0-17",
+      "A0-18",
+      "A0-19",
+      "A0-20",
+      "A0-21",
+      "A0-22",
+      "A0-23",
+      "A0-24",
+      "A0-25",
+      "A0-26"
+    ],
+    "W2": [
+      "V2-01",
+      "V2-02",
+      "V2-03",
+      "V2-04",
+      "V2-05",
+      "V2-06",
+      "V2-07",
+      "V2-08",
+      "V2-09",
+      "V2-10",
+      "V2-11",
+      "V2-12",
+      "V2-13",
+      "V2-14",
+      "V2-15",
+      "V2-16",
+      "V2-17",
+      "V2-18",
+      "V2-19",
+      "V2-20",
+      "V2-21",
+      "V2-22",
+      "V2-23"
+    ],
+    "W3": [
+      "R3-01",
+      "R3-02",
+      "R3-03",
+      "R3-04",
+      "R3-05",
+      "R3-06",
+      "R3-07",
+      "R3-08"
+    ],
+    "W4": [
+      "C4-01",
+      "C4-02",
+      "C4-03",
+      "C4-04",
+      "C4-05"
+    ]
+  },
+  "order": [
+    "W0",
+    "W1",
+    "W2",
+    "W3",
+    "W4"
+  ],
+  "rule": "Every required prior-wave test and wave gate must pass before proceeding. OUT_OF_SCOPE stress results reported, not counted as certified. Optional tests excluded only with pre-locked amendment. Halt on red flag; no automatic full.",
+  "gate_nodes": {
+    "GATE_W0": {
+      "depends_on": [
+        "C0-01",
+        "C0-02",
+        "C0-03",
+        "C0-04",
+        "C0-05",
+        "C0-06"
+      ],
+      "criterion": "All required W0 tests pass and wave gate in Section 8 passes."
+    },
+    "GATE_W1": {
+      "depends_on": [
+        "A0-01",
+        "A0-02",
+        "A0-03",
+        "A0-04",
+        "A0-05",
+        "A0-06",
+        "A0-07",
+        "A0-08",
+        "A0-09",
+        "A0-10",
+        "A0-11",
+        "A0-12",
+        "A0-13",
+        "A0-14",
+        "A0-15",
+        "A0-16",
+        "A0-17",
+        "A0-18",
+        "A0-19",
+        "A0-20",
+        "A0-21",
+        "A0-22",
+        "A0-23",
+        "A0-24",
+        "A0-25",
+        "A0-26"
+      ],
+      "criterion": "All required W1 tests pass and wave gate in Section 8 passes."
+    },
+    "GATE_W2": {
+      "depends_on": [
+        "V2-01",
+        "V2-02",
+        "V2-03",
+        "V2-04",
+        "V2-05",
+        "V2-06",
+        "V2-07",
+        "V2-08",
+        "V2-09",
+        "V2-10",
+        "V2-11",
+        "V2-12",
+        "V2-13",
+        "V2-14",
+        "V2-15",
+        "V2-16",
+        "V2-17",
+        "V2-18",
+        "V2-19",
+        "V2-20",
+        "V2-21",
+        "V2-22",
+        "V2-23"
+      ],
+      "criterion": "All required W2 tests pass and wave gate in Section 8 passes."
+    },
+    "GATE_W3": {
+      "depends_on": [
+        "R3-01",
+        "R3-02",
+        "R3-03",
+        "R3-04",
+        "R3-05",
+        "R3-06",
+        "R3-07",
+        "R3-08"
+      ],
+      "criterion": "All required W3 tests pass and wave gate in Section 8 passes."
+    },
+    "GATE_W4": {
+      "depends_on": [
+        "C4-01",
+        "C4-02",
+        "C4-03",
+        "C4-04",
+        "C4-05"
+      ],
+      "criterion": "All required W4 tests pass and wave gate in Section 8 passes."
+    }
+  }
+}

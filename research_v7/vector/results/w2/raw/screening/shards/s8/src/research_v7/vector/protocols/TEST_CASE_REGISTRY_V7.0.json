@@ -1,0 +1,954 @@
+{
+  "version": "7.0",
+  "status": "specified_not_run",
+  "count": 68,
+  "wave_counts": {
+    "W0": 6,
+    "W1": 26,
+    "W2": 23,
+    "W3": 8,
+    "W4": 5
+  },
+  "tests": [
+    {
+      "id": "C0-01",
+      "wave": "W0",
+      "title": "repo guard",
+      "fixture": "pinned main, local paths",
+      "smoke": "one audit",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "every wave",
+      "pass_condition": "protected files and SHA recorded",
+      "scope": "in_scope",
+      "depends_on": []
+    },
+    {
+      "id": "C0-02",
+      "wave": "W0",
+      "title": "current V6 evidence",
+      "fixture": "saved ZIP + main",
+      "smoke": "one audit",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "every wave",
+      "pass_condition": "do not label V6 as executed",
+      "scope": "in_scope",
+      "depends_on": []
+    },
+    {
+      "id": "C0-03",
+      "wave": "W0",
+      "title": "prior art kill audit",
+      "fixture": "full text nearest 6+ papers",
+      "smoke": "one audit",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "every wave",
+      "pass_condition": "no unresolved theorem duplicate; otherwise REDESIGN",
+      "scope": "in_scope",
+      "depends_on": []
+    },
+    {
+      "id": "C0-04",
+      "wave": "W0",
+      "title": "formal proof audit",
+      "fixture": "T1\u2013T15",
+      "smoke": "one audit",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "every wave",
+      "pass_condition": "T1\u2013T7,T10,T13\u2013T15 reviewed; T8/T12 novelty plan, open status explicit",
+      "scope": "in_scope",
+      "depends_on": []
+    },
+    {
+      "id": "C0-05",
+      "wave": "W0",
+      "title": "data audit",
+      "fixture": "usage ledger, license, groups/time",
+      "smoke": "one audit",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "every wave",
+      "pass_condition": "fresh confirmation task list locked",
+      "scope": "in_scope",
+      "depends_on": []
+    },
+    {
+      "id": "C0-06",
+      "wave": "W0",
+      "title": "protocol hash",
+      "fixture": "config,DGP,analysis,seed",
+      "smoke": "one audit",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "every wave",
+      "pass_condition": "hashes written and analysis frozen before results",
+      "scope": "in_scope",
+      "depends_on": []
+    },
+    {
+      "id": "A0-01",
+      "wave": "W1",
+      "title": "contrast exactness",
+      "fixture": "random bounded y,f,c,a",
+      "smoke": "10 cases",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "1000 deterministic cases",
+      "pass_condition": "abs difference <=1e-12",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W0"
+      ]
+    },
+    {
+      "id": "A0-02",
+      "wave": "W1",
+      "title": "PSD target Q",
+      "fixture": "random and collinear D",
+      "smoke": "10 cases",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "1000 deterministic cases",
+      "pass_condition": "min eigenvalue >= -1e-12",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W0"
+      ]
+    },
+    {
+      "id": "A0-03",
+      "wave": "W1",
+      "title": "simplex projection",
+      "fixture": "negative, oversum, zero, huge finite",
+      "smoke": "10 cases",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "1000 deterministic cases",
+      "pass_condition": "feasible and all-zero exact",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W0"
+      ]
+    },
+    {
+      "id": "A0-04",
+      "wave": "W1",
+      "title": "range and predictor equality",
+      "fixture": "gated candidates and fallback",
+      "smoke": "10 cases",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "1000 deterministic cases",
+      "pass_condition": "all outputs [0,1] within 1e-12; cert/inference same code",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W0"
+      ]
+    },
+    {
+      "id": "A0-05",
+      "wave": "W1",
+      "title": "bias support function",
+      "fixture": "random theta norm, e box; attaining signs",
+      "smoke": "10 cases",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "1000 deterministic cases",
+      "pass_condition": "actual bias <= penalty; relaxed equality",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W0"
+      ]
+    },
+    {
+      "id": "A0-06",
+      "wave": "W1",
+      "title": "uniform noise geometry",
+      "fixture": "Rademacher conditional noise, random a",
+      "smoke": "10 cases",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "1000 deterministic cases",
+      "pass_condition": "directional inequality deterministic",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W0"
+      ]
+    },
+    {
+      "id": "A0-07",
+      "wave": "W1",
+      "title": "noise calibration",
+      "fixture": "N1-N4 fixed designs",
+      "smoke": "100 reps",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "5000 independent reps",
+      "pass_condition": "joint projected ball failure CP upper <= alpha+.01",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W0"
+      ]
+    },
+    {
+      "id": "A0-08",
+      "wave": "W1",
+      "title": "rank bound",
+      "fixture": "duplicate columns, r=0, K>r",
+      "smoke": "10 cases",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "1000 deterministic cases",
+      "pass_condition": "never undercount algebraic rank; W=0 exact",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W0"
+      ]
+    },
+    {
+      "id": "A0-09",
+      "wave": "W1",
+      "title": "ridge weight invariance",
+      "fixture": "mutated yV, same features",
+      "smoke": "10 cases",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "1000 deterministic cases",
+      "pass_condition": "W,C,Q,M,b0 and config unchanged",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W0"
+      ]
+    },
+    {
+      "id": "A0-10",
+      "wave": "W1",
+      "title": "dictionary leakage",
+      "fixture": "poison yV; nested OOF hash",
+      "smoke": "10 cases",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "1000 deterministic cases",
+      "pass_condition": "f, candidates, phi, gate unchanged",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W0"
+      ]
+    },
+    {
+      "id": "A0-11",
+      "wave": "W1",
+      "title": "target-label isolation",
+      "fixture": "mutate yT",
+      "smoke": "10 cases",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "1000 deterministic cases",
+      "pass_condition": "predictor/certificate bit identity",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W0"
+      ]
+    },
+    {
+      "id": "A0-12",
+      "wave": "W1",
+      "title": "target mass/population bound",
+      "fixture": "P1 known law",
+      "smoke": "100 reps",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "5000 independent reps",
+      "pass_condition": "T5 coverage CP lower >= .94",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W0"
+      ]
+    },
+    {
+      "id": "A0-13",
+      "wave": "W1",
+      "title": "continuous optimization",
+      "fixture": "small K 2-3 exhaustive grid and SOCP",
+      "smoke": "10 cases",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "1000 deterministic cases",
+      "pass_condition": "feasible; objective gap <=1e-5 on toy exact feasible optimum",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W0"
+      ]
+    },
+    {
+      "id": "A0-14",
+      "wave": "W1",
+      "title": "optimal ray formula",
+      "fixture": "random v incl q=0",
+      "smoke": "10 cases",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "1000 deterministic cases",
+      "pass_condition": "analytic t matches scalar optimization",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W0"
+      ]
+    },
+    {
+      "id": "A0-15",
+      "wave": "W1",
+      "title": "oracle regret bound",
+      "fixture": "known oracle conditional moments",
+      "smoke": "10 cases",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "1000 deterministic cases",
+      "pass_condition": "on covered event regret <=4 beta(a*) + certified solver gap + tol",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W0"
+      ]
+    },
+    {
+      "id": "A0-16",
+      "wave": "W1",
+      "title": "null fallback",
+      "fixture": "deterministic zero noise m=f",
+      "smoke": "10 cases",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "1000 deterministic cases",
+      "pass_condition": "NO_UPDATE, exact base",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W0"
+      ]
+    },
+    {
+      "id": "A0-17",
+      "wave": "W1",
+      "title": "nonidentified construction",
+      "fixture": "S4 two indistinguishable models",
+      "smoke": "10 cases",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "1000 deterministic cases",
+      "pass_condition": "same observed source law and different target gain",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W0"
+      ]
+    },
+    {
+      "id": "A0-18",
+      "wave": "W1",
+      "title": "sharp TV penalty",
+      "fixture": "two-point extremal ratio",
+      "smoke": "10 cases",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "1000 deterministic cases",
+      "pass_condition": "attainment and tighter than Gruss",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W0"
+      ]
+    },
+    {
+      "id": "A0-19",
+      "wave": "W1",
+      "title": "budget validation",
+      "fixture": "alpha/delta/radius/tol nonfinite",
+      "smoke": "10 cases",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "1000 deterministic cases",
+      "pass_condition": "fail closed on invalid input",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W0"
+      ]
+    },
+    {
+      "id": "A0-20",
+      "wave": "W1",
+      "title": "assumption status",
+      "fixture": "invalid/declared/known flags",
+      "smoke": "10 cases",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "1000 deterministic cases",
+      "pass_condition": "never report unknown guarantee as unconditional",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W0"
+      ]
+    },
+    {
+      "id": "A0-21",
+      "wave": "W1",
+      "title": "loss normalization",
+      "fixture": "outside clipped range vs known bounded y",
+      "smoke": "10 cases",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "1000 deterministic cases",
+      "pass_condition": "primary exactly transformed, raw metric separate",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W0"
+      ]
+    },
+    {
+      "id": "A0-22",
+      "wave": "W1",
+      "title": "ill-conditioned weights",
+      "fixture": "singular phi and lambda=0",
+      "smoke": "10 cases",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "1000 deterministic cases",
+      "pass_condition": "valid ridge or fail closed; no NaN",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W0"
+      ]
+    },
+    {
+      "id": "A0-23",
+      "wave": "W1",
+      "title": "source independence",
+      "fixture": "row/group/time block overlap",
+      "smoke": "10 cases",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "1000 deterministic cases",
+      "pass_condition": "reject leakage/dependence outside theorem",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W0"
+      ]
+    },
+    {
+      "id": "A0-24",
+      "wave": "W1",
+      "title": "seed replay and hashes",
+      "fixture": "one complete experiment twice",
+      "smoke": "10 cases",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "1000 deterministic cases",
+      "pass_condition": "identical model/cert artifacts within declared deterministic tolerance",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W0"
+      ]
+    },
+    {
+      "id": "A0-25",
+      "wave": "W1",
+      "title": "scheduled looks",
+      "fixture": "O1 optional",
+      "smoke": "100 reps",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "5000 independent reps",
+      "pass_condition": "sum alpha_l<=alpha; false cert CP upper<=.06",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W0"
+      ]
+    },
+    {
+      "id": "A0-26",
+      "wave": "W1",
+      "title": "Rank-one cone and geometry selector",
+      "fixture": "exact same-sign ray, mixed sign, approximately rank one; compare general bound",
+      "smoke": "10 analytic cases",
+      "screening": "500 independent null reps",
+      "full": "5000 independent null reps per exact rank-one design",
+      "pass_condition": "coverage CP upper <= alpha+.01; approximate collinearity never silently used; choose geometry before labels",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W0"
+      ]
+    },
+    {
+      "id": "V2-01",
+      "wave": "W2",
+      "title": "global null iid",
+      "fixture": "N1",
+      "smoke": "100 reps",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "5000 reps/null; 2000/alternative per core cell",
+      "pass_condition": "CP upper <=.06",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W1"
+      ]
+    },
+    {
+      "id": "V2-02",
+      "wave": "W2",
+      "title": "shift null",
+      "fixture": "N2",
+      "smoke": "100 reps",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "5000 reps/null; 2000/alternative per core cell",
+      "pass_condition": "CP upper <=.06",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W1"
+      ]
+    },
+    {
+      "id": "V2-03",
+      "wave": "W2",
+      "title": "no-overlap null",
+      "fixture": "N3",
+      "smoke": "100 reps",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "5000 reps/null; 2000/alternative per core cell",
+      "pass_condition": "CP upper <=.06 under true model",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W1"
+      ]
+    },
+    {
+      "id": "V2-04",
+      "wave": "W2",
+      "title": "many candidates null",
+      "fixture": "N4",
+      "smoke": "100 reps",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "5000 reps/null; 2000/alternative per core cell",
+      "pass_condition": "CP upper <=.06 after optimizing a",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W1"
+      ]
+    },
+    {
+      "id": "V2-05",
+      "wave": "W2",
+      "title": "moderate iid",
+      "fixture": "M1",
+      "smoke": "100 reps",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "5000 reps/null; 2000/alternative per core cell",
+      "pass_condition": "power reported; participates 3/4 gate",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W1"
+      ]
+    },
+    {
+      "id": "V2-06",
+      "wave": "W2",
+      "title": "moderate extrapolation",
+      "fixture": "M2",
+      "smoke": "100 reps",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "5000 reps/null; 2000/alternative per core cell",
+      "pass_condition": "power reported; participates 3/4 gate",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W1"
+      ]
+    },
+    {
+      "id": "V2-07",
+      "wave": "W2",
+      "title": "moderate density tilt",
+      "fixture": "M3",
+      "smoke": "100 reps",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "5000 reps/null; 2000/alternative per core cell",
+      "pass_condition": "power reported; participates 3/4 gate",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W1"
+      ]
+    },
+    {
+      "id": "V2-08",
+      "wave": "W2",
+      "title": "moderate support gap",
+      "fixture": "M4",
+      "smoke": "100 reps",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "5000 reps/null; 2000/alternative per core cell",
+      "pass_condition": "power reported; participates 3/4 gate",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W1"
+      ]
+    },
+    {
+      "id": "V2-09",
+      "wave": "W2",
+      "title": "weak signal",
+      "fixture": "W1",
+      "smoke": "100 reps",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "5000 reps/null; 2000/alternative per core cell",
+      "pass_condition": "report gain, abstention and power; no threshold tuning",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W1"
+      ]
+    },
+    {
+      "id": "V2-10",
+      "wave": "W2",
+      "title": "heterogeneous directional effects",
+      "fixture": "H1",
+      "smoke": "100 reps",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "5000 reps/null; 2000/alternative per core cell",
+      "pass_condition": "oracle regret bound on covered event",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W1"
+      ]
+    },
+    {
+      "id": "V2-11",
+      "wave": "W2",
+      "title": "valid structural misspec",
+      "fixture": "S1",
+      "smoke": "100 reps",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "5000 reps/null; 2000/alternative per core cell",
+      "pass_condition": "CP coverage and bias terms valid",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W1"
+      ]
+    },
+    {
+      "id": "V2-12",
+      "wave": "W2",
+      "title": "invalid misspec stress",
+      "fixture": "S2",
+      "smoke": "100 reps",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "5000 reps/null; 2000/alternative per core cell",
+      "pass_condition": "OUT_OF_SCOPE: report sensitivity failure, no theorem claim",
+      "scope": "out_of_scope",
+      "depends_on": [
+        "GATE_W1"
+      ]
+    },
+    {
+      "id": "V2-13",
+      "wave": "W2",
+      "title": "concept drift impossibility",
+      "fixture": "S3",
+      "smoke": "100 reps",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "5000 reps/null; 2000/alternative per core cell",
+      "pass_condition": "OUT_OF_SCOPE: report harmful cert if any",
+      "scope": "out_of_scope",
+      "depends_on": [
+        "GATE_W1"
+      ]
+    },
+    {
+      "id": "V2-14",
+      "wave": "W2",
+      "title": "nonidentified direction",
+      "fixture": "S4",
+      "smoke": "100 reps",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "5000 reps/null; 2000/alternative per core cell",
+      "pass_condition": "identifiability lower bound reproduced; no claim of detection",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W1"
+      ]
+    },
+    {
+      "id": "V2-15",
+      "wave": "W2",
+      "title": "variance stress",
+      "fixture": "L1 vs M1",
+      "smoke": "100 reps",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "5000 reps/null; 2000/alternative per core cell",
+      "pass_condition": "same mean, report power and bound conservatism",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W1"
+      ]
+    },
+    {
+      "id": "V2-16",
+      "wave": "W2",
+      "title": "population coverage",
+      "fixture": "P1",
+      "smoke": "100 reps",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "5000 reps/null; 2000/alternative per core cell",
+      "pass_condition": "CP upper <=.06 for false pop certification, report width",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W1"
+      ]
+    },
+    {
+      "id": "V2-17",
+      "wave": "W2",
+      "title": "rank sweep",
+      "fixture": "R1",
+      "smoke": "100 reps",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "5000 reps/null; 2000/alternative per core cell",
+      "pass_condition": "runtime, coverage and rank geometry; no numerical undercount",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W1"
+      ]
+    },
+    {
+      "id": "V2-18",
+      "wave": "W2",
+      "title": "local versus pooled separation",
+      "fixture": "J1",
+      "smoke": "100 reps",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "5000 reps/null; 2000/alternative per core cell",
+      "pass_condition": "empirical mass vs T15 theoretical bound; compare pooled global",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W1"
+      ]
+    },
+    {
+      "id": "V2-19",
+      "wave": "W2",
+      "title": "matched baseline power",
+      "fixture": "M1-M4,S1",
+      "smoke": "100 reps",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "5000 reps/null; 2000/alternative per core cell",
+      "pass_condition": "gate 3/4 >=.8 at nV=500; >=20pp vs SABER or >=30% capped label savings, plus strongest comparator gate",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W1"
+      ]
+    },
+    {
+      "id": "V2-20",
+      "wave": "W2",
+      "title": "optional stopping",
+      "fixture": "O1",
+      "smoke": "100 reps",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "5000 reps/null; 2000/alternative per core cell",
+      "pass_condition": "CP upper <=.06 for scheduled protocol",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W1"
+      ]
+    },
+    {
+      "id": "V2-21",
+      "wave": "W2",
+      "title": "candidate learning E2-like",
+      "fixture": "M1-M4,H1 end-to-end H/S independent",
+      "smoke": "100 reps",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "5000 reps/null; 2000/alternative per core cell",
+      "pass_condition": "same coverage; report oracle-vs-learned regret",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W1"
+      ]
+    },
+    {
+      "id": "V2-22",
+      "wave": "W2",
+      "title": "balancing weight comparison",
+      "fixture": "M1-M4,S1,R1",
+      "smoke": "100 reps",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "5000 reps/null; 2000/alternative per core cell",
+      "pass_condition": "same assumptions; feature-only choice; compare AML",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W1"
+      ]
+    },
+    {
+      "id": "V2-23",
+      "wave": "W2",
+      "title": "Feature-only geometry selector and pooled scalar baseline",
+      "fixture": "M1/M4/J1 plus mixed sign variants; separately locked following probe",
+      "smoke": "100 reps",
+      "screening": "500 reps",
+      "full": "5000 null and 2000 alt reps",
+      "pass_condition": "preserve coverage; measure power relative to ideal pooled scalar and general rank ball; no claim of rank-one dominance",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W1"
+      ]
+    },
+    {
+      "id": "R3-01",
+      "wave": "W3",
+      "title": "replay temporal E3",
+      "fixture": "bike/wind chronological",
+      "smoke": "1 task x 1 seed",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "all applicable dev x 10 seeds/matched budgets",
+      "pass_condition": "separate sensitivity; no false future guarantee",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W2"
+      ]
+    },
+    {
+      "id": "R3-02",
+      "wave": "W3",
+      "title": "replay E3b",
+      "fixture": "same-window bike/wind",
+      "smoke": "1 task x 1 seed",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "all applicable dev x 10 seeds/matched budgets",
+      "pass_condition": "compare matched budgets, no future forecast claim",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W2"
+      ]
+    },
+    {
+      "id": "R3-03",
+      "wave": "W3",
+      "title": "non-temporal dev",
+      "fixture": "six V5 tasks",
+      "smoke": "1 task x 1 seed",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "all applicable dev x 10 seeds/matched budgets",
+      "pass_condition": ">=5/8 task medians positive overall",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W2"
+      ]
+    },
+    {
+      "id": "R3-04",
+      "wave": "W3",
+      "title": "known-law semi-synthetic",
+      "fixture": "real X generated Y and known ratios",
+      "smoke": "1 task x 1 seed",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "all applicable dev x 10 seeds/matched budgets",
+      "pass_condition": "safety/utility >=3/4 types",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W2"
+      ]
+    },
+    {
+      "id": "R3-05",
+      "wave": "W3",
+      "title": "strong retraining baseline",
+      "fixture": "all dev tasks",
+      "smoke": "1 task x 1 seed",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "all applicable dev x 10 seeds/matched budgets",
+      "pass_condition": "2/8 practical wins or cost gate",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W2"
+      ]
+    },
+    {
+      "id": "R3-06",
+      "wave": "W3",
+      "title": "assumption audit and radius curve",
+      "fixture": "R/eps/rho grid",
+      "smoke": "1 task x 1 seed",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "all applicable dev x 10 seeds/matched budgets",
+      "pass_condition": "all values and statuses reported; no cherry-picking",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W2"
+      ]
+    },
+    {
+      "id": "R3-07",
+      "wave": "W3",
+      "title": "ablation",
+      "fixture": "all required ablations",
+      "smoke": "1 task x 1 seed",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "all applicable dev x 10 seeds/matched budgets",
+      "pass_condition": "explain mechanism and compare strongest valid",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W2"
+      ]
+    },
+    {
+      "id": "R3-08",
+      "wave": "W3",
+      "title": "data/seed/pipeline audit",
+      "fixture": "all dev tasks",
+      "smoke": "1 task x 1 seed",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "all applicable dev x 10 seeds/matched budgets",
+      "pass_condition": "no silent leaks; mandatory raw logs",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W2"
+      ]
+    },
+    {
+      "id": "C4-01",
+      "wave": "W4",
+      "title": "fresh task family manifest",
+      "fixture": ">=12, >=4 shifts",
+      "smoke": "dry run metadata only",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "all locked cases, paired tasks",
+      "pass_condition": "metadata, license, hash locked before labels",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W3"
+      ]
+    },
+    {
+      "id": "C4-02",
+      "wave": "W4",
+      "title": "primary paired confirmation",
+      "fixture": ">=12 independent families",
+      "smoke": "dry run metadata only",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "all locked cases, paired tasks",
+      "pass_condition": "95% task-level CI lower >0, 9/12 positive",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W3"
+      ]
+    },
+    {
+      "id": "C4-03",
+      "wave": "W4",
+      "title": "certificate utility",
+      "fixture": "known-law moderate cohort",
+      "smoke": "dry run metadata only",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "all locked cases, paired tasks",
+      "pass_condition": "accept >=25%, matched risk/cost gate",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W3"
+      ]
+    },
+    {
+      "id": "C4-04",
+      "wave": "W4",
+      "title": "temporal forecast audit",
+      "fixture": "fresh chronological families",
+      "smoke": "dry run metadata only",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "all locked cases, paired tasks",
+      "pass_condition": "credible drift assumption plus strong recency comparators; otherwise no claim",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W3"
+      ]
+    },
+    {
+      "id": "C4-05",
+      "wave": "W4",
+      "title": "reproducibility/adversarial paper review",
+      "fixture": "all results/proofs/claims",
+      "smoke": "dry run metadata only",
+      "screening": "500 independent reps for stochastic tests; all specified deterministic cases otherwise",
+      "full": "all locked cases, paired tasks",
+      "pass_condition": "all gates and novelty audit PASS or NO_GO",
+      "scope": "in_scope",
+      "depends_on": [
+        "GATE_W3"
+      ]
+    }
+  ]
+}

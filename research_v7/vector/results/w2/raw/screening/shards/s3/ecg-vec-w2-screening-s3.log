@@ -1,0 +1,13 @@
+[{"stream_name":"stdout","time":0.986921142,"data":"CPUS 4\n"}
+,{"stream_name":"stdout","time":4.330023789,"data":"versions 2.1.3 1.16.3 1.6.7 ['CLARABEL', 'CVXOPT', 'GLPK', 'GLPK_MI', 'HIGHS', 'OSQP', 'SCIPY', 'SCS']\n"}
+,{"stream_name":"stdout","time":4.330060584,"data":" \n"}
+,{"stream_name":"stderr","time":311.604690165,"data":"/usr/local/lib/python3.13/dist-packages/cvxpy/problems/problem.py:1510: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.\n"}
+,{"stream_name":"stderr","time":311.604823742,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":544.197315842,"data":"EXIT 0 wall 540\n"}
+,{"stream_name":"stderr","time":546.953781344,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":546.953817376,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":547.266005066,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":547.266032485,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":549.422421652,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":550.540730955,"data":"[NbConvertApp] Writing 368126 bytes to __results__.html\n"}
+]

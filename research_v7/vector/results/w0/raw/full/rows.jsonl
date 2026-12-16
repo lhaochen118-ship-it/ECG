@@ -1,6 +1,6 @@
 {"err":null,"out":{"ok":true,"v6_status_present":true},"rt":0.0,"unit":{"cost":1,"level":"full","test_id":"C0-02","unit_id":"C0-02"}}
 {"err":null,"out":{"ok":true},"rt":0.0,"unit":{"cost":1,"level":"full","test_id":"C0-05","unit_id":"C0-05"}}
 {"err":null,"out":{"mismatched":[],"n_checked":16,"ok":true},"rt":0.001,"unit":{"cost":1,"level":"full","test_id":"C0-06","unit_id":"C0-06"}}
-{"err":null,"out":{"max_excess_over_min_T3_HKZ":[-2.4324229741523595e-08,0.01,30],"missing":[],"ok":true,"ray2_better":true},"rt":0.014,"unit":{"cost":1,"level":"full","test_id":"C0-04","unit_id":"C0-04"}}
+{"err":null,"out":{"changed_outside_vector":[],"head":"6b4001fcbb864c0baca5c6d2b5058c84795e731b","ok":true,"protected_modified":[]},"rt":0.239,"unit":{"cost":1,"level":"full","test_id":"C0-01","unit_id":"C0-01"}}
 {"err":null,"out":{"ok":true},"rt":0.0,"unit":{"cost":1,"level":"full","test_id":"C0-03","unit_id":"C0-03"}}
-{"err":null,"out":{"changed_outside_vector":[],"head":"bf700c13f8e5663c7241e68da8f50e7ccac8960c","ok":true,"protected_modified":[]},"rt":0.086,"unit":{"cost":1,"level":"full","test_id":"C0-01","unit_id":"C0-01"}}
+{"err":null,"out":{"max_excess_over_min_T3_HKZ":[-2.4324229741523595e-08,0.01,30],"missing":[],"ok":true,"ray2_better":true},"rt":0.019,"unit":{"cost":1,"level":"full","test_id":"C0-04","unit_id":"C0-04"}}

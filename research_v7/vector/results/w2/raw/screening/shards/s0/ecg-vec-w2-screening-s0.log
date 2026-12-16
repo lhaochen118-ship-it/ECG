@@ -1,0 +1,15 @@
+[{"stream_name":"stdout","time":1.23058533,"data":"CPUS 4\n"}
+,{"stream_name":"stdout","time":5.256485503,"data":"versions 2.1.3 1.16.3 1.6.7 ['CLARABEL', 'CVXOPT', 'GLPK', 'GLPK_MI', 'HIGHS', 'OSQP', 'SCIPY', 'SCS']\n"}
+,{"stream_name":"stdout","time":5.256546645,"data":" \n"}
+,{"stream_name":"stderr","time":134.430838555,"data":"/usr/local/lib/python3.13/dist-packages/cvxpy/reductions/solvers/solving_chain.py:250: UserWarning: Your problem has too many parameters for efficient DPP compilation. We suggest setting 'ignore_dpp = True'.\n"}
+,{"stream_name":"stderr","time":134.430919841,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":604.479132663,"data":"/usr/local/lib/python3.13/dist-packages/cvxpy/problems/problem.py:1510: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.\n"}
+,{"stream_name":"stderr","time":604.479194789,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":748.150665891,"data":"EXIT 0 wall 743\n"}
+,{"stream_name":"stderr","time":751.105101772,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":751.105145193,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":751.488093522,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":751.488128169,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":753.476934702,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":754.765963595,"data":"[NbConvertApp] Writing 368126 bytes to __results__.html\n"}
+]
