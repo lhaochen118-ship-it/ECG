@@ -1,0 +1,2 @@
+{"job": "w2", "module": "w2_synth", "level": "full", "n_units": 223, "todo": 223, "head": "a1841b52f4c0d5874c9ac1af3e80be2c1ffe2469", "workers": 4, "python": "3.13.18", "shard": "13/14", "versions": {"numpy": "2.5.5", "scipy": "1.18.1", "cvxpy": "1.9.4"}, "start": "2026-12-16T09:39:18Z"}
+{"end": "2026-12-16T09:48:29Z", "wall_s": 551.6}

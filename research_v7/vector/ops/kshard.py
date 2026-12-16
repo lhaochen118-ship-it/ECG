@@ -59,6 +59,7 @@ if ARGS:
     rc = subprocess.call([sys.executable, "-m", "research_v7.vector.experiments.run"] + ARGS +
                          ["--out", "/kaggle/working/out"], env=env, cwd=src)
     print("EXIT", rc, "wall", round(time.time() - t), flush=True)
+    import shutil; shutil.rmtree(src, ignore_errors=True)   # code copy is in the repo: keep the output small
     sys.exit(rc)
 '''
 
@@ -112,7 +113,13 @@ def main():
         elif cmd == "pull":
             dest = os.path.join(ROOT, "research_v7", "vector", "results", job, "raw", level, "shards", f"s{i}")
             os.makedirs(dest, exist_ok=True)
-            rc, out = kpush.kg(a, "kernels", "output", f"{kpush.accounts()[a]['user']}/{s}", "-p", dest, timeout=900)
+            if glob.glob(os.path.join(dest, "**", "rows.jsonl"), recursive=True):
+                print(i, a, "already pulled")
+                continue
+            rc, out = kpush.kg(a, "kernels", "output", f"{kpush.accounts()[a]['user']}/{s}", "-p", dest,
+                               "--file-pattern", r"^(out/.*|[^/]*\.log)$", timeout=900)   # skip the code copy
+            import shutil
+            shutil.rmtree(os.path.join(dest, "src"), ignore_errors=True)   # bundled code copy: already in the repo
             print(i, a, rc, out.strip()[-120:])
     if cmd in ("pull", "merge"):
         base = os.path.join(ROOT, "research_v7", "vector", "results", job, "raw", level)

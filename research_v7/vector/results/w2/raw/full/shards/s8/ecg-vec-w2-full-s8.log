@@ -1,0 +1,17 @@
+[{"stream_name":"stdout","time":1.516632398,"data":"CPUS 4\n"}
+,{"stream_name":"stdout","time":5.929344771,"data":"versions 2.1.3 1.16.3 1.6.7 ['CLARABEL', 'CVXOPT', 'GLPK', 'GLPK_MI', 'HIGHS', 'OSQP', 'SCIPY', 'SCS']\n"}
+,{"stream_name":"stdout","time":5.929418211,"data":" \n"}
+,{"stream_name":"stderr","time":379.514339292,"data":"/usr/local/lib/python3.13/dist-packages/cvxpy/problems/problem.py:1510: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.\n"}
+,{"stream_name":"stderr","time":379.514389982,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":724.415860951,"data":"/usr/local/lib/python3.13/dist-packages/cvxpy/reductions/solvers/solving_chain.py:250: UserWarning: Your problem has too many parameters for efficient DPP compilation. We suggest setting 'ignore_dpp = True'.\n"}
+,{"stream_name":"stderr","time":724.415941511,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":897.946720653,"data":"/usr/local/lib/python3.13/dist-packages/cvxpy/reductions/solvers/solving_chain.py:250: UserWarning: Your problem has too many parameters for efficient DPP compilation. We suggest setting 'ignore_dpp = True'.\n"}
+,{"stream_name":"stderr","time":897.946956483,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":1470.320929775,"data":"EXIT 0 wall 1464\n"}
+,{"stream_name":"stderr","time":1473.108798243,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1473.108855843,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1473.553337115,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1473.553381815,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1476.540568463,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1477.933838662,"data":"[NbConvertApp] Writing 990341 bytes to __results__.html\n"}
+]

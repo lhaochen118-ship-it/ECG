@@ -1,1 +1,2 @@
 {"job": "w1", "module": "w1_correctness", "level": "full", "n_units": 28, "todo": 28, "head": "6b4001fcbb864c0baca5c6d2b5058c84795e731b", "workers": 4, "python": "3.13.18", "shard": null, "versions": {"numpy": "2.5.5", "scipy": "1.18.1", "cvxpy": "1.9.4"}, "start": "2026-12-16T09:06:47Z"}
+{"end": "2026-12-16T09:10:03Z", "wall_s": 196.4}
