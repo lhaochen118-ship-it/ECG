@@ -73,6 +73,10 @@ Dành cho chat/agent tiếp theo. Thứ tự đọc: file này → `STATUS_V6.md
 - Muốn có giá trị thực dụng, phải chuyển sang bài toán mà retrain bị cấm hoặc tốn kém (F đóng băng vì quy định, hoặc nhãn rất ít).
 
 ## 7. Hướng phát triển
+**Cập nhật 2026-12-16:** đề xuất V7 có chứng minh nằm ở `RESEARCH_DIRECTIONS_V7.md`, dựa trên chẩn đoán D1/D2 (`diagnostics/README.md`). Hai hướng ưu tiên:
+- SABER-X: e-process expectile, cận sắc thay cho Grüss.
+- CMM: lớp chứng nhận cho retrain.
+
 Danh sách đầy đủ ở `NEXT_BATCH_IDEAS.md` (I-01..I-13), dùng cho lần chạy đồng loạt tiếp theo.
 - Ưu tiên:
   1. I-12 + I-02: h theo thứ hạng (rank), bin hẹp.

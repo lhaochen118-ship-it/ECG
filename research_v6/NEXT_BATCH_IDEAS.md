@@ -71,3 +71,32 @@ Each idea has: ID, motivation (observed result), proposed test, PASS criterion. 
 ## I-13 α spread too thin (4 bins × 4 scales) on IID tasks
 - **Motivation:** at L_w=0 SABER certifies 0 on 6 IID tasks; the single-hypothesis LTT_global deploys on 2/6.
 - **Proposal:** a hierarchical α: first test the global scale (α/2), then the bins (α/2 split); or a sequential closed test (fixed-sequence over scales a=.25→1).
+
+---
+## Cập nhật 2026-12-16 (sau chẩn đoán D1/D2, `diagnostics/README.md`; đề xuất đầy đủ: `RESEARCH_DIRECTIONS_V7.md`)
+Trạng thái ý tưởng cũ (không xoá):
+- **I-01/I-02 → SUPERSEDED bởi I-14.** Cận expectile sắc và trội mọi cận Grüss.
+- **I-04 → REJECTED.** D1: AUC .50 mà Γ̂ plug-in vẫn 3–10 → thay bằng I-15 (Γ*).
+- **I-11 → giữ kết luận "không làm".**
+- **I-13 → thay bằng phân bổ α phân tầng trong I-16.**
+
+## I-14 SABER-X: e-process expectile (thay κ Grüss) — ƯU TIÊN 1
+- **Định lý X1:** inf_{w∈𝒲_Γ} E[wD] = expectile mức 1/(1+Γ) của D, áp dụng cho cả shift joint (x,y).
+- **Định lý X2:** CS anytime bằng betting trên Z(θ) = (D−θ)_+ − Γ(θ−D)_+.
+- **Bằng chứng D1:** penalty nhỏ hơn Grüss 15–200×; Γ* của bike tăng từ 1.27 lên 23.7.
+- **PASS:** P-X1, P-X2 (RESEARCH_DIRECTIONS_V7 §1.4).
+
+## I-15 Báo bán kính phá vỡ Γ* thay cho L_w cố định (sensitivity analysis)
+
+## I-16 Certified Model Menu (CMM): chứng nhận retrain/recency/patch xây từ H+S, chọn max-LCB — ƯU TIÊN 1
+- **Bằng chứng D2:**
+  - Ứng viên được chứng nhận mà có hại: 1/38. Không chứng nhận mà có hại: 34/55.
+  - Temporal lấy 68–100% gain oracle; IID chỉ triển khai 1/15 unit.
+
+## I-17 Kiểm toán hiệu quả CS (λ-grid vs PrPl-EB vs hedged vs t-test) trên các dòng D đã lưu — rẻ, làm trước
+
+## I-18 Biến kiểm soát / PPI với U_T không nhãn ở chế độ A (E_T D = E_{U_T} g + E_V[D−g])
+
+## I-19 Định lý bất khả N1 + đóng khung hai chế độ (A: hợp lệ theo thiết kế; B: sensitivity) — viết vào báo cáo cuối
+
+## I-20 Metric quyết định với δ Huber đăng ký trước theo miền ứng dụng (tránh đuôi nặng do δ = 1.345·MAD)
