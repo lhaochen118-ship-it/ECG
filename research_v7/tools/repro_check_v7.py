@@ -1,8 +1,8 @@
 """Reproducibility check for V7: re-run a sample of stored FULL units of every job and compare the result with the stored
 raw row (all fields except timing/memory/bookkeeping). Floats compared with rel. tol 1e-9 (LightGBM is deterministic with
 the pinned seeds; tolerance only absorbs BLAS summation order on another CPU).
-Usage: PYTHONPATH=. python research_v7/tools/repro_check_v7.py [k_per_job=2] [max_cost=1]
-Writes research_v7/results/REPRO_CHECK.json; exit 1 on any mismatch."""
+Usage: PYTHONPATH=. python research_v7/tools/repro_check_v7.py [k_per_job=2] [max_cost=1] [version=v7|v6]
+Writes research_<version>/results/REPRO_CHECK.json; exit 1 on any mismatch. (v6 = SABER V6.0 jobs W0..W3, same runner layout.)"""
 import importlib
 import json
 import math
@@ -11,12 +11,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from research_v7.experiments.run import JOBS  # noqa: E402
 
-# X0-03 audits the repo state (are the X4 task names absent from code?) and is expected to differ after X4 code was
+# X0-01 (clean working tree) and X0-03 audit the repo state (are the X4 task names absent from code?) and is expected to differ after X4 code was
 # added; it is reported separately, not counted as a mismatch.
-STATEFUL = {("X0-AUDIT", "X0-03")}
-SKIP = {"time_s", "runtime_s", "peak_memory_mb", "job_id", "level", "status", "cost", "time", "elapsed_s", "t_s"}
+STATEFUL = {("X0-AUDIT", "X0-03"), ("X0-AUDIT", "X0-01")}  # X0-01 checks a clean git tree
+# rt = per-rep runtime; head = git HEAD recorded by the W0 audit unit (changes with every commit)
+SKIP = {"rt", "head", "time_s", "runtime_s", "peak_memory_mb", "job_id", "level", "status", "cost", "time", "elapsed_s", "t_s"}
 
 
 def same(a, b, path=""):
@@ -44,10 +44,11 @@ def same(a, b, path=""):
     return [] if a == b else [f"{path} {a}!={b}"]
 
 
-def main(k=2, max_cost=1.0):
+def main(k=2, max_cost=1.0, version="v7"):
+    JOBS = importlib.import_module(f"research_{version}.experiments.run").JOBS
     out = {}
     for job, mod in JOBS.items():
-        raw = ROOT / "research_v7/results" / job / "raw/full" / f"{job}.jsonl"
+        raw = ROOT / f"research_{version}/results" / job / "raw/full" / f"{job}.jsonl"
         if not raw.exists():
             continue
         stored = {}
@@ -55,7 +56,7 @@ def main(k=2, max_cost=1.0):
             r = json.loads(line)
             if r.get("status") == "ok":
                 stored.setdefault((r.get("test_id"), r.get("unit_id")), []).append(r)
-        m = importlib.import_module(f"research_v7.experiments.{mod}")
+        m = importlib.import_module(f"research_{version}.experiments.{mod}")
         us = [u for u in m.units("full") if u.get("cost", 1) <= max_cost and (u["test_id"], u["unit_id"]) in stored]
         step = max(1, len(us) // k)
         picked = us[::step][:k]
@@ -72,7 +73,7 @@ def main(k=2, max_cost=1.0):
             res.append(dict(unit_id=u["unit_id"], test_id=u["test_id"], ok=not bad or st, stateful=st, diffs=bad[:5]))
         out[job] = res
         print(job, sum(r["ok"] for r in res), "/", len(res))
-    (ROOT / "research_v7/results/REPRO_CHECK.json").write_text(json.dumps(out, indent=1))
+    (ROOT / f"research_{version}/results/REPRO_CHECK.json").write_text(json.dumps(out, indent=1))
     nbad = sum(not r["ok"] for v in out.values() for r in v)
     print("mismatching units:", nbad)
     return nbad
@@ -80,4 +81,4 @@ def main(k=2, max_cost=1.0):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    sys.exit(1 if main(int(a[0]) if a else 2, float(a[1]) if len(a) > 1 else 1.0) else 0)
+    sys.exit(1 if main(int(a[0]) if a else 2, float(a[1]) if len(a) > 1 else 1.0, a[2] if len(a) > 2 else "v7") else 0)
