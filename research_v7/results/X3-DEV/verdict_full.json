@@ -1,0 +1,11 @@
+{
+ "E1_prpl_ttest": "REPORTED",
+ "E2_cv": "REPORTED",
+ "E3_probe": "REPORTED",
+ "GATE_X3": "PASS",
+ "P-X3_IID": "REPORTED",
+ "X3-a_harm_regimeA": "PASS",
+ "X3-b_captured_E3b": "PASS",
+ "X3-c_P-X2": "PASS",
+ "X3-d_units": "PASS"
+}
