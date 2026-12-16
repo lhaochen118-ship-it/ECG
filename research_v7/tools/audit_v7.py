@@ -49,8 +49,9 @@ for p in ("knowledge/findings/negative_findings/ecg_v7.md", "knowledge/findings/
           "docs/chat_archive/SESSION_2026-12-16_V7.md"):
     chk(p, (ROOT / p).exists())
 g = subprocess.run(["git", "grep", "-nE", "KGAT_[A-Za-z0-9]{6}"], cwd=ROOT, capture_output=True, text=True).stdout
-rc = V7 / "results/REPRO_CHECK.json"
-chk("REPRO_CHECK all identical", rc.exists() and all(r["ok"] for v in json.loads(rc.read_text()).values() for r in v))
+for rc in (V7 / "results/REPRO_CHECK.json", ROOT / "research_v6/results/REPRO_CHECK.json"):
+    chk(f"{rc.relative_to(ROOT)} all identical",
+        rc.exists() and all(r["ok"] for v in json.loads(rc.read_text()).values() for r in v))
 chk("no Kaggle token in tree", g.strip() == "")
 nf = [r for r in res if not r[1]]
 for n, ok, note in res:

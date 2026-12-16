@@ -3,12 +3,9 @@
   {
    "unit_id": "X0-01",
    "test_id": "X0-01",
-   "ok": false,
-   "stateful": false,
-   "diffs": [
-    ".n_fail 1!=0",
-    ".dirty ?? research_v6/results/REPRO_CHECK.json\n!="
-   ]
+   "ok": true,
+   "stateful": true,
+   "diffs": []
   },
   {
    "unit_id": "X0-03",
@@ -16,11 +13,11 @@
    "ok": true,
    "stateful": true,
    "diffs": [
-    ".code_hits.cpu_activity len 2!=0",
-    ".code_hits.superconductivity len 2!=0",
+    ".n_fail 4!=0",
     ".code_hits.physiochemical_protein len 2!=0",
     ".code_hits.grid_stability len 2!=0",
-    ".n_fail 4!=0"
+    ".code_hits.cpu_activity len 2!=0",
+    ".code_hits.superconductivity len 2!=0"
    ]
   }
  ],

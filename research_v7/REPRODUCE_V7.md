@@ -49,9 +49,9 @@ X5 ≈ 1 h · X6 ≈ 5 min.
   no Kaggle token. Last run: 146 items, 0 FAIL.
 - `PYTHONPATH=. python research_v7/tools/repro_check_v7.py [k] [max_cost]` — re-runs k stored full units per job and
   compares every stored field (timings excluded) with rel. tol 1e-9 → `results/REPRO_CHECK.json`.
-  Last run (k = 2, cost ≤ 1): **14/14 units identical** (X0-01, X0-03*, X1-01|0, X1-06|0, null0_n500|0,
+  Last run (k = 2, cost ≤ 1): **14/14 units identical** (X0-01*, X0-03*, X1-01|0, X1-06|0, null0_n500|0,
   onebin_n2000|0, E3|wind_ireland|0, IID|moneyball|5, IID|grid_stability|0, IID|cpu_activity|0, X5 E3|wind_ireland|0,
-  X5 IID|employee_salaries|0, IID|kin8nm|0, IID|pumadyn32nh|5). *X0-03 audits the repo state ("X4 task names absent from
+  X5 IID|employee_salaries|0, IID|kin8nm|0, IID|pumadyn32nh|5). *X0-01 (clean working tree) and X0-03 audit the repo state ("X4 task names absent from
   code") and legitimately differs after X4 code was added; it is flagged `stateful`, not a mismatch.
 - Re-running every `analysis.py full` (X1–X6) on the committed raw reproduces `summary_full.json`/`verdict_full.json`
   byte-identically (checked 2026-12-16: `git status` clean afterwards).
@@ -63,3 +63,16 @@ X5 ≈ 1 h · X6 ≈ 5 min.
 - A new job's `smoke` level may reuse the full rng key of seed 0 (X6 does) → smoke = reading a real result; lock first.
 - X5 `real_unit` dispatches the loader by `test_id` (`X4-01` → X4 loader, else the module-level `load_task`, which X6
   monkeypatches). Keep that in mind when adding a new confirmation job.
+
+## 7. V6 (SABER V6.0, run in the same chat) — same layout
+- Jobs W0-AUDIT, W1-CORRECTNESS, W2-SYNTH, W3-DEV (W4 NOT_RUN, gate-blocked):
+  `PYTHONPATH=. python -m research_v6.experiments.run <JOB> full 4`, analysis `research_v6/results/<JOB>/analysis.py full`.
+  Same data as X3 (dev tasks), same environment. Proofs: `research_v6/THEOREMS_PROOFS_V6.md`; audit
+  `research_v6/tools/audit_v6.py`. Diagnostics D1/D2 (motivation of V7): `research_v6/diagnostics/d1_penalty_anatomy.py`,
+  `d2_certify_menu.py` → `diagnostics/results/*.json`, summary `diagnostics/README.md`.
+- `PYTHONPATH=. python research_v7/tools/repro_check_v7.py 2 1 v6` (2026-12-16): **8/8 units identical**
+  (W0 0 and 3, W1 0 and 4, W2 null0_n500|0 and mixed_n500|1000, W3 E3|wind_ireland|0 and IID|moneyball|5) →
+  `research_v6/results/REPRO_CHECK.json`. Re-running the W1–W3 analyses reproduces their summary/verdict files
+  byte-identically.
+- Fields excluded from the comparison: per-rep runtimes (`rt`, `rt_*`), timings, and the git HEAD recorded by W0.
+  X0-01 (clean working tree) and X0-03 (repo-state audit) are flagged `stateful`.

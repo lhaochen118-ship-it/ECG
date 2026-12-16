@@ -17,8 +17,21 @@ Harm = deployed and realised T gain < 0. Regime A: V from the deployment window 
 | C3 | **SABER-X**: V6 SABER pipeline with the Grüss penalty replaced by the Γ_j-expectile CS per bin (Γ_j = exp(L_w h_j)) | §1 + `protocol/global_config.json` | `saberx/certificate_x.py: certify_x` | X1-06 Γ=1 == V6 1000/1000; X2: null FC 0/32 000, tilt power 1.000/.989 at L_w .25/.5 (V6 0); X3: bike/wind 40/40 temporal units certified, 0 harm (V6 0/40) |
 | C4 | **Breakdown radius Γ\***: largest Γ on a pre-registered grid with LCB > 0 (Bonferroni over grid) — a sensitivity output instead of a binary decision | §1.3 | `certificate_x.py: gamma_star` | X1-07 LCB non-increasing in Γ; X3: bike Γ\* = 10, wind 1.25–1.5, IID 0 |
 | C5 | **Theorem M1 (CMM).** K candidates built without V, Bonferroni α/K CS each, deploy argmax LCB among LCB > 0 → P(harm) ≤ α in regime A | §2.2 (proof: simultaneous coverage + Ville) | `saberx/cmm.py: cmm, clip_cand` | X1-08 0/2000 misses; X3 0/100 harm; X4 0/40 |
-| C6 | **Clipped menus (new, X5/X6).** Clip each candidate to F ± M with M = q-quantile of \|c−F\| on S (q ∈ {.995,.95,.90,.75}), menu of all (candidate, q) with α/(4K). Validity: M is fixed before V, so each clipped c is a legitimate V-independent candidate; Huber is δ-Lipschitz in the prediction ⇒ \|D\| ≤ δ·M = B (exact range for the CS). Power: the CS pays ≈ B·sqrt(2 log(K/α)/n) at worst, and on real tasks B/sd(D) = 8–72, so shrinking M by 3–10× buys more than the extra log(4) | this file (the lemma is two lines; write it out in the paper) | `experiments/x5_variants.py: real_unit` (clip loop), `bet_lower` | X5 regime A deploys 46 → 84 (menu) /120, harm 0; **X6 fresh tasks, locked: 19 → 28/40, captured .451 → .653, harm 0/40; H6a/b/c CONFIRMED** |
+| C6 | **Clipped menus (new, X5/X6).** Clip each candidate to F ± M with M = q-quantile of \|c−F\| on S (q ∈ {.995,.95,.90,.75}), menu of all (candidate, q) with α/(4K). Validity: M is fixed before V, so each clipped c is a legitimate V-independent candidate; Huber is δ-Lipschitz in the prediction ⇒ \|D\| ≤ δ·M = B (exact range for the CS). Power (empirical; formal width analysis open, §7.5): range-based bounds pay ≈ B·sqrt(2 log(K/α)/n) in the worst case and the betting CS only partly adapts to variance; on real tasks B/sd(D) = 8–72 and the deploy gain grows with B/sd (naval 71.5: 0 → 10/10), so shrinking M by 3–10× outweighs the extra log 4 | this file (the lemma is two lines; write it out in the paper) | `experiments/x5_variants.py: real_unit` (clip loop), `bet_lower` | X5 regime A deploys 46 → 84 (menu) /120, harm 0; **X6 fresh tasks, locked: 19 → 28/40, captured .451 → .653, harm 0/40; H6a/b/c CONFIRMED** |
 | C7 | **Impossibility N1.** Without target labels no certificate has power > α against arbitrary concept shift (construct T′ with y = F(x)) ⇒ two regimes; regime B only admits sensitivity analysis | §4 (proof) | – | X2 concept drift .8: FC 2000/2000 for both V6 and SABER-X (as predicted); Γ\* = 1.5 flags fragility |
+
+## 2b. Lemma C6 (clipped candidates) — statement and proof
+**Lemma.** Let F and c be fixed (measurable w.r.t. H ∪ S only) and M > 0 a function of S only. Define
+c_M(x) = F(x) + clip(c(x) − F(x), −M, M). For Huber loss ℓ_δ, D_i = ℓ_δ(y_i, F(x_i)) − ℓ_δ(y_i, c_M(x_i)) satisfies
+|D_i| ≤ δ·M =: B almost surely. Hence for any finite grid Q of quantile levels and K candidates, the K·|Q| clipped
+candidates are V-independent with known ranges, and Theorem M1 with level α/(K·|Q|) gives P(harm) ≤ α in regime A.
+**Proof.** ℓ_δ(y, ·) is δ-Lipschitz (its derivative ψ_δ is bounded by δ), so |D_i| ≤ δ·|c_M(x_i) − F(x_i)| ≤ δM.
+M and c_M are fixed before V is touched, so on V the D_i are i.i.d. (regime A) with range [−B, B]; apply the
+betting CS to each (k, q) at α/(K|Q|) and the union bound (Bonferroni) + Ville as in M1. ∎
+Remarks: (i) clipping never moves c_M farther from F than c, so the clipped candidate is also "safer" pointwise;
+(ii) selection by max LCB among the K|Q| candidates is covered because the guarantee is simultaneous;
+(iii) choosing q on V (not done) would break validity — in X5/X6 the grid is fixed in the protocol.
+Code: `clip_cand(F_x, c_x, M)` in `saberx/cmm.py`; B = d·Mc in `experiments/x5_variants.py`.
 
 ## 3. Main tables for the paper (numbers copied from committed verdict/summary files)
 - T1 Synthetic (X2, `results/X2-SYNTH/REPORT.md`): FC and power of V6 vs SABER-X per design family.
