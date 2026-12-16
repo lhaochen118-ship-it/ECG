@@ -9,7 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 V7 = ROOT / "research_v7"
 JOBS = ["X0-AUDIT", "X1-CORRECTNESS", "X2-SYNTH", "X3-DEV", "X4-CONFIRM", "X5-VARIANTS", "X6-FRESH"]
-DOCS = ["STATUS_V7.md", "HANDOFF_V7.md", "FINAL_REPORT_V7.md", "NEXT_BATCH_IDEAS_V7.md", "RECLASSIFICATION_V7.md", "OPS_RULES_V7.md"]
+DOCS = ["STATUS_V7.md", "HANDOFF_V7.md", "FINAL_REPORT_V7.md", "NEXT_BATCH_IDEAS_V7.md", "RECLASSIFICATION_V7.md", "OPS_RULES_V7.md",
+        "REPRODUCE_V7.md", "PAPER_NOTES_V7.md"]
 res = []
 
 
@@ -48,6 +49,8 @@ for p in ("knowledge/findings/negative_findings/ecg_v7.md", "knowledge/findings/
           "docs/chat_archive/SESSION_2026-12-16_V7.md"):
     chk(p, (ROOT / p).exists())
 g = subprocess.run(["git", "grep", "-nE", "KGAT_[A-Za-z0-9]{6}"], cwd=ROOT, capture_output=True, text=True).stdout
+rc = V7 / "results/REPRO_CHECK.json"
+chk("REPRO_CHECK all identical", rc.exists() and all(r["ok"] for v in json.loads(rc.read_text()).values() for r in v))
 chk("no Kaggle token in tree", g.strip() == "")
 nf = [r for r in res if not r[1]]
 for n, ok, note in res:

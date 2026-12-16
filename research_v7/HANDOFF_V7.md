@@ -1,6 +1,8 @@
 # HANDOFF_V7 — chuyển giao V7 (SABER-X + CMM), 2026-12-16
 
-Đọc: `STATUS_V7.md` → `FINAL_REPORT_V7.md` → `results/<job>/REPORT.md` → `NEXT_BATCH_IDEAS_V7.md`.
+Đọc: `STATUS_V7.md` → `FINAL_REPORT_V7.md` → `results/<job>/REPORT.md` → `RECLASSIFICATION_V7.md` → `NEXT_BATCH_IDEAS_V7.md`.
+Tái lập / kiểm code: `REPRODUCE_V7.md` (+ `tools/repro_check_v7.py`, `tools/audit_v7.py`). Viết paper: `PAPER_NOTES_V7.md`
+(claim ↔ định lý ↔ code ↔ bằng chứng).
 
 ## 1. Cấu trúc
 - `common/` core (seed master 71000000), lock, analysis, `xcs.py` (CS expectile, PrPl-EB, t-test).
@@ -8,7 +10,8 @@
 - `experiments/x0_audit.py … x4_confirmation.py`, runner `python -m research_v7.experiments.run <JOB> <level> [workers]`.
 - `data/x4_tasks.py` — loader OpenML sha256 khoá (cache git-ignored, tự tải lại khi thiếu).
 - `results/<job>/` protocol.md, analysis.py, LOCK.json, raw/, summary_*.json, verdict_*.json, REPORT.md.
-- `tools/audit_v7.py` — kiểm toán đầy đủ (phải 0 FAIL trước khi chuyển giao).
+- `tools/audit_v7.py` — kiểm toán đầy đủ (phải 0 FAIL trước khi chuyển giao); `tools/repro_check_v7.py` — chạy lại mẫu unit, so bit với raw.
+- `experiments/x5_variants.py`, `experiments/x6_fresh.py` — biến thể D-033 và xác nhận mới.
 
 ## 2. Kết quả (39 test case): 31 PASS, 1 PARTIAL_PASS, 6 REPORTED, 1 NOT_RUN, 0 FAIL. 5/5 gate PASS.
 

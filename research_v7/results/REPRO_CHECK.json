@@ -1,0 +1,120 @@
+{
+ "X0-AUDIT": [
+  {
+   "unit_id": "X0-01",
+   "test_id": "X0-01",
+   "ok": true,
+   "stateful": false,
+   "diffs": []
+  },
+  {
+   "unit_id": "X0-03",
+   "test_id": "X0-03",
+   "ok": true,
+   "stateful": true,
+   "diffs": [
+    ".n_fail 4!=0",
+    ".code_hits.cpu_activity len 2!=0",
+    ".code_hits.physiochemical_protein len 2!=0",
+    ".code_hits.grid_stability len 2!=0",
+    ".code_hits.superconductivity len 2!=0"
+   ]
+  }
+ ],
+ "X1-CORRECTNESS": [
+  {
+   "unit_id": "X1-01|0",
+   "test_id": "X1-01",
+   "ok": true,
+   "stateful": false,
+   "diffs": []
+  },
+  {
+   "unit_id": "X1-06|0",
+   "test_id": "X1-06",
+   "ok": true,
+   "stateful": false,
+   "diffs": []
+  }
+ ],
+ "X2-SYNTH": [
+  {
+   "unit_id": "null0_n500|0",
+   "test_id": "S1-01",
+   "ok": true,
+   "stateful": false,
+   "diffs": []
+  },
+  {
+   "unit_id": "onebin_n2000|0",
+   "test_id": "S1-09",
+   "ok": true,
+   "stateful": false,
+   "diffs": []
+  }
+ ],
+ "X3-DEV": [
+  {
+   "unit_id": "E3|wind_ireland|0",
+   "test_id": "R3-01",
+   "ok": true,
+   "stateful": false,
+   "diffs": []
+  },
+  {
+   "unit_id": "IID|moneyball|5",
+   "test_id": "R3-03",
+   "ok": true,
+   "stateful": false,
+   "diffs": []
+  }
+ ],
+ "X4-CONFIRM": [
+  {
+   "unit_id": "IID|grid_stability|0",
+   "test_id": "X4-01",
+   "ok": true,
+   "stateful": false,
+   "diffs": []
+  },
+  {
+   "unit_id": "IID|cpu_activity|0",
+   "test_id": "X4-01",
+   "ok": true,
+   "stateful": false,
+   "diffs": []
+  }
+ ],
+ "X5-VARIANTS": [
+  {
+   "unit_id": "E3|wind_ireland|0",
+   "test_id": "R3-01",
+   "ok": true,
+   "stateful": false,
+   "diffs": []
+  },
+  {
+   "unit_id": "IID|employee_salaries|0",
+   "test_id": "R3-03",
+   "ok": true,
+   "stateful": false,
+   "diffs": []
+  }
+ ],
+ "X6-FRESH": [
+  {
+   "unit_id": "IID|kin8nm|0",
+   "test_id": "X6-01",
+   "ok": true,
+   "stateful": false,
+   "diffs": []
+  },
+  {
+   "unit_id": "IID|pumadyn32nh|5",
+   "test_id": "X6-01",
+   "ok": true,
+   "stateful": false,
+   "diffs": []
+  }
+ ]
+}
