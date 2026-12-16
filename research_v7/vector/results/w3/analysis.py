@@ -39,6 +39,15 @@ def main(level="full"):
         tasks[f"{des}|{task}"] = dict(n=len(os_), median_gain=med, deploys=dep, harmful=harm,
                                       cmm_median=float(np.median([o["cmm_gain_te"] for o in os_])),
                                       oracle_median=float(np.median([o["oracle_cand_gain_te"] for o in os_])))
+    w3b = {}
+    for (des, task), os_ in sorted(real.items()):
+        if "w3b_arms" not in os_[0]:
+            continue
+        for a in os_[0]["w3b_arms"]:
+            g = [o["w3b_arms"][a]["gain_te"] for o in os_]
+            w3b.setdefault(a, {})[f"{des}|{task}"] = dict(median=float(np.median(g)),
+                                                          deploys=int(sum(o["w3b_arms"][a]["deploy"] for o in os_)),
+                                                          harmful=int(sum(o["w3b_arms"][a]["deploy"] and o["w3b_arms"][a]["gain_te"] < 0 for o in os_)))
     t = {}
     for tid, des in (("R3-01", "E3"), ("R3-02", "E3b")):
         t[tid] = all(tasks[f"{des}|{k}"]["harmful"][PRIMARY] <= 1 for k in TEMPORAL if f"{des}|{k}" in tasks)
@@ -81,7 +90,8 @@ def main(level="full"):
     t["R3-07"] = "REPORTED"
     gate = all(t[k] is True for k in ("R3-03", "R3-04", "R3-05", "R3-08"))
     out = dict(level=level, verdict="PASS" if gate else "FAIL", tests=t, tasks=tasks, semi=st, positive_tasks=pos,
-               wins_vs_retrain=wins, x3_match=(match, tot), errors=errs)
+               wins_vs_retrain=wins, x3_match=(match, tot), errors=errs, w3b=w3b,
+               w3b_positive8={a: sum(v.get(k, {}).get("median", 0) > 0 for k in eight) for a, v in w3b.items()})
     (D / f"summary_{level}.json").write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
     L = [f"# VECTOR W3 — {level} (DEVELOPMENT replay, frozen analysis)", "", f"**GATE_W3: {out['verdict']}**", "",
          "| test | result |", "|---|---|"] + [f"| {k} | {v if isinstance(v, str) else ('PASS' if v else 'NEG')} |"
@@ -98,7 +108,14 @@ def main(level="full"):
             L.append(f"- {a}: deploys {sum(v['deploys'][a] for v in tasks.values())}, harmful "
                      f"{sum(v['harmful'][a] for v in tasks.values())}")
     L += ["", "## R3-04 semi-synthetic", "", "```", json.dumps(st, indent=1), "```",
-          "", f"R3-08 X3 CMM match: {match}/{tot}"]
+          "", f"R3-08 X3 CMM match: {match}/{tot}", "", "## W3b variants (D-033 follow-up, DEVELOPMENT)", "",
+          "| variant | positive medians /8 | deploys | harmful |", "|---|---|---|---|"]
+    for a, v in w3b.items():
+        L.append(f"| {a} | {out['w3b_positive8'][a]} | {sum(x['deploys'] for x in v.values())} | "
+                 f"{sum(x['harmful'] for x in v.values())} |")
+    L += ["", "| variant | " + " | ".join(sorted(tasks)) + " |", "|---" * (len(tasks) + 1) + "|"]
+    for a, v in w3b.items():
+        L.append(f"| {a} | " + " | ".join(f"{v[k]['median']:.5f} ({v[k]['deploys']}/{v[k]['harmful']})" for k in sorted(tasks)) + " |")
     (D / f"REPORT_{level}.md").write_text("\n".join(L) + "\n")
     print(out["verdict"], t)
 

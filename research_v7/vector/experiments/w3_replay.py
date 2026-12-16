@@ -50,6 +50,37 @@ def _vec_real(PhiV, PhiT, fV, fT, DT, yVt, R, eps, mode="population", geometry="
     return res
 
 
+def pop_range_certify(PhiV, PhiT, fV, fT, DT, yVt, R, eps, Mk, sigma, alpha=0.04, delta=0.01):
+    """T5' (range-scaled population terms): if |d_k| <= M_k everywhere (true by clipping) then Hoeffding gives
+    |b_k - b_k^pop| <= M_k t0 and |Q_jk - Q_jk^pop| <= M_j M_k t1 (t0 = sqrt(2 log(4K/delta)/m), t1 = sqrt(2 log(4K^2/delta)/m))
+    w.p. >= 1 - delta, so L_T(a) = L_U(a) - 2 t0 (M.a) - t1 (M.a)^2 <= Delta_T(a) on the joint event (alpha + delta).
+    The bound holds for every a simultaneously, so any proposal rule is valid; proposals: the batch optimum, every
+    vertex and the centroid with the closed-form T13 ray under the modified (s, q). Returns the deployed a."""
+    m, K = DT.shape
+    assert np.all(np.abs(DT) <= Mk + 1e-12)
+    t0, t1 = np.sqrt(2 * np.log(4 * K / delta) / m), np.sqrt(2 * np.log(4 * K * K / delta) / m)
+    p = VC.prepare(PhiV, PhiT, fT, fT[:, None] + DT, fV, fT, R=R, eps_s=eps, eps_t=eps, sigma=sigma, lambda0=1e-3,
+                   alpha=alpha, status="DECLARED_SENSITIVITY", geometry="coord")
+    bh = VC.b_hat(p, yVt)
+
+    def L(a):
+        return VC.lcb(p, bh, a) - 2 * t0 * float(Mk @ a) - t1 * float(Mk @ a) ** 2
+    props = [VC.certify(p, yVt)["a"]] + [np.eye(K)[i] for i in range(K)] + [np.full(K, 1.0 / K)]
+    best, score = np.zeros(K), 0.0
+    for v in props:
+        if not np.any(v):
+            continue
+        v = v / v.sum()
+        sv = v @ bh - VC.penalties(p, v).sum() - t0 * float(Mk @ v)
+        qv = v @ p.Q @ v + t1 * float(Mk @ v) ** 2
+        t = float(np.clip(sv / qv, 0, 1)) if qv > 0 else float(sv > 0)
+        a = t * v
+        val = L(a) if t > 0 else 0.0
+        if val > score + 1e-8:
+            best, score = a, val
+    return best
+
+
 def real_unit(u):
     from research_v5.common.splits import check_isolation
     from research_v5.experiments.e3_real import MAX_SHAPE, _lgb, fit_es, load_task, to_numeric
@@ -140,6 +171,27 @@ def real_unit(u):
     arms["vec_const_phi"] = VC.certify(p1, yVt)["a"]                  # ablation: shared intercept only
     key, _ = CP.scalar_select(yVt, fV, DV, 0.05)
     arms["scalar_V5"] = CP.a_from_key(key, K)
+    # ---- W3b variants (registered after the W3 screening, D-033 MILD_NEG follow-up; DEVELOPMENT only) ----
+    Mk = np.maximum(np.quantile(np.abs(DS), 0.995, axis=0), 1e-6)       # H+S information only
+    cl = lambda Dz: np.clip(Dz, -Mk, Mk)                                  # clipped candidate f + clip(c - f)
+    DVc, DMc, DTEc, DSc = cl(DV), cl(DM), cl(DTE), cl(DS)
+    PhiVc, PhiMc, PhiSc = phi(DVc), phi(DMc), phi(DSc)
+    Rc = R_PRIMARY * float(np.linalg.norm(_theta_S(PhiSc, tr(yS) - fS))) + 1e-12
+    sig_d = float(min(0.5, 1.5 * np.std(tr(yS) - fS)))                   # DECLARED noise scale (sensitivity)
+    vb = {}
+    vb["vecb_clip_batch"] = _vec_real(PhiVc, PhiMc, fV, fM, DMc, yVt, Rc, EPS_PRIMARY, mode="batch")["a"]
+    vb["vecb_clip_pop"] = pop_range_certify(PhiVc, PhiMc, fV, fM, DMc, yVt, Rc, EPS_PRIMARY, Mk, sigma=0.5)
+    pS = VC.prepare(PhiVc, PhiMc, fM, fM[:, None] + DMc, fV, fM, R=Rc, eps_s=EPS_PRIMARY, eps_t=EPS_PRIMARY,
+                    sigma=sig_d, lambda0=1e-3, status="DECLARED_SENSITIVITY", geometry="coord")
+    vb["vecb_sig_clip_batch"] = VC.certify(pS, yVt)["a"]
+    vb["vecb_sig_clip_pop"] = pop_range_certify(PhiVc, PhiMc, fV, fM, DMc, yVt, Rc, EPS_PRIMARY, Mk, sigma=sig_d)
+    out["w3b"] = dict(Mk=[float(x) for x in Mk], sigma_declared=sig_d)
+    for k_, a_ in vb.items():                                 # evaluated with the CLIPPED directions on TE
+        pa = fT + DTEc @ a_
+        out.setdefault("w3b_arms", {})[k_] = dict(
+            a=[round(float(x), 7) for x in a_], deploy=int(bool(np.any(a_))),
+            gain_te=float(np.mean((yTt - fT) ** 2 - (yTt - pa) ** 2)),
+            raw_gain=float(np.mean((yT - (tr.lo + (tr.hi - tr.lo) * fT)) ** 2 - (yT - (tr.lo + (tr.hi - tr.lo) * pa)) ** 2)))
     sel = res_cmm["betting"]
     a_cmm = np.zeros(K)
     out["cmm_betting_selected"] = sel
