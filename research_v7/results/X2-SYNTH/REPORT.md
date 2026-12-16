@@ -15,7 +15,7 @@ data with V6 SABER (Grüss κ, h=1) and SABER-X (expectile CS, Γ = e^{L_w}). 0 
 ## Per test
 | Test | Verdict | Key numbers (SABER-X; V6 in brackets) |
 |---|---|---|
-| S1-01 null / nullB | PASS | 0 certificates in 15 000 reps [0] |
+| S1-01 null / nullB | PASS | 0 certificates in 10 000 reps [0] |
 | S1-02 hetnull | PASS | 0/5000 [0] |
 | S1-03 ratio-17 | PASS | alt deploy 1.0 at n=500/2000/5000; nullB 0/2000 |
 | S1-04 tilt (declared envelope) | PASS | alt L_w .25/.5/1.0: 1.000/.989/.016 [0/0/0]; null 0/6000 FC; Γ* on alt mostly 1.5–2 |
