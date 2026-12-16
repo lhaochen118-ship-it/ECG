@@ -49,3 +49,15 @@ lấy lại power không; (ii) chọn trong menu ứng viên (retrain/recency/pa
 - C2 của X4 đạt tầm thường ở 2/4 task.
 - X4: 1 unit smoke (cpu_activity seed 0) chạy trước khi khoá protocol để kiểm pipeline (đã công bố trong protocol).
 - Amendment X3-A1 (số unit kỳ vọng 80 → 100) làm trước khi phân tích dòng full nào.
+
+## 6. Bổ sung sau D-033: X5-VARIANTS (khám phá) + X6-FRESH (xác nhận mới)
+- Rà code (PrPl-EB, cv): công thức đúng WSR 2023; mất power là cấu trúc: B = δ·M lớn gấp 9–38× sd(D) (X6: tới 71.5×
+  ở naval) mà CS betting/EB chỉ cược λ ≤ 1 theo B.
+- Sửa: clip ứng viên c về F ở quantile .75–.90 của |c−F| trên S (trước khi xem V) → B nhỏ 3–10×, gain gần như giữ.
+  X5 vùng A: triển khai 46 → 84–89 /120, hại 0–1. X6 (task mới, khoá trước): menu_clips 28/40 vs 19/40, 0 hại;
+  H6a/H6b/H6c CONFIRMED.
+- Không cứu được (MILD_NEG, hợp lệ nhưng yếu): fh_eb, control variate, split-V; fixed-sequence chỉ tốt khi thứ tự đúng
+  (IID tốt, temporal 10–12/20). Probe 300/1000: MIXED (benchmark không có dịch chuyển loại B thật).
+- Kết luận 4 (cũ) được trả lời: điểm yếu IID chủ yếu do B lỏng, không phải Bonferroni/K (menu 4K với α/4K vẫn mạnh).
+- Mặc định đề xuất cho V8: CMM-betting với menu_clips {.995,.95,.90,.75}, α/4K.
+- Giới hạn: lưới clip đặt sau smoke X4 (đã xử lý bằng X6 task mới); X6 chỉ IID; temporal xác nhận vẫn NOT_RUN.

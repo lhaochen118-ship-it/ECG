@@ -1,0 +1,19 @@
+{
+ "H6a": "CONFIRMED",
+ "H6b": "CONFIRMED",
+ "H6c": "CONFIRMED",
+ "base_betting": "REFERENCE",
+ "clip75_betting": "STRONG_POS",
+ "clip90_betting": "STRONG_POS",
+ "clip95_betting": "POS",
+ "cv_alloc": "MILD_NEG",
+ "cv_beta.5": "MILD_NEG",
+ "fh_eb": "MILD_NEG",
+ "fixseq_betting": "POS",
+ "fixseq_clip90": "STRONG_POS",
+ "fixseq_fh_eb": "MILD_NEG",
+ "menu_clips": "STRONG_POS",
+ "split_betting": "MILD_NEG",
+ "split_menu": "POS",
+ "units": "PASS"
+}

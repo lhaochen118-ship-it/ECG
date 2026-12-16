@@ -18,7 +18,7 @@ reading, used to decide what gets more experiments. Evidence column points to th
 | S1-05 ratio oscillation beyond L_w | REPORTED | POS (0 FC; competing WLTT-grid 37 %) | – |
 | X0-04 novelty | PARTIAL_PASS | MIXED | `results/X0-AUDIT/NOVELTY_MATRIX_V7.md` |
 | X4 temporal confirmation | NOT_RUN | – (no untouched temporal data) | J-06 |
-| X6-FRESH H6a/H6b/H6c | – | see `results/X6-FRESH/REPORT.md` | filled after the run |
+| X6-FRESH H6a/H6b/H6c (fresh tasks) | – | **CONFIRMED ×3** (menu_clips 28/40, clip90 25/40, fixseq_clip90 27/40 vs base 19/40; 0 harm) | `results/X6-FRESH/REPORT.md` |
 
 ## V6 (SABER V6.0)
 | Item | Original | D-033 grade | Why |

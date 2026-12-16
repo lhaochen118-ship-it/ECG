@@ -12,3 +12,5 @@
   recent_only_S); split-V mất nửa V (split_betting 30/120). MILD_NEG → J-08.
 - V7-N10 (X5): probe 300/1000 nhãn chỉ MIXED (12/20 E3, 0 hại) — benchmark không có dịch chuyển loại B thật nên không
   thể hơn base (20/20); cần benchmark drift thật (J-10).
+- V7-N11 (X6): pumadyn32nh 0/10 triển khai với mọi selector (gain oracle 4.7e-6, sd(D) 9.4e-5, n_V 1229 → gain/SE ≈ 1.8):
+  giới hạn power của dữ liệu. Clip .75 có thể mất ít gain khi base đã tốt (sarcos captured .95 → .88).

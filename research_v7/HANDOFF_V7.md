@@ -50,6 +50,19 @@ cần lệnh cho phép chính xác của chủ dự án. Chưa tạo PR cho V7.
 - Seed V7 (`make_rng(…, 71000000)`) khác V6: X2 replay cùng design nhưng khác dữ liệu → S1-19 V6 (2/2000) không tái hiện
   (0/2000). X3 dùng lại key rng V6 nên split/F/plan trùng W3 (so cặp được).
 - Runner sắp unit theo cost (LPT): unit nặng chạy trước → thanh tiến độ đứng ở 0% khá lâu, không phải treo.
-- Quan sát kỹ thuật quan trọng (động cơ X5): trên task thật B/sd(D) ≈ 20–30 (B = δ·M, M = quantile .995 của |c−F| trên S);
+- Quan sát kỹ thuật quan trọng (động cơ X5): trên task thật B/sd(D) ≈ 20–30 (smoke; đo đầy đủ ở X5/X6: 8–72) (B = δ·M, M = quantile .995 của |c−F| trên S);
   CS betting chỉ cược tối đa λ = 1 so với B → biên lỏng làm mất power. Siết clip (.95/.90/.75) giảm B mà gần như không mất
   gain (smoke: cpu_activity được triển khai khi clip ≤ .95; wind clip .90 gain 1.79 > oracle .995 1.66).
+
+## 8. Sau D-033 (X5-VARIANTS, X6-FRESH, phân loại lại)
+- Kết quả: X5 6 STRONG_POS / 4 MIXED / 6 MILD_NEG / 0 FAIL; X6 H6a/b/c CONFIRMED (0 hại / 40 unit, task mới).
+- Giả thuyết đã kiểm thêm: "power IID thấp do B lỏng" — XÁC NHẬN (X5 + X6); "do Bonferroni/K" — BÁC BỎ phần lớn
+  (menu 4K vẫn mạnh); "fixed-sequence/split tăng power" — chỉ khi thứ tự đúng / mất nửa V; "probe lớn cứu regime B" —
+  chưa kiểm được (benchmark không có drift loại B thật).
+- Việc tiếp (ưu tiên): J-07 menu clip mịn / clip theo B/sd; J-08 fixed-sequence thứ tự từ S; J-09 EB/cv trên menu
+  clip; J-10 benchmark concept drift thật + probe tuần tự; J-06 xác nhận temporal mới; J-11 chấm lại FAIL V1–V5;
+  J-12 clip theo vùng.
+- Code mới: `experiments/x5_variants.py` (mọi CS/selector mới, coverage), `experiments/x6_fresh.py` (loader 4 task mới,
+  sha256 + cột bỏ đăng ký trước). run.py JOBS có X5-VARIANTS, X6-FRESH. Thời gian: X5 ≈ 1 h, X6 ≈ 5 phút (4 CPU).
+- OpenML CTR23 còn chưa đụng (cho xác nhận sau): video_transcoding 44974, wave_energy 44975 (chỉ có trong
+  `research_v4/jobs/V4-R0-DATA/ctr23_metadata.json`).
