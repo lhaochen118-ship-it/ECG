@@ -1,0 +1,32 @@
+{
+ "extra": [
+  "w3_replay",
+  "w2_synth"
+ ],
+ "files": {
+  "research_v6/common/betting_cs.py": "bbf478e77d684c2d0a3546696576ca56c3d3844b172e5256cd81f778e64649fd",
+  "research_v7/vector/baselines/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "research_v7/vector/baselines/comparators.py": "ab4a49e210b5f4f205d3ff49f8c00107775b8c224bf5965253279721a62c18e8",
+  "research_v7/vector/core/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "research_v7/vector/core/certificate.py": "11362f9a36b0290c96fd658e89de89ec32095efa94f0832c30aafe9903e513c6",
+  "research_v7/vector/core/contrast.py": "addbc7b6675cb3b3b5518b3fc3377e260a449b66ebebf2e01b04e64c3064db8e",
+  "research_v7/vector/core/noise_ball.py": "1a9c47cf598c822f14dd6f17a323de3d9a42407a2f973c8b48cbd4869f2821fa",
+  "research_v7/vector/core/optimizer.py": "ff13876d400adf9954bca812be8b975eabb6395633e3b02cf88795855f6a0fb5",
+  "research_v7/vector/core/weights.py": "f86e49f0324fe313201e485fb11fdd92c1934e487a1f8ec4e8e13ee35b4c5c76",
+  "research_v7/vector/experiments/common.py": "b7b5bdacf35fe19d275eeb2c271181c6be7f6753fac4e4981810d1ed17d02f26",
+  "research_v7/vector/experiments/dgp.py": "3a652e52d4b0b531061f9663ffca40b3eb4e643b8e4ef44f2e81d77bffee6c87",
+  "research_v7/vector/experiments/run.py": "374987240577f1ba0770f96e81d542f003699a4d5fe161c5d5a3830d6a77ab58",
+  "research_v7/vector/experiments/w2_synth.py": "83ce2c2871bf359159529c35594ca92801f59ca7ad3d37b52ae2226668b628ef",
+  "research_v7/vector/experiments/w3_replay.py": "7b8fce4b4eca072b3b5fe71f88e065b71adc7199e44832655e50206b7cb861f6",
+  "research_v7/vector/experiments/w5_batch.py": "a0a92176616c53593597ae52f4e6af377337fd21bfb0909e6f9820f27bb6c5fe",
+  "research_v7/vector/protocols/DGP_MATRIX.json": "8844e023726bce5b5bbab9cbddea487475bbce873a913b60c273d88e55c0aa6a",
+  "research_v7/vector/protocols/TEST_CASE_REGISTRY_V7.0.json": "f6c5f4834aa5dbb03b6902834e604ff3b6f4faabff17b4aca2ca4e5a4237e9c7",
+  "research_v7/vector/protocols/WAVE_DEPENDENCY_GRAPH.json": "e783f096ec01af2d723c537030808cc7afe73252b93ddbf7b1033821ea1e248c",
+  "research_v7/vector/protocols/lock.py": "31c3968f180a1abf971243c3f24d29f5e29d6728139c7c871f3d0e89ea2feb5e",
+  "research_v7/vector/results/w5/analysis.py": "a4eaabcf805996a369495a1184a6fd9d156c732fdd7bbcef97ecaf2c441b2652",
+  "research_v7/vector/results/w5/protocol.md": "fd7e0f16573f1424253ae2c0fdc5a9977ac450e83984802dd1208042ae5450e5"
+ },
+ "job": "w5",
+ "module": "w5_batch",
+ "time": "2026-12-17T06:03:39Z"
+}
