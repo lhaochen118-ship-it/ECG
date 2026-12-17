@@ -1,0 +1,38 @@
+[
+  {
+    "name": "penguins",
+    "repo": "mwaskom/seaborn-data",
+    "path": "penguins.csv",
+    "sha": "51fd0fe50c4e01e6f42e54063925571c004ef25a"
+  },
+  {
+    "name": "australian",
+    "repo": "akmand/datasets",
+    "path": "australian.csv",
+    "sha": "007cca46c676eb418f1eaba803e2bc1a2a37e906"
+  },
+  {
+    "name": "diabetes",
+    "repo": "akmand/datasets",
+    "path": "diabetes.csv",
+    "sha": "0485dccf93cfa3bcd416e9268b204c8f4f645e40"
+  },
+  {
+    "name": "breast-cancer-wisconsin",
+    "repo": "jbrownlee/Datasets",
+    "path": "breast-cancer-wisconsin.csv",
+    "sha": "8344e9949584081e702324bb67fdd584c48d8aa8"
+  },
+  {
+    "name": "abalone",
+    "repo": "jbrownlee/Datasets",
+    "path": "abalone.csv",
+    "sha": "b594c272f2479cceb92e20aee74f874cbdeac5e8"
+  },
+  {
+    "name": "winequality-white",
+    "repo": "jbrownlee/Datasets",
+    "path": "winequality-white.csv",
+    "sha": "e278fd377a289b0834a9fbefe539ae355bf780b9"
+  }
+]
