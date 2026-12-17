@@ -1,0 +1,38 @@
+[
+  {
+    "path": "arrhythmia.csv",
+    "repo": "akmand/datasets",
+    "sha": "e418b001cd8fb6a92c91024b332d3b3c398da49c",
+    "name": "arrhythmia"
+  },
+  {
+    "path": "heart.csv",
+    "repo": "akmand/datasets",
+    "sha": "e59f4b2a6fc436ebdfd881ec75a6b470c491bf19",
+    "name": "heart"
+  },
+  {
+    "path": "libras.csv",
+    "repo": "akmand/datasets",
+    "sha": "a2e343a5e85770c9759edbac49cd0a970df82558",
+    "name": "libras"
+  },
+  {
+    "path": "phishing_websites.csv",
+    "repo": "akmand/datasets",
+    "sha": "2daa5b70e13d007e87da481320e22b74ea8cf74c",
+    "name": "phishing_websites"
+  },
+  {
+    "path": "waveform.csv",
+    "repo": "akmand/datasets",
+    "sha": "2a3bd76dfa0807e41a657cb0c9da50cc6b9b0dab",
+    "name": "waveform"
+  },
+  {
+    "path": "default_credit_card_clients.csv",
+    "repo": "akmand/datasets",
+    "sha": "f20e666d8c37c20d57f490fa6cac18c0e0061507",
+    "name": "default_credit_card_clients"
+  }
+]
