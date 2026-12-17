@@ -1,0 +1,110 @@
+[
+  {
+    "file": "vehicle.arff",
+    "role": "evaluation",
+    "source": "https://archive.ics.uci.edu/dataset/149",
+    "credit": "Mowforth, P. & Shepherd, B.  Statlog (Vehicle Silhouettes) [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5HG6N",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "mirror": "https://github.com/renatopp/arff-datasets/blob/HEAD/classification/vehicle.arff",
+    "git_blob": "e4493f8acf05484fdbee9825b777639a9e80767d"
+  },
+  {
+    "file": "segment.arff",
+    "role": "evaluation",
+    "source": "https://archive.ics.uci.edu/dataset/147",
+    "credit": "Statlog (Image Segmentation) [Dataset]. (1990). UCI Machine Learning Repository. https://doi.org/10.24432/C5P01G",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "mirror": "https://github.com/renatopp/arff-datasets/blob/HEAD/classification/segment.arff",
+    "git_blob": "1f2fc56ba509d44fc107a00fe95d732fa93dd7ed"
+  },
+  {
+    "file": "vowel.arff",
+    "role": "evaluation",
+    "source": "https://archive.ics.uci.edu/dataset/152",
+    "credit": "Deterding, D., Niranjan, M., & Robinson, T. (1988). Connectionist Bench (Vowel Recognition - Deterding Data) [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C58P4S",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "mirror": "https://github.com/renatopp/arff-datasets/blob/HEAD/classification/vowel.arff",
+    "git_blob": "b71acd858d74ccc88892749b4b171e2e2c281883"
+  },
+  {
+    "file": "pendigits.arff",
+    "role": "evaluation",
+    "source": "https://archive.ics.uci.edu/dataset/81",
+    "credit": "Alpaydin, E. & Alimoglu, F. (1996). Pen-Based Recognition of Handwritten Digits [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5MG6K",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "mirror": "https://github.com/renatopp/arff-datasets/blob/HEAD/classification/pendigits.arff",
+    "git_blob": "ca10b000fdd0a625684b35756e0d019713d1f896"
+  },
+  {
+    "file": "optdigits.arff",
+    "role": "evaluation",
+    "source": "https://archive.ics.uci.edu/dataset/80",
+    "credit": "Alpaydin, E. & Kaynak, C. (1998). Optical Recognition of Handwritten Digits [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C50P49",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "mirror": "https://github.com/renatopp/arff-datasets/blob/HEAD/classification/optdigits.arff",
+    "git_blob": "bcf496a550051604039d21c6d5428e6273108a26"
+  },
+  {
+    "file": "letter.arff",
+    "role": "evaluation",
+    "source": "https://archive.ics.uci.edu/dataset/59",
+    "credit": "Slate, D. (1991). Letter Recognition [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5ZP40",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "mirror": "https://github.com/renatopp/arff-datasets/blob/HEAD/classification/letter.arff",
+    "git_blob": "971c132bfcfbd124bbab44a0106f779ebfdbcf30"
+  },
+  {
+    "file": "soybean.arff",
+    "role": "evaluation",
+    "source": "https://archive.ics.uci.edu/dataset/90",
+    "credit": "Michalski, R. & Chilausky, R. (1980). Soybean (Large) [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5JG6Z",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "mirror": "https://github.com/renatopp/arff-datasets/blob/HEAD/classification/soybean.arff",
+    "git_blob": "dea350a9eeab6c94795861a5ed06b75e62b08692"
+  },
+  {
+    "file": "cmc.arff",
+    "role": "evaluation",
+    "source": "https://archive.ics.uci.edu/dataset/30",
+    "credit": "Lim, T. (1999). Contraceptive Method Choice [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C59W2D",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "mirror": "https://github.com/renatopp/arff-datasets/blob/HEAD/classification/cmc.arff",
+    "git_blob": "770714fb09d3357830d593f725cc74e634a23d27"
+  },
+  {
+    "file": "car.arff",
+    "role": "calibration",
+    "source": "https://archive.ics.uci.edu/dataset/19",
+    "credit": "Bohanec, M. (1988). Car Evaluation [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5JP48",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "mirror": "https://github.com/renatopp/arff-datasets/blob/HEAD/classification/car.arff",
+    "git_blob": "509f7da625367c43ad299ec704f4a67bb5b10a12"
+  },
+  {
+    "file": "tic-tac-toe.arff",
+    "role": "calibration",
+    "source": "https://archive.ics.uci.edu/dataset/101",
+    "credit": "Aha, D. (1991). Tic-Tac-Toe Endgame [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5688J",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "mirror": "https://github.com/renatopp/arff-datasets/blob/HEAD/classification/tic-tac-toe.arff",
+    "git_blob": "25d6ec2d616cdaf8984336677005cf3b43669794"
+  },
+  {
+    "file": "ionosphere.csv",
+    "role": "evaluation",
+    "source": "https://archive.ics.uci.edu/dataset/52",
+    "credit": "Sigillito, V., Wing, S., Hutton, L., & Baker, K. (1989). Ionosphere [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5W01B",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "mirror": "https://github.com/jbrownlee/Datasets/blob/HEAD/ionosphere.csv",
+    "git_blob": "5113805656f8b675049fe3d76899ad1504e5d823"
+  },
+  {
+    "file": "german.csv",
+    "role": "evaluation",
+    "source": "https://archive.ics.uci.edu/dataset/144",
+    "credit": "Hofmann, H. (1994). Statlog (German Credit Data) [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5NC77",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "mirror": "https://github.com/jbrownlee/Datasets/blob/HEAD/german.csv",
+    "git_blob": "2fc7aa4c688eca0373a452ecbc84cf72dc37fe2f"
+  }
+]
