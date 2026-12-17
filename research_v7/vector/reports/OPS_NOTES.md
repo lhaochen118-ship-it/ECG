@@ -12,3 +12,4 @@
 - Root cause: cvxpy DPP Parameter of shape (m, K) inside norm1 builds an O(m^2) parameter tensor. core/optimizer.py now
   passes eps blocks with > 256 rows as constant data (DPP_MAX_ROWS). Equivalence: max |LCB diff| 4.6e-12 (32 problems),
   identical decisions on the re-run diamonds unit. Locks re-locked with `relock_note`.
+- 2026-12-17: cvxpy default warm_start=True re-used the Clarabel solver (history-dependent solutions ~1e-7); optimizer now passes warm_start=False. W5 full ran locally in 4 min 47 s (132 units); W3 re-run 6 min.

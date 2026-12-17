@@ -30,6 +30,14 @@
 `python research_v7/vector/results/w3_diag/diag_lcb.py` (~2 min). It splits the LCB into its terms on 30 real units.
 Result: the population term is 35–900× the plug-in gain on temporal tasks; on IID tasks the plug-in gain is ≤ 0 (`DIAG.md`).
 
+## W5 (next batch, 2026-12-17)
+- Files:
+  - `experiments/w5_batch.py` (T5-EB lemma in the docstring, `eb_pop_terms`, `eb_pop_certify`, bins φ, union, diagnostics);
+  - `results/w5/` (protocol + amendment W5-A1, analysis, LOCK, REPORT_{smoke,screening,review,full}, FINDINGS.md).
+- Run: `python -m research_v7.vector.experiments.run w5 w5_batch full`, then
+  `python research_v7/vector/results/w5/analysis.py full` (~5 min locally).
+- W3 re-run with the final code: `results/w3/raw/recheck_final_code/`, compared by `results/w3/recheck_compare.py`.
+
 ## Reproduce
 ```
 cd /home/user/ECG

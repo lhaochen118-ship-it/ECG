@@ -49,6 +49,30 @@
    "claim": "Real-data null of the primary is explained by the population term (range-Hoeffding T5) on temporal tasks and by non-positive V-estimated gains on IID tasks",
    "evidence": "results/w3_diag/DIAG.md (post-hoc, 30 units): pop term .33-.54 vs best plug-in .0006-.0093; IID plug-in <= 0 for all candidates",
    "status": "SUPPORTED (post-hoc diagnostic, not registered)"
+  },
+  {
+   "id": "VEC-C9",
+   "claim": "T5-EB: covariate-only variance-adaptive population terms (Bernstein with Hoeffding variance UCBs) are valid and 6-10x tighter than range T5",
+   "evidence": "W5-01: 0 misses / 16000 draws on 8 real tasks; t_b bike .107->.017, diamonds .059->.0016",
+   "status": "SUPPORTED (lemma proved in w5_batch docstring; empirical coverage)"
+  },
+  {
+   "id": "VEC-C10",
+   "claim": "Population-mode VECTOR is unlabeled-target-size limited on real data",
+   "evidence": "W5-06 m_needed ~1.3-1.7e5 on bike vs m=1296; 0 deployments with EB terms",
+   "status": "SUPPORTED (diagnostic, development)"
+  },
+  {
+   "id": "VEC-C11",
+   "claim": "F-quantile-bin structural features double the realised batch gain over [1,d] on bike",
+   "evidence": "W5 full: bins .0065/.0073 vs clip .0036/.0032, 10/10 deploys, 0 harm (E3/E3b)",
+   "status": "DEVELOPMENT ONLY (one dataset, second use)"
+  },
+  {
+   "id": "VEC-C12",
+   "claim": "Certificate results are solve-history independent with warm_start=False",
+   "evidence": "results/w3/RECHECK_FINAL_CODE.md: 0 decision changes in 2340 arm results + 12 semi units; same unit in different orders identical",
+   "status": "SUPPORTED"
   }
  ]
 }

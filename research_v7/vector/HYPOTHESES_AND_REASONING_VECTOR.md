@@ -106,6 +106,7 @@ Sources: this chat (archive `docs/chat_archive/SESSION_2026-12-16_VECTOR.md` plu
 | repo size | W2 rows 79 MB | gzip (full 12 MB, screening 2.9 MB), plain rows gitignored |
 | W3 full | cgroup OOM killed a pool worker, so `multiprocessing.Pool` hung with 9 units left | ProcessPoolExecutor + BrokenProcessPool, retry with half the workers |
 | W3 full | root cause: cvxpy DPP Parameter (m × K) in the norm-1 term builds an O(m²) tensor (10.5 GB on diamonds) | ε blocks > 256 rows passed as constant data: 325 MB, 34 → 11 s; LCB diff ≤ 4.6e-12 (32 problems); diamonds unit decisions identical; all locks re-locked with `relock_note` |
+| W5 smoke | vec5_clip_batch differed from the stored W3 value by 3e-7 on identical data: cvxpy 1.9.4 defaults to warm_start=True and re-uses the Clarabel solver via update(), so solutions depended on solve history | `warm_start=False`; W0–W3 re-locked; W3 full re-run: 0 decision changes, max abs diff of a 9.9e-5, of gain 2.4e-7 (`results/w3/RECHECK_FINAL_CODE.md`) |
 | this archive | transcript read-back printed a Kaggle token into this chat's output (not into the repo) | read-backs now filter secrets; repo grep clean before commit |
 
 ## 4. Environment
@@ -121,3 +122,11 @@ Sources: this chat (archive `docs/chat_archive/SESSION_2026-12-16_VECTOR.md` plu
 2. `baselines/comparators.py`, `INFO` dict: the information each comparator uses (fairness).
 3. `results/w2/analysis.py` gates G1–G4 against `results/w2/protocol.md` (frozen before the full read).
 4. `results/w3_diag/DIAG.md`: the quantitative reason for the real-data null.
+
+## 6. W5 (next batch, 2026-12-17)
+- H-V7 (EB population): variance-adaptive population terms make population mode usable at the benchmark's m.
+  - *Result:* rejected. The lemma is valid and 6–10× tighter, but m_needed ≈ 10⁵ on bike.
+- H-V8 (structural map): a piecewise-constant residual-shift map (F bins) captures more of the real gain.
+  - *Result:* supported on bike: 2× the [1, d] map, 0 harm. Development only.
+- H-V9 (union geometry helps on real data).
+  - *Result:* rejected (≤ coord).

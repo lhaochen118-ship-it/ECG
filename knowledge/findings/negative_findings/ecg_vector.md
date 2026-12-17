@@ -6,3 +6,6 @@
 - VEC-N5: Biến thể population có kẹp range (M_k = q.995|d| ≈ .35–.40 bike) vẫn 0 triển khai; colopt (T8) yếu (M2 probe 0); selector A.1 kém coord trên select (.35 vs .78).
 - VEC-N6 (vận hành): cvxpy DPP Parameter (m × K) trong norm-1 tốn O(m²) bộ nhớ → OOM; multiprocessing.Pool treo khi worker bị OOM kill. Đã sửa (ProcessPoolExecutor + giảm worker).
 - VEC-N7: Novelty: cấu trúc bias tuyến tính + nhiễu đã có (Armstrong–Kolesár, Hirshberg et al.); T12 (tách biệt mẫu) còn OPEN.
+- VEC-N8 (W5): Population mode vẫn 0 triển khai với hằng số EB; cần m ≈ 1.3–1.7·10⁵ covariate target chưa nhãn trên bike (hiện 1296) → giới hạn bởi dữ liệu chưa nhãn, không phải nhãn.
+- VEC-N9 (W5): Hình học union không hơn coord trên dữ liệu thật; σ khai báo nhỏ hơn không giúp khi số hạng population chặn.
+- VEC-N10 (vận hành): cvxpy 1.9.4 mặc định warm_start=True tái dùng Clarabel → lời giải phụ thuộc thứ tự (~1e-7, |Δa| ≤ 9.9e-5) — đã sửa.

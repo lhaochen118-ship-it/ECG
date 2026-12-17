@@ -13,6 +13,7 @@ code và viết paper. Nhánh `V8` = nhánh làm việc `claude/amazing-fermi-6x
 | V5.1 | CSRA Test Execution | W1/W2 PASS; E2-04 PAIR FAIL; E3 red flag (T ngoài support); E3b FAIL gate (3/8 task dương), an toàn PASS | `research_v5/HANDOFF_V5.md`, `STATUS_V5.md`, `FINAL_REPORT_V5.md` |
 | V6 | SABER V6.0 | 56 test: 44 PASS, 1 FAIL (S1-19); W2 và W3 gate FAIL (0/8 task dương) | `research_v6/HANDOFF_V6.md`, `STATUS_V6.md`, `THEOREMS_PROOFS_V6.md` |
 | V7 | SABER-X + CMM | 5/5 gate PASS; X5 biến thể (6 STRONG_POS / 4 MIXED / 6 MILD_NEG / 0 FAIL); X6 xác nhận mới 3/3 CONFIRMED | `research_v7/HANDOFF_V7.md`, `STATUS_V7.md`, `RECLASSIFICATION_V7.md`, `PAPER_NOTES_V7.md`, `REPRODUCE_V7.md` |
+| **VECTOR W5** (2026-12-17) | đợt ý tưởng tiếp | 7 test: 4 PASS, 2 NEG, 1 REPORTED; T5-EB hợp lệ (tighter 6–10×) nhưng population vẫn chặn (cần ~10⁵ U); φ bin F gấp đôi gain batch trên bike | `research_v7/vector/results/w5/FINDINGS.md` |
 | **VECTOR** | VECTOR Execution V7.0 | 68 test: 56 PASS, 3 NEG, 4 report-only, 5 chưa chạy (W4); W2 gate PASS, W3 gate FAIL | `research_v7/vector/STATUS_VECTOR.md` → `HANDOFF_VECTOR.md`, `HYPOTHESES_AND_REASONING_VECTOR.md`, `PAPER_NOTES_VECTOR.md`, `ALL_TESTS_VECTOR.md`, `results/w3_diag/DIAG.md`, `NEXT_BATCH_VECTOR.md`, `claims.json` |
 
 ## 2. Lưu trữ hội thoại (đã che bí mật)
@@ -36,7 +37,7 @@ code và viết paper. Nhánh `V8` = nhánh làm việc `claude/amazing-fermi-6x
 4. **Temporal:** bike có gain lớn (≈ .01) và mọi phương pháp tốt đều bắt được. Wind có gain nhỏ. Chưa có benchmark drift thật đủ rộng.
 5. **Thiếu task mới để xác nhận:** chỉ còn 2 family chưa đụng (44974, 44975); W4 của VECTOR cần ≥ 12.
 
-## 4. Hướng phát triển đề xuất (thứ tự ưu tiên)
+## 4. Hướng phát triển đề xuất (thứ tự ưu tiên; cập nhật sau W5: xem `research_v7/vector/NEXT_BATCH_VECTOR.md` mục 12–15)
 1. **VECTOR-B (batch mode là primary) + EB population bound + σ chứng nhận theo phương sai**
    (`NEXT_BATCH_VECTOR.md` 1–3): đăng ký mới, dev trên W3 (lần 2, ghi rõ), xác nhận trên family mới.
 2. **Kết hợp VECTOR với kẹp của CMM** (thứ đã được xác nhận ở V7 X6): mixture trên menu ứng viên đã kẹp, chứng nhận betting

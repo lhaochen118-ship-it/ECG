@@ -16,3 +16,20 @@
 10. Direction-wise betting CS for b (reuse V6/V7 betting with clipped directions, the confirmed V7 X6 ingredient) instead of
     the Gaussian noise ball; keep the structural R/eps terms.
 11. Benchmarks with genuine structural shift (WILDS regression / multi-domain time series) where pooling should pay.
+
+## Status after W5 (2026-12-17)
+- Done:
+  - 1 (EB population): valid, but still blocks at m ≈ 1300;
+  - 4 (bins φ): best batch arm, about 2× the [1, d] φ;
+  - 5 (union): no gain;
+  - 9 (sd measured: .009–.044).
+- New ideas (W6 candidates):
+  - 12. **Decouple U from the benchmark split.** Population certificates with a large unlabeled target pool. Needs a
+    protocol where U ≥ 10⁵ covariates come from the target regime. Bike has no such pool, so a synthetic or semi-synthetic
+    design with large U, or a dataset with abundant unlabeled target covariates, is required.
+  - 13. **Bins-φ batch as the real-data primary** + richer maps (bins × candidate interactions; J chosen on S by OOF).
+    Validate on the known-law semi-synthetic family first (validity of the structural model is only declared on real data).
+  - 14. **Betting-based population term:** replace Bernstein with a betting CS on g_k and h_kl. Tighter for heavy-tailed d
+    (M_k = 4–9× sd).
+  - 15. **W2 M2 power:** scalar_V5 has power 1.0 at n_V = 500 on M2 but no target validity under shift. Investigate a
+    hybrid with an explicit shift test (scalar on V certifies the source gain; a covariate-shift CS bounds the transfer).

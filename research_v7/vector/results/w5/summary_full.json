@@ -1,0 +1,732 @@
+{
+ "level": "full",
+ "errors": 0,
+ "tests": {
+  "W5-01": true,
+  "W5-02": true,
+  "W5-03": false,
+  "W5-04": false,
+  "W5-05": true,
+  "W5-06": "REPORTED",
+  "W5-07": true
+ },
+ "gate_valid": true,
+ "gate_utility": false,
+ "classes": {
+  "vec5_eb_pop": "NEG",
+  "vec5_eb_pop_sigS": "NEG",
+  "vec5_bins_eb_pop": "NEG",
+  "vec5_bins_batch": "STRONG_POS",
+  "vec5_union_batch": "STRONG_POS",
+  "vec5_clip_batch": "STRONG_POS"
+ },
+ "arms": {
+  "vec5_eb_pop": {
+   "E3|bike_sharing_dc": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "E3|wind_ireland": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "E3b|bike_sharing_dc": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "E3b|wind_ireland": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|california_housing": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|diamonds": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|employee_salaries": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|house_prices_ames": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|moneyball": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|qsar_tid_11": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   }
+  },
+  "vec5_eb_pop_sigS": {
+   "E3|bike_sharing_dc": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "E3|wind_ireland": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "E3b|bike_sharing_dc": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "E3b|wind_ireland": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|california_housing": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|diamonds": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|employee_salaries": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|house_prices_ames": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|moneyball": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|qsar_tid_11": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   }
+  },
+  "vec5_bins_eb_pop": {
+   "E3|bike_sharing_dc": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "E3|wind_ireland": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "E3b|bike_sharing_dc": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "E3b|wind_ireland": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|california_housing": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|diamonds": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|employee_salaries": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|house_prices_ames": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|moneyball": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|qsar_tid_11": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   }
+  },
+  "vec5_bins_batch": {
+   "E3|bike_sharing_dc": {
+    "n": 10,
+    "deploys": 10,
+    "harmful": 0,
+    "median": 0.006543568574874963,
+    "mean": 0.006556099501733431
+   },
+   "E3|wind_ireland": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "E3b|bike_sharing_dc": {
+    "n": 10,
+    "deploys": 10,
+    "harmful": 0,
+    "median": 0.007245117139902186,
+    "mean": 0.007397647023789612
+   },
+   "E3b|wind_ireland": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|california_housing": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|diamonds": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|employee_salaries": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|house_prices_ames": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|moneyball": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|qsar_tid_11": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   }
+  },
+  "vec5_union_batch": {
+   "E3|bike_sharing_dc": {
+    "n": 10,
+    "deploys": 10,
+    "harmful": 0,
+    "median": 0.003279015819242937,
+    "mean": 0.0032672215671721875
+   },
+   "E3|wind_ireland": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "E3b|bike_sharing_dc": {
+    "n": 10,
+    "deploys": 10,
+    "harmful": 0,
+    "median": 0.002876040089599184,
+    "mean": 0.002749473574741184
+   },
+   "E3b|wind_ireland": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|california_housing": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|diamonds": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|employee_salaries": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|house_prices_ames": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|moneyball": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|qsar_tid_11": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   }
+  },
+  "vec5_clip_batch": {
+   "E3|bike_sharing_dc": {
+    "n": 10,
+    "deploys": 10,
+    "harmful": 0,
+    "median": 0.0035763953002559573,
+    "mean": 0.003563850791099899
+   },
+   "E3|wind_ireland": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "E3b|bike_sharing_dc": {
+    "n": 10,
+    "deploys": 10,
+    "harmful": 0,
+    "median": 0.0032340868275842305,
+    "mean": 0.0030889012461025886
+   },
+   "E3b|wind_ireland": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|california_housing": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|diamonds": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|employee_salaries": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|house_prices_ames": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|moneyball": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|qsar_tid_11": {
+    "n": 10,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   }
+  }
+ },
+ "lemma": {
+  "IID|qsar_tid_11": {
+   "miss": 0,
+   "reps": 2000,
+   "miss_b": 0,
+   "miss_q": 0,
+   "tb_eb": 0.0330386236430172,
+   "tb_range": 0.18159598443178546,
+   "sd_d": [
+    0.02661964918765268,
+    0.054525093342481866,
+    0.10212946887129809
+   ],
+   "Mk": [
+    0.0931999669064249,
+    0.2686337035342965,
+    0.33902137774170393
+   ],
+   "m": 430,
+   "cp_upper": 0.0014967448951882837
+  },
+  "IID|diamonds": {
+   "miss": 0,
+   "reps": 2000,
+   "miss_b": 0,
+   "miss_q": 0,
+   "tb_eb": 0.0015735025705404812,
+   "tb_range": 0.05920811104265281,
+   "sd_d": [
+    0.002143465536433877,
+    0.008947781000831705,
+    0.01574389265526902
+   ],
+   "Mk": [
+    0.008048546105197318,
+    0.06924088598367616,
+    0.09343210851198579
+   ],
+   "m": 4045,
+   "cp_upper": 0.0014967448951882837
+  },
+  "E3b|bike_sharing_dc": {
+   "miss": 0,
+   "reps": 2000,
+   "miss_b": 0,
+   "miss_q": 0,
+   "tb_eb": 0.01832077506781315,
+   "tb_range": 0.10670253236888008,
+   "sd_d": [
+    0.07465646152212418,
+    0.04963176025961571,
+    0.0773181725543907,
+    0.05552465364489971
+   ],
+   "Mk": [
+    0.3462076457711876,
+    0.3748391194342069,
+    0.39326229045418015,
+    0.3952507288400069
+   ],
+   "m": 1296,
+   "cp_upper": 0.0014967448951882837
+  },
+  "IID|california_housing": {
+   "miss": 0,
+   "reps": 2000,
+   "miss_b": 0,
+   "miss_q": 0,
+   "tb_eb": 0.009969208575256742,
+   "tb_range": 0.09570948745748666,
+   "sd_d": [
+    0.012694939773482763,
+    0.04030911710983231,
+    0.06648959940958658
+   ],
+   "Mk": [
+    0.04305765884144421,
+    0.23663125826471335,
+    0.25765905468144434
+   ],
+   "m": 1548,
+   "cp_upper": 0.0014967448951882837
+  },
+  "E3b|wind_ireland": {
+   "miss": 0,
+   "reps": 2000,
+   "miss_b": 0,
+   "miss_q": 0,
+   "tb_eb": 0.01813195055959886,
+   "tb_range": 0.17388708070756573,
+   "sd_d": [
+    0.029492167152580535,
+    0.029437452628970073,
+    0.052013908376233174,
+    0.03506768109721179
+   ],
+   "Mk": [
+    0.11845568864438111,
+    0.12914144649926676,
+    0.1867135440625194,
+    0.14214706793878232
+   ],
+   "m": 488,
+   "cp_upper": 0.0014967448951882837
+  },
+  "IID|moneyball": {
+   "miss": 0,
+   "reps": 2000,
+   "miss_b": 0,
+   "miss_q": 0,
+   "tb_eb": 0.06117860200749833,
+   "tb_range": 0.5676937729163534,
+   "sd_d": [
+    0.014195500070541373,
+    0.019400651882903634,
+    0.03858617615816262
+   ],
+   "Mk": [
+    0.0421225209317232,
+    0.07655868546168737,
+    0.1147212714985751
+   ],
+   "m": 44,
+   "cp_upper": 0.0014967448951882837
+  },
+  "IID|house_prices_ames": {
+   "miss": 0,
+   "reps": 2000,
+   "miss_b": 0,
+   "miss_q": 0,
+   "tb_eb": 0.02583191227821828,
+   "tb_range": 0.36068428431249955,
+   "sd_d": [
+    0.020718180366834964,
+    0.019659164458642867,
+    0.03225114880619005
+   ],
+   "Mk": [
+    0.09310259186965462,
+    0.10008507690971452,
+    0.09672987796282846
+   ],
+   "m": 109,
+   "cp_upper": 0.0014967448951882837
+  },
+  "IID|employee_salaries": {
+   "miss": 0,
+   "reps": 2000,
+   "miss_b": 0,
+   "miss_q": 0,
+   "tb_eb": 0.00950479469334359,
+   "tb_range": 0.14314870431996865,
+   "sd_d": [
+    0.011746767536989118,
+    0.019153924016185195,
+    0.03143872817012255
+   ],
+   "Mk": [
+    0.05445091362032562,
+    0.17788599657979862,
+    0.1362095607192959
+   ],
+   "m": 692,
+   "cp_upper": 0.0014967448951882837
+  }
+ },
+ "diag": {
+  "E3|bike_sharing_dc": {
+   "sd_d_med": 0.04176084505719026,
+   "Mk_med": 0.3686952359029574,
+   "tb_range": 0.10690956173108283,
+   "tb_eb_max": 0.017282822601137483,
+   "plug_max": 0.008054943173134377,
+   "pen_min": 0.0014421007804982689,
+   "m_needed": 127369.38591939065
+  },
+  "E3|wind_ireland": {
+   "sd_d_med": 0.030909242658274664,
+   "Mk_med": 0.15287490230975276,
+   "tb_range": 0.17362051866194128,
+   "tb_eb_max": 0.016330676976180417,
+   "plug_max": 0.0007002231218751088,
+   "pen_min": 0.004251719908820711,
+   "m_needed": Infinity
+  },
+  "E3b|bike_sharing_dc": {
+   "sd_d_med": 0.04413730088015632,
+   "Mk_med": 0.36712828270470577,
+   "tb_range": 0.10670253236888008,
+   "tb_eb_max": 0.01745768242781491,
+   "plug_max": 0.008255469672338457,
+   "pen_min": 0.0014489977401811094,
+   "m_needed": 174057.67228941293
+  },
+  "E3b|wind_ireland": {
+   "sd_d_med": 0.031102721742956484,
+   "Mk_med": 0.1525995306679137,
+   "tb_range": 0.17353184625951576,
+   "tb_eb_max": 0.01605810723036069,
+   "plug_max": 0.0008265967030697084,
+   "pen_min": 0.004669463330796259,
+   "m_needed": Infinity
+  },
+  "IID|california_housing": {
+   "sd_d_med": 0.036692764129548736,
+   "Mk_med": 0.22474143667665783,
+   "tb_range": 0.09570948745748666,
+   "tb_eb_max": 0.008926037070585154,
+   "plug_max": -0.00010639848451689683,
+   "pen_min": 0.0012005945067653993,
+   "m_needed": Infinity
+  },
+  "IID|diamonds": {
+   "sd_d_med": 0.009294600358873497,
+   "Mk_med": 0.07370277762685913,
+   "tb_range": 0.05920811104265281,
+   "tb_eb_max": 0.0016071750704944217,
+   "plug_max": -1.0296233440208652e-05,
+   "pen_min": 0.00011561923213404406,
+   "m_needed": Infinity
+  },
+  "IID|employee_salaries": {
+   "sd_d_med": 0.018170903122398843,
+   "Mk_med": 0.13718310025222238,
+   "tb_range": 0.14314870431996865,
+   "tb_eb_max": 0.009435421152832515,
+   "plug_max": -2.8440011034326653e-05,
+   "pen_min": 0.0003478552009079627,
+   "m_needed": Infinity
+  },
+  "IID|house_prices_ames": {
+   "sd_d_med": 0.025157648422116118,
+   "Mk_med": 0.11568194688067383,
+   "tb_range": 0.36068428431249955,
+   "tb_eb_max": 0.035083545189908596,
+   "plug_max": -0.00022714964345871752,
+   "pen_min": 0.001265661780895832,
+   "m_needed": Infinity
+  },
+  "IID|moneyball": {
+   "sd_d_med": 0.022464918052599592,
+   "Mk_med": 0.08753513027654283,
+   "tb_range": 0.44334058632042883,
+   "tb_eb_max": 0.04859797955804417,
+   "plug_max": -0.00028187036732508434,
+   "pen_min": 0.0023109295151436185,
+   "m_needed": Infinity
+  },
+  "IID|qsar_tid_11": {
+   "sd_d_med": 0.025312149908589654,
+   "Mk_med": 0.131183718920252,
+   "tb_range": 0.18159598443178546,
+   "tb_eb_max": 0.014662108707054044,
+   "plug_max": -6.372732403983402e-05,
+   "pen_min": 0.0010559359070651067,
+   "m_needed": Infinity
+  }
+ },
+ "repro": {
+  "exact_vs_recheck": [
+   100,
+   100
+  ],
+  "tol_vs_stored": [
+   100,
+   100
+  ]
+ },
+ "harmful_flags": {
+  "vec5_eb_pop_sigS": [],
+  "vec5_bins_eb_pop": [],
+  "vec5_bins_batch": [],
+  "vec5_union_batch": [],
+  "vec5_clip_batch": []
+ }
+}

@@ -31,6 +31,27 @@ SABER-X/CMM locks and results are untouched (C0-01 guard).
 - W3b variants (D-033 follow-up, registered before the full read): clipped-direction batch deploys 20/20 bike units, 0
   harmful (median .0032–.0036; with declared sigma .0059); range-scaled population variants 0 deployments everywhere.
 
+## W5 next batch (2026-12-17; DEVELOPMENT, second use of dev tasks): `results/w5/FINDINGS.md`
+| test | result |
+|---|---|
+| W5-01 T5-EB lemma coverage | PASS (0 misses / 16 000 draws) |
+| W5-02 primary harm | PASS (0) |
+| W5-03 primary utility | NEG (0 deployments) |
+| W5-04 R3-03 replica | NEG (0/8) |
+| W5-05 secondary harm | PASS (0 / 60 deployments) |
+| W5-06 diagnostics | REPORTED |
+| W5-07 reproduction | PASS (100/100 exact) |
+
+Summary:
+- GATE_W5_VALID PASS, GATE_W5_UTILITY FAIL. Over the 7 W5 tests: 4 PASS, 2 NEG, 1 REPORTED.
+- Population arms are NEG even with EB constants (t_b 6–10× smaller). m_needed on bike ≈ 1.3–1.7·10⁵ unlabeled target
+  rows vs 1296.
+- Batch arms STRONG_POS on bike only (E3 and E3b, 10/10 deployments each, 0 harm). The bins φ gives the most:
+  .0065–.0073 ≈ 65–70% of the best candidate.
+- Warm-start finding: cvxpy re-used the Clarabel solver, so results depended on solve history at ~1e-7.
+  - Fixed with `warm_start=False`.
+  - W3 re-run with the final code: 0 decision changes (`results/w3/RECHECK_FINAL_CODE.md`).
+
 ## Post-hoc diagnostic (2026-12-17, not registered): `results/w3_diag/DIAG.md`
 - Temporal (bike, wind): the population term 2t_b‖a‖₁ + t_Q‖a‖₁² is .33 (bike, m ≈ 1300) to .54 (wind, m ≈ 490). The best
   plug-in gain is only .0073–.0093 (bike) and .0006–.0009 (wind). All other penalties together are ≈ .006–.015.

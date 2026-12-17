@@ -5,3 +5,6 @@
 - VEC-P4: Tối ưu vận hành: screened_lower tương đương bit với betting V6 (A0-26b); optimizer ε-block > 256 dòng dùng hằng số → bộ nhớ 10.5 GB → 325 MB, 34 → 11 s/unit, LCB lệch ≤ 4.6e-12.
 - VEC-P5 (W3b, khám phá): batch mode + kẹp hướng ứng viên triển khai 20/20 unit bike, 0 hại (gain ≈ ⅓ ứng viên tốt nhất).
 Nguồn: research_v7/vector/{STATUS_VECTOR.md, results/w2/REPORT_full.md, results/w3/REPORT_full.md, reports/theorems.md}.
+- VEC-P6 (W5): Bổ đề T5-EB (Bernstein + cận phương sai chỉ từ covariate) hợp lệ (0 trượt / 16 000 lần rút trên 8 task thật) và chặt hơn T5 6–10×.
+- VEC-P7 (W5, dev): φ theo bin quantile của F gấp đôi gain batch trên bike (.0065/.0073 vs .0036/.0032), 10/10 triển khai, 0 hại.
+- VEC-P8 (W5): warm_start=False làm kết quả độc lập lịch sử giải; W3 chạy lại: 0 quyết định đổi.

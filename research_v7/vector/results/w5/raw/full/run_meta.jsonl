@@ -1,0 +1,2 @@
+{"job": "w5", "module": "w5_batch", "level": "full", "n_units": 132, "todo": 132, "head": "d794a6c89e49df4e8d5a3beec1f358390dec5af8", "workers": 4, "python": "3.13.18", "shard": null, "versions": {"numpy": "2.5.5", "scipy": "1.18.1", "cvxpy": "1.9.4"}, "start": "2026-12-17T06:03:44Z"}
+{"end": "2026-12-17T06:08:30Z", "wall_s": 286.3}

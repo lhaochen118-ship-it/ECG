@@ -260,3 +260,9 @@ W2 GATE PASS (20 PASS, V2-06 NEG, 2 REPORT_ONLY), W3 GATE FAIL (R3-03, R3-05 NEG
 khoá. Sửa vận hành sau full (optimizer O(m²) → O(mK), runner chống OOM) → khoá lại tất cả với relock_note (quyết định
 giống hệt). Chẩn đoán hậu kiểm W3 (không đăng ký): số hạng population chặn mọi triển khai trên temporal. W4 cần ≥ 12
 family mới (chỉ có 2: 44974, 44975) → chờ chủ dự án. Chủ dự án yêu cầu (2026-12-17) lưu toàn bộ kết quả lên nhánh `V8`.
+
+## D-036 (2026-12-17) — VECTOR W5 (đợt ý tưởng tiếp, chủ dự án: "Chạy đợt ý tưởng tiếp"; ý tưởng mới lên nhánh V8)
+W5 đăng ký + khoá trước full (dev, dùng lần 2 task W3): T5-EB (primary), φ bin của F, union, chẩn đoán. Kết quả: VALID
+PASS, UTILITY FAIL; population NEG (m_needed ≈ 1e5), batch bins STRONG_POS trên bike (một dataset). Smoke phát hiện cvxpy
+warm start → sửa warm_start=False, khoá lại W0–W3 (relock_note), chạy lại W3 full: 0 quyết định đổi. Amendment W5-A1
+(tái lập, trước screening). Mọi kết quả và ý tưởng mới lưu trên nhánh `V8` (và nhánh làm việc).
