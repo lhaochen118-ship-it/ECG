@@ -1,0 +1,30 @@
+real|E3|bike_sharing_dc|0 m 1296 best plug-in 0.0093 pen [0.0048 0.0026 0.0027 0.0045] pop 0.3297 lcb -0.3351
+real|E3|bike_sharing_dc|1 m 1286 best plug-in 0.0091 pen [0.0043 0.0029 0.003  0.005 ] pop 0.3310 lcb -0.3371
+real|E3|bike_sharing_dc|2 m 1286 best plug-in 0.0073 pen [0.0029 0.0024 0.0026 0.004 ] pop 0.3310 lcb -0.3356
+real|E3|wind_ireland|0 m 490 best plug-in 0.0007 pen [0.0019 0.001  0.0013 0.0026] pop 0.5362 lcb -0.5421
+real|E3|wind_ireland|1 m 489 best plug-in 0.0006 pen [0.0017 0.0013 0.0014 0.0032] pop 0.5367 lcb -0.5438
+real|E3|wind_ireland|2 m 490 best plug-in 0.0007 pen [0.0015 0.0013 0.0015 0.0032] pop 0.5362 lcb -0.5430
+real|E3b|bike_sharing_dc|0 m 1296 best plug-in 0.0076 pen [0.0036 0.0027 0.0029 0.0045] pop 0.3297 lcb -0.3358
+real|E3b|bike_sharing_dc|1 m 1296 best plug-in 0.0081 pen [0.0043 0.0027 0.0029 0.0046] pop 0.3297 lcb -0.3361
+real|E3b|bike_sharing_dc|2 m 1296 best plug-in 0.0088 pen [0.0049 0.0029 0.003  0.0051] pop 0.3297 lcb -0.3368
+real|E3b|wind_ireland|0 m 488 best plug-in 0.0006 pen [0.0025 0.001  0.0014 0.0028] pop 0.5373 lcb -0.5444
+real|E3b|wind_ireland|1 m 490 best plug-in 0.0007 pen [0.0011 0.0011 0.0013 0.0028] pop 0.5362 lcb -0.5419
+real|E3b|wind_ireland|2 m 490 best plug-in 0.0009 pen [0.0016 0.0014 0.0015 0.0034] pop 0.5362 lcb -0.5432
+real|IID|moneyball|0 m 44 best plug-in 0.0000 pen [0. 0. 0. 0.] pop 0.0000 lcb 0.0000
+real|IID|moneyball|1 m 86 best plug-in 0.0000 pen [0. 0. 0. 0.] pop 0.0000 lcb 0.0000
+real|IID|moneyball|2 m 57 best plug-in 0.0000 pen [0. 0. 0. 0.] pop 0.0000 lcb 0.0000
+real|IID|diamonds|0 m 4045 best plug-in 0.0000 pen [0. 0. 0. 0.] pop 0.0000 lcb 0.0000
+real|IID|diamonds|1 m 4045 best plug-in 0.0000 pen [0. 0. 0. 0.] pop 0.0000 lcb 0.0000
+real|IID|diamonds|2 m 4045 best plug-in 0.0000 pen [0. 0. 0. 0.] pop 0.0000 lcb 0.0000
+real|IID|house_prices_ames|0 m 109 best plug-in 0.0000 pen [0. 0. 0. 0.] pop 0.0000 lcb 0.0000
+real|IID|house_prices_ames|1 m 109 best plug-in 0.0000 pen [0. 0. 0. 0.] pop 0.0000 lcb 0.0000
+real|IID|house_prices_ames|2 m 109 best plug-in 0.0000 pen [0. 0. 0. 0.] pop 0.0000 lcb 0.0000
+real|IID|employee_salaries|0 m 692 best plug-in 0.0000 pen [0. 0. 0. 0.] pop 0.0000 lcb 0.0000
+real|IID|employee_salaries|1 m 692 best plug-in 0.0000 pen [0. 0. 0. 0.] pop 0.0000 lcb 0.0000
+real|IID|employee_salaries|2 m 692 best plug-in 0.0000 pen [0. 0. 0. 0.] pop 0.0000 lcb 0.0000
+real|IID|qsar_tid_11|0 m 430 best plug-in 0.0000 pen [0. 0. 0. 0.] pop 0.0000 lcb 0.0000
+real|IID|qsar_tid_11|1 m 430 best plug-in 0.0000 pen [0. 0. 0. 0.] pop 0.0000 lcb 0.0000
+real|IID|qsar_tid_11|2 m 430 best plug-in 0.0000 pen [0. 0. 0. 0.] pop 0.0000 lcb 0.0000
+real|IID|california_housing|0 m 1548 best plug-in 0.0000 pen [0. 0. 0. 0.] pop 0.0000 lcb 0.0000
+real|IID|california_housing|1 m 1548 best plug-in 0.0000 pen [0. 0. 0. 0.] pop 0.0000 lcb 0.0000
+real|IID|california_housing|2 m 1548 best plug-in 0.0000 pen [0. 0. 0. 0.] pop 0.0000 lcb 0.0000

@@ -24,12 +24,27 @@ SABER-X/CMM locks and results are untouched (C0-01 guard).
 
 ## What is negative (reported as run)
 - V2-06: M2 power .708 < .8 at n_V = 500 (reaches .988 at n_V = 1000 in E2E).
-- R3-03: the PRIMARY (population mode, coord, R = 2||theta_S||, eps .02) deployed 0/100 real units; the whole R x eps grid
+- R3-03 (needs ≥ 5/8 task medians > 0; got 0/8): the PRIMARY (population mode, coord, R = 2||theta_S||, eps .02) deployed 0/100 real units; the whole R x eps grid
   (12 arms), vec_ball, vec_const_phi also 0 deployments. vec_batch deploys on bike_sharing only (median TE gain .0036/.0033
   vs scalar_V5 .0103, CMM .0103, oracle candidate .0103).
 - R3-05: primary never beats unconditional retrain_HS (which is >= 0 median on 9/10 design-tasks).
 - W3b variants (D-033 follow-up, registered before the full read): clipped-direction batch deploys 20/20 bike units, 0
   harmful (median .0032–.0036; with declared sigma .0059); range-scaled population variants 0 deployments everywhere.
+
+## Post-hoc diagnostic (2026-12-17, not registered): `results/w3_diag/DIAG.md`
+- Temporal (bike, wind): the population term 2t_b‖a‖₁ + t_Q‖a‖₁² is .33 (bike, m ≈ 1300) to .54 (wind, m ≈ 490). The best
+  plug-in gain is only .0073–.0093 (bike) and .0006–.0009 (wind). All other penalties together are ≈ .006–.015.
+- IID (6 tasks): the V-estimated gain is ≤ 0 for every candidate, so abstaining is the correct decision.
+
+## Document map
+- `ALL_TESTS_VECTOR.md`: all 68 tests with registry pass conditions and results.
+- `HYPOTHESES_AND_REASONING_VECTOR.md`: hypotheses, decisions, incidents, environment.
+- `PAPER_NOTES_VECTOR.md`: claims → theorems → code → evidence.
+- `HANDOFF_VECTOR.md`: how to continue and reproduce.
+- `NEXT_BATCH_VECTOR.md`: next experiments.
+- `claims.json`: claims ledger.
+- Chat archive: `docs/chat_archive/SESSION_2026-12-16_VECTOR*.md`.
+- Session-wide index: `docs/SESSION_INDEX_V8.md`.
 
 ## D-033 classification
 - VECTOR on synthetic / semi-synthetic structured shift: STRONG_POS.

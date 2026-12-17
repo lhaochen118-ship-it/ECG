@@ -11,3 +11,8 @@
 7. W4: obtain >= 12 fresh task families (owner), or redefine W4 on time-split holdouts of the 2 untouched families + new
    OpenML regression tasks with a frozen manifest.
 8. Ops: estimate unit cost from n (diamonds cost 6 was the slowest unit); shard W3 full on Kaggle only if > 20 min locally.
+9. Measure sd(d_k) and sd(d_k d_l) on M for bike/wind first: this decides whether an EB population bound can ever beat the
+   plug-in gain (DIAG: even a 10x shrink leaves .033 > .009 on bike).
+10. Direction-wise betting CS for b (reuse V6/V7 betting with clipped directions, the confirmed V7 X6 ingredient) instead of
+    the Gaussian noise ball; keep the structural R/eps terms.
+11. Benchmarks with genuine structural shift (WILDS regression / multi-domain time series) where pooling should pay.

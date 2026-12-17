@@ -26,6 +26,10 @@
 - No split leakage (assert_disjoint + check_isolation in every unit); X3 CMM replay 100/100 (exact rng stream).
 - Verdict: method limitation, not bug.
 
+## Post-hoc diagnostic
+`python research_v7/vector/results/w3_diag/diag_lcb.py` (~2 min). It splits the LCB into its terms on 30 real units.
+Result: the population term is 35–900× the plug-in gain on temporal tasks; on IID tasks the plug-in gain is ≤ 0 (`DIAG.md`).
+
 ## Reproduce
 ```
 cd /home/user/ECG
@@ -40,4 +44,4 @@ warn "Solution may be inaccurate" — harmless, certify recomputes the bound in 
 `research_v7/results/X3-DEV/raw/full/X3-DEV.jsonl` (V7 X3 rows) and the V5 data cache.
 
 ## Next steps
-See NEXT_BATCH_VECTOR.md. W4 needs owner input: >= 12 fresh task families (only 44974, 44975 untouched).
+See NEXT_BATCH_VECTOR.md and docs/SESSION_INDEX_V8.md §4. W4 needs owner input: >= 12 fresh task families (only 44974, 44975 untouched).

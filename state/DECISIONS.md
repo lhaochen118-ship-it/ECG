@@ -252,3 +252,11 @@ X5-VARIANTS (khám phá, khoá eedd14f): clip chặt / menu clip STRONG_POS (vù
 fh_eb, cv, fixseq, split MILD_NEG; probe 300/1000 MIXED; coverage PASS; sanity base == X3 PASS. Vì lưới clip được chọn
 sau smoke X4 và task X4 dùng lần 2 → khoá X6-FRESH (4 task CTR23 chưa đụng: kin8nm, pumadyn32nh, naval, sarcos; bỏ cột
 đích phụ đăng ký trước) TRƯỚC khi chạy unit nào. Kết quả: `research_v7/results/X6-FRESH/REPORT.md`.
+
+## D-035 (2026-12-16/17) — VECTOR V7.0 chạy W0–W3; W4 dừng; lưu toàn bộ lên nhánh V8
+Gói ECG_VECTOR_Research_Execution_V7.0 chạy dưới `research_v7/vector/` (khoá giao thức trước mỗi full). W0 6/6, W1 28/28,
+W2 GATE PASS (20 PASS, V2-06 NEG, 2 REPORT_ONLY), W3 GATE FAIL (R3-03, R3-05 NEG). Sau screening W3 (MILD_NEG) đăng ký
+4 biến thể W3b (addendum, khoá lại TRƯỚC khi đọc full; gate giữ nguyên). Hình học chính coord chọn bằng dev probe trước
+khoá. Sửa vận hành sau full (optimizer O(m²) → O(mK), runner chống OOM) → khoá lại tất cả với relock_note (quyết định
+giống hệt). Chẩn đoán hậu kiểm W3 (không đăng ký): số hạng population chặn mọi triển khai trên temporal. W4 cần ≥ 12
+family mới (chỉ có 2: 44974, 44975) → chờ chủ dự án. Chủ dự án yêu cầu (2026-12-17) lưu toàn bộ kết quả lên nhánh `V8`.

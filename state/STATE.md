@@ -6,7 +6,9 @@
 >
 > - **research_v7 / SABER-X + CMM (2026-12-16): `research_v7/STATUS_V7.md`, `research_v7/HANDOFF_V7.md`. V7: 5/5 gate PASS (X0–X4), 39 test: 31 PASS, 1 PARTIAL, 6 REPORTED, 1 NOT_RUN, 0 FAIL. Sau D-033: X5-VARIANTS (clip/menu clip STRONG_POS) + X6-FRESH xác nhận trên 4 task mới (H6a/b/c CONFIRMED, 0 hại); `research_v7/RECLASSIFICATION_V7.md`.**
 >
-> Quyết định mới: D-022..D-034 trong `state/DECISIONS.md`. Việc tiếp theo: `research_v7/HANDOFF_V7.md` §5 + `research_v7/NEXT_BATCH_IDEAS_V7.md`.
+> - **VECTOR V7.0 (2026-12-16/17, nhánh `V8`): `research_v7/vector/STATUS_VECTOR.md`, `HANDOFF_VECTOR.md`, mục lục toàn phiên `docs/SESSION_INDEX_V8.md`. 68 test: 56 PASS, 3 NEG, 4 report-only, 5 chưa chạy (W4). W3 gate FAIL.**
+>
+> Quyết định mới: D-022..D-035 trong `state/DECISIONS.md`. Việc tiếp theo: `research_v7/HANDOFF_V7.md` §5 + `research_v7/NEXT_BATCH_IDEAS_V7.md`.
 
 # STATE (cập nhật 2026-12-12 09:20 UTC — mọi job đã xong; loop dừng)
 

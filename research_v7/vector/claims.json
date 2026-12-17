@@ -43,6 +43,12 @@
    "claim": "Confirmatory W4",
    "evidence": "not run",
    "status": "BLOCKED: W3 FAIL and only 2 fresh families (44974, 44975)"
+  },
+  {
+   "id": "VEC-C8",
+   "claim": "Real-data null of the primary is explained by the population term (range-Hoeffding T5) on temporal tasks and by non-positive V-estimated gains on IID tasks",
+   "evidence": "results/w3_diag/DIAG.md (post-hoc, 30 units): pop term .33-.54 vs best plug-in .0006-.0093; IID plug-in <= 0 for all candidates",
+   "status": "SUPPORTED (post-hoc diagnostic, not registered)"
   }
  ]
 }

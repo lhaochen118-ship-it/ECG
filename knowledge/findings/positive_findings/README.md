@@ -24,3 +24,4 @@ Dòng nghiên cứu mới → tạo file mới cùng tên ở cả hai thư mụ
 - **Hàm ý:** làm gì tiếp / dùng ở đâu
 - **Nguồn:** `<đường dẫn>` §
 ```
+- ECG VECTOR (2026-12-16/17): `ecg_vector.md`

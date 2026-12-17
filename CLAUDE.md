@@ -1,7 +1,7 @@
 # CLAUDE.md — ECG (EGC v2.0: Evidence-Gated Consolidation)
 
 Đọc theo thứ tự, chỉ mở đúng phần cần (T1):
-0. **VECTOR (2026-12-16, sau V7): `research_v7/vector/STATUS_VECTOR.md` + `HANDOFF_VECTOR.md` (W0 6/6, W1 28/28, W2 GATE PASS 20/21, W3 GATE FAIL: primary 0 deploy trên real; W4 chưa chạy — cần ≥12 family mới).**
+0. **Mục lục toàn phiên V3→VECTOR (nhánh `V8`): `docs/SESSION_INDEX_V8.md`.** VECTOR (2026-12-16, sau V7): `research_v7/vector/STATUS_VECTOR.md` + `HANDOFF_VECTOR.md` (W0 6/6, W1 28/28, W2 GATE PASS 20/21, W3 GATE FAIL: primary 0 deploy trên real — chẩn đoán `results/w3_diag/DIAG.md`; W4 chưa chạy — cần ≥12 family mới).**
    Trước đó (2026-12-16): `research_v7/HANDOFF_V7.md` + `research_v7/STATUS_V7.md` (SABER-X + CMM, 5/5 gate PASS; sau D-033: X5 biến thể + X6 xác nhận mới, `research_v7/RECLASSIFICATION_V7.md`; tái lập `research_v7/REPRODUCE_V7.md`, paper `research_v7/PAPER_NOTES_V7.md`); trước đó `research_v6/HANDOFF_V6.md` + `research_v6/STATUS_V6.md` (SABER V6.0); trước đó `research_v5/HANDOFF_V5.md` + `research_v5/STATUS_V5.md`** (V3→V4→V5.1, toàn bộ kết quả, giả thuyết, hướng tiếp).
 1. File này. 1b. `docs/HANDOFF.md` (chuyển giao đầy đủ: kết quả, giả thuyết, suy luận, việc tiếp) + `docs/DIRECTION_B_STRONGER_MEMORY.md` (hướng b). 2. `state/STATE.md` (3 việc tiếp theo + blocker). 3. `docs/IMPLEMENTATION_PLAN.md` (chia việc, luồng,
    slot). 4. `docs/OPS_PLAYBOOK.md` (bài học → cơ chế trong code). 5. Kế hoạch gốc: `docs/plan/` (RESEARCH_MASTER_PLAN,
