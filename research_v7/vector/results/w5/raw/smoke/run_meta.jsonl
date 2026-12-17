@@ -1,0 +1,2 @@
+{"job": "w5", "module": "w5_batch", "level": "smoke", "n_units": 6, "todo": 6, "head": "4d35d527f54706c3a8165e3c6029577e1ff085de", "workers": 4, "python": "3.13.18", "shard": null, "versions": {"numpy": "2.5.5", "scipy": "1.18.1", "cvxpy": "1.9.4"}, "start": "2026-12-17T05:57:14Z"}
+{"end": "2026-12-17T05:57:28Z", "wall_s": 14.4}

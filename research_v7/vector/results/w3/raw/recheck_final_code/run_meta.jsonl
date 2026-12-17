@@ -1,0 +1,2 @@
+{"job": "w3", "module": "w3_replay", "level": "full", "n_units": 112, "todo": 112, "head": "4d35d527f54706c3a8165e3c6029577e1ff085de", "workers": 4, "python": "3.13.18", "shard": null, "versions": {"numpy": "2.5.5", "scipy": "1.18.1", "cvxpy": "1.9.4"}, "start": "2026-12-17T05:50:42Z"}
+{"end": "2026-12-17T05:56:33Z", "wall_s": 351.5}

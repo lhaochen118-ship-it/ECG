@@ -1,0 +1,272 @@
+{
+ "level": "smoke",
+ "errors": 0,
+ "tests": {
+  "W5-01": false,
+  "W5-02": true,
+  "W5-03": false,
+  "W5-04": false,
+  "W5-05": true,
+  "W5-06": "REPORTED",
+  "W5-07": true
+ },
+ "gate_valid": false,
+ "gate_utility": false,
+ "classes": {
+  "vec5_eb_pop": "NEG",
+  "vec5_eb_pop_sigS": "NEG",
+  "vec5_bins_eb_pop": "NEG",
+  "vec5_bins_batch": "POS",
+  "vec5_union_batch": "POS",
+  "vec5_clip_batch": "POS"
+ },
+ "arms": {
+  "vec5_eb_pop": {
+   "E3|bike_sharing_dc": {
+    "n": 1,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "E3b|wind_ireland": {
+    "n": 1,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|moneyball": {
+    "n": 1,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   }
+  },
+  "vec5_eb_pop_sigS": {
+   "E3|bike_sharing_dc": {
+    "n": 1,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "E3b|wind_ireland": {
+    "n": 1,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|moneyball": {
+    "n": 1,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   }
+  },
+  "vec5_bins_eb_pop": {
+   "E3|bike_sharing_dc": {
+    "n": 1,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "E3b|wind_ireland": {
+    "n": 1,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|moneyball": {
+    "n": 1,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   }
+  },
+  "vec5_bins_batch": {
+   "E3|bike_sharing_dc": {
+    "n": 1,
+    "deploys": 1,
+    "harmful": 0,
+    "median": 0.006815870827660533,
+    "mean": 0.006815870827660533
+   },
+   "E3b|wind_ireland": {
+    "n": 1,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|moneyball": {
+    "n": 1,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   }
+  },
+  "vec5_union_batch": {
+   "E3|bike_sharing_dc": {
+    "n": 1,
+    "deploys": 1,
+    "harmful": 0,
+    "median": 0.0036583075300147846,
+    "mean": 0.0036583075300147846
+   },
+   "E3b|wind_ireland": {
+    "n": 1,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|moneyball": {
+    "n": 1,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   }
+  },
+  "vec5_clip_batch": {
+   "E3|bike_sharing_dc": {
+    "n": 1,
+    "deploys": 1,
+    "harmful": 0,
+    "median": 0.003956671415162268,
+    "mean": 0.003956671415162268
+   },
+   "E3b|wind_ireland": {
+    "n": 1,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   },
+   "IID|moneyball": {
+    "n": 1,
+    "deploys": 0,
+    "harmful": 0,
+    "median": 0.0,
+    "mean": 0.0
+   }
+  }
+ },
+ "lemma": {
+  "IID|moneyball": {
+   "miss": 0,
+   "reps": 100,
+   "miss_b": 0,
+   "miss_q": 0,
+   "tb_eb": 0.06115913300716759,
+   "tb_range": 0.5676937729163534,
+   "sd_d": [
+    0.014195500070541373,
+    0.019400651882903634,
+    0.03858617615816262
+   ],
+   "Mk": [
+    0.0421225209317232,
+    0.07655868546168737,
+    0.1147212714985751
+   ],
+   "m": 44,
+   "cp_upper": 0.029513049607039925
+  },
+  "E3b|wind_ireland": {
+   "miss": 0,
+   "reps": 100,
+   "miss_b": 0,
+   "miss_q": 0,
+   "tb_eb": 0.018099953703462044,
+   "tb_range": 0.17388708070756573,
+   "sd_d": [
+    0.029492167152580535,
+    0.029437452628970073,
+    0.052013908376233174,
+    0.03506768109721179
+   ],
+   "Mk": [
+    0.11845568864438111,
+    0.12914144649926676,
+    0.1867135440625194,
+    0.14214706793878232
+   ],
+   "m": 488,
+   "cp_upper": 0.029513049607039925
+  },
+  "E3|bike_sharing_dc": {
+   "miss": 0,
+   "reps": 100,
+   "miss_b": 0,
+   "miss_q": 0,
+   "tb_eb": 0.01836673694448008,
+   "tb_range": 0.10670253236888008,
+   "sd_d": [
+    0.07429208073901192,
+    0.049659923678651,
+    0.07747884067287444,
+    0.05554493314885053
+   ],
+   "Mk": [
+    0.35042250092643695,
+    0.3618440725695921,
+    0.38860229836783217,
+    0.3818507843183182
+   ],
+   "m": 1296,
+   "cp_upper": 0.029513049607039925
+  }
+ },
+ "diag": {
+  "E3|bike_sharing_dc": {
+   "sd_d_med": 0.043665358303620255,
+   "Mk_med": 0.37184742844395513,
+   "tb_range": 0.10670253236888008,
+   "tb_eb_max": 0.017351273602166078,
+   "plug_max": 0.009296978232826035,
+   "pen_min": 0.001397612634337939
+  },
+  "E3b|wind_ireland": {
+   "sd_d_med": 0.03333373255444688,
+   "Mk_med": 0.13564425721902454,
+   "tb_range": 0.17388708070756573,
+   "tb_eb_max": 0.017587591104447516,
+   "plug_max": 0.0006227299245687545,
+   "pen_min": 0.005739425933098589
+  },
+  "IID|moneyball": {
+   "sd_d_med": 0.019772153246378994,
+   "Mk_med": 0.07655868546168737,
+   "tb_range": 0.5676937729163534,
+   "tb_eb_max": 0.062225092254343736,
+   "plug_max": -9.54732438567701e-05,
+   "pen_min": 0.0018250967528215664
+  }
+ },
+ "repro": {
+  "exact_vs_recheck": [
+   3,
+   3
+  ],
+  "tol_vs_stored": [
+   3,
+   3
+  ]
+ },
+ "harmful_flags": {
+  "vec5_eb_pop_sigS": [],
+  "vec5_bins_eb_pop": [],
+  "vec5_bins_batch": [],
+  "vec5_union_batch": [],
+  "vec5_clip_batch": []
+ }
+}

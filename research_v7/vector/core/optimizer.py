@@ -90,7 +90,8 @@ def conic_solve(p, bh):
             obj = obj - 2 * cp.norm(E @ a, 1)
         prob = cp.Problem(cp.Maximize(obj), prob.constraints)
     try:
-        prob.solve(solver=cp.CLARABEL)
+        prob.solve(solver=cp.CLARABEL, warm_start=False)   # cvxpy default warm_start=True re-uses the Clarabel
+                                                            # solver via update(): solutions then depend on solve history
     except Exception:                                  # solver failure => no conic proposal (fail closed upstream)
         return None
     if a.value is None or not np.all(np.isfinite(a.value)):
