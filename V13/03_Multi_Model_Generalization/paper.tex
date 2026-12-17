@@ -1,0 +1,177 @@
+\documentclass{article}
+\usepackage[preprint,nonatbib]{neurips_2026}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,hyperref}
+\hypersetup{hidelinks,pdftitle={Risk-Controlled Model Mixtures on a Finite Batch}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathcal R}
+\title{Risk-Controlled Model Mixtures on a Finite Batch\\A Concave Certificate for Continuous Search}
+\author{ECG research project\\Multi-model generalization \quad V13 \quad Research draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+A team buys a few labels before deciding how much to replace an incumbent predictor with an ensemble on the unreviewed cases. We optimize the actual masses assigned to the candidate predictors. A power inequality for a mixture of audit martingales yields a concave objective with simultaneous bounds on the probability and expected magnitude of a shortfall. A tangent provides an a posteriori bound on optimization error. With 24 paid labels on selected batches of 128, continuous search improves net utility over a matched directional grid on all 32 development and six additional classification tasks. An independently audited mean remains a strong reference. Adding it as a redundant evidence channel and increasing the step to the certified boundary gives a mean improvement of 0.000299 on the additional tasks, with a 95\% task bootstrap interval of $[-0.000359,0.001204]$. The evidence supports continuous search within a fixed audit design. The choice of design remains consequential.
+\end{abstract}
+\section{A decision on the cases left behind}
+Each item $i$ has a fixed but hidden class $y_i$, a public incumbent probability vector $F_i$, and $K$ public alternatives $C_{ik}$. A queried case is resolved and leaves the batch. Write $\R_t$ for the $n-t$ unreviewed cases. Using the observed prefix, choose $x\in\mathcal X=\{x\ge0:\mathbf 1^\top x\le1\}$. Predict $P_i=F_i+\sum_k x_k(C_{ik}-F_i)$ for $i\in\R_t$. Let
+\[
+ \ell(p,y)=\tfrac12\|p-e_y\|^2,\quad G=\frac1n\sum_{i\in\R_t}[\ell(F_i,y_i)-\ell(P_i,y_i)],\quad U=G-ct/n .
+\]
+Our denominator is the initial batch size. The incumbent costs zero. For any fixed batch we want $\Pr(x\ne0,G\le0)\le\alpha$ and $\E[(-G)_+]\le\beta$ over audit randomness. Even a safe switch can lose money. These targets exclude the cost of training candidates and do not guarantee performance on future arrivals.
+
+\paragraph{What changes from V12.}
+Our earlier power bound covered post-audit directions but searched a finite grid and controlled loss for a proposed step. We put the step inside the certificate, control the shortfall relative to a positive margin, and optimize that margin over the closed sub-simplex. We can therefore distinguish optimization error from the loss of information caused by sharing a single audit across many models.
+\newpage
+\section{From one audit to a simultaneous margin}
+Let $v_{ik}=C_{ik}-F_i$, $q_{ik}=\|v_{ik}\|^2/2$ and $d_{ik}=\langle e_{y_i}-F_i,v_{ik}\rangle-q_{ik}$. Denote the remaining sums by $Q_k,D_k$ and set $B_{kl}=\frac12\sum_{i\in\R_t}\langle v_{ik},v_{il}\rangle$. Expanding the square gives
+\begin{equation}
+ nG=x^\top(D+Q)-x^\top Bx,\qquad B\succeq0. \label{eq:gain}
+\end{equation}
+Only $D$ is hidden. Fix positive sampling weights $w_i$, positive stakes $\eta_k$ and $\rho\in\{0,1\}$ before seeing outcomes, so that $1+\eta_k(d_{ik}(y)+\rho q_{ik})/w_i>0$ for every class. At step $j$, sample $I_j$ with probability $w_i/H_j$ on the remaining set, where $H_j$ is its weight sum. Write $Q_{j-1,k}$ for the public total just before that draw and define
+\[
+ A_{jk}=H_j/\eta_k+\sum_{\ell=j}^t d_{I_\ell k}+\rho Q_{j-1,k},\quad
+ W_{tk}(r)=\prod_{j=1}^t
+ \frac{1+\eta_k(d_{I_jk}+\rho q_{I_jk})/w_{I_j}}{(\eta_k/H_j)(A_{jk}+r)} .
+\]
+Fix a strictly positive prior $\pi$ summing to one. At $t>0$ use $a_k=\log W_{tk}(0)$, $z_k=(\sum_j 1/A_{jk})^{-1}$, $p=t/(t+1)$ and $b_k=(\pi_k e^{a_k})^{1/(t+1)}z_k^p$. Define $S(x)=\sum_k b_k x_k^p$, $Z=x^\top z$, $d=x^\top D$.
+\begin{lemma}[Simultaneous capital bound]
+$W_t=\sum_k\pi_k W_{tk}(D_k)$ is a positive unit-mean martingale in the revealed history. For every nonzero $x\in\mathcal X$,
+\[
+ W_t\ \ge\ S(x)^{t+1}/(Z+d/t)^t .
+\]
+\end{lemma}
+\begin{proof}
+At the moving truth the suffix plus $D_k$ is exactly the total before draw $j$. The denominator of each factor equals its conditional expected numerator. Previous factors are unchanged when the remainder shrinks. Strict positivity and $\rho q\ge0$ imply $A_{jk}>0$ by bounding suffix adjusted gains below by minus their total weights divided by $\eta_k$. Likewise $A_{jk}+D_k>0$. AM--GM on the factors $1+D_k/A_{jk}$ gives $W_{tk}(D_k)\ge e^{a_k}r_k^{-t}$ for $r_k=1+D_k/(tz_k)>0$. Apply H\"older to
+\[
+ S(x)=\sum_k(\pi_ke^{a_k}r_k^{-t})^{1/(t+1)}(x_kz_kr_k)^p
+ \le W_t^{1/(t+1)}(Z+d/t)^p .
+\]
+This inequality holds for the whole set on the same path.
+\end{proof}
+Define the observable margin in total gain units
+\begin{equation}
+ L(x)=(Q-tz)^\top x-x^\top Bx+
+ \min\{t\alpha^{1/t}S(x)^{1/p},\ (t+1)(n\beta)^{1/(t+1)}S(x)\}. \label{eq:objective}
+\end{equation}
+Both $L(0)$ and $G(0)$ are zero. At $t=0$ we keep the incumbent and set the margin to zero. For any positive release we require $L(x)\ge0$.
+\newpage
+\section{Risk, geometry and computation}
+\begin{theorem}[Adaptive choice at a bounded stopping time]
+For any bounded stopping time $T\le n$ with no access to future draws and any prefix-measurable choice $x$, 
+\[
+ \Pr(x\ne0,G\le L(x)/n)\le\alpha,\quad
+ \E[(L(x)/n-G)_+]\le\beta,\quad
+ \E U\ge \E[(L(x)-cT)/n]-\beta .
+\]
+In particular, the release rule gives both original risk bounds.
+\end{theorem}
+\begin{proof}
+Let $h$ be the minimum in (\ref{eq:objective}) and $T_0=h-tZ$. Equation (\ref{eq:gain}) yields $nG-L=d-T_0$. If $d\le T_0$ and $x\ne0$ then $0<Z+d/t\le\alpha^{1/t}S^{1/p}$, so $1\le\alpha W_T$. On the same domain the maximum of $(T_0-d)(Z+d/t)^t$ is $(h/(t+1))^{t+1}$, attained at $Z+d/t=h/(t+1)$. The second branch thus gives $(L/n-G)_+\le\beta W_T$. These bounds extend trivially to the relevant zero events. Bounded optional stopping gives $\E W_T=1$. Subtract the cost and take expectations.
+\end{proof}
+\begin{theorem}[Concavity and a numerical certificate]
+$L$ is concave and continuous on $\mathcal X$. For any supergradient $g$ at $x$,
+\[
+ \max_{\mathcal X}L \le L(x)+\max\{0,\max_k g_k\}-g^\top x .
+\]
+\end{theorem}
+\begin{proof}
+$S$ is concave. To prove concavity of $f=S^{1/p}$ take nonzero $u,v$ and normalize each by its $f$ value. Their convex combination has $S\ge1$. Choosing weights proportional to $f(u),f(v)$ and using positive homogeneity gives $f(u+v)\ge f(u)+f(v)$. Homogeneity yields concavity, including zero by continuity. Intersect the two hypographs and add the concave quadratic. The upper bound maximizes an affine supporting function over $\mathcal X$.
+\end{proof}
+\paragraph{Duplicate invariance.}
+For identical evidence channels with the same stakes and sampling law, split prior mass $\pi$ into $\pi_j$ and the assigned mass $m$ into $m_j$. Then $\sum_j\pi_j^{1-p}m_j^p\le\pi^{1-p}m^p$ by H\"older, with equality at $m_j=m\pi_j/\pi$. Their linear and quadratic terms depend only on $m$. Thus the optimum is unchanged. Reassigning uniform prior after duplication need not preserve it.
+
+\paragraph{Solver.}
+Write $x=su$, $\mathbf1^\top u=1$. At fixed $u$ the objective is $as-bs^2+\min\{ds,es^p\}$, with $b\ge0$ and $d,e>0$. Clip the quadratic maximizer to the first interval ending at $\min(1,(e/d)^{1/(1-p)})$. If the right derivative there is positive, bisect the decreasing derivative on the second interval, including its upper endpoint. Start with the best grid value, then update strictly positive directions by exponentiated supergradient steps. At a kink use a convex combination of active gradients. At zero the homogeneous first branch has a supporting plane obtained at $u$. Retain the smallest upper bound and the best feasible value. The gap measures error in $L$, with floating-point tolerance. We give no rate for these updates.
+\newpage
+\section{Matched evaluation}
+A fixed pre-label router trained on six historical tasks chooses a sampling law and whether to buy exactly 24 labels. It sees the incumbent and the mean challenger. We fix $n=128$, $c=.03$, $\alpha=.01$, $\beta=.00005$. The cost of an opened audit is $.005625$. There is no learned within-audit stop. With three challengers the router opens 20,512 of 30,720 development paths and 3,776 of 5,760 additional paths in the high-disagreement setting. Closed paths contribute zero.
+
+\paragraph{Construction.}
+For each of 32 reused datasets and six additional tasks we use five new group splits, three incumbent families (Extra Trees, random forest, logistic regression), two training regimes and 32 clock draws per setting. Incumbents train on roughly one eighth of feature groups. Challengers use a disjoint eighth (peer) or the half containing the incumbent training set (expanded). The other half supplies the 128 cases with highest average squared disagreement across the nine base pairs, or a random 128. Exponential clocks are paired across designs, which can query different rows. Within a fixed design, all methods see exactly the same labels.
+
+\paragraph{Controls.}
+Grid searches the mean and four tilts per candidate towards its vertex at fractions $.25,.5,.75,1$. Every direction receives the same radial optimizer. This is a matched V12-style grid, not a historical comparison of two pipelines. Vertex restricts to a single candidate. Greedy selects with replacement on queried Brier loss for 20 rounds before radial certification. Mean uses a dedicated scalar audit. We pair task averages and resample tasks 50,000 times for descriptive percentile intervals. Paths share cases and clocks. We never use them as independent units of generalization.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+ &\multicolumn{2}{c}{High disagreement}&\multicolumn{2}{c}{Random batches}\\
+Net utility &32 tasks&6 tasks&32 tasks&6 tasks\\ \midrule
+Grid &.024675&.007050&.001501&.002360\\
+Continuous &.025735&.007193&.001629&.002476\\
+Dedicated mean &.027456&.008806&.002953&.003547\\
+Unprotected greedy &.056709&.027644&.011676&.012594\\ \bottomrule
+\end{tabular}
+\end{center}
+On high disagreement, the continuous method gains $.001061$ over Grid on development (95\% interval $[.000474,.001806]$) and $.000143$ on additional tasks ($[.000031,.000332]$). It wins 32/32 and 6/6. The respective mean improvements in $L/n$ are $.000579$ and $.000090$. The largest computed gap per item across the main continuous panels is below $7.82\,10^{-10}$. Unprotected greedy incurs 1,804 and 611 nonpositive releases. Continuous incurs zero and one. The empirical counter tolerates gains up to $10^{-12}$ as nonpositive.
+
+\paragraph{Why the dedicated mean matters.}
+Holding the base audit fixed, the continuous optimizer beats the mean direction (.019207), Vertex (.022928) and Greedy (.024019) on development averages. Yet the dedicated mean wins against it on 25 of 32 tasks. With only the mean monitored under a shared envelope its utility drops from .027456 to .021044. On additional tasks the same change takes .008806 to .007288. Sharing a sampling design can consume the gain from optimizing mixtures.
+\newpage
+\section{An explicit mean channel and a larger certified step}
+After development we froze a second design for the six additional tasks. Add $C_0=\sum_k C_k/K$ as a channel with prior $1/2$ and assign $1/(2K)$ to each original channel. The prediction hull stays fixed. For the same law family, let $w^0$ be dedicated mean weights and $w^+$ the common envelope on the enlarged bank. Use
+\[
+ w_i=\max\{w_i^0,w_i^+/2\},\quad 
+ f_{ik}=\max(10^{-14},-\min_y d_{ik}(y)-\rho q_{ik}),\quad
+ \eta_k=\eta\min(1,\min_i w_i/f_{ik})
+\]
+for original channels, retaining the base stake $\eta<1$ for the mean. This satisfies the positivity condition. Mean mass is spread evenly across the original challengers at release.
+
+\paragraph{Boundary rule.}
+Given a positive maximizer along $u$ with $L>10^{-9}$, increase $s$ towards the largest value in $[0,1]$ satisfying $L(su)\ge0$. The superlevel set is an interval by concavity. Bisect if needed, shrink slightly and recheck feasibility. This deliberately trades margin for step size. Both risk bounds persist, while the numerical gap applies only to the original optimizer. The dedicated mean is given exactly the same option.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+ &\multicolumn{2}{c}{High disagreement}&\multicolumn{2}{c}{Random batches}\\
+Net utility, $K=3$ &32 tasks&6 tasks&32 tasks&6 tasks\\ \midrule
+Mean at boundary &.036023&.013033&.005228&.006070\\
+Base bank at boundary &.037498&.011751&.003820&.004981\\
+Added mean, maximum margin &.028529&.008829&.002562&.003677\\
+Added mean, boundary &.039021&.013332&.004835&.006374\\ \bottomrule
+\end{tabular}
+\end{center}
+On high disagreement, the added mean at the boundary gains $.002999$ over the dedicated mean at the boundary on development ($[.000331,.006283]$). Only 12 of 32 task differences are positive. On additional tasks the gain is $.000299$ ($[-.000359,.001204]$, four wins). The new policy incurs two and one nonpositive releases, with mean downside $7.87\,10^{-7}$ and $1.27\,10^{-7}$. The dedicated mean incurs three and one, with mean downside $8.99\,10^{-7}$ and $4.45\,10^{-10}$. Safety bounds do not order the realized severities.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Additional task & Mean boundary & Added mean boundary & Difference\\ \midrule
+Chile & $-.000596$&$-.000955$&$-.000359$\\
+Default (simulated)&$.001592$&$.001790$&$.000198$\\
+ItalyPowerDemand&$-.002698$&$-.003435$&$-.000737$\\
+Mroz&$-.002600$&$-.002583$&$.000017$\\
+OSULeaf&$.084052$&$.086498$&$.002446$\\
+Wells&$-.001551$&$-.001325$&$.000226$\\ \bottomrule
+\end{tabular}
+\end{center}
+Dropping OSULeaf changes mean net utility to $-.001302$ and the paired difference to $-.000131$. In an exploratory control on exactly the same enlarged bank and audited rows, replacing continuous search with Grid reduces utility by $.002434$ on development and $.000800$ on additional tasks. This isolates the value of the search under the new design.
+\newpage
+\section{Scaling, scope and open questions}
+Our aligned scaling study uses the first two splits and eight clock draws per split. Its $K=3$ rows are a subset of the primary evaluation. We fit up to 97 extra variants of nearest neighbors, decision trees, Extra Trees and random forests. These are correlated models. We fix the cases and clocks as $K$ increases, recompute the public gate and weights, and allow the queried rows to change. The table concerns maximum margin on high-disagreement batches.
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+&\multicolumn{3}{c}{Development}&\multicolumn{3}{c}{Additional}\\
+$K$&Grid&Continuous&Mean&Grid&Continuous&Mean\\ \midrule
+3&.023211&.024248&.026241&.006519&.006620&.007938\\
+5&.022400&.023974&.028071&.006588&.006668&.008223\\
+10&.020550&.023185&.028222&.006602&.006928&.009081\\
+20&.018426&.021642&.026221&.006105&.006553&.008800\\
+50&.017357&.021750&.024470&.005658&.006208&.008599\\
+100&.017969&.024065&.027986&.005570&.006286&.008809\\ \bottomrule
+\end{tabular}
+\end{center}
+At $K=100$ the continuous search improves on Grid by 33.9\% on development and 12.9\% on additional tasks. With the boundary rule, adding the mean yields .038349 versus .036764 for the dedicated mean on development. On additional tasks it yields .011562 versus .012658, with only one win, one tie and four losses. At this scale, optimizing the search does not establish a general advantage over one strong channel.
+
+\paragraph{Scope.}
+The main analysis was specified locally before the new splits were scored. The second design followed inspection of development results. Six new tasks are a small sensitivity panel with no adjustment for multiple comparisons. We combine the original train and test partitions of the two sequence datasets and randomly split by feature groups. This is a vector classification experiment, not a forecasting claim. Neither calibration nor these audits validate repeated deployment risk. The full Gram matrix costs quadratic storage in $K$ per audit. Larger libraries warrant matrix-free evaluation. The next priority is a public, outcome-blind way to allocate evidence among diverse channels and the mean, tested on untouched families with dedicated scalar baselines.
+
+\paragraph{Relation to prior work.}
+Greedy ensemble selection \cite{car} motivates a practical control. Limited-label model selection \cite{okan} motivates the budget constraint. Weighted finite-population audits \cite{shekhar} and betting bounds \cite{jang} provide statistical context. Our specific target is the remaining-batch loss of a post-audit mixture. We make no claim to have invented weighted sampling, betting or ensemble selection.
+\begin{thebibliography}{5}
+\bibitem{car} R. Caruana et al. \href{https://www.cs.cornell.edu/~alexn/papers/shotgun.icml04.revised.rev2.pdf}{Ensemble Selection from Libraries of Models}. ICML, 2004.
+\bibitem{okan} P. Okanovic et al. \href{https://proceedings.mlr.press/v258/okanovic25a.html}{All models are wrong, some are useful: Model Selection with Limited Labels}. AISTATS, 2025.
+\bibitem{shekhar} S. Shekhar et al. \href{https://proceedings.mlr.press/v216/shekhar23a.html}{Risk-limiting financial audits via weighted sampling without replacement}. UAI, 2023.
+\bibitem{jang} K. Jang et al. \href{https://proceedings.mlr.press/v195/jang23a.html}{Tighter PAC-Bayes Bounds Through Coin-Betting}. COLT, 2023.
+\bibitem{ecg} ECG project. One Audit for a Continuum of Model Mixtures. Internal V12 technical report, 2026.
+\end{thebibliography}
+\end{document}
