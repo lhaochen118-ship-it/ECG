@@ -33,3 +33,4 @@
     (M_k = 4–9× sd).
   - 15. **W2 M2 power:** scalar_V5 has power 1.0 at n_V = 500 on M2 but no target validity under shift. Investigate a
     hybrid with an explicit shift test (scalar on V certifies the source gain; a covariate-shift CS bounds the transfer).
+16. Optional: re-run W2 full with the final optimizer on Kaggle (14 shards, ~1 h) for a complete decision-equality check (smoke: 0/157 200 changed).
