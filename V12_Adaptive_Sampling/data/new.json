@@ -1,0 +1,38 @@
+[
+  {
+    "repo": "renatopp/arff-datasets",
+    "path": "classification/anneal.arff",
+    "sha": "21e92ff1234668a4a9dc935a81be1b85cab5eeca",
+    "name": "anneal.arff"
+  },
+  {
+    "repo": "renatopp/arff-datasets",
+    "path": "classification/splice.arff",
+    "sha": "ac6657f9823467211b8510ec638228db45c1d891",
+    "name": "splice.arff"
+  },
+  {
+    "repo": "renatopp/arff-datasets",
+    "path": "classification/vote.arff",
+    "sha": "38e6e7102dd81d2b723c4656545b43dcc307b078",
+    "name": "vote.arff"
+  },
+  {
+    "repo": "jbrownlee/Datasets",
+    "path": "haberman.csv",
+    "sha": "1052439cf17511f4af6223a8dd39708a7b4bfdef",
+    "name": "haberman.csv"
+  },
+  {
+    "repo": "jbrownlee/Datasets",
+    "path": "winequality-red.csv",
+    "sha": "35e31a267f40dc5327327270ff2608101b60a7aa",
+    "name": "winequality-red.csv"
+  },
+  {
+    "repo": "jbrownlee/Datasets",
+    "path": "adult-all.csv",
+    "sha": "3c631ac5ebdd3f63eb1d09750ce04d2934fbf698",
+    "name": "adult-all.csv"
+  }
+]
