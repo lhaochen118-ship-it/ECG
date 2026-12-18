@@ -1,0 +1,384 @@
+{
+  "shards": [
+    [
+      1487,
+      41143,
+      40983
+    ],
+    [
+      1475,
+      1053,
+      1067,
+      37
+    ],
+    [
+      40982,
+      1049,
+      151,
+      188
+    ],
+    [
+      182,
+      41146,
+      1489,
+      41027,
+      23381
+    ],
+    [
+      1050,
+      40499,
+      40994,
+      458
+    ]
+  ],
+  "data": {
+    "37": {
+      "source": "https://openml.org/data/v1/download/37/diabetes.arff",
+      "name": "diabetes",
+      "target": "class",
+      "md5": "3cbaa3e54586aa88cf6aacb4033e4470",
+      "sha256": "4eddd5b2b64679e8888348e306520a393d6a28e1ddc9643cfb76fc5d912d6d40",
+      "shape": [
+        768,
+        8
+      ],
+      "classes": [
+        "tested_negative",
+        "tested_positive"
+      ],
+      "matrix_hash": "e463d55e4e1a93f2b0982e8b38ce2453c156e4afd3d1bf00f9cff84528a30913"
+    },
+    "151": {
+      "source": "https://openml.org/data/v1/download/2419/electricity.arff",
+      "name": "electricity",
+      "target": "class",
+      "md5": "8ca97867d960ae029ae3a9ac2c923d34",
+      "sha256": "2d86fbc74c69a5c04bcde0119bce280dd6d8efa0115987edc75b77ccf024d7f2",
+      "shape": [
+        2048,
+        15
+      ],
+      "classes": [
+        "DOWN",
+        "UP"
+      ],
+      "matrix_hash": "094a55f579e9481aeae07194bc657b308e62378d587daff5aee54f35e4b4a266"
+    },
+    "182": {
+      "source": "https://openml.org/data/v1/download/3619/satimage.arff",
+      "name": "satimage",
+      "target": "class",
+      "md5": "72857195d1f6c4c2171c386594f870b2",
+      "sha256": "85a02ca850ecd8a005f746fa4d4dfe543250d8da51ef90590ba9db0f31546850",
+      "shape": [
+        1536,
+        36
+      ],
+      "classes": [
+        "1.",
+        "2.",
+        "3.",
+        "4.",
+        "5.",
+        "7."
+      ],
+      "matrix_hash": "54e3b302f3b0dc5de42f928d2d833b2e57dd11db7216df6260fc83e7853574f2"
+    },
+    "188": {
+      "source": "https://openml.org/data/v1/download/3625/eucalyptus.arff",
+      "name": "eucalyptus",
+      "target": "Utility",
+      "md5": "adaf2938bd76922c010d3d32592bdb80",
+      "sha256": "59a2fe2cb13540ea64a01faba34048209e096bb75a105b9c053950df4f6d678c",
+      "shape": [
+        736,
+        80
+      ],
+      "classes": [
+        "average",
+        "best",
+        "good",
+        "low",
+        "none"
+      ],
+      "matrix_hash": "040adcb69bb641d077a97aed86029e809a0ba2abaf9f9362ab95f5428e1d2128"
+    },
+    "458": {
+      "source": "https://openml.org/data/v1/download/52570/analcatdata_authorship.arff",
+      "name": "analcatdata_authorship",
+      "target": "Author",
+      "md5": "bc8ba9aaf1615e1f0659bd4399a0f151",
+      "sha256": "8674a81705440cfcb458e481300185293c1fe75576c2d86d426b0be8148d4506",
+      "shape": [
+        841,
+        70
+      ],
+      "classes": [
+        "Austen",
+        "London",
+        "Milton",
+        "Shakespeare"
+      ],
+      "matrix_hash": "b915ac4625f1f9cf1c590d33798d7118d81b46fe458f040b0d8ff8734707e4c1"
+    },
+    "1049": {
+      "source": "https://openml.org/data/v1/download/53932/pc4.arff",
+      "name": "pc4",
+      "target": "c",
+      "md5": "907e332da09127c2b25620051ff7dbd3",
+      "sha256": "a257bbf9d05df9b6a12675e5a74da2b138c59591f24bc3866c68f8abc67624c1",
+      "shape": [
+        1458,
+        37
+      ],
+      "classes": [
+        "FALSE",
+        "TRUE"
+      ],
+      "matrix_hash": "f406c2607b0543b5e80a91104f5ef6c5f9910337c6d48cd43c3b873a3b2f4d84"
+    },
+    "1050": {
+      "source": "https://openml.org/data/v1/download/53933/pc3.arff",
+      "name": "pc3",
+      "target": "c",
+      "md5": "a93c30f6c357d3ee74bccb247b10ef68",
+      "sha256": "2ef1d5e4712544e44213a23532cf5fd8e8515ad22fa428b9f3443e4190a8e57e",
+      "shape": [
+        1563,
+        37
+      ],
+      "classes": [
+        "FALSE",
+        "TRUE"
+      ],
+      "matrix_hash": "8f90f9ae892cfaffaa29f55e93c63a1f5ef8a0aa4e440ede94b6c8ce11dbdf3c"
+    },
+    "1053": {
+      "source": "https://openml.org/data/v1/download/53936/jm1.arff",
+      "name": "jm1",
+      "target": "defects",
+      "md5": "0c19aefce52ccb955d0de57e4c0fe8bf",
+      "sha256": "8f3795e84e8755f1b21b4820c9f3286e60843d3f0a9751c595e0c47e786a7b52",
+      "shape": [
+        2048,
+        21
+      ],
+      "classes": [
+        "false",
+        "true"
+      ],
+      "matrix_hash": "c48cd4ee384722b12176bfe539481737214a3037c9a17b4842965aabd3ad45be"
+    },
+    "1067": {
+      "source": "https://openml.org/data/v1/download/53950/kc1.arff",
+      "name": "kc1",
+      "target": "defects",
+      "md5": "bcc004464934075ecaf54d84e45c427a",
+      "sha256": "fe0ea9ab3977bf3d2411dc72eefed2462ef4bf750a77668bdcf2acbb351c521d",
+      "shape": [
+        2048,
+        21
+      ],
+      "classes": [
+        "false",
+        "true"
+      ],
+      "matrix_hash": "2a2e626767cc1c0a83fb7fe74889e108466ffd3db900f31d5edb3005e4e9b351"
+    },
+    "1475": {
+      "source": "https://openml.org/data/v1/download/1587932/first-order-theorem-proving.arff",
+      "name": "first-order-theorem-proving",
+      "target": "Class",
+      "md5": "18085f8fa7a64f3870327ae4d9ff4123",
+      "sha256": "8ada14230e4df0a3eb12aafd9af2bff99ee83bbb539c97d4fef169d981ca8c51",
+      "shape": [
+        768,
+        51
+      ],
+      "classes": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "matrix_hash": "e7f9055e76b195b52824f60e22574f2e37602d022a2fcd52d627d046c735b002"
+    },
+    "1487": {
+      "source": "https://openml.org/data/v1/download/1592279/ozone-level-8hr.arff",
+      "name": "ozone-level-8hr",
+      "target": "Class",
+      "md5": "6e6b7aeb382e30ae79149e4e5845cf2d",
+      "sha256": "2d5cd15a541f72a46ececf2332e611944752cce78a79d1a3311bec8fbb51d10e",
+      "shape": [
+        1024,
+        72
+      ],
+      "classes": [
+        "1",
+        "2"
+      ],
+      "matrix_hash": "5210af63e30f54a30209e30f124ac44fd539b4934f0206815aa2c85ef11eea10"
+    },
+    "1489": {
+      "source": "https://openml.org/data/v1/download/1592281/phoneme.arff",
+      "name": "phoneme",
+      "target": "Class",
+      "md5": "902ff27649dbfb512f3fb01fc05c6b24",
+      "sha256": "8dcd1c5236cea66cdc4e75cb84fbb4da7a4b1e8b1fe5ad5cd3fd825a1ae4c48b",
+      "shape": [
+        2048,
+        5
+      ],
+      "classes": [
+        "1",
+        "2"
+      ],
+      "matrix_hash": "24f7c7efd10e6bc29e5587aa293ef8a515943a12eba16e792dc5ad36f1edab43"
+    },
+    "23381": {
+      "source": "https://openml.org/data/v1/download/1910507/dresses-sales.arff",
+      "name": "dresses-sales",
+      "target": "Class",
+      "md5": "996f7aacb2eab289cc1a968e263f5281",
+      "sha256": "44057bb677eb4a144d01816262fc164f923a46fdda019a026e83e0c44b58ee95",
+      "shape": [
+        500,
+        167
+      ],
+      "classes": [
+        "1",
+        "2"
+      ],
+      "matrix_hash": "767314c3f868b87b3989c9144d27fd4419288f0302f2d7415693bdc4258cae99"
+    },
+    "40499": {
+      "source": "https://openml.org/data/v1/download/4535764/texture.arff",
+      "name": "texture",
+      "target": "Class",
+      "md5": "47abf0594dbe574a3b04347e89e88a7a",
+      "sha256": "9143690415c61a8d9c33ededf947126fa71cced8f91d50642f06621f84e3e9bd",
+      "shape": [
+        1024,
+        40
+      ],
+      "classes": [
+        "1",
+        "10",
+        "11",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "matrix_hash": "7c9dd8fe034aa6a3a3199c33c09fb3a2d3204d61e80fb118b7bebd2973ca05f8"
+    },
+    "40982": {
+      "source": "https://openml.org/data/v1/download/18151921/steel-plates-fault.arff",
+      "name": "steel-plates-fault",
+      "target": "target",
+      "md5": "7ccdabeb01749cce9fa3b1d4a702fb8c",
+      "sha256": "635644c094456648c14501b2b565df6eb4bf436f63145ce7bf0421ee2b7f9531",
+      "shape": [
+        1941,
+        27
+      ],
+      "classes": [
+        "Bumps",
+        "Dirtiness",
+        "K_Scratch",
+        "Other_Faults",
+        "Pastry",
+        "Stains",
+        "Z_Scratch"
+      ],
+      "matrix_hash": "96a7fdaaaaaa5a226f9dedddf002c1204871e2d4f9cd7ce8cb64f26143c96d55"
+    },
+    "40983": {
+      "source": "https://openml.org/data/v1/download/18151926/wilt.arff",
+      "name": "wilt",
+      "target": "class",
+      "md5": "aa7c0aaf3fd671f06bbf6a68be4754f7",
+      "sha256": "e29d2b9c08fbd21fe7104df37f16eed8fd0d3a9c782cbb8efada0cf7ebb8d6bb",
+      "shape": [
+        2048,
+        5
+      ],
+      "classes": [
+        "1",
+        "2"
+      ],
+      "matrix_hash": "a02e61c5b8426ceee69e12141f11b2f18ae7da8f97f9b4255f9d460320d397e3"
+    },
+    "40994": {
+      "source": "https://openml.org/data/v1/download/18237248/climate-model-simulation-crashes.arff",
+      "name": "climate-model-simulation-crashes",
+      "target": "outcome",
+      "md5": "f7c55d9a11782a5ff980cee371787edd",
+      "sha256": "5be0901079f4d3317631ad9e955cd5e45d5eb8c753565b197e49e461524085b8",
+      "shape": [
+        540,
+        20
+      ],
+      "classes": [
+        "0",
+        "1"
+      ],
+      "matrix_hash": "b7f605132fc454d34f0503e15eebdc830da5924b5672f33997b5a58728a55009"
+    },
+    "41027": {
+      "source": "https://openml.org/data/v1/download/18631418/jungle_chess_2pcs_raw_endgame_complete.arff",
+      "name": "jungle_chess_2pcs_raw_endgame_complete",
+      "target": "class",
+      "md5": "25ca110c24c9dc3ffdcb5c2453382778",
+      "sha256": "647f9cded1b34558bd4587106bfabcb908e706194e78d3014fea6d594e909d75",
+      "shape": [
+        2048,
+        6
+      ],
+      "classes": [
+        "b",
+        "d",
+        "w"
+      ],
+      "matrix_hash": "cdf437d9cb5af51b004ca54c4b1ff9356c0fb0832c08fde21b6f958fbc9280cf"
+    },
+    "41143": {
+      "source": "https://openml.org/data/v1/download/19335516/jasmine.arff",
+      "name": "jasmine",
+      "target": "class",
+      "md5": "9bd95589ae1a6c7076f172f1ce2f37d8",
+      "sha256": "08142863cfdf0754752dd67bfb3ee7d9e29030c9b7fca6c85d69927000858ae2",
+      "shape": [
+        1024,
+        414
+      ],
+      "classes": [
+        "0",
+        "1"
+      ],
+      "matrix_hash": "490b8b1fcbdb22692090cc7d84c118db644705eb96dc47dacc3f45006633e140"
+    },
+    "41146": {
+      "source": "https://openml.org/data/v1/download/19335519/sylvine.arff",
+      "name": "sylvine",
+      "target": "class",
+      "md5": "0788a60caa253cea1aa2e2fc2c1ecc69",
+      "sha256": "cbd39adc5849eb951434e7194090e2611ff8a34033dbb0a78dd7c4249791cf48",
+      "shape": [
+        2048,
+        20
+      ],
+      "classes": [
+        "0",
+        "1"
+      ],
+      "matrix_hash": "6f540d4b81a56c846906e7c4dacb55bb4d0cdecd7f7b16c139b109b99cf086fe"
+    }
+  }
+}

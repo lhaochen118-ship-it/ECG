@@ -29,7 +29,7 @@ def load(i):
     g=np.unique(np.nan_to_num(X,nan=-1e100),axis=0,return_inverse=True)[1].reshape(-1)
     return X,y,g,hashlib.sha256(raw).hexdigest()
 def fit_job(arg):
-    i,j,m=arg
+    i,j,m,*uniform=arg
     X,y,g,_=load(i)
     seed=13000000+100*i+j
     r=np.random.default_rng(seed).permutation(g.max()+1)[g]
@@ -53,7 +53,9 @@ def fit_job(arg):
     out=[]
     for kind,train in [('up',T),('peer',P)]:
         c=fit(train)
-        top=np.argsort(-((c-f)**2).sum(1),kind='stable')[:128]
+        if uniform and uniform[0]:
+            top=np.random.default_rng(seed+4402).choice(len(U),128,replace=False)
+        else:top=np.argsort(-((c-f)**2).sum(1),kind="stable")[:128]
         buf=io.BytesIO()
         np.savez_compressed(buf,F=f[top],C=c[top],label=y[U[top]],seed=seed,chosen=U[top],H=H,train=train)
         out.append((f'uci{i}_{m}_{kind}_{j}.npz',buf.getvalue()))
