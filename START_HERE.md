@@ -1,4 +1,5 @@
 # ECG · Bắt đầu từ đây khi chuyển khung chat
+**Quy tắc chung** · Đọc [AGENTS.md](AGENTS.md) trước khi tiếp tục bất kỳ hướng nào.
 
 Cập nhật 18/12/2026 · Repo [lhaochen118-ship-it/ECG](https://github.com/lhaochen118-ship-it/ECG/tree/V14) · Chọn nhánh **V14**. Nhánh này kế thừa từ research/v12-multi-model-generalization tại 1199d90415b88e3c8d56c1ec712f897cf3376e65. Các thư mục V13 và V14 là tài liệu bàn giao. Không suy ra phiên bản từ những tệp lịch sử khác ở gốc repo.
 
@@ -60,4 +61,4 @@ Muốn đổi hướng, thay mã, tên hướng, gói ZIP và phần nhiệm v�
 
 ## 6. Đóng một lượt nghiên cứu
 
-Ghi rõ trên next.md điều đã chạy, lệnh tái lập, tệp mới, giả thuyết còn mở, thiết lập lỗi và giả thuyết đã bị bác bỏ. Nêu đồng thời số bộ thắng, hòa, thua, chênh U, CI theo bộ, Bad và Harm. Ghi bước tiếp theo đủ nhỏ để chạy ngay. Không suy diễn xác suất được nhận ở hội nghị từ số bộ thắng. Chưa có benchmark V14 trong lần bàn giao này.
+Ghi rõ trên next.md điều đã chạy, cấu hình, tệp mới, giả thuyết còn mở, thiết lập lỗi và giả thuyết đã bị bác bỏ. Nêu đồng thời số bộ thắng, hòa, thua, chênh U, CI theo bộ, Bad và Harm. Ghi bước tiếp theo đủ nhỏ để chạy ngay. Không suy diễn xác suất được nhận ở hội nghị từ số bộ thắng. Chưa có benchmark V14 trong lần bàn giao này.
