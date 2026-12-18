@@ -1,0 +1,7 @@
+# Khóa lựa chọn trước hiệu chuẩn
+
+Giới hạn quan tâm tại bước tối thiểu l là D+(1−l)Q=0. Thay mẫu số ∑u trong mục tiêu log của lượt 13 bằng ∑(u−(1−l)q), tức giá trị tại biên null này. Giữ mẫu số thật ∑u+D khi kiểm chứng vốn. Trên lưới công khai, Dinkelbach cho u★ với dự báo r₁ là 0,85 normalize(C²) + 0,15 r₀, có làm trơn 10⁻⁵. r₀ là ExtraTrees đã tách chéo dự báo xác suất lớp từ sáu bộ hiệu chuẩn. Không đọc nhãn bộ đích khi huấn luyện.
+
+Cho v=u⁰+s(u★−u⁰), zᵢ=E₁ log((vᵢ+dᵢ)/(uᵢ⁰+dᵢ)). Odds ban đầu 1, sau khi hỏi i cập nhật log odds bằng nửa log tỷ số r₁(yᵢ)/r₀(yᵢ). Gọi a là xác suất tương ứng ở đầu lượt. Dùng u=(1−a)u⁰+av và p là 5% π cộng 95% phân phối tỉ lệ với π exp(a z + 0,25 dự báo lịch sử log tử). Độ co a nằm trong [0,1]. Khi điều kiện độc lập sai thì đây chỉ là quy tắc dự báo. Bảo toàn vốn không cần mô hình dự báo đúng. Bằng tính lõm của log, a z là cận dưới cho độ tăng log tử dưới r₁ khi dùng u. Công thức áp dụng cho từng chỉ số, không bảo đảm U tăng. Với nhiễu điểm tối đa ε, thay đổi kỳ vọng hiệu trên p và π bị chặn bởi ε‖p−π‖₁. Hệ số 0,95 khống chế tỷ số ở phía dưới.
+
+Chỉ chọn s giữa 0,35 (Posterior) và 0,65 (Strong) bằng cực đại của trung bình ΔU thấp nhất khi bỏ một trong sáu bộ hiệu chuẩn. Nếu hòa chọn 0,35. Giữ cả khi âm. So cấu hình cố định, dự báo C, căn bậc hai C, dự báo lịch sử và dự báo thực nghiệm riêng. Đánh giá trên lô ngẫu nhiên trước. Với BetOnly đặt p=π, DrawOnly giữ u⁰ và đúng lịch p theo tiền tố, Frozen đặt a=0,5. Tất cả dùng cùng cách tung đồng xu ở cuối. Cặp chính ngoài mẫu được cố định sau W1 và trước khi chấm.
