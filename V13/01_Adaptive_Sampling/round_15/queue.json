@@ -1,0 +1,10 @@
+{
+ "direction":"Adaptive Sampling","status":"RETRY","opened_top":112,"overlapping_random":40,"calibration":6,
+ "cached_kaggle":[{"alias":"e01","pattern":"ecg-as15-dec18-{j}","jobs":[0,1,2,3,4]},{"alias":"e02","pattern":"ecg-as15-dec18-{j}","jobs":[5,6,7]},{"alias":"e03","pattern":"ecg-as15b-dec18-{j}","jobs":[0,1,2,3,4]}],
+ "output":"out/pool{j}.zip",
+ "reuse":["round_13/retry.csv.gz","round_13/validation.csv.gz","round_14/prec14.csv.gz","paired.csv.gz","pairedB.csv.gz","gate15.csv.gz","gateB15.csv.gz","gateT15.csv.gz","legacy15.csv.gz","new15.csv.gz","extra15.csv.gz","validation15.csv.gz","rand15.csv.gz","blocks15.csv.gz","variance15.csv.gz"],
+ "waves":[
+ {"wave":0,"parallel":[{"id":"meta_mix","seed":1601,"input":"cached paired differences, grouped by family"},{"id":"prefix4","seed":1602,"input":"new prefix-only training traces"},{"id":"bounded_variance","seed":1603,"input":"unscored policy cells only"},{"id":"signed_grid","seed":1604,"input":"small exact synthetic blocks and new calibration prefixes"}]},
+ {"wave":1,"parallel":[{"id":"matched_gate","requires":["meta_mix","bounded_variance"]},{"id":"continuation","requires":["prefix4"]},{"id":"pair_budget","requires":["signed_grid"]}]},
+ {"wave":2,"parallel":[{"id":"external","requires":["matched_gate","continuation"],"constraint":"new tasks only, lock one contrast before scoring"}]}]
+}

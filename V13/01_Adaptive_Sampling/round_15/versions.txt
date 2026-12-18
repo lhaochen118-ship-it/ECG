@@ -1,0 +1,7 @@
+Python 3.12.16
+numpy 2.3.5
+scipy 1.17.0
+pandas 2.2.3
+sklearn 1.8.0
+g++ (Debian 14.2.0-19) 14.2.0
+Kaggle per shard in hold_inputs.json and freshom_inputs.json

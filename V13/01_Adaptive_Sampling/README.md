@@ -1,6 +1,6 @@
 # V13.1 · Adaptive Sampling — Khi nào đổi mẫu có ích hơn tung đồng xu?
 
-**Trạng thái** · [Lượt 14](round_14/report_vi.md) đã thêm 20 bộ OpenML và 40 thử nghiệm lô ngẫu nhiên. Đọc [việc tiếp theo](round_14/next.md) trước khi mở lượt mới. [Lượt 13](round_13/report_vi.md) là mốc lịch sử. Phần dưới là đề cương ban đầu.
+**Trạng thái** · [Lượt 15](round_15/report_vi.md) đã mở 112 bộ top 128. Hai đối chiếu mới còn RETRY. Đọc [việc tiếp theo](round_15/next.md) và [hàng đợi](round_15/queue.json). Lịch sử [lượt 14](round_14/report_vi.md) và [lượt 13](round_13/report_vi.md). Phần dưới là đề cương ban đầu.
 
 ## 1. Điều cần giải thích
 

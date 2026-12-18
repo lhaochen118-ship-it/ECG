@@ -1,0 +1,51 @@
+{
+  "hold": {
+    "cells": 1200,
+    "delta": {
+      "net": 6.542333991637478e-05,
+      "T": -0.016236979166666998,
+      "bad": -4.355404340517253e-06,
+      "harm": 8.811553211479506e-08
+    },
+    "seconds_raw_total": 220.45964520400474,
+    "win": 13,
+    "loss": 7
+  },
+  "freshom": {
+    "cells": 720,
+    "delta": {
+      "net": -3.673917162961421e-05,
+      "T": -0.9915473090277782,
+      "bad": -3.6825102803501064e-05,
+      "harm": -3.907138690286415e-07
+    },
+    "seconds_raw_total": 53.525944083002166,
+    "win": 6,
+    "loss": 6
+  },
+  "exploratory": {
+    "wins": 79,
+    "loss": 33,
+    "above_zero": 90,
+    "net": 0.01907605415534582
+  },
+  "oracle": {
+    "paths": 588,
+    "queries": 9368,
+    "kept": 83,
+    "max_error": 3.11972669919669e-14,
+    "moment_error": 2.220446049250313e-16
+  },
+  "signed_milp": {
+    "instances": 128,
+    "max_error": 7.28583859910259e-16,
+    "clipping_suboptimal": 79
+  },
+  "dispatch_error": 9.974659986866641e-17,
+  "kaggle": {
+    "completed": 13,
+    "pools": 1920,
+    "checks": "ZIP CRC, group exclusion, chosen-label equality, class geometry, sorted disagreement and pool SHA256"
+  },
+  "variance_checked": 861
+}

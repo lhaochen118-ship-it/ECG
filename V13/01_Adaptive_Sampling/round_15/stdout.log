@@ -1,0 +1,70 @@
+[ing15]
+hold 1200 339
+[ingB15]
+freshom 720 249
+[checks15]
+{'paths': 588, 'queries': 9368, 'kept': 83, 'max_error': 3.11972669919669e-14, 'moment_error': 2.220446049250313e-16}
+[sign15]
+128 7.28583859910259e-16 79 -2.220446049250313e-16
+[blocks15]
+           forecast_gap  versus_release  versus_reference  negative
+protected                                                          
+False      7.879863e-06    1.343454e-05          0.000181  0.005462
+True       1.216358e-10    1.268451e-11          0.000063  0.005462 5492
+[dis15]
+dispatch 9.974659986866641e-17
+[variance15]
+       arm          ref  win  tie  loss    delta       low     high
+     RMS05        SFBet   12    0     8 0.000068 -0.000078 0.000214
+     RMS05    Carry_IPW   10    0    10 0.000002 -0.000007 0.000012
+     RMS05      RMS_IPW   14    0     6 0.000343  0.000035 0.000651
+Residual05        SFBet   13    0     7 0.000072 -0.000059 0.000207
+Residual05    Carry_IPW   11    0     9 0.000007 -0.000016 0.000031
+Residual05 Residual_IPW   20    0     0 0.007173  0.003370 0.012001
+[tr15]
+legacy 840
+new 360
+extra 1200
+validation 1200
+ cohort         arm         ref  win  tie  loss    delta           low     high  cluster_low  without_top2  positive  negative
+reverse SoftLR_Hard    Ref_None   40    0    20 0.000105  2.848899e-07 0.000221    -0.000006      0.000045        49        11
+reverse SoftLR_Hard    Ref_Hard   38    0    22 0.000045 -5.232912e-05 0.000156    -0.000053     -0.000016        49        11
+reverse SoftLR_Hard SoftLR_None   17   43     0 0.000059  3.144266e-05 0.000091     0.000031      0.000046        49        11
+reverse SoftLR_None    Ref_None   38    0    22 0.000046 -5.194290e-05 0.000157    -0.000052     -0.000015        49        11
+all_top SoftLR_Hard    Ref_None   79    0    33 0.000146  6.914861e-05 0.000227     0.000074      0.000115        90        22
+all_top SoftLR_Hard    Ref_Hard   70    0    42 0.000075 -1.888841e-06 0.000167     0.000001      0.000030        90        22
+all_top SoftLR_Hard SoftLR_None   42   68     2 0.000041 -5.797996e-05 0.000110    -0.000068      0.000026        90        22
+all_top SoftLR_None    Ref_None   72    0    40 0.000105  6.645536e-06 0.000241     0.000010      0.000037        91        21
+[audit15]
+{
+  "hold": {
+    "cells": 1200,
+    "delta": {
+      "net": 6.542333991637478e-05,
+      "T": -0.016236979166666998,
+      "bad": -4.355404340517253e-06,
+      "harm": 8.811553211479506e-08
+    },
+    "seconds_raw_total": 220.45964520400474,
+    "win": 13,
+    "loss": 7
+  },
+  "freshom": {
+    "cells": 720,
+    "delta": {
+      "net": -3.673917162961421e-05,
+      "T": -0.9915473090277782,
+      "bad": -3.6825102803501064e-05,
+      "harm": -3.907138690286415e-07
+    },
+    "seconds_raw_total": 53.525944083002166,
+    "win": 6,
+    "loss": 6
+  },
+  "exploratory": {
+    "wins": 79,
+    "loss": 33,
+    "above_zero": 90,
+    "net": 0.01907605415534582
+  }
+}
