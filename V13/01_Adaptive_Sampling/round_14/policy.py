@@ -55,7 +55,7 @@ def trial(d,x,cl,params):
 def choose_design(arms,chosen,u0):
     a,b,t=arms[chosen]
     return {'Selected':(a,b,t),'BetOnly':((a[0],0*u0),(b[0],0*u0),t),
-            'DrawOnly':((u0,a[1]),(u0,b[1]),t),'Frozen':(a,b,0.),
+            'DrawOnly':((u0,a[1]),(u0,b[1]),t),'Frozen':(a,b,0.),'FrozenBet':((a[0],0*u0),(b[0],0*u0),0.),'FrozenDraw':((u0,a[1]),(u0,b[1]),0.),
             'UniformCoin':arms['UniformCoin'],'Learned':arms['Learned']}
 def unit(arg):
     ph,k,choice=arg
@@ -70,6 +70,9 @@ def unit(arg):
         # Likelihood ratio is revealed at precisely the same time as d[pick].
         outcomes=logratio[np.arange(128),y]
         if choice:arms=choose_design(arms,choice,u0)
+    if ph=='openml' and not (row.model in ('ET','RF') and row.kind=='up'):
+        names=[{'BetOnly':'FrozenBet','DrawOnly':'FrozenDraw'}.get(n,n) for n in names]
+    if ph in ('legacy','new','extra','validation'):names.remove('UniformCoin')
     out=[];memo={}
     for tag in names:
         if data is not None:
