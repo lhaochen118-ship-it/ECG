@@ -1,0 +1,1 @@
+factorial 53032 {'task': 'churn', 'path': '0c7a54f0ee554b5aed5cadb1', 'old_gap': np.float64(7.144566530993e-05), 'new_gap': 7.141944116483001e-05, 'old_net': np.float64(0.1412783753935), 'new_net': 0.14127837051895867}

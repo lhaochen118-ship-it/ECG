@@ -1,0 +1,13 @@
+{
+  "random_states": 128,
+  "random_candidates": 128000,
+  "max_excess": -3.006306315000984e-11,
+  "churn": {
+    "success": true,
+    "old_gap": 7.144566530992852e-05,
+    "initial": 0.05860911504331956,
+    "candidate": 0.058609117110193565,
+    "dual_upper": 0.05860911711323427,
+    "dual_gap": 3.0407065754189944e-12
+  }
+}
