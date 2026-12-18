@@ -1,0 +1,13 @@
+PASS 192 synthetic states, 3840 concavity/ray checks. Feasible successful SLSQP comparisons 122 of 128. Excess beyond upper 8.881784197001252e-16
+PASS duplicate invariance
+PASS exact capital enumeration [1. 1.]
+PASS 108 API calls, masked replay, 72 direct Brier comparisons, releases 38
+PASS closed gate, invalid inputs
+PASS sampling
+PASS switching
+PASS margin
+PASS duplicate
+PASS cover
+Binary transfer cases 320
+PASS transfer
+PASS 16 synthetic banks, 48 guarded paths, projected state and prior, permutation, zero
