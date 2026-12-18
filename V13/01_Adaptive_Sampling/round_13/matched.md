@@ -1,0 +1,3 @@
+# P2 RETRY · Ghép phân phối với mức cược đã co
+
+Giữ kết quả Hybrid 12 thắng và 8 thua trên panel kiểm tra. Đổi riêng cách tính rate ở ET/RF up. Các ô còn lại dùng lại Prior. Với v=(1−s)u⁰+su★, nghiệm tối đa log tại v dùng g(v), thường khác (1−s)π+s normalize(g(u★)). So Matched dùng g(v), Corrected dùng g(v)/g(u⁰) nhân dự báo lịch sử cho g(u⁰), Relative dùng π nhân g(v)/g(u⁰). Relative trả về π chính xác tại s=0. Giữ 5% π sau chuẩn hóa để hạn chế thay đổi quá mạnh. Thử s thuộc 0,15, 0,35 và 0,6. Lưu toàn bảng trên ba panel đã xem, không chọn lại kết quả xác nhận. Đối chứng Prior trên toàn bộ ô.
