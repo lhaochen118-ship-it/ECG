@@ -56,7 +56,7 @@
 
 ## T5 — Dataset public dùng chung
 
-- [ ] Có dữ liệu hoặc kết quả dùng lại được thì tạo Kaggle dataset **public** trên `acc66`. Nếu bận thì dùng `yuan1103`. Ghi tên dataset vào `experiments/qlab_docs/HANDOFF.md`.
+- [ ] Có dữ liệu hoặc kết quả dùng lại được thì tạo Kaggle dataset **public** trên `acc66`. Nếu bận thì dùng `e01`. Ghi tên dataset vào `experiments/qlab_docs/HANDOFF.md`.
 - [ ] Kèm manifest (sha256, revision, seed, cách tạo) để tái lập.
 - [ ] Không nén `.gz`: Kaggle tự giải nén làm sai đường dẫn (QL-A24). Định dạng vector `.fbin`, GT `.npy`.
 - [ ] Model có giấy phép hạn chế không đăng public được: dùng kernel tài sản private trên từng tài khoản (QL-A21).
