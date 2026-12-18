@@ -1,0 +1,7 @@
+# V13.1 P2 · Khóa kiểm tra ngoài mẫu
+
+Sau P1 và RETRY, Sharp2 khá hơn với ET/RF khi tăng dữ liệu, nhưng thường mất U ở LR. Khóa trước một chính sách theo điều kiện biết trước của lô. Ở ET hoặc RF với up dùng Sharp2. Ở mọi trường hợp khác dùng Prior. Tên trong bảng là Hybrid. Vẫn sử dụng nguyên gate V11. Không tái huấn luyện bằng dữ liệu đích. Mỗi nhánh thỏa cùng hai giới hạn vốn nên việc chọn trước khi hỏi không cần chia mức rủi ro.
+
+Panel gồm đúng 20 mã UCI trong validation_data.py, chưa chấm ở P0 hoặc P1. Giữ nguyên 60 ô/bộ, top 128, c=0.03, 24 nhãn, 512 đồng hồ seed từ pools13 cộng 777777 và 141414. Ở 365 dùng 1024 dòng. Quy tắc nhị phân cho Rings ≥ 10, diện tích cháy > 0, cường độ ≥ 35, công suất ≥ 450 và điểm ≥ 10 là các định nghĩa tác vụ. Loại duration, điểm G1 và G2, PageValues, các cột cơ chế lỗi 601. Các giá trị thiếu do imputer trong train. Xem hash và mã nguồn để phân biệt panel. Bộ 158 và 107 có cấu trúc mô phỏng, không coi tất cả là dữ liệu quan sát tự nhiên.
+
+Đối chiếu duy nhất để kết luận ở P2 là Hybrid − UniformCoin. Tính trung bình theo bộ, bootstrap percentile theo bộ 50.000 seed 437. Điều kiện như P0, phân biệt cận dưới dương với hiệu trung bình ≥ 0.03/128. LOO, CI theo họ và trung vị là kiểm tra độ nhạy. Đối chứng phân rã giữ cùng u thay p bằng π (BetOnly), hoặc giữ cùng p thay u bằng u⁰ (DrawOnly). Hai đối chứng này chỉ thăm dò. P2 cho phép đổi cả phép cược và phân phối. Không gọi toàn bộ chênh là tác dụng của lấy mẫu. So thêm Flow và chính sách giữ nguyên U=0. Không dùng kết quả P2 chọn lại chính sách chính.

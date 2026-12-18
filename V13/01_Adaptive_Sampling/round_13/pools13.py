@@ -60,6 +60,8 @@ def fit_job(arg):
     return out
 if __name__=='__main__':
     group=int(sys.argv[1])
+    if sys.argv[2:]==["validation"]:
+        from validation_data import SHARDS
     ids=SHARDS[group]
     meta=dict(python=platform.python_version(),numpy=np.__version__,pandas=pd.__version__,
               sklearn=sklearn.__version__,hashes={i:load(i)[3] for i in ids})
