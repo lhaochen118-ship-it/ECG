@@ -11,3 +11,16 @@ PASS cover
 Binary transfer cases 320
 PASS transfer
 PASS 16 synthetic banks, 48 guarded paths, projected state and prior, permutation, zero
+100top 456 5.22
+100random 456 9.03
+50top 456 13.69
+20top 456 18.31
+done 22.2
+retry_100top 456 3.96
+retry_100random 456 6.89
+done 6.9
+paths new arms 189696 distinct panel-cells 1824 max gap 7.812301899683e-10
+PMLB fit 300 35.34
+PMLB fit 300 1.38
+PMLB done 14.93
+paths new arms 352896 distinct panel-cells 2124 max gap 7.144566530993e-05
