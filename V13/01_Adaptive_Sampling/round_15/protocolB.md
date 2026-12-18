@@ -1,0 +1,7 @@
+# Khóa B sau khi mở kết quả của hold
+
+**Một đối chiếu xác nhận mới** trên 12 ID mới là LRGuard_Dual trừ Hybrid. Panel A, OpenML lượt 14 và lô ngẫu nhiên lúc này đều là tập phát triển. Không cộng hai đối chiếu xác nhận hoặc xem B là bằng chứng cho giả thuyết A. Giữ tiêu chuẩn về trung bình, trung vị, Bad, Harm, ngưỡng tác động và bootstrap trong protocol.md. Kiểm độ nhạy bằng cách gom 1498, 1506 và 1523 thành một cụm ứng dụng sức khỏe. Tách nhóm theo X. Không có ngưỡng điều chỉnh trên B.
+
+Đối chứng Hybrid mạnh hơn Carry_IPW trên hold, khác biệt tập trung ở LR. Giữ Hybrid ở LR, dùng Carry_IPW ở ET và RF. Trước lần hỏi đầu, chỉ từ chối lô đang hoạt động nếu đồng thời dự báo U không dương và mean(q) ≤ phí 0,03. Vế thứ hai bảo vệ lô mà C còn tiềm năng lớn nếu C đúng. Giá trị q là kỳ vọng d khi lớp theo C. Đây là quy tắc thực nghiệm. Lấy giá trị dự báo từ ExtraTrees học U trung bình của SF và UniformCoin trên các ô hoạt động của 60 bộ phát triển lịch sử. Chỉ dùng dự báo F,C, đặc trưng công khai và ước lượng lớp từ sáu bộ hiệu chuẩn ở lô đích. Không dùng kết quả hold hoặc OpenML lượt 14 để fit ExtraTrees. Đã thử Mean, Bounded, Win, Dual, Half, Small và Wide trên các panel mở. Chọn Dual để kiểm tra cả hai điều kiện theo phí gốc, giữ đối chứng LR vì kết quả A.
+
+Kỳ vọng chênh U có thể nhỏ và phụ thuộc miền. Ghi luôn kết quả so với giữ F miễn phí, tỷ lệ từ chối, chi phí nhãn, hiệu của từng thành phần và các đối chiếu phụ. LRGuard_Dual so Hybrid đo cả quyết định bắt đầu, chọn mẫu và mức cược. So Carry_IPW với SFBet để tách cơ chế ở cùng quy tắc cược.

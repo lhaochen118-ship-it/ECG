@@ -25,7 +25,7 @@ def scores(name,q,w,mu,low,s,t,pred):
     return a*s+extra,a*t+extra
 def unit(arg):
     ph,k,names=arg
-    R,off=(512,15003) if ph=='hold' else settings(ph)
+    R,off=(512,15003) if ph=='hold' else (512,15004) if ph=='freshom' else settings(ph)
     row,data,clock=prep(ph,k,'main',R,off)
     job=tuple(row[c] for c in idx)
     tree=row.kind=='up' and row.model!='LR'
