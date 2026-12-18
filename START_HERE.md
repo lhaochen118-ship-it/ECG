@@ -9,7 +9,7 @@ Cập nhật 18/12/2026 · Repo [lhaochen118-ship-it/ECG](https://github.com/lha
 
 | Mã | Đọc tiếp | Trạng thái và việc đầu tiên |
 |---|---|---|
-| V13.1 | [Adaptive Sampling](V13/01_Adaptive_Sampling/README.md) | [Kết quả V13.1](V13/01_Adaptive_Sampling/round_15/report_vi.md) · 112 bộ. Đọc next.md trước lượt mới |
+| V13.1 | [Adaptive Sampling](V13/01_Adaptive_Sampling/README.md) | [Kết quả V13.1](V13/01_Adaptive_Sampling/round_16/report_vi.md) · 22/25 bộ mới thắng đối chứng tĩnh. Đọc next.md trước lượt mới |
 | V13.2 | [Optimal Switching Policy](V13/02_Optimal_Switching_Policy/README.md) | Kết quả V12. Làm V13 bằng cách học tách chéo thời điểm dừng |
 | V13.3 | [Multi-model Generalization](V13/03_Multi_Model_Generalization/README.md) | Đã có thực nghiệm V13. Rà lại đối chứng MeanMax rồi chuyển sang V14 |
 | V14.1 | [Diversity-Aware Evidence Allocation](V14/01_Diversity_Aware_Evidence_Allocation/README.md) | Đề xuất mới. Kiểm bất biến khi nhân bản dự đoán |

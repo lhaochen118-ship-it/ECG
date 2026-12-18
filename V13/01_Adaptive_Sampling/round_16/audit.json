@@ -1,0 +1,32 @@
+{
+ "supported_mean": true,
+ "practical_threshold": 0.000234375,
+ "exceeds_one_label": false,
+ "net_delta": 0.00012381101831198532,
+ "bad_delta": -3.114498705241407e-06,
+ "harm_delta": -2.1873949365153533e-07,
+ "prefixes": 230400,
+ "auxiliary": [
+  "Scenario",
+  "Shrink",
+  "Mild",
+  "Preserve",
+  "Reverse"
+ ],
+ "witnesses": [
+  52,
+  87
+ ],
+ "synthetic_tree": [
+  38,
+  40
+ ],
+ "solver_mean_gap": 1.5690166229404008e-06,
+ "plan_seconds_sum": 157.99916615799805,
+ "online": {
+  "paths": 560,
+  "queries": 8752,
+  "stopped": 208,
+  "error": 5.551115123125783e-16
+ }
+}

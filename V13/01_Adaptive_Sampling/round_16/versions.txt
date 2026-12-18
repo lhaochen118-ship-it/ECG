@@ -1,0 +1,7 @@
+Python 3.12.16
+numpy 2.3.5
+pandas 2.2.3
+scipy 1.17.0
+sklearn 1.8.0
+g++ (Debian 14.2.0-19) 14.2.0 -O3 -std=c++17 -fPIC -shared
+Kaggle numpy and sklearn per shard in test_hashes.json

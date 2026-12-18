@@ -1,0 +1,9 @@
+{
+ "direction":"Adaptive Sampling","date":"2026-12-18","status":"SUPPORTED only for a single terminal query on UCR",
+ "cache":{"aliases":{"e01":[0,1,2,3,4],"e02":[5]},"kernel":"ecg-as16-dec18-{j}","file":"out/pool{j}.zip","development":"round_15/queue.json"},
+ "reuse":["paired.csv.gz","dev16.csv.gz","early16.csv.gz","mid16.csv.gz","public.csv.gz","feedback.csv.gz","witness.csv","tree.csv"],
+ "waves":[
+ {"wave":0,"parallel":[{"id":"tree_real","seed":1701,"test":"two acquisitions, real prefixes, interval bounds"},{"id":"robust","seed":1702,"test":"shared decision robust to regime ambiguity"},{"id":"diagnose","seed":1703,"test":"depletion versus evidence on negative tasks"},{"id":"transfer","seed":1704,"test":"new fixed image or text predictions, no scoring"}]},
+ {"wave":1,"parallel":[{"id":"multi","requires":["tree_real","robust"],"test":"vary horizon 2 to 4 against a static tree"},{"id":"prior","requires":["diagnose"],"test":"class-law sensitivity and cautious continuation"}]},
+ {"wave":2,"parallel":[{"id":"holdout","requires":["multi","prior","transfer"],"test":"freeze one primary matched contrast before opening net utility"}]}]
+}
