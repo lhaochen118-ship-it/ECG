@@ -1,0 +1,13 @@
+{
+ "n":128,"alpha":0.01,"beta":0.00005,"price":0.03,"bootstrap":{"seed":437,"replicates":50000},
+ "p0":{"budgets":[24,16,64],"primary":24,"offset_dev":120120,"offset_extra":131313,"paths":256,"kl":0.05,"floor":0.05,"ceiling":4},
+ "p1":{"budget":24,"paths":256,"same_offsets_as_p0":true},
+ "p2":{"budget":24,"offset":141414,"paths":512,"policy":"Sharp2 for ET/RF up, Prior otherwise"},
+ "class_order":"pd.factorize(sort=True) on full source target after task transform",
+ "seeds":"13000000 + 100*UCI_ID + split, prefix clocks add 777777 + offset",
+ "controls":"V12 weights, original gate and log threshold, Keep U=0",
+ "source":"https://archive.ics.uci.edu/static/public/{id}/data.csv",
+ "public_repository":"lhaochen118-ship-it/ECG",
+ "history":"ECG_V12_Adaptive_Sampling.zip",
+ "runtime":{"training":"Kaggle CPU offline e01","scoring":"local CPU 7 workers, BLAS 1 thread"}
+}

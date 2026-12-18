@@ -1,0 +1,7 @@
+Local 3.12.16 Linux-6.18.64-x86_64-with-glibc2.41
+numpy 2.3.5
+pandas 2.2.3
+scipy 1.17.0
+sklearn 1.8.0
+g++ (Debian 14.2.0-19) 14.2.0
+Kaggle versions per shard in panel.json and validation_panel.json
