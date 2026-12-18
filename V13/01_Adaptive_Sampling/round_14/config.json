@@ -1,0 +1,47 @@
+{
+  "n": 128,
+  "budget": 24,
+  "price": 0.03,
+  "alpha": 0.01,
+  "beta": 5e-05,
+  "mc": {
+    "cal": [
+      192,
+      14404
+    ],
+    "legacy": [
+      256,
+      120120
+    ],
+    "new": [
+      256,
+      120120
+    ],
+    "extra": [
+      256,
+      131313
+    ],
+    "validation": [
+      512,
+      141414
+    ],
+    "random": [
+      256,
+      14402
+    ],
+    "openml": [
+      512,
+      14403
+    ]
+  },
+  "bootstrap": [
+    50000,
+    437
+  ],
+  "primary": "OpenML SF vs UniformCoin",
+  "locked": "052d0aded292d834aa1953020033addf7e7f6495",
+  "route": "V11",
+  "train_seed": "13000000+100*id+split",
+  "clock_seed": "seed+777777+offset",
+  "uniform_subset": "seed+4402"
+}

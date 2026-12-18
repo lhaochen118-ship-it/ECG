@@ -1,0 +1,6 @@
+Local CPU 3.12.16
+numpy 2.3.5
+scipy 1.17.0
+pandas 2.2.3
+sklearn 1.8.0
+Kaggle per shard in random_inputs.json and openml_inputs.json

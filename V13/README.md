@@ -6,7 +6,7 @@ Mỗi thư mục có một README mô tả cách tiếp tục, báo cáo số li
 
 | Hướng | Đã có | Công việc kế tiếp |
 |---|---|---|
-| [01 · Adaptive Sampling](01_Adaptive_Sampling/README.md) | [Kết quả V13.1](01_Adaptive_Sampling/round_13/report_vi.md) · [Đặc tả](01_Adaptive_Sampling/SPEC_V12_Adaptive_Sampling.md) | Kiểm tra tương tác giữa phân phối lấy mẫu và mức cược |
+| [01 · Adaptive Sampling](01_Adaptive_Sampling/README.md) | [Kết quả V13.1](01_Adaptive_Sampling/round_14/report_vi.md) · [Đặc tả](01_Adaptive_Sampling/SPEC_V12_Adaptive_Sampling.md) | Tách lợi ích của đổi mẫu ở cùng mức cược và khắc phục lô ít bất đồng |
 | [02 · Optimal Switching Policy](02_Optimal_Switching_Policy/README.md) | [Báo cáo V12](02_Optimal_Switching_Policy/REPORT_Optimal_Switching_VI.md) · [Đặc tả](02_Optimal_Switching_Policy/SPEC_Optimal_Switching_Policy.md) | Tách chéo theo bộ dữ liệu và kiểm tra đánh đổi ở hai ngân sách rủi ro |
 | [03 · Multi-model Generalization](03_Multi_Model_Generalization/README.md) | [Báo cáo V13](03_Multi_Model_Generalization/REPORT_V13_VI.md) · [Đặc tả](03_Multi_Model_Generalization/SPEC_V13.md) · [LaTeX](03_Multi_Model_Generalization/paper.tex) | Chọn một nhánh V14 để tiếp tục |
 

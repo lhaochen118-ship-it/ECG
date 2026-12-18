@@ -1,0 +1,44 @@
+LP checks 192 worst gap 1.548504657833405e-10
+paths 792 max error 3.608224830031759e-14 perturbations 11272
+online paths 485 queries 8200 max error 2.531308496145357e-14
+fitted plan check 26 active pools 0
+random 2400 1757
+openml 1200 397
+arm
+Empirical      0.000569
+Fixed          0.000638
+Learned        0.000108
+Posterior      0.000656
+RawC          -0.000005
+Soft          -0.000093
+Strong         0.001046
+UniformCoin    0.000000
+dtype: float64 Strong
+0   1   2
+arm                          
+BetOnly      0.000288  45  15
+DrawOnly    -0.000102  15  45
+Frozen       0.000514  52   8
+Learned      0.000057  44  16
+Selected     0.000450  52   8
+UniformCoin  0.000000   0   0
+arm          BetOnly  DrawOnly    Frozen   Learned  Selected  UniformCoin
+panel                                                                    
+extra       0.000205 -0.000123  0.000389  0.000036  0.000334          0.0
+legacy      0.000545 -0.000082  0.000843  0.000112  0.000733          0.0
+new         0.000254 -0.000043  0.000497  0.000071  0.000458          0.0
+validation  0.000201 -0.000114  0.000414  0.000034  0.000366          0.0
+arm          BetOnly  DrawOnly    Frozen   Learned  Selected  UniformCoin
+model kind                                                               
+ET    peer  0.000005  0.000040  0.000035  0.000036  0.000035          0.0
+      up    0.000510 -0.000051  0.000980  0.000125  0.001018          0.0
+LR    peer  0.000059 -0.000081  0.000344  0.000057  0.000110          0.0
+      up    0.000369 -0.000421  0.000615  0.000018  0.000401          0.0
+RF    peer -0.000006  0.000004  0.000033  0.000013  0.000026          0.0
+      up    0.000788 -0.000106  0.001079  0.000091  0.001111          0.0
+cohort         arm       ref  n  win  tie  loss    delta       low     high  cluster_low  cluster_high   median      loo_min  loo_max  label_equivalent
+    openml          SF    Hybrid 20   11    0     9 0.000332 -0.000170 0.001100    -0.000182      0.001174 0.000086 2.076916e-06 0.000406          1.418295
+    openml          SF      Flow 20   13    0     7 0.000478  0.000074 0.000946     0.000076      0.001023 0.000185 3.248460e-04 0.000559          2.040115
+    openml          SF CoinExact 20   13    0     7 0.000486  0.000080 0.000956     0.000082      0.001032 0.000190 3.328274e-04 0.000566          2.072993
+    openml UniformCoin CoinExact 20   12    0     8 0.000003 -0.000005 0.000011    -0.000006      0.000011 0.000002 5.494354e-07 0.000005          0.012509
+validation          SF    Hybrid 20   15    0     5 0.000181 -0.000034 0.000465     0.000037      0.000321 0.000143 6.722322e-05 0.000229          0.772946

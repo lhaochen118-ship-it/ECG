@@ -1,0 +1,17 @@
+{
+  "lp_solved": 192,
+  "lp_max_gap": 1.548504657833405e-10,
+  "direct_pair_margins": 174,
+  "pair_error": 5.5067062021407764e-14,
+  "numpy_paths": 792,
+  "max_error": 3.608224830031759e-14,
+  "perturbations": 11272,
+  "online_paths": 485,
+  "queries": 8200,
+  "online_step_prob_error": 2.531308496145357e-14,
+  "fitted_plans": 26,
+  "fitted_plan_error": 0,
+  "kaggle_cpu_shards": 15,
+  "new_pools": 3600,
+  "original_openml_rows": 7200
+}

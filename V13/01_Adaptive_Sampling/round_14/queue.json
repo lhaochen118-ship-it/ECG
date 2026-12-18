@@ -1,0 +1,12 @@
+{
+ "scope":"Adaptive Sampling",
+ "cached_kaggle":[{"alias":"e01","ids":[0,1,2,3,4]},{"alias":"e02","ids":[5,6,7,8,9]},{"alias":"e03","ids":[10,11,12,13,14]}],
+ "kernel_pattern":"ecg-as14-dec18-{id}",
+ "output":"out/pool{id}.zip",
+ "reuse":["round_13 baselines","openml14.csv.gz","prec14.csv.gz","random14.csv.gz","pairs14.csv.gz","stress14.csv.gz","cost14.csv.gz","cal14.csv.gz","legacy14.csv.gz","new14.csv.gz","extra14.csv.gz","validation14.csv.gz"],
+ "waves":[
+   {"wave":0,"parallel":[{"id":"payoff","seed":1501,"test":"cross-fit utility on calibration under fixed bet"},{"id":"pair_value","seed":1502,"test":"compare signed value slope rule to exact small-block solver"},{"id":"stop_bias","seed":1503,"test":"measure futility timing and cost response on uniform batches"}]},
+   {"wave":1,"parallel":[{"id":"value_policy","requires":["payoff","pair_value"],"test":"compare against matched bets and historical SF on development groups"},{"id":"continuous_cost","requires":["stop_bias"],"test":"test continuous fee-dependent tilt under frozen gates"}]},
+   {"wave":2,"parallel":[{"id":"independent","requires":["value_policy","continuous_cost"],"test":"lock one comparison and a new grouped panel before scoring"}]}
+ ]
+}
