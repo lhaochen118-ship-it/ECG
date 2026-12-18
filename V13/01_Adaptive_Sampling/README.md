@@ -1,6 +1,6 @@
 # V13.1 · Adaptive Sampling — Khi nào đổi mẫu có ích hơn tung đồng xu?
 
-**Trạng thái** · Bằng chứng gần nhất là V12 Adaptive Sampling. Đây là đề cương V13, chưa có kết quả V13 cho hướng 1. Đọc [hợp đồng](../../PROTOCOL.md) và mở ECG_V12_Adaptive_Sampling.zip. Trong đó đọc REPORT_V12_Adaptive_Sampling_VI.md, SPEC_V12_Adaptive_Sampling.md, paper/paper.tex và code/terminal, margins.cpp, transfer, online. Xác nhận tên file bằng cây thư mục khi giải nén.
+**Trạng thái** · Đã hoàn thành lượt V13.1 trên 60 bộ đánh giá. Xem [kết quả](round_13/report_vi.md), [cơ sở toán](round_13/analysis_notes.md) và [việc tiếp theo](round_13/next.md). Phần bên dưới là đề cương ban đầu, đã dùng cho lượt này.
 
 ## 1. Điều cần giải thích
 
@@ -71,4 +71,4 @@ Gợi ý tạo p bằng cách chuyển một lượng δ giữa một cặp ngu�
 
 Mục tiêu chính là hiệu U so với UniformCoin ở trần 24 với cùng mức rủi ro định trước. Báo thêm chênh Bad và Harm, không suy ra tương đương rủi ro từ hai điểm trung bình. Nếu E gần 0, ưu tiên viết định lý giới hạn khả năng cải thiện. Nếu E lớn mà phần dư âm, sửa dự báo giá trị của ca bị loại. Nếu thắng UniformCoin nhưng thua NoFeedback thì chưa có bằng chứng cho lợi ích phản hồi nhãn.
 
-**Lệnh giao việc cho chat mới** — Mở ZIP hướng 1, tái lập một ô V12, viết test phân số và coin_projection trước. Chạy P0 với kết quả gốc giữ nguyên. Báo phần tăng nào do lấy mẫu, phần nào do đồng xu. Chưa ghép dừng tối ưu hoặc nhiều mô hình.
+**Lệnh lịch sử trước khi chạy V13.1** — Mở ZIP hướng 1, tái lập một ô V12, viết test phân số và coin_projection trước. Chạy P0 với kết quả gốc giữ nguyên. Báo phần tăng nào do lấy mẫu, phần nào do đồng xu. Chưa ghép dừng tối ưu hoặc nhiều mô hình.

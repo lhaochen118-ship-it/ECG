@@ -1,0 +1,7 @@
+# Việc tiếp theo · Adaptive Sampling
+
+Ưu tiên kiểm tra cơ chế tương tác thay phân phối và mức cược. Dùng [queue.json](queue.json) để chia việc. Tất cả 60 bộ hiện tại đã được xem. Bảo toàn các bảng đã có. Hai panel dự đoán nằm trong output riêng của 10 kernel CPU, tra shard qua alias trong queue và xác thực bằng panel.json, validation_panel.json. Mã nguồn V12 và đầu vào hiệu chuẩn dùng đúng ZIP trong START_HERE. Hash pools13.py ban đầu trong input.sha256 áp dụng cho commit f27efe9. Bản hiện tại bổ sung lựa chọn danh sách panel P2.
+
+1. Với hai lần cuối, dùng cặp có thứ tự (i,j). Khối lượng chung pᵢ pⱼ|ᵢ phụ thuộc nhãn thứ nhất. Ràng buộc tổng pⱼ|ᵢ bằng 1 ở từng nút và duy nhất một pᵢ cho mọi lớp giả định. Tối đa tổng min(khối lượng chung, trần đường) theo xác suất lớp dự báo. Đây là LP sau khi đặt biến khối lượng chung và một biến phụ cho mỗi lá. Kiểm nghiệm bằng liệt kê lô nhỏ trước khi mở rộng. Không thay tương lai bằng nhãn thật.
+2. Cho Relative, kiểm tra tính ổn định khi dự báo sai. Nếu độ lệch log tỷ số từng i bị chặn bởi ε thì sai khác tương tác cục bộ không quá ε‖p−π‖₁. Dùng độ bất định hiệu chuẩn theo bộ để co λ, kiểm từng mức trên 6 bộ hiệu chuẩn. Đưa ra phản ví dụ khi tương tác dương nhưng tổng U giảm.
+3. Đánh giá lô ngẫu nhiên tách khỏi lô bất đồng cao. Phải so với UniformCoin, đối chứng cùng mức cược và đối chứng cùng phân phối. Chốt một đối chiếu chính trên bộ mới trước khi chấm. Giữ Hybrid và Flow nguyên trạng.

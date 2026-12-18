@@ -1,7 +1,7 @@
 # ECG · Bắt đầu từ đây khi chuyển khung chat
 **Quy tắc chung** · Đọc [AGENTS.md](AGENTS.md) trước khi tiếp tục bất kỳ hướng nào.
 
-Cập nhật 18/12/2026 · Repo [lhaochen118-ship-it/ECG](https://github.com/lhaochen118-ship-it/ECG/tree/V14) · Chọn nhánh **V14**. Nhánh này kế thừa từ research/v12-multi-model-generalization tại 1199d90415b88e3c8d56c1ec712f897cf3376e65. Các thư mục V13 và V14 là tài liệu bàn giao. Không suy ra phiên bản từ những tệp lịch sử khác ở gốc repo.
+Cập nhật 18/12/2026 · Repo [lhaochen118-ship-it/ECG](https://github.com/lhaochen118-ship-it/ECG/tree/V14) · Chọn nhánh **V14**. Nhánh này kế thừa từ research/v12-multi-model-generalization tại 1199d90415b88e3c8d56c1ec712f897cf3376e65. Các thư mục V13 và V14 chứa hồ sơ từng hướng cùng các lượt đã triển khai. Không suy ra phiên bản từ những tệp lịch sử khác ở gốc repo.
 
 ## 1. Chọn đúng hướng
 
@@ -9,7 +9,7 @@ Cập nhật 18/12/2026 · Repo [lhaochen118-ship-it/ECG](https://github.com/lha
 
 | Mã | Đọc tiếp | Trạng thái và việc đầu tiên |
 |---|---|---|
-| V13.1 | [Adaptive Sampling](V13/01_Adaptive_Sampling/README.md) | Kết quả V12. Làm V13 bằng cách so thay xác suất lấy mẫu với đồng xu trên đúng tiền tố |
+| V13.1 | [Adaptive Sampling](V13/01_Adaptive_Sampling/README.md) | [Kết quả V13.1](V13/01_Adaptive_Sampling/round_13/report_vi.md) · 60 bộ. Đọc next.md trước lượt mới |
 | V13.2 | [Optimal Switching Policy](V13/02_Optimal_Switching_Policy/README.md) | Kết quả V12. Làm V13 bằng cách học tách chéo thời điểm dừng |
 | V13.3 | [Multi-model Generalization](V13/03_Multi_Model_Generalization/README.md) | Đã có thực nghiệm V13. Rà lại đối chứng MeanMax rồi chuyển sang V14 |
 | V14.1 | [Diversity-Aware Evidence Allocation](V14/01_Diversity_Aware_Evidence_Allocation/README.md) | Đề xuất mới. Kiểm bất biến khi nhân bản dự đoán |

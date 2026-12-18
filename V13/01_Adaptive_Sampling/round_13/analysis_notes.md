@@ -25,3 +25,18 @@ Gọi W là vốn thật sau hiệu chỉnh, kể cả đồng xu. Điều kiệ
 ## Giới hạn về tính mới
 
 [Ramdas và Manole](https://arxiv.org/abs/2304.02611) đã nghiên cứu ngẫu nhiên hóa bất đẳng thức Markov. [Zrnic và Candès](https://proceedings.mlr.press/v235/zrnic24a.html) nghiên cứu suy luận khi chủ động chọn nhãn. Chưa có căn cứ tuyên bố mới cho đồng xu, ý tưởng lấy mẫu chủ động hay thuật toán tối ưu tỷ số. Phần cần đối chiếu sâu hơn là giới hạn khối lượng theo chỉ số khi hỏi nhãn loại chính ca đó khỏi tập hưởng lợi, cùng việc tách bước pha và hai giới hạn rủi ro.
+
+## P2 · Đẳng thức tương tác tại một lần rút
+
+Ký hiệu J(p,u) là kỳ vọng theo dự báo của log((uᵢ+dᵢ)/(pᵢ∑u)). Xét hiệu tương tác khi thay đồng thời hai thành phần,
+
+$$I=J(p,v)-J(π,v)-J(p,u)+J(π,u)
+=\sum_i(p_i-π_i)\log\frac{g_i(v_i)}{g_i(u_i)}.$$
+
+Các số hạng entropy triệt tiêu theo từng p. Hai hằng số chuẩn hóa triệt tiêu do tổng p và π cùng bằng 1. Phát biểu cũng đúng khi thay mẫu số ∑u bằng một hằng dương phụ thuộc u và tổng thật của lô, với cùng phân phối dự báo ở cả bốn ô.
+
+Đặt zᵢ tỉ lệ với πᵢgᵢ(vᵢ)/gᵢ(uᵢ) và p=(1−λ)π+λz. Khi đó
+
+$$I=λ\{D_{KL}(z\Vert π)+D_{KL}(π\Vert z)\}\ge0.$$
+
+Chứng minh bằng cách thay log tỷ số bằng log(zᵢ/πᵢ) cộng một hằng số. Với λ>0 đẳng thức bằng 0 khi và chỉ khi tỷ số không đổi. Hệ quả khác là z tối đa hóa I−KL(p‖π) trên simplex, vì mục tiêu bằng hằng số trừ KL(p‖z). Đây là lý do chọn Relative khi muốn hạn chế đổi phân phối. Kiểm tra độc lập bằng tổng trực tiếp trên 3.456 tổ hợp ô và s ở bước đầu, sai số tối đa 8,89×10⁻¹⁶. Mỗi ô thuộc ET hoặc RF, up, gate hoạt động. Chỉ đúng cho tương tác log dưới dự báo cục bộ, không suy ra J tăng riêng lẻ, không chặn U sau nhiều bước, không biến tương tác U thăm dò thành bằng chứng xác nhận. Đẳng thức được ghi nhận sau khi đã xem bảng P2.

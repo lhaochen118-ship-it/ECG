@@ -1,0 +1,24 @@
+panel.json 1200 pools checked
+validation_panel.json 1200 pools checked
+No errors detected in compressed data of gotB/0/out/panel0.zip.
+No errors detected in compressed data of gotB/1/out/panel1.zip.
+No errors detected in compressed data of gotB/2/out/panel2.zip.
+No errors detected in compressed data of gotB/3/out/panel3.zip.
+No errors detected in compressed data of gotB/4/out/panel4.zip.
+validation 1200 442
+    cohort  budget  arm  win  tie  loss    delta       lo       hi   median  labels_equiv  loo_min  loo_max  cluster_lo  cluster_hi     bad_delta    harm_delta  positive_U  negative_U  sign_p_descriptive
+       dev      24 Flow   20    0     0 0.000010 0.000006 0.000014 0.000010      0.041875 0.000008 0.000010    0.000006    0.000014  5.625975e-08 -8.282938e-10          18           2            0.000002
+     extra      24 Flow   19    0     1 0.000008 0.000004 0.000012 0.000005      0.033970 0.000007 0.000008    0.000005    0.000013  9.530379e-08 -7.796228e-10          14           6            0.000040
+validation      24 Flow   19    0     1 0.000005 0.000003 0.000008 0.000003      0.022275 0.000004 0.000005    0.000003    0.000007 -2.704401e-09  8.608070e-11          16           4            0.000040
+cohort            dev     extra  validation
+arm                                        
+Corrected15  0.000241  0.000032    0.000026
+Corrected35  0.000425  0.000098    0.000042
+Corrected60  0.000665  0.000098    0.000033
+Matched15    0.000221  0.000101    0.000118
+Matched35    0.000449  0.000192    0.000179
+Matched60    0.000701  0.000228    0.000208
+Prior        0.000100  0.000037    0.000031
+Relative15   0.000259  0.000124    0.000079
+Relative35   0.000490  0.000202    0.000111
+Relative60   0.000749  0.000220    0.000120

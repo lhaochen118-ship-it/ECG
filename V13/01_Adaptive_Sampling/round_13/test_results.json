@@ -1,1 +1,15 @@
-{"fraction": 240, "LP": 60, "margin_max_error": 8.43769498715119e-14, "cell_error": 9.71445146547012e-17}
+{
+  "fraction": 240,
+  "LP": 60,
+  "margin_max_error": 8.43769498715119e-14,
+  "cell_error": 9.71445146547012e-17,
+  "ordered_pair_systems": 32,
+  "max_mc_z": 2.935593534709,
+  "historical_paired_rows": 2400,
+  "max_historical_error": 5.967448757360216e-16,
+  "independent_sequential_paths": 648,
+  "max_replay_error": 5.4067861299245124e-14,
+  "new_pools": 2400,
+  "identity_checks": 3456,
+  "max_identity_error": 8.881784197001252e-16
+}

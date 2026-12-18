@@ -1,0 +1,91 @@
+{
+  "scope": "Adaptive Sampling only",
+  "reuse": [
+    "dev.csv.gz",
+    "extra.csv.gz",
+    "validation.csv.gz",
+    "p1.csv.gz",
+    "retry.csv.gz",
+    "old_controls.csv",
+    "matched.csv.gz",
+    "factorial.csv",
+    "interaction.csv"
+  ],
+  "shards": {
+    "extra": "e01/ecg-as13-uci-dec18-{0..4}",
+    "validation": "e01/ecg-as13-check-dec18-{0..4}"
+  },
+  "waves": [
+    {
+      "wave": 0,
+      "parallel": [
+        {
+          "id": "tree_envelope",
+          "test": "finite n exact LP for adaptive release conditional on the last two draws, with variable first posterior and common prefix",
+          "n": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "seed": 4401
+        },
+        {
+          "id": "random_pool",
+          "test": "form a separate uniform 128-item panel using the saved group splits, compare top-128 only from cache",
+          "seed": 4402
+        },
+        {
+          "id": "forecast",
+          "test": "train conditional contrast scores on the six original calibration tasks, group folds by task, compare C, softened C and a prefix posterior",
+          "seed": 4403
+        },
+        {
+          "id": "robust_relative",
+          "test": "bound the effect of log-ratio error on local interaction and calibrate shrinkage on the original six tasks only",
+          "seed": 4404
+        }
+      ]
+    },
+    {
+      "wave": 1,
+      "parallel": [
+        {
+          "id": "tree_full",
+          "requires": [
+            "tree_envelope"
+          ],
+          "test": "test a two-step policy with analytic integration of the last order and budget-preserving transfer on the penultimate order"
+        },
+        {
+          "id": "predictive",
+          "requires": [
+            "forecast"
+          ],
+          "test": "adaptive probability only with unchanged u versus changed u only and both, freeze all four arms"
+        },
+        {
+          "id": "replication",
+          "requires": [
+            "random_pool"
+          ],
+          "test": "keep price, gate and optimum fixed under uniform rather than high disagreement pool construction"
+        }
+      ]
+    },
+    {
+      "wave": 2,
+      "parallel": [
+        {
+          "id": "external",
+          "requires": [
+            "tree_full",
+            "predictive",
+            "replication"
+          ],
+          "test": "choose one primary contrast before a genuinely new panel; keep paired CIs, historical controls, zero-cost Keep and an ablation with identical bets"
+        }
+      ]
+    }
+  ]
+}
