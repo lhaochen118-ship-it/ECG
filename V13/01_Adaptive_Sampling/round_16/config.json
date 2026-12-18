@@ -1,0 +1,9 @@
+{
+ "direction":"Optimal Adaptive Sampling under Opportunity Cost",
+ "primary":["Adaptive","Static"],"panel":"test","budget":16,"prefix":15,"n":128,
+ "paths":256,"clock_offset":160101,"eta":0.9,"price":0.03,"alpha":0.01,"beta":0.00005,
+ "temperature":0.5,"support":[0.05,4],"splits":6,"models":["ET","LR","MLP"],"regimes":["peer","up"],
+ "bootstrap_seed":437,"bootstrap_draws":50000,"base_commit":"fa5008889cdfb62dfd98dbe2ba18c0e0d89da87d",
+ "source":"Dau et al., The UCR Time Series Classification Archive (2018), https://www.cs.ucr.edu/~eamonn/time_series_data_2018/",
+ "clusters":{"domestic":["Computers","ElectricDevices","FreezerRegularTrain"],"motion":["GunPointAgeSpan","Haptics","InlineSkate","UWaveGestureLibraryX"],"image":["DistalPhalanxOutlineCorrect","Fish","HandOutlines","MedicalImages","MixedShapesRegularTrain","OSULeaf"],"synthetic":["SyntheticControl","TwoPatterns"]}
+}

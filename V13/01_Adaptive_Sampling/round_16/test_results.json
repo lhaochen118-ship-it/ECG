@@ -1,0 +1,11 @@
+{
+ "scalar": 512,
+ "scalar_error": 1.4210854715202004e-14,
+ "allocation": 80,
+ "largest_reference_advantage": 3.1521540932999415e-10,
+ "max_dual_gap": 1.9880283721046554e-06,
+ "violation": 0.0,
+ "prefixes": 123,
+ "capital_and_brier": 492,
+ "log_error": 3.019806626980426e-14
+}

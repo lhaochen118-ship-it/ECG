@@ -1,0 +1,9 @@
+# Khóa trước · Lượt 16
+
+Một đối chiếu chính trên 25 bài phân loại chuỗi UCR chưa chấm U. So Adaptive trừ Static ở cùng 15 nhãn đầu và bắt buộc mua nhãn thứ 16. Cả hai dùng cùng quy tắc chọn bước pha tối ưu theo dự báo và xác suất giải ngân theo vốn sau khi mua. Chỉ thay xác suất chọn nhãn cuối. Static dùng luật π tỷ lệ cận lỗ b trên phần còn lại. Adaptive dùng solve.cpp với cùng đặt cược, có hiệu chỉnh vốn theo π/p. Cả hai luôn bắt đầu. Giữ nguyên từ đầu có U=0. Lịch 15+1 cô lập cơ chế, không đối chiếu trực tiếp với kết quả cũ có router khác.
+
+Tập phát triển gồm 32 bộ của lượt 15. Dùng 64 tiền tố mới mỗi ô. Trần 24 dùng grid.cpp, 12 dùng exchange_v1.cpp và 16 dùng solve.cpp. Hai phiên bản đầu có cận sai số tối ưu còn lỏng. Chọn 16 để giữ dư địa cho cả mua tiếp và dừng, cận số học chặt hơn. Không suy hiệu riêng của trần khi solver cũng đổi.
+
+Đã kiểm cấu trúc, chia nhóm, phiên bản và băm dự đoán UCR. Danh sách chọn theo kích thước và đa dạng miền, không phải mẫu ngẫu nhiên. PowerCons còn 113 ca sau loại trùng với train nên không đủ 128. Giữ đủ 25 bộ còn lại và mọi ô, kể cả MLP có cảnh báo. Group theo đầu vào train sau thu gọn. Dùng chia train/test chính thức, loại trùng giữa hai phần, tối đa 384 train và 320 test. Chỉ lấy top 128 bất đồng. Mỗi bộ có 36 ô cân bằng và 256 tiền tố mỗi ô. Tích phân nhãn cuối theo chỉ số trên lô nhãn cố định và đồng xu hành động. Đếm trùng chỉ số cuối bằng đồng hồ dư chung, không dùng để lập kế hoạch. Ghi hash ma trận chỉ số gồm tiền tố và chỉ số cuối mẫu.
+
+Tiêu chí hỗ trợ tăng trung bình gồm cận dưới CI percentile 95% theo bộ >0, trung vị dương, Bad tăng ≤0,0005 và Harm tăng ≤0,00002, kiểm toán đạt. Hòa khi |ΔU|≤1e−12. Báo thêm bootstrap gom cụm cấu hình, bỏ từng bộ và bỏ hai bộ tăng mạnh nhất. Mốc thực tế 0,03/128. Các so sánh dừng, thay bước pha, giá 0,003 giữ đường, mô hình và chế độ là thăm dò. Không thay đối chiếu chính sau khi mở UCR.

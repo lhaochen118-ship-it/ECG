@@ -1,0 +1,449 @@
+{
+ "data": {
+  "ChlorineConcentration": {
+   "raw": [
+    "8b9e3a5196bb114def12785495934c653e206ec4278e61efa9fbbf1f6a4185df",
+    "5f53255d7b357f97b82c464c68bab102c24d4a4841d5d719804bb10cac98cbdd"
+   ],
+   "digest": "7df10fc358782d7be03dcf2f2f33f2acbebc589908c240956450965f4640a3ff",
+   "classes": [
+    1.0,
+    2.0,
+    3.0
+   ],
+   "train": 384,
+   "test": 320,
+   "groups": 384
+  },
+  "Computers": {
+   "raw": [
+    "c09a2093eba8b7157837aee2b895290dc3ad6eeff6d92158c836264952da9e60",
+    "878589362650a78352aa19eb9e9a78fbbd36f7a0f3d3fe8e067b81422660e5d1"
+   ],
+   "digest": "e3bb81af6a43b9846ad2b9ec11e0160266935bbe1199d8558083c5a64bcc3daa",
+   "classes": [
+    1.0,
+    2.0
+   ],
+   "train": 250,
+   "test": 250,
+   "groups": 250
+  },
+  "DistalPhalanxOutlineCorrect": {
+   "raw": [
+    "981002fc4e15fee89426a9d71ba1ce442a438cee04eb3d2f39b7ad1f77f68d44",
+    "8a4d88d68ffc10d49be1605906dd86ca8c1147c7beba83c74bd1844d7242a899"
+   ],
+   "digest": "ba80af435d69124e9311e163afff0d54b939f06bd835236d8c79d09037707eef",
+   "classes": [
+    0.0,
+    1.0
+   ],
+   "train": 384,
+   "test": 276,
+   "groups": 384
+  },
+  "ECG5000": {
+   "raw": [
+    "df86ac15d7e283e731db6be7865f5004b65bc639014cb8b9753c26e24a9092a1",
+    "0192997dd1793880633bfb34ae3ad5129c09a8e0f210c469225451b92cdd8548"
+   ],
+   "digest": "7591c1aa74f20e5ad7797e1b8a7dfae22d26306dcdd2fa152dbfe2c2883ff8f2",
+   "classes": [
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0
+   ],
+   "train": 384,
+   "test": 320,
+   "groups": 384
+  },
+  "Earthquakes": {
+   "raw": [
+    "46dddbb8e1cefc31d419bd377834281f83e1d9746cdd4eb1a5ee63aea18cefbf",
+    "dc0f183d14e15def2ec5ef3743608c7fea942536733e7bf203b4d03ea55375ce"
+   ],
+   "digest": "135b288f3197071067993de0ba8f26b397887bda899ccf353ed5e9f8eaaab9bc",
+   "classes": [
+    0.0,
+    1.0
+   ],
+   "train": 322,
+   "test": 139,
+   "groups": 322
+  },
+  "ElectricDevices": {
+   "raw": [
+    "bf9b3e4ebb4bcecc4fe5ef36b5cde85383a78a9c7e83ed2834b00e440feb4d20",
+    "64ea1c73040b8c60ef63ebb4a36dc1c4b56b027f9a1dff342469dbf3853a3a20"
+   ],
+   "digest": "bf0f52254fe8734b855c7f9003f8f0d7f70c345a33bf219b3e44cb400187b2cd",
+   "classes": [
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    7.0
+   ],
+   "train": 384,
+   "test": 320,
+   "groups": 381
+  },
+  "EthanolLevel": {
+   "raw": [
+    "5daeea09ca8b537cda9df1cac205dcdcc411e81351f36a4b230a4f5034fec1bb",
+    "a80c741c1901ca3c4a6a66779cfc1d260739d7e3b98f6c2a2b0835e897125ec2"
+   ],
+   "digest": "26ba2a8b84600763f5b8841426eb33f00cae2b11e455a2a1c390a84696fc5eba",
+   "classes": [
+    1.0,
+    2.0,
+    3.0,
+    4.0
+   ],
+   "train": 384,
+   "test": 320,
+   "groups": 384
+  },
+  "Fish": {
+   "raw": [
+    "81143ddf6372af0c2fbc79a3bcaa1c97a43f843774831092ca40628744a88ab7",
+    "6ce225c799698bc29b7faa306975de44d8c8a2f29202d8e81c704fb7c70a20db"
+   ],
+   "digest": "016c303c995b351b95e941b1602d78adb52896e4538143da035753404fec19d9",
+   "classes": [
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    7.0
+   ],
+   "train": 175,
+   "test": 175,
+   "groups": 175
+  },
+  "FordA": {
+   "raw": [
+    "f80f6df3336194b2d52bb29fc41c980e7f0a809c80a5c5b79121d74622e0a7de",
+    "02a17aab8794822957f7d50e3f6904f10b7dfa5c858bbb2b8047c4b0c64bbefe"
+   ],
+   "digest": "1c03d01bceedd2265dcfcafd0bef56f7d6770299e0e4cbddd6055211323a90de",
+   "classes": [
+    -1.0,
+    1.0
+   ],
+   "train": 384,
+   "test": 320,
+   "groups": 384
+  },
+  "FreezerRegularTrain": {
+   "raw": [
+    "10b6039d34f72086580504364a56dd4cd9c50490eb32514c4e7aeeb5d85cdafc",
+    "10186a183df834a59da52f19e9499b1da55bc6ff36a97493e9ff0040d5682092"
+   ],
+   "digest": "068912003a1e0572fd5d2dfcbe12dcaaf583e78ee8f3edd501e306d23811f03d",
+   "classes": [
+    1.0,
+    2.0
+   ],
+   "train": 150,
+   "test": 320,
+   "groups": 150
+  },
+  "GunPointAgeSpan": {
+   "raw": [
+    "db6bef3b5fa007031c72d4ee401f77c4fe97b95dbd814efb7bf5fc16f8ba207a",
+    "b7678d9ac700d4543c99117ea3cede70ec734b298c0163bc30540b961b2be0b9"
+   ],
+   "digest": "fae353cb5b3b1124498c1557dea592763d6bd9f94c0b9984bd38d12a472f790f",
+   "classes": [
+    1.0,
+    2.0
+   ],
+   "train": 135,
+   "test": 316,
+   "groups": 135
+  },
+  "HandOutlines": {
+   "raw": [
+    "b67a31e02a4de12fce91d8d3a505fc2129caf1492740ea0fd355994a8dc526df",
+    "af70bf9d50c10dbada17d90d1649381b6a7cc7836f0461b177f5e6811ad17978"
+   ],
+   "digest": "af9d6ab2a8d2459638ab7aeae0988011772f39208fe080900149e21153903f25",
+   "classes": [
+    0.0,
+    1.0
+   ],
+   "train": 384,
+   "test": 320,
+   "groups": 384
+  },
+  "Haptics": {
+   "raw": [
+    "d96397f4c9cb5da919ed79ea61e645e083874d592dde83f593621730c2a4ac2e",
+    "e735dfdc19729c07ed30611a82b843a4647a52e098f79f115099407e5ea1cb77"
+   ],
+   "digest": "79c8146ceeb17b9aaed32f3bc8afd2062a53df054277adcb82aa73bdfb90d602",
+   "classes": [
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0
+   ],
+   "train": 155,
+   "test": 308,
+   "groups": 155
+  },
+  "InlineSkate": {
+   "raw": [
+    "84162c014ba1b372e7cac0621e6d255f017419ccf4e481f7b4c43d856a98691a",
+    "1c39cf5f9fb3c1880f22ef1c123009af71e13b0b787d9fe2c44362a65e61b5eb"
+   ],
+   "digest": "10c6f741a0d5b0c029397010835e25bc4a350a1708a7ac363c0491569f973ea0",
+   "classes": [
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    7.0
+   ],
+   "train": 100,
+   "test": 320,
+   "groups": 99
+  },
+  "MedicalImages": {
+   "raw": [
+    "a6778947db6b1a6593cd2c94c5adc54119eb749a4c3d8392cc15b51654c438c7",
+    "d098a3dddd408d4da4cd2aef0bba9e7a21f54327ff8aaf80f9deb868e466c808"
+   ],
+   "digest": "d4b52e18bcd2570d1a87007864bd045b4012d0fe09c936395e5051a4b1b8e352",
+   "classes": [
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    7.0,
+    8.0,
+    9.0,
+    10.0
+   ],
+   "train": 381,
+   "test": 320,
+   "groups": 381
+  },
+  "MixedShapesRegularTrain": {
+   "raw": [
+    "a7739ae16466faa8e38ebe5bcbe7cf9d7e117f4d651e7c1c23566ee8918b5afb",
+    "3accfcc6013e68c2c9813ed0a3bbf35f05b33a26dd60ab0f87db1e5cdcdd55df"
+   ],
+   "digest": "556ef74b1a5b464d95637e052b95869f19fc9d6a1d8b96508dffaefac715e04e",
+   "classes": [
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0
+   ],
+   "train": 384,
+   "test": 320,
+   "groups": 384
+  },
+  "OSULeaf": {
+   "raw": [
+    "04684daa02bc30798ac0bad45f2b48440446b74e7b47ca4626df933a4f88e816",
+    "89c846159a1ac5480bcc4e22f01afe0d3a67ef59878c27fca6d3ee9b0da980e9"
+   ],
+   "digest": "74f308b0b54f1ea37b163f254f1345d1206fd1300a47d63b9fbd9c39f6e19998",
+   "classes": [
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0
+   ],
+   "train": 200,
+   "test": 242,
+   "groups": 200
+  },
+  "SemgHandMovementCh2": {
+   "raw": [
+    "ccabc71db1268515d9b7c223e13dc6ac24e8c65047bf15089a8de668455b12f7",
+    "b28e1dd781709df367e8ad422caac19660a5ed5682a3138310461cbf4573da35"
+   ],
+   "digest": "56c0f19a046da6e9f2292a905799c04c5d012f044200be1377529d426e59b8ab",
+   "classes": [
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0
+   ],
+   "train": 384,
+   "test": 320,
+   "groups": 384
+  },
+  "StarLightCurves": {
+   "raw": [
+    "8c171463318542bfed0414100f83acd5c659740bcbf648e2f0caf2fabde227bd",
+    "7644523320da405ecd86ab3a78dc25da71d621023cf7c243368439ca4b6767fc"
+   ],
+   "digest": "d9523fb18ee64ca2a5872bed577ed2fa4661d18dfbcbe3defdf0da5656e81f28",
+   "classes": [
+    1.0,
+    2.0,
+    3.0
+   ],
+   "train": 384,
+   "test": 320,
+   "groups": 384
+  },
+  "Strawberry": {
+   "raw": [
+    "b467b8391dcb79d7259e46dbff0d18728e82ea90462f982228b2b5041bb9e79e",
+    "6ba0513774dad642f9f6f723f84ec48a13b9419c6b4b6c5480051505c8455561"
+   ],
+   "digest": "35fbb77fd1666dd833cc30ed8512f4869ecc78673837579e717a924405dba0ac",
+   "classes": [
+    1.0,
+    2.0
+   ],
+   "train": 384,
+   "test": 320,
+   "groups": 384
+  },
+  "SyntheticControl": {
+   "raw": [
+    "58af636cbd5592bdda45ba638629e40f17c08354aa545a61fd41b92582bdd176",
+    "cd44464b200820913f928a952af78d512ee3924f6243053d28a6d45c0aacdb76"
+   ],
+   "digest": "95cbe1b8119628cdf253c7305c2c47660d5b0eb300d60e3641803dce8d5c93b0",
+   "classes": [
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0
+   ],
+   "train": 300,
+   "test": 300,
+   "groups": 300
+  },
+  "UWaveGestureLibraryX": {
+   "raw": [
+    "9e8d695d5a49a47a8322908c2000fb9fe8b593f9fbfce3332840d70de7503856",
+    "a10b84a21e22901895b04527dd9e4c77c4a5a6a722f748ed07a9af95219a7fc5"
+   ],
+   "digest": "01e21b08d7a61d2e8035401e2c6d9b2fbcf9bc09a8b9696964754e0397939877",
+   "classes": [
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    7.0,
+    8.0
+   ],
+   "train": 384,
+   "test": 320,
+   "groups": 384
+  },
+  "Wafer": {
+   "raw": [
+    "a5d44c056e929ce6f406c9e88c135f1d0996bfe73f3aa4508804914956477a02",
+    "d29ecddadb3f2258242743bf476c650d9eb79e2cdb76fe230dab74303a74331f"
+   ],
+   "digest": "c5db53679eb0c70ce51e4a18ba0af0c872cff70779e28551c7065a6bc88dd4e2",
+   "classes": [
+    -1.0,
+    1.0
+   ],
+   "train": 384,
+   "test": 320,
+   "groups": 384
+  },
+  "Yoga": {
+   "raw": [
+    "df4a79d23143fa51d34ca72a6145b3e0fafd0ab196caa4d0fb3ae1eeb3028219",
+    "659882bf29459cf5b4b6be7572f02b149fd2d16149cb7b84b8c803ff0b44a906"
+   ],
+   "digest": "7d537e580f2faf0f06b8963bab25e14a4af93784c97fd06f4ee5531de52e83e9",
+   "classes": [
+    1.0,
+    2.0
+   ],
+   "train": 300,
+   "test": 320,
+   "groups": 300
+  },
+  "TwoPatterns": {
+   "raw": [
+    "fe4756d0a92e39994e3cc410912ef4c6929a4559b6bece395a8f8d344e2e619f",
+    "7cccb0057468e00e0f84d6e330e06b8e99865f414fa3c8bb097e38e848e63a9a"
+   ],
+   "digest": "be333639bd4df46176bb59d779bb5c7b7c5e5ce6b6875d6fa9bab64af3464c4e",
+   "classes": [
+    1.0,
+    2.0,
+    3.0,
+    4.0
+   ],
+   "train": 384,
+   "test": 320,
+   "groups": 384
+  }
+ },
+ "groups": [
+  [
+   "ECG5000",
+   "Yoga",
+   "SyntheticControl",
+   "Fish"
+  ],
+  [
+   "Strawberry",
+   "UWaveGestureLibraryX",
+   "TwoPatterns",
+   "Earthquakes"
+  ],
+  [
+   "FordA",
+   "EthanolLevel",
+   "DistalPhalanxOutlineCorrect",
+   "ElectricDevices",
+   "Computers"
+  ],
+  [
+   "HandOutlines",
+   "SemgHandMovementCh2",
+   "Wafer",
+   "FreezerRegularTrain"
+  ],
+  [
+   "ChlorineConcentration",
+   "MedicalImages",
+   "OSULeaf",
+   "GunPointAgeSpan"
+  ],
+  [
+   "MixedShapesRegularTrain",
+   "StarLightCurves",
+   "Haptics",
+   "InlineSkate"
+  ]
+ ]
+}
