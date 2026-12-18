@@ -6,3 +6,5 @@ Dùng 25 bộ PMLB theo pmlb.sha256. Tên chọn trước khi xem các kết qu�
 
 - Dùng V13 generate và route, chỉ thay đầu vào, danh sách task và nơi lưu. Thứ tự bộ theo tệp băm, mã seed gốc 20271217 + 1000 × (100 + thứ tự từ 0) + split, thêm 8391 cho đồng hồ. Hai split, ba nền, hai regime và 32 đường. Gộp hàng cùng vector đặc trưng kể cả missing, không để nhóm rò rỉ, không cắt hàng. Nếu một split thiếu 128 hàng đánh giá, thiếu 2 lớp khi fit hoặc quá ít nhóm thì loại cả bộ và nêu lý do. Gate V13 cố định. Không chọn dữ liệu bằng nhãn đánh giá hoặc dấu U.
 - Phân tích chênh theo bộ, bootstrap 50.000 seed 437. Đếm đường chuyển hại và báo cả chênh so với giữ nguyên. Cửa đóng giữ U=0. Số đường là lượt mô phỏng phụ thuộc. Không gộp với 38 bộ cũ.
+
+Trước khi mở kết quả, giữ thêm sáu đối chứng thăm dò của retry.md đã thử trên 38 bộ cũ. Không thay biến thể hay đối chiếu chính. Hash các dự đoán và gate được lưu trước khi chấm.

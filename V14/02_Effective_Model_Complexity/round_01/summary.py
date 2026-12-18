@@ -24,11 +24,13 @@ def boot(a):
 def cluster(s):
     if s.startswith('winequality'):return 'wine'
     if s in ('pendigits','optdigits'):return 'digits'
+    if s.startswith("analcatdata"):return "analcatdata"
     return s
 def summ():
     paths=pd.concat([pd.read_csv(f) for f in sorted(Path('.').glob('*_paired.csv.gz'))])
     assert not paths.duplicated(idx+['path']).any()
-    assert (paths.groupby(idx).size()==8).all()
+    counts=paths.groupby(idx).size().reset_index(name='R')
+    assert (counts.R==8+24*(counts.panel=='external')).all()
     same=paths[~paths.arm.str.contains('Audit|Reaudit|MeanMax')]
     assert (same.idx==same.anchor_idx).all()
     assert abs(paths.net-paths.gain+paths.cost).max()<1e-11
@@ -39,6 +41,8 @@ def summ():
     save(profile.reset_index(),'profile.csv')
     new=paths.groupby(idx)[metrics].mean().reset_index()
     old=historic()
+    if Path('external_controls.csv.gz').exists():
+        old=pd.concat([old,pd.read_csv('external_controls.csv.gz')[idx+metrics]])
     z=new.query('arm=="CoverMax"').copy()
     z[metrics]=0
     z.arm='Keep'
@@ -46,7 +50,7 @@ def summ():
     assert not cells.duplicated(idx).any()
     assert (cells.groupby(['panel','K','side','task','arm']).size()==12).all()
     cells['net_low']=cells.gain-.003*cells['T']/128
-    cells['events']=np.rint(cells.bad*8).astype(int)
+    cells['events']=np.rint(cells.bad*(8+24*(cells.panel=='external'))).astype(int)
     group=['panel','side','K']
     obs=metrics+['net_low']
     task=cells.groupby(group+['task','arm'])[obs].mean().reset_index()
@@ -56,6 +60,7 @@ def summ():
     overall['events']=cells.groupby(group+['arm']).events.sum()
     overall['conditional_harm']=overall.harm/overall.bad.replace(0,np.nan)
     overall['paths']=cells.groupby(group+['arm']).size()*8
+    overall['paths']=overall['paths']*np.where(overall.index.get_level_values(0)=='external',4,1)
     save(overall.reset_index(),'overall.csv')
     loo=[]
     tests=[]
